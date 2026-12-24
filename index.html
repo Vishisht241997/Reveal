@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Reveal — Discover Your Destined Soulmate (18+)</title>
+  <!-- Favicon & Mobile Home Icon -->
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -81,7 +84,7 @@
     }
     .sketch-box {
       aspect-ratio: 3 / 4;
-      min-height: 260px;
+      min-height: 220px;
     }
   </style>
 </head>
@@ -89,8 +92,14 @@
 
   <!-- Header -->
   <header class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2 cursor-pointer shrink-0" onclick="goHome()">
-      <span class="text-xl sm:text-2xl">✨</span>
+    <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="goHome()">
+      <img
+        src="/logo.png"
+        alt="Reveal Logo"
+        class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border border-amber-300/80 shadow-sm bg-[#faf5ec]"
+        onerror="this.style.display='none'; document.getElementById('logo-fallback-icon').classList.remove('hidden');"
+      />
+      <span id="logo-fallback-icon" class="hidden text-xl sm:text-2xl">✨</span>
       <span class="font-display text-xl sm:text-2xl font-bold tracking-wider gold-text">Reveal</span>
     </div>
 
@@ -120,6 +129,15 @@
 
     <!-- 1. LANDING SCREEN -->
     <section id="landing-screen" class="fade-in text-center space-y-5 sm:space-y-6">
+      <div class="pt-1">
+        <img
+          src="/logo.png"
+          alt="Reveal Your Soulmate"
+          class="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-full object-cover shadow-xl border-2 border-amber-200 bg-[#faf5ec]"
+          onerror="this.style.display='none'"
+        />
+      </div>
+
       <div id="hero-badge" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full light-pill text-[11px] sm:text-xs font-medium text-amber-800 max-w-full"></div>
 
       <h1 id="hero-title" class="font-display text-2xl sm:text-5xl font-bold leading-tight px-1 text-slate-900 break-words"></h1>
@@ -131,7 +149,6 @@
         <p id="hero-meta" class="text-[11px] sm:text-xs text-slate-500 font-medium"></p>
       </div>
 
-      <!-- How It Works -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-left">
         <div class="light-card p-4 rounded-2xl">
           <div class="text-xl mb-1">📝</div>
@@ -182,18 +199,46 @@
       </div>
     </section>
 
-    <!-- 4. PREVIEW & RAZORPAY PAYMENT BUTTON SCREEN -->
+    <!-- 4. PREVIEW & RAZORPAY BUTTON SCREEN (BUTTON ON TOP!) -->
     <section id="preview-screen" class="hidden fade-in light-card rounded-3xl p-4 sm:p-7 space-y-5 text-center w-full">
       <div id="preview-badge" class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold"></div>
 
-      <h2 id="preview-heading" class="font-display text-xl sm:text-3xl font-bold leading-snug text-slate-900"></h2>
+      <h2 id="preview-heading" class="font-display text-xl sm:text-2xl font-bold leading-snug text-slate-900"></h2>
 
-      <!-- Blurred Sketch Preview -->
-      <div class="relative w-44 sm:w-56 sketch-box mx-auto rounded-2xl overflow-hidden border-2 border-amber-300 shadow-xl bg-[#f7f2e8]">
+      <!-- TOP: Razorpay Payment Button Card (Sabse Upar) -->
+      <div class="bg-gradient-to-b from-amber-50 to-orange-50/70 border-2 border-amber-400/70 rounded-2xl p-4 sm:p-5 space-y-3 shadow-md">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-left">
+            <h3 id="pay-card-title" class="font-bold text-sm sm:text-base text-slate-900"></h3>
+            <p id="pay-card-sub" class="text-[11px] sm:text-xs text-slate-600"></p>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="text-xs line-through text-slate-400">₹199</span>
+            <p class="text-xl font-extrabold text-amber-700 leading-none">₹21</p>
+          </div>
+        </div>
+
+        <!-- Razorpay Official Payment Button -->
+        <div
+          id="razorpay-btn-wrap"
+          onpointerdown="handlePaymentClick()"
+          onclick="handlePaymentClick()"
+          class="flex justify-center items-center min-h-[50px] pt-1 max-w-full overflow-hidden"
+        >
+          <form class="max-w-full">
+            <script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UFuJ4CFMjOBKzn" async></script>
+          </form>
+        </div>
+
+        <p id="pay-card-sec" class="text-[11px] text-slate-500 font-medium"></p>
+      </div>
+
+      <!-- Blurred Sketch Preview (Button Ke Neeche) -->
+      <div class="relative w-40 sm:w-48 sketch-box mx-auto rounded-2xl overflow-hidden border-2 border-amber-300 shadow-lg bg-[#f7f2e8]">
         <canvas id="preview-canvas" width="360" height="480" class="w-full h-full blur-sketch block"></canvas>
         <div class="absolute inset-0 bg-amber-950/25 flex flex-col items-center justify-center p-3">
-          <span class="text-3xl mb-1 drop-shadow">🔒</span>
-          <span id="locked-label" class="text-xs font-bold text-white bg-slate-900/80 px-3 py-1 rounded-full shadow"></span>
+          <span class="text-2xl mb-1 drop-shadow">🔒</span>
+          <span id="locked-label" class="text-[11px] font-bold text-white bg-slate-900/80 px-3 py-1 rounded-full shadow"></span>
         </div>
       </div>
 
@@ -211,34 +256,6 @@
           <p id="teaser-lbl-3" class="text-[10px] sm:text-[11px] text-slate-500 font-medium"></p>
           <p id="teaser-vibe" class="text-[11px] sm:text-xs font-bold text-amber-800 mt-0.5 leading-tight break-words"></p>
         </div>
-      </div>
-
-      <!-- Razorpay Embedded Payment Button Card -->
-      <div class="bg-gradient-to-b from-amber-50 to-orange-50/60 border border-amber-300 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
-        <div class="flex items-center justify-between gap-2">
-          <div class="text-left">
-            <h3 id="pay-card-title" class="font-bold text-sm sm:text-base text-slate-900"></h3>
-            <p id="pay-card-sub" class="text-[11px] sm:text-xs text-slate-600"></p>
-          </div>
-          <div class="text-right shrink-0">
-            <span class="text-xs line-through text-slate-400">₹199</span>
-            <p class="text-xl font-extrabold text-amber-700 leading-none">₹21</p>
-          </div>
-        </div>
-
-        <!-- Razorpay Official Payment Button -->
-        <div
-          id="razorpay-btn-wrap"
-          onpointerdown="handlePaymentClick()"
-          onclick="handlePaymentClick()"
-          class="flex justify-center items-center min-h-[52px] pt-1 max-w-full overflow-hidden"
-        >
-          <form class="max-w-full">
-            <script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UFuJ4CFMjOBKzn" async></script>
-          </form>
-        </div>
-
-        <p id="pay-card-sec" class="text-[11px] text-slate-500 font-medium"></p>
       </div>
     </section>
 
@@ -369,13 +386,13 @@
           'Ready! Opening your preview...'
         ],
         previewBadge: '✨ Your Soulmate Blueprint is Ready!',
-        previewHeading: 'Preview: First Glimpse of Your Destined Partner',
+        previewHeading: 'Unlock Your Destined Partner’s Sketch',
         lockedLabel: 'Locked HD Sketch',
         teaser1: 'Name Initial',
         teaser2: 'Best Rashi',
         teaser3: 'Aura Vibe',
         payTitle: 'HD Soulmate Sketch + Love Report',
-        paySub: 'Meeting clue, personality & lucky month',
+        paySub: 'Tap below to unlock instantly',
         paySec: 'Secured by Razorpay • PhonePe • GPay • Paytm • Cards',
         resultBadge: 'Unlocked Destiny Profile',
         resultHeading: (name) => `${name}, Meet Your Soulmate`,
@@ -433,13 +450,13 @@
           'तैयार! आपका प्रीव्यू खुल रहा है...'
         ],
         previewBadge: '✨ आपका सोलमेट ब्लूप्रिंट तैयार है!',
-        previewHeading: 'प्रीव्यू: आपके जीवनसाथी की पहली झलक',
+        previewHeading: 'अपने जीवनसाथी का स्केच अनलॉक करें',
         lockedLabel: 'लॉक्ड HD स्केच',
         teaser1: 'नाम का अक्षर',
         teaser2: 'बेस्ट राशि',
         teaser3: 'औरा वाइब',
         payTitle: 'HD सोलमेट स्केच + लव रिपोर्ट',
-        paySub: 'मुलाकात का संकेत, स्वभाव और लकी महीना',
+        paySub: 'अनलॉक करने के लिए नीचे क्लिक करें',
         paySec: 'Razorpay द्वारा सुरक्षित • PhonePe • GPay • Paytm • कार्ड',
         resultBadge: 'अनलॉक्ड डेस्टिनी प्रोफ़ाइल',
         resultHeading: (name) => `${name}, मिलिए अपने सोलमेट से`,
