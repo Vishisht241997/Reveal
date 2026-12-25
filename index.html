@@ -9,6 +9,7 @@
   <link rel="shortcut icon" href="/logo.png?v=3" />
   <link rel="apple-touch-icon" href="/logo.png?v=3" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
@@ -98,16 +99,12 @@
       -webkit-filter: blur(13px) contrast(1.06);
       transform: scale(1.06);
     }
-    button, a, input {
+    button, a, input, select {
       touch-action: manipulation;
     }
-    input[type="date"] {
-      color-scheme: light;
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      min-height: 52px;
-      line-height: 1.4;
+    select {
+      background-color: #ffffff;
+      color: #161224;
     }
     .sticky-safe {
       padding: 12px;
@@ -119,17 +116,17 @@
 </head>
 <body class="flex flex-col justify-between antialiased">
 
-  <!-- 1. TOP OFFER BAR -> DIRECT PAYMENT PAGE -->
+  <!-- 1. TOP OFFER BAR -> SAME-PAGE RAZORPAY POPUP -->
   <div id="top-offer-bar" class="hidden w-full bg-white/95 border-b border-amber-200/90 py-2 px-3 text-center sticky top-0 z-30 shadow-sm">
     <div class="max-w-5xl mx-auto flex items-center justify-center flex-wrap text-xs sm:text-sm font-medium text-slate-700">
       <span id="offer-bar-text" class="mr-1.5"></span>
       <span id="offer-timer" class="px-2 py-0.5 rounded-md astro-gradient text-white font-bold text-xs tracking-wide mr-2.5">14:59</span>
-      <a
+      <button
         id="top-pay-btn"
-        href="https://pages.razorpay.com/revealxJ4m2R5"
-        onclick="handlePaymentClick()"
+        type="button"
+        onclick="startInlinePayment()"
         class="inline-block px-3.5 py-1.5 rounded-full gold-gradient text-slate-950 font-extrabold text-xs shadow active:scale-[0.97] transition mt-1 sm:mt-0"
-      ></a>
+      ></button>
     </div>
   </div>
 
@@ -241,14 +238,14 @@
       </div>
     </section>
 
-    <!-- 2. QUIZ SCREEN -->
+    <!-- 2. QUIZ SCREEN (11 Mandatory Questions) -->
     <section id="quiz-screen" class="hidden fade-in astro-card rounded-3xl p-4 sm:p-7 space-y-4 sm:space-y-5 w-full max-w-xl mx-auto">
       <div class="flex items-center justify-between text-xs text-slate-600">
         <button id="back-btn" type="button" onclick="prevQuestion()" class="py-1.5 pr-3 hover:text-purple-800 transition font-semibold shrink-0"></button>
         <span id="question-counter" class="text-purple-800 font-bold text-right"></span>
       </div>
       <div class="w-full h-2 bg-purple-100 rounded-full overflow-hidden">
-        <div id="progress-bar" class="h-full astro-gradient transition-all duration-300" style="width: 10%;"></div>
+        <div id="progress-bar" class="h-full astro-gradient transition-all duration-300" style="width: 9%;"></div>
       </div>
       <div class="space-y-1.5">
         <h2 id="question-title" class="text-lg sm:text-2xl font-bold text-slate-900 leading-snug break-words"></h2>
@@ -307,7 +304,7 @@
       </div>
     </section>
 
-    <!-- 4. PREVIEW & PAYMENT SCREEN -->
+    <!-- 4. PREVIEW & SAME-PAGE PAYMENT SCREEN -->
     <section id="preview-screen" class="hidden fade-in space-y-7 pb-24 w-full">
       <div class="astro-card rounded-3xl p-4 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
         <div class="space-y-4 text-center md:text-left">
@@ -315,7 +312,7 @@
           <h2 id="preview-heading" class="font-display text-xl sm:text-4xl font-bold leading-tight text-slate-900 break-words"></h2>
           <p id="preview-subtext" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
 
-          <!-- 2. CENTRE PAYMENT CARD -> DIRECT PAYMENT PAGE -->
+          <!-- 2. CENTRE PAYMENT CARD -> SAME-PAGE RAZORPAY POPUP -->
           <div id="pay-card-anchor" class="bg-gradient-to-b from-amber-50 to-orange-50/70 border-2 border-amber-400 rounded-2xl p-4 space-y-3 shadow-md">
             <div class="flex items-center justify-between">
               <div class="text-left pr-2">
@@ -327,12 +324,13 @@
                 <p class="text-xl font-extrabold text-amber-700 leading-none">₹21</p>
               </div>
             </div>
-            <a
+            <button
               id="center-pay-btn"
-              href="https://pages.razorpay.com/revealxJ4m2R5"
-              onclick="handlePaymentClick()"
+              type="button"
+              onclick="startInlinePayment()"
               class="flex items-center justify-center w-full min-h-[52px] gold-gradient text-slate-950 font-extrabold py-3.5 px-4 rounded-xl shadow-lg active:scale-[0.98] transition text-sm sm:text-base text-center"
-            ></a>
+            ></button>
+            <p id="pay-error-msg" class="hidden text-xs text-rose-600 font-semibold text-center"></p>
             <p id="pay-card-sec" class="text-[10px] sm:text-[11px] text-slate-500 font-medium text-center"></p>
           </div>
         </div>
@@ -503,15 +501,15 @@
 
   </main>
 
-  <!-- 3. STICKY BOTTOM CTA -> DIRECT PAYMENT PAGE -->
+  <!-- 3. STICKY BOTTOM CTA -> SAME-PAGE RAZORPAY POPUP -->
   <div id="sticky-cta-wrap" class="hidden fixed bottom-0 left-0 right-0 bg-white/95 border-t border-amber-200 sticky-safe z-30 shadow-2xl">
     <div class="max-w-md mx-auto">
-      <a
+      <button
         id="sticky-cta-btn"
-        href="https://pages.razorpay.com/revealxJ4m2R5"
-        onclick="handlePaymentClick()"
+        type="button"
+        onclick="startInlinePayment()"
         class="flex items-center justify-center w-full astro-gradient text-white font-bold py-3.5 px-6 rounded-full shadow-lg active:scale-[0.98] transition text-sm sm:text-base min-h-[48px] text-center"
-      ></a>
+      ></button>
     </div>
   </div>
 
@@ -565,179 +563,68 @@
     var orbitIdx = 0;
     var timerSeconds = 899;
     var timerInterval = null;
+    var paymentInProgress = false;
 
-    var ORBIT_PAIRS_EN = [
-      'Mesh + Tula • 92%',
-      'Kark + Makar • 94%',
-      'Singh + Kumbh • 89%',
-      'Vrishabh + Vrishchik • 91%',
-      'Dhanu + Mithun • 90%'
-    ];
-    var ORBIT_PAIRS_HI = [
-      'मेष + तुला • 92%',
-      'कर्क + मकर • 94%',
-      'सिंह + कुंभ • 89%',
-      'वृषभ + वृश्चिक • 91%',
-      'धनु + मिथुन • 90%'
-    ];
+    var COUNTRIES_RAW =
+      '🇮🇳 India (+91)|+91,' +
+      '🇦🇫 Afghanistan (+93)|+93,🇦🇱 Albania (+355)|+355,🇩🇿 Algeria (+213)|+213,🇦🇩 Andorra (+376)|+376,🇦🇴 Angola (+244)|+244,' +
+      '🇦🇬 Antigua & Barbuda (+1-268)|+1268,🇦🇷 Argentina (+54)|+54,🇦🇲 Armenia (+374)|+374,🇦🇺 Australia (+61)|+61,🇦🇹 Austria (+43)|+43,' +
+      '🇦🇿 Azerbaijan (+994)|+994,🇧🇸 Bahamas (+1-242)|+1242,🇧🇭 Bahrain (+973)|+973,🇧🇩 Bangladesh (+880)|+880,🇧🇧 Barbados (+1-246)|+1246,' +
+      '🇧🇾 Belarus (+375)|+375,🇧🇪 Belgium (+32)|+32,🇧🇿 Belize (+501)|+501,🇧🇯 Benin (+229)|+229,🇧🇹 Bhutan (+975)|+975,' +
+      '🇧🇴 Bolivia (+591)|+591,🇧🇦 Bosnia & Herzegovina (+387)|+387,🇧🇼 Botswana (+267)|+267,🇧🇷 Brazil (+55)|+55,🇧🇳 Brunei (+673)|+673,' +
+      '🇧🇬 Bulgaria (+359)|+359,🇧🇫 Burkina Faso (+226)|+226,🇧🇮 Burundi (+257)|+257,🇰🇭 Cambodia (+855)|+855,🇨🇲 Cameroon (+237)|+237,' +
+      '🇨🇦 Canada (+1)|+1,🇨🇻 Cape Verde (+238)|+238,🇨🇫 Central African Rep (+236)|+236,🇹🇩 Chad (+235)|+235,🇨🇱 Chile (+56)|+56,' +
+      '🇨🇳 China (+86)|+86,🇨🇴 Colombia (+57)|+57,🇰🇲 Comoros (+269)|+269,🇨🇬 Congo (+242)|+242,🇨🇷 Costa Rica (+506)|+506,' +
+      '🇭🇷 Croatia (+385)|+385,🇨🇺 Cuba (+53)|+53,🇨🇾 Cyprus (+357)|+357,🇨🇿 Czech Republic (+420)|+420,🇩🇰 Denmark (+45)|+45,' +
+      '🇩🇯 Djibouti (+253)|+253,🇩🇲 Dominica (+1-767)|+1767,🇩🇴 Dominican Rep (+1-809)|+1809,🇪🇨 Ecuador (+593)|+593,🇪🇬 Egypt (+20)|+20,' +
+      '🇸🇻 El Salvador (+503)|+503,🇬🇶 Equatorial Guinea (+240)|+240,🇪🇷 Eritrea (+291)|+291,🇪🇪 Estonia (+372)|+372,🇸🇿 Eswatini (+268)|+268,' +
+      '🇪🇹 Ethiopia (+251)|+251,🇫🇯 Fiji (+679)|+679,🇫🇮 Finland (+358)|+358,🇫🇷 France (+33)|+33,🇬🇦 Gabon (+241)|+241,' +
+      '🇬🇲 Gambia (+220)|+220,🇬🇪 Georgia (+995)|+995,🇩🇪 Germany (+49)|+49,🇬🇭 Ghana (+233)|+233,🇬🇷 Greece (+30)|+30,' +
+      '🇬🇩 Grenada (+1-473)|+1473,🇬🇹 Guatemala (+502)|+502,🇬🇳 Guinea (+224)|+224,🇬🇼 Guinea-Bissau (+245)|+245,🇬🇾 Guyana (+592)|+592,' +
+      '🇭🇹 Haiti (+509)|+509,🇭🇳 Honduras (+504)|+504,🇭🇰 Hong Kong (+852)|+852,🇭🇺 Hungary (+36)|+36,🇮🇸 Iceland (+354)|+354,' +
+      '🇮🇩 Indonesia (+62)|+62,🇮🇷 Iran (+98)|+98,🇮🇶 Iraq (+964)|+964,🇮🇪 Ireland (+353)|+353,🇮🇱 Israel (+972)|+972,' +
+      '🇮🇹 Italy (+39)|+39,🇯🇲 Jamaica (+1-876)|+1876,🇯🇵 Japan (+81)|+81,🇯🇴 Jordan (+962)|+962,🇰🇿 Kazakhstan (+7)|+7,' +
+      '🇰🇪 Kenya (+254)|+254,🇰🇮 Kiribati (+686)|+686,🇰🇼 Kuwait (+965)|+965,🇰🇬 Kyrgyzstan (+996)|+996,🇱🇦 Laos (+856)|+856,' +
+      '🇱🇻 Latvia (+371)|+371,🇱🇧 Lebanon (+961)|+961,🇱🇸 Lesotho (+266)|+266,🇱🇷 Liberia (+231)|+231,🇱🇾 Libya (+218)|+218,' +
+      '🇱🇮 Liechtenstein (+423)|+423,🇱🇹 Lithuania (+370)|+370,🇱🇺 Luxembourg (+352)|+352,🇲🇴 Macau (+853)|+853,🇲🇬 Madagascar (+261)|+261,' +
+      '🇲🇼 Malawi (+265)|+265,🇲🇾 Malaysia (+60)|+60,🇲🇻 Maldives (+960)|+960,🇲🇱 Mali (+223)|+223,🇲🇹 Malta (+356)|+356,' +
+      '🇲🇭 Marshall Islands (+692)|+692,🇲🇷 Mauritania (+222)|+222,🇲🇺 Mauritius (+230)|+230,🇲🇽 Mexico (+52)|+52,🇫🇲 Micronesia (+691)|+691,' +
+      '🇲🇩 Moldova (+373)|+373,🇲🇨 Monaco (+377)|+377,🇲🇳 Mongolia (+976)|+976,🇲🇪 Montenegro (+382)|+382,🇲🇦 Morocco (+212)|+212,' +
+      '🇲🇿 Mozambique (+258)|+258,🇲🇲 Myanmar (+95)|+95,🇳🇦 Namibia (+264)|+264,🇳🇷 Nauru (+674)|+674,🇳🇵 Nepal (+977)|+977,' +
+      '🇳🇱 Netherlands (+31)|+31,🇳🇿 New Zealand (+64)|+64,🇳🇮 Nicaragua (+505)|+505,🇳🇪 Niger (+227)|+227,🇳🇬 Nigeria (+234)|+234,' +
+      '🇰🇵 North Korea (+850)|+850,🇲🇰 North Macedonia (+389)|+389,🇳🇴 Norway (+47)|+47,🇴🇲 Oman (+968)|+968,🇵🇰 Pakistan (+92)|+92,' +
+      '🇵🇼 Palau (+680)|+680,🇵🇸 Palestine (+970)|+970,🇵🇦 Panama (+507)|+507,🇵🇬 Papua New Guinea (+675)|+675,🇵🇾 Paraguay (+595)|+595,' +
+      '🇵🇪 Peru (+51)|+51,🇵🇭 Philippines (+63)|+63,🇵🇱 Poland (+48)|+48,🇵🇹 Portugal (+351)|+351,🇶🇦 Qatar (+974)|+974,' +
+      '🇷🇴 Romania (+40)|+40,🇷🇺 Russia (+7)|+7,🇷🇼 Rwanda (+250)|+250,🇰🇳 Saint Kitts & Nevis (+1-869)|+1869,🇱🇨 Saint Lucia (+1-758)|+1758,' +
+      '🇼🇸 Samoa (+685)|+685,🇸🇲 San Marino (+378)|+378,🇸🇦 Saudi Arabia (+966)|+966,🇸🇳 Senegal (+221)|+221,🇷🇸 Serbia (+381)|+381,' +
+      '🇸🇨 Seychelles (+248)|+248,🇸🇱 Sierra Leone (+232)|+232,🇸🇬 Singapore (+65)|+65,🇸🇰 Slovakia (+421)|+421,🇸🇮 Slovenia (+386)|+386,' +
+      '🇸🇧 Solomon Islands (+677)|+677,🇸🇴 Somalia (+252)|+252,🇿🇦 South Africa (+27)|+27,🇰🇷 South Korea (+82)|+82,🇸🇸 South Sudan (+211)|+211,' +
+      '🇪🇸 Spain (+34)|+34,🇱🇰 Sri Lanka (+94)|+94,🇸🇩 Sudan (+249)|+249,🇸🇷 Suriname (+597)|+597,🇸🇪 Sweden (+46)|+46,' +
+      '🇨🇭 Switzerland (+41)|+41,🇸🇾 Syria (+963)|+963,🇹🇼 Taiwan (+886)|+886,🇹🇯 Tajikistan (+992)|+992,🇹🇿 Tanzania (+255)|+255,' +
+      '🇹🇭 Thailand (+66)|+66,🇹🇱 Timor-Leste (+670)|+670,🇹🇬 Togo (+228)|+228,🇹🇴 Tonga (+676)|+676,🇹🇹 Trinidad & Tobago (+1-868)|+1868,' +
+      '🇹🇳 Tunisia (+216)|+216,🇹🇷 Turkey (+90)|+90,🇹🇲 Turkmenistan (+993)|+993,🇹🇻 Tuvalu (+688)|+688,🇺🇬 Uganda (+256)|+256,' +
+      '🇺🇦 Ukraine (+380)|+380,🇦🇪 UAE (+971)|+971,🇬🇧 United Kingdom (+44)|+44,🇺🇸 United States (+1)|+1,🇺🇾 Uruguay (+598)|+598,' +
+      '🇺🇿 Uzbekistan (+998)|+998,🇻🇺 Vanuatu (+678)|+678,🇻🇦 Vatican City (+379)|+379,🇻🇪 Venezuela (+58)|+58,🇻🇳 Vietnam (+84)|+84,' +
+      '🇾🇪 Yemen (+967)|+967,🇿🇲 Zambia (+260)|+260,🇿🇼 Zimbabwe (+263)|+263';
+
+    var ORBIT_PAIRS_EN = ['Mesh + Tula • 92%', 'Kark + Makar • 94%', 'Singh + Kumbh • 89%', 'Vrishabh + Vrishchik • 91%', 'Dhanu + Mithun • 90%'];
+    var ORBIT_PAIRS_HI = ['मेष + तुला • 92%', 'कर्क + मकर • 94%', 'सिंह + कुंभ • 89%', 'वृषभ + वृश्चिक • 91%', 'धनु + मिथुन • 90%'];
+    var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var MONTHS_HI = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
 
     var VEDIC_RASHI = {
-      Mesh: {
-        rulerEn: 'Mangal (Mars)', rulerHi: 'मंगल (Mars)',
-        tattvaEn: 'Agni (Fire)', tattvaHi: 'अग्नि तत्व',
-        ganaEn: 'Deva / Rakshasa', ganaHi: 'देव / राक्षस गण',
-        nakshatraEn: 'Ashwini / Bharani / Krittika', nakshatraHi: 'अश्विनी / भरणी / कृत्तिका',
-        matchesEn: ['Tula (Libra)', 'Singh (Leo)', 'Dhanu (Sagittarius)'],
-        matchesHi: ['तुला (Libra)', 'सिंह (Leo)', 'धनु (Sagittarius)'],
-        initials: ['R / T', 'M / P', 'K / S', 'B / Y'],
-        dayEn: 'Tuesday', dayHi: 'मंगलवार',
-        colorEn: 'Coral Red & Gold', colorHi: 'मूंगा लाल व सुनहरा',
-        monthsEn: ['November', 'March', 'July'], monthsHi: ['नवंबर', 'मार्च', 'जुलाई'],
-        baseGuna: 28.5
-      },
-      Vrishabh: {
-        rulerEn: 'Shukra (Venus)', rulerHi: 'शुक्र (Venus)',
-        tattvaEn: 'Prithvi (Earth)', tattvaHi: 'पृथ्वी तत्व',
-        ganaEn: 'Manushya', ganaHi: 'मनुष्य गण',
-        nakshatraEn: 'Rohini / Mrigashira', nakshatraHi: 'रोहिणी / मृगशिरा',
-        matchesEn: ['Vrishchik (Scorpio)', 'Kanya (Virgo)', 'Makar (Capricorn)'],
-        matchesHi: ['वृश्चिक (Scorpio)', 'कन्या (Virgo)', 'मकर (Capricorn)'],
-        initials: ['N / Y', 'P / T', 'B / J', 'S / K'],
-        dayEn: 'Friday', dayHi: 'शुक्रवार',
-        colorEn: 'Ivory White & Emerald', colorHi: 'क्रीम सफेद व पन्ना हरा',
-        monthsEn: ['October', 'May', 'January'], monthsHi: ['अक्टूबर', 'मई', 'जनवरी'],
-        baseGuna: 29.0
-      },
-      Mithun: {
-        rulerEn: 'Budh (Mercury)', rulerHi: 'बुध (Mercury)',
-        tattvaEn: 'Vayu (Air)', tattvaHi: 'वायु तत्व',
-        ganaEn: 'Deva / Manushya', ganaHi: 'देव / मनुष्य गण',
-        nakshatraEn: 'Ardra / Punarvasu', nakshatraHi: 'आर्द्रा / पुनर्वसु',
-        matchesEn: ['Dhanu (Sagittarius)', 'Tula (Libra)', 'Kumbh (Aquarius)'],
-        matchesHi: ['धनु (Sagittarius)', 'तुला (Libra)', 'कुंभ (Aquarius)'],
-        initials: ['B / D', 'R / K', 'G / S', 'Y / P'],
-        dayEn: 'Wednesday', dayHi: 'बुधवार',
-        colorEn: 'Emerald Green & Sky', colorHi: 'हरा व आसमानी',
-        monthsEn: ['December', 'June', 'February'], monthsHi: ['दिसंबर', 'जून', 'फ़रवरी'],
-        baseGuna: 27.5
-      },
-      Kark: {
-        rulerEn: 'Chandra (Moon)', rulerHi: 'चंद्र (Moon)',
-        tattvaEn: 'Jal (Water)', tattvaHi: 'जल तत्व',
-        ganaEn: 'Deva', ganaHi: 'देव गण',
-        nakshatraEn: 'Pushya / Ashlesha', nakshatraHi: 'पुष्य / अश्लेषा',
-        matchesEn: ['Makar (Capricorn)', 'Meen (Pisces)', 'Vrishchik (Scorpio)'],
-        matchesHi: ['मकर (Capricorn)', 'मीन (Pisces)', 'वृश्चिक (Scorpio)'],
-        initials: ['J / K', 'S / D', 'C / N', 'P / H'],
-        dayEn: 'Monday', dayHi: 'सोमवार',
-        colorEn: 'Pearl White & Silver', colorHi: 'मोती सफेद व सिल्वर',
-        monthsEn: ['July', 'November', 'February'], monthsHi: ['जुलाई', 'नवंबर', 'फ़रवरी'],
-        baseGuna: 30.0
-      },
-      Singh: {
-        rulerEn: 'Surya (Sun)', rulerHi: 'सूर्य (Sun)',
-        tattvaEn: 'Agni (Fire)', tattvaHi: 'अग्नि तत्व',
-        ganaEn: 'Rakshasa / Manushya', ganaHi: 'राक्षस / मनुष्य गण',
-        nakshatraEn: 'Magha / Purva Phalguni', nakshatraHi: 'मघा / पूर्वा फाल्गुनी',
-        matchesEn: ['Kumbh (Aquarius)', 'Mesh (Aries)', 'Dhanu (Sagittarius)'],
-        matchesHi: ['कुंभ (Aquarius)', 'मेष (Aries)', 'धनु (Sagittarius)'],
-        initials: ['G / S', 'A / L', 'D / B', 'K / R'],
-        dayEn: 'Sunday', dayHi: 'रविवार',
-        colorEn: 'Saffron & Royal Gold', colorHi: 'केसरिया व सुनहरा',
-        monthsEn: ['August', 'December', 'April'], monthsHi: ['अगस्त', 'दिसंबर', 'अप्रैल'],
-        baseGuna: 28.0
-      },
-      Kanya: {
-        rulerEn: 'Budh (Mercury)', rulerHi: 'बुध (Mercury)',
-        tattvaEn: 'Prithvi (Earth)', tattvaHi: 'पृथ्वी तत्व',
-        ganaEn: 'Deva / Manushya', ganaHi: 'देव / मनुष्य गण',
-        nakshatraEn: 'Hasta / Chitra', nakshatraHi: 'हस्त / चित्रा',
-        matchesEn: ['Meen (Pisces)', 'Vrishabh (Taurus)', 'Makar (Capricorn)'],
-        matchesHi: ['मीन (Pisces)', 'वृषभ (Taurus)', 'मकर (Capricorn)'],
-        initials: ['D / C', 'T / N', 'V / O', 'P / U'],
-        dayEn: 'Wednesday', dayHi: 'बुधवार',
-        colorEn: 'Pastel Green & Cream', colorHi: 'पिस्ता हरा व क्रीम',
-        monthsEn: ['September', 'January', 'May'], monthsHi: ['सितंबर', 'जनवरी', 'मई'],
-        baseGuna: 29.5
-      },
-      Tula: {
-        rulerEn: 'Shukra (Venus)', rulerHi: 'शुक्र (Venus)',
-        tattvaEn: 'Vayu (Air)', tattvaHi: 'वायु तत्व',
-        ganaEn: 'Deva / Rakshasa', ganaHi: 'देव / राक्षस गण',
-        nakshatraEn: 'Swati / Vishakha', nakshatraHi: 'स्वाति / विशाखा',
-        matchesEn: ['Mesh (Aries)', 'Mithun (Gemini)', 'Kumbh (Aquarius)'],
-        matchesHi: ['मेष (Aries)', 'मिथुन (Gemini)', 'कुंभ (Aquarius)'],
-        initials: ['A / L', 'C / K', 'S / R', 'M / G'],
-        dayEn: 'Friday', dayHi: 'शुक्रवार',
-        colorEn: 'Rose Pink & Ivory', colorHi: 'गुलाबी व आइवरी',
-        monthsEn: ['October', 'February', 'June'], monthsHi: ['अक्टूबर', 'फ़रवरी', 'जून'],
-        baseGuna: 30.5
-      },
-      Vrishchik: {
-        rulerEn: 'Mangal (Mars)', rulerHi: 'मंगल (Mars)',
-        tattvaEn: 'Jal (Water)', tattvaHi: 'जल तत्व',
-        ganaEn: 'Deva / Rakshasa', ganaHi: 'देव / राक्षस गण',
-        nakshatraEn: 'Anuradha / Jyeshtha', nakshatraHi: 'अनुराधा / ज्येष्ठा',
-        matchesEn: ['Vrishabh (Taurus)', 'Kark (Cancer)', 'Meen (Pisces)'],
-        matchesHi: ['वृषभ (Taurus)', 'कर्क (Cancer)', 'मीन (Pisces)'],
-        initials: ['V / U', 'O / M', 'H / D', 'N / C'],
-        dayEn: 'Tuesday', dayHi: 'मंगलवार',
-        colorEn: 'Deep Maroon & Gold', colorHi: 'मैरून व सुनहरा',
-        monthsEn: ['November', 'March', 'July'], monthsHi: ['नवंबर', 'मार्च', 'जुलाई'],
-        baseGuna: 29.0
-      },
-      Dhanu: {
-        rulerEn: 'Brihaspati (Jupiter)', rulerHi: 'बृहस्पति (Jupiter)',
-        tattvaEn: 'Agni (Fire)', tattvaHi: 'अग्नि तत्व',
-        ganaEn: 'Manushya / Rakshasa', ganaHi: 'मनुष्य / राक्षस गण',
-        nakshatraEn: 'Mula / Purva Ashadha', nakshatraHi: 'मूल / पूर्वाषाढ़ा',
-        matchesEn: ['Mithun (Gemini)', 'Singh (Leo)', 'Mesh (Aries)'],
-        matchesHi: ['मिथुन (Gemini)', 'सिंह (Leo)', 'मेष (Aries)'],
-        initials: ['K / H', 'C / G', 'M / T', 'A / L'],
-        dayEn: 'Thursday', dayHi: 'गुरुवार',
-        colorEn: 'Turmeric Yellow & Gold', colorHi: 'हल्दी पीला व सुनहरा',
-        monthsEn: ['December', 'April', 'August'], monthsHi: ['दिसंबर', 'अप्रैल', 'अगस्त'],
-        baseGuna: 28.5
-      },
-      Makar: {
-        rulerEn: 'Shani (Saturn)', rulerHi: 'शनि (Saturn)',
-        tattvaEn: 'Prithvi (Earth)', tattvaHi: 'पृथ्वी तत्व',
-        ganaEn: 'Deva', ganaHi: 'देव गण',
-        nakshatraEn: 'Uttara Ashadha / Shravana', nakshatraHi: 'उत्तराषाढ़ा / श्रवण',
-        matchesEn: ['Kark (Cancer)', 'Vrishabh (Taurus)', 'Kanya (Virgo)'],
-        matchesHi: ['कर्क (Cancer)', 'वृषभ (Taurus)', 'कन्या (Virgo)'],
-        initials: ['H / D', 'P / S', 'V / O', 'N / U'],
-        dayEn: 'Saturday', dayHi: 'शनिवार',
-        colorEn: 'Royal Blue & Silver', colorHi: 'नीला व चांदी जैसा सफेद',
-        monthsEn: ['January', 'May', 'October'], monthsHi: ['जनवरी', 'मई', 'अक्टूबर'],
-        baseGuna: 29.5
-      },
-      Kumbh: {
-        rulerEn: 'Shani (Saturn)', rulerHi: 'शनि (Saturn)',
-        tattvaEn: 'Vayu (Air)', tattvaHi: 'वायु तत्व',
-        ganaEn: 'Rakshasa / Deva', ganaHi: 'राक्षस / देव गण',
-        nakshatraEn: 'Dhanishta / Shatabhisha', nakshatraHi: 'धनिष्ठा / शतभिषा',
-        matchesEn: ['Singh (Leo)', 'Tula (Libra)', 'Mithun (Gemini)'],
-        matchesHi: ['सिंह (Leo)', 'तुला (Libra)', 'मिथुन (Gemini)'],
-        initials: ['M / T', 'R / K', 'A / B', 'G / S'],
-        dayEn: 'Saturday', dayHi: 'शनिवार',
-        colorEn: 'Indigo & Violet', colorHi: 'बैंगनी व इंडिगो',
-        monthsEn: ['February', 'June', 'November'], monthsHi: ['फ़रवरी', 'जून', 'नवंबर'],
-        baseGuna: 28.0
-      },
-      Meen: {
-        rulerEn: 'Brihaspati (Jupiter)', rulerHi: 'बृहस्पति (Jupiter)',
-        tattvaEn: 'Jal (Water)', tattvaHi: 'जल तत्व',
-        ganaEn: 'Deva / Manushya', ganaHi: 'देव / मनुष्य गण',
-        nakshatraEn: 'Purva Bhadrapada / Revati', nakshatraHi: 'पूर्वाभाद्रपद / रेवती',
-        matchesEn: ['Kanya (Virgo)', 'Kark (Cancer)', 'Vrishchik (Scorpio)'],
-        matchesHi: ['कन्या (Virgo)', 'कर्क (Cancer)', 'वृश्चिक (Scorpio)'],
-        initials: ['P / T', 'N / D', 'H / S', 'Y / R'],
-        dayEn: 'Thursday', dayHi: 'गुरुवार',
-        colorEn: 'Saffron & Sea Green', colorHi: 'केसरिया व समुद्री हरा',
-        monthsEn: ['March', 'July', 'December'], monthsHi: ['मार्च', 'जुलाई', 'दिसंबर'],
-        baseGuna: 31.0
-      }
+      Mesh: { rulerEn: 'Mangal (Mars)', rulerHi: 'मंगल (Mars)', tattvaEn: 'Agni (Fire)', tattvaHi: 'अग्नि तत्व', ganaEn: 'Deva / Rakshasa', ganaHi: 'देव / राक्षस गण', nakshatraEn: 'Ashwini / Bharani / Krittika', nakshatraHi: 'अश्विनी / भरणी / कृत्तिका', matchesEn: ['Tula (Libra)', 'Singh (Leo)', 'Dhanu (Sagittarius)'], matchesHi: ['तुला (Libra)', 'सिंह (Leo)', 'धनु (Sagittarius)'], initials: ['R / T', 'M / P', 'K / S', 'B / Y'], dayEn: 'Tuesday', dayHi: 'मंगलवार', colorEn: 'Coral Red & Gold', colorHi: 'मूंगा लाल व सुनहरा', monthsEn: ['November', 'March', 'July'], monthsHi: ['नवंबर', 'मार्च', 'जुलाई'], baseGuna: 28.5 },
+      Vrishabh: { rulerEn: 'Shukra (Venus)', rulerHi: 'शुक्र (Venus)', tattvaEn: 'Prithvi (Earth)', tattvaHi: 'पृथ्वी तत्व', ganaEn: 'Manushya', ganaHi: 'मनुष्य गण', nakshatraEn: 'Rohini / Mrigashira', nakshatraHi: 'रोहिणी / मृगशिरा', matchesEn: ['Vrishchik (Scorpio)', 'Kanya (Virgo)', 'Makar (Capricorn)'], matchesHi: ['वृश्चिक (Scorpio)', 'कन्या (Virgo)', 'मकर (Capricorn)'], initials: ['N / Y', 'P / T', 'B / J', 'S / K'], dayEn: 'Friday', dayHi: 'शुक्रवार', colorEn: 'Ivory White & Emerald', colorHi: 'क्रीम सफेद व पन्ना हरा', monthsEn: ['October', 'May', 'January'], monthsHi: ['अक्टूबर', 'मई', 'जनवरी'], baseGuna: 29.0 },
+      Mithun: { rulerEn: 'Budh (Mercury)', rulerHi: 'बुध (Mercury)', tattvaEn: 'Vayu (Air)', tattvaHi: 'वायु तत्व', ganaEn: 'Deva / Manushya', ganaHi: 'देव / मनुष्य गण', nakshatraEn: 'Ardra / Punarvasu', nakshatraHi: 'आर्द्रा / पुनर्वसु', matchesEn: ['Dhanu (Sagittarius)', 'Tula (Libra)', 'Kumbh (Aquarius)'], matchesHi: ['धनु (Sagittarius)', 'तुला (Libra)', 'कुंभ (Aquarius)'], initials: ['B / D', 'R / K', 'G / S', 'Y / P'], dayEn: 'Wednesday', dayHi: 'बुधवार', colorEn: 'Emerald Green & Sky', colorHi: 'हरा व आसमानी', monthsEn: ['December', 'June', 'February'], monthsHi: ['दिसंबर', 'जून', 'फ़रवरी'], baseGuna: 27.5 },
+      Kark: { rulerEn: 'Chandra (Moon)', rulerHi: 'चंद्र (Moon)', tattvaEn: 'Jal (Water)', tattvaHi: 'जल तत्व', ganaEn: 'Deva', ganaHi: 'देव गण', nakshatraEn: 'Pushya / Ashlesha', nakshatraHi: 'पुष्य / अश्लेषा', matchesEn: ['Makar (Capricorn)', 'Meen (Pisces)', 'Vrishchik (Scorpio)'], matchesHi: ['मकर (Capricorn)', 'मीन (Pisces)', 'वृश्चिक (Scorpio)'], initials: ['J / K', 'S / D', 'C / N', 'P / H'], dayEn: 'Monday', dayHi: 'सोमवार', colorEn: 'Pearl White & Silver', colorHi: 'मोती सफेद व सिल्वर', monthsEn: ['July', 'November', 'February'], monthsHi: ['जुलाई', 'नवंबर', 'फ़रवरी'], baseGuna: 30.0 },
+      Singh: { rulerEn: 'Surya (Sun)', rulerHi: 'सूर्य (Sun)', tattvaEn: 'Agni (Fire)', tattvaHi: 'अग्नि तत्व', ganaEn: 'Rakshasa / Manushya', ganaHi: 'राक्षस / मनुष्य गण', nakshatraEn: 'Magha / Purva Phalguni', nakshatraHi: 'मघा / पूर्वा फाल्गुनी', matchesEn: ['Kumbh (Aquarius)', 'Mesh (Aries)', 'Dhanu (Sagittarius)'], matchesHi: ['कुंभ (Aquarius)', 'मेष (Aries)', 'धनु (Sagittarius)'], initials: ['G / S', 'A / L', 'D / B', 'K / R'], dayEn: 'Sunday', dayHi: 'रविवार', colorEn: 'Saffron & Royal Gold', colorHi: 'केसरिया व सुनहरा', monthsEn: ['August', 'December', 'April'], monthsHi: ['अगस्त', 'दिसंबर', 'अप्रैल'], baseGuna: 28.0 },
+      Kanya: { rulerEn: 'Budh (Mercury)', rulerHi: 'बुध (Mercury)', tattvaEn: 'Prithvi (Earth)', tattvaHi: 'पृथ्वी तत्व', ganaEn: 'Deva / Manushya', ganaHi: 'देव / मनुष्य गण', nakshatraEn: 'Hasta / Chitra', nakshatraHi: 'हस्त / चित्रा', matchesEn: ['Meen (Pisces)', 'Vrishabh (Taurus)', 'Makar (Capricorn)'], matchesHi: ['मीन (Pisces)', 'वृषभ (Taurus)', 'मकर (Capricorn)'], initials: ['D / C', 'T / N', 'V / O', 'P / U'], dayEn: 'Wednesday', dayHi: 'बुधवार', colorEn: 'Pastel Green & Cream', colorHi: 'पिस्ता हरा व क्रीम', monthsEn: ['September', 'January', 'May'], monthsHi: ['सितंबर', 'जनवरी', 'मई'], baseGuna: 29.5 },
+      Tula: { rulerEn: 'Shukra (Venus)', rulerHi: 'शुक्र (Venus)', tattvaEn: 'Vayu (Air)', tattvaHi: 'वायु तत्व', ganaEn: 'Deva / Rakshasa', ganaHi: 'देव / राक्षस गण', nakshatraEn: 'Swati / Vishakha', nakshatraHi: 'स्वाति / विशाखा', matchesEn: ['Mesh (Aries)', 'Mithun (Gemini)', 'Kumbh (Aquarius)'], matchesHi: ['मेष (Aries)', 'मिथुन (Gemini)', 'कुंभ (Aquarius)'], initials: ['A / L', 'C / K', 'S / R', 'M / G'], dayEn: 'Friday', dayHi: 'शुक्रवार', colorEn: 'Rose Pink & Ivory', colorHi: 'गुलाबी व आइवरी', monthsEn: ['October', 'February', 'June'], monthsHi: ['अक्टूबर', 'फ़रवरी', 'जून'], baseGuna: 30.5 },
+      Vrishchik: { rulerEn: 'Mangal (Mars)', rulerHi: 'मंगल (Mars)', tattvaEn: 'Jal (Water)', tattvaHi: 'जल तत्व', ganaEn: 'Deva / Rakshasa', ganaHi: 'देव / राक्षस गण', nakshatraEn: 'Anuradha / Jyeshtha', nakshatraHi: 'अनुराधा / ज्येष्ठा', matchesEn: ['Vrishabh (Taurus)', 'Kark (Cancer)', 'Meen (Pisces)'], matchesHi: ['वृषभ (Taurus)', 'कर्क (Cancer)', 'मीन (Pisces)'], initials: ['V / U', 'O / M', 'H / D', 'N / C'], dayEn: 'Tuesday', dayHi: 'मंगलवार', colorEn: 'Deep Maroon & Gold', colorHi: 'मैरून व सुनहरा', monthsEn: ['November', 'March', 'July'], monthsHi: ['नवंबर', 'मार्च', 'जुलाई'], baseGuna: 29.0 },
+      Dhanu: { rulerEn: 'Brihaspati (Jupiter)', rulerHi: 'बृहस्पति (Jupiter)', tattvaEn: 'Agni (Fire)', tattvaHi: 'अग्नि तत्व', ganaEn: 'Manushya / Rakshasa', ganaHi: 'मनुष्य / राक्षस गण', nakshatraEn: 'Mula / Purva Ashadha', nakshatraHi: 'मूल / पूर्वाषाढ़ा', matchesEn: ['Mithun (Gemini)', 'Singh (Leo)', 'Mesh (Aries)'], matchesHi: ['मिथुन (Gemini)', 'सिंह (Leo)', 'मेष (Aries)'], initials: ['K / H', 'C / G', 'M / T', 'A / L'], dayEn: 'Thursday', dayHi: 'गुरुवार', colorEn: 'Turmeric Yellow & Gold', colorHi: 'हल्दी पीला व सुनहरा', monthsEn: ['December', 'April', 'August'], monthsHi: ['दिसंबर', 'अप्रैल', 'अगस्त'], baseGuna: 28.5 },
+      Makar: { rulerEn: 'Shani (Saturn)', rulerHi: 'शनि (Saturn)', tattvaEn: 'Prithvi (Earth)', tattvaHi: 'पृथ्वी तत्व', ganaEn: 'Deva', ganaHi: 'देव गण', nakshatraEn: 'Uttara Ashadha / Shravana', nakshatraHi: 'उत्तराषाढ़ा / श्रवण', matchesEn: ['Kark (Cancer)', 'Vrishabh (Taurus)', 'Kanya (Virgo)'], matchesHi: ['कर्क (Cancer)', 'वृषभ (Taurus)', 'कन्या (Virgo)'], initials: ['H / D', 'P / S', 'V / O', 'N / U'], dayEn: 'Saturday', dayHi: 'शनिवार', colorEn: 'Royal Blue & Silver', colorHi: 'नीला व चांदी जैसा सफेद', monthsEn: ['January', 'May', 'October'], monthsHi: ['जनवरी', 'मई', 'अक्टूबर'], baseGuna: 29.5 },
+      Kumbh: { rulerEn: 'Shani (Saturn)', rulerHi: 'शनि (Saturn)', tattvaEn: 'Vayu (Air)', tattvaHi: 'वायु तत्व', ganaEn: 'Rakshasa / Deva', ganaHi: 'राक्षस / देव गण', nakshatraEn: 'Dhanishta / Shatabhisha', nakshatraHi: 'धनिष्ठा / शतभिषा', matchesEn: ['Singh (Leo)', 'Tula (Libra)', 'Mithun (Gemini)'], matchesHi: ['सिंह (Leo)', 'तुला (Libra)', 'मिथुन (Gemini)'], initials: ['M / T', 'R / K', 'A / B', 'G / S'], dayEn: 'Saturday', dayHi: 'शनिवार', colorEn: 'Indigo & Violet', colorHi: 'बैंगनी व इंडिगो', monthsEn: ['February', 'June', 'November'], monthsHi: ['फ़रवरी', 'जून', 'नवंबर'], baseGuna: 28.0 },
+      Meen: { rulerEn: 'Brihaspati (Jupiter)', rulerHi: 'बृहस्पति (Jupiter)', tattvaEn: 'Jal (Water)', tattvaHi: 'जल तत्व', ganaEn: 'Deva / Manushya', ganaHi: 'देव / मनुष्य गण', nakshatraEn: 'Purva Bhadrapada / Revati', nakshatraHi: 'पूर्वाभाद्रपद / रेवती', matchesEn: ['Kanya (Virgo)', 'Kark (Cancer)', 'Vrishchik (Scorpio)'], matchesHi: ['कन्या (Virgo)', 'कर्क (Cancer)', 'वृश्चिक (Scorpio)'], initials: ['P / T', 'N / D', 'H / S', 'Y / R'], dayEn: 'Thursday', dayHi: 'गुरुवार', colorEn: 'Saffron & Sea Green', colorHi: 'केसरिया व समुद्री हरा', monthsEn: ['March', 'July', 'December'], monthsHi: ['मार्च', 'जुलाई', 'दिसंबर'], baseGuna: 31.0 }
     };
 
     var VEDIC_MULANK = {
@@ -771,13 +658,22 @@
         back: '← Back',
         qCounter: function(c, t) { return 'Question ' + c + ' of ' + t + ' • Required'; },
         continueBtn: 'Continue →',
-        dobLabel: 'Select Birth Date (DD/MM/YYYY) • Must be 18+',
-        dobHelper: '📅 Tap the box above to open the calendar (Age must be 18 years or older).',
+        finishBtn: 'See My Preview →',
+        dayPh: 'Day',
+        monthPh: 'Month',
+        yearPh: 'Year',
+        dobLabel: 'Select Birth Date (Day • Month • Year) • Must be 18+',
+        dobHelper: '📅 Choose Day, Month & Year above (Works smoothly on every mobile phone).',
         ageVerified: function(age) { return '✓ Age: ' + age + ' years (18+ Verified)'; },
         errName: 'Please enter your name (at least 2 letters) to continue.',
-        errDobEmpty: 'Please select your Date of Birth from the calendar to continue.',
+        errDobEmpty: 'Please select Day, Month, and Year of your birth.',
         errDobUnder18: '🔞 Age Limit: You must be at least 18 years old to use Reveal.',
-        errDobInvalid: 'Please select a valid Date of Birth (between 18 and 100 years).',
+        errDobInvalid: 'Please select a valid calendar Date of Birth (between 18 and 100 years).',
+        phoneCountryLbl: 'Country Code (All Countries)',
+        phoneInputLbl: 'WhatsApp Mobile Number (Mandatory)',
+        phonePh: 'Enter WhatsApp number (e.g. 9876543210)',
+        phoneHelper: '💬 Required to save your HD Soulmate Sketch delivery on WhatsApp.',
+        errPhone: 'Please enter a valid mobile number (10 digits for India, or 6–15 digits globally).',
         loadingHeading: 'Preparing Your Personal Soulmate Insights',
         barLbl1: 'Heart’s Intentions',
         barLbl2: 'Kundali, Mulank & 7th House Alignment',
@@ -791,10 +687,12 @@
         topPayBtn: 'Pay ₹21 →',
         previewBadge: '✨ Calculated from your Kundali & Birth Date',
         previewHeading: 'Your Sketch is Ready! See Your Soulmate Today!',
-        previewSubtext: 'A personalized pencil portrait and Vedic compatibility reading crafted from your birth details and astrological preferences.',
+        previewSubtext: 'Pay ₹21 right here—your personalized portrait generates instantly on this screen without leaving the page.',
         payTitle: 'HD Soulmate Sketch + Vedic Report',
-        paySub: 'Instant UPI / Card unlock',
-        centerPayBtn: '🔒 Pay ₹21 & Unlock Sketch →',
+        paySub: 'Instant same-page UPI / Card unlock',
+        centerPayBtn: '🔒 Pay ₹21 & Reveal Sketch Now →',
+        payOpening: 'Opening Secure Razorpay...',
+        payError: 'Payment was cancelled or could not complete. Please try again.',
         paySec: 'Secured by Razorpay • PhonePe • GPay • Paytm • Cards',
         lockedLabel: 'Locked HD Sketch',
         teaser1: 'Nakshatra Initial',
@@ -823,14 +721,14 @@
         faqHeading: 'Questions, answered',
         faqs: [
           { q: 'How is my Soulmate Sketch & Vedic Reading calculated?', a: 'We combine your Birth Date (Mulank & Bhagyank), Vedic Rashi (7th House Saptam Bhava & Trikona harmony), Nakshatra Aksharas, and personal preferences into a consistent, deterministic reading and pencil portrait.' },
-          { q: 'What will I get after paying ₹21?', a: 'You immediately unlock your full HD downloadable Soulmate Sketch along with your Vedic Love Report (Nakshatra initials, Rashi match, Guna Milan score, lucky day/color/month & meeting clues).' },
-          { q: 'Is my personal information safe?', a: 'Yes, 100%. Your details are used only to generate your private sketch and reading, and are never sold or shared publicly.' },
-          { q: 'What if the page closes after payment?', a: 'Stay on the browser for 2 seconds after UPI payment—it automatically redirects back to your unlocked portrait.' }
+          { q: 'What happens right after I pay ₹21?', a: 'You stay right here on this page—the moment your UPI or Card payment completes, your HD Soulmate Sketch generates immediately on screen along with your full Vedic Love Report.' },
+          { q: 'Is my WhatsApp & personal info safe?', a: 'Yes, 100%. Your details are used only for your private sketch and delivery, and are never sold or shared publicly.' },
+          { q: 'Can I download the HD sketch to my phone?', a: 'Yes! Once unlocked, tap the Download HD Sketch button to save it straight to your phone gallery.' }
         ],
-        stickyCta: 'Pay ₹21 & Unlock My Sketch →',
+        stickyCta: 'Pay ₹21 & Reveal Sketch Now →',
         resultBadge: 'Unlocked Vedic Destiny Profile',
         resultHeading: function(name) { return name + ', Meet Your Soulmate'; },
-        sketchLoader: 'Creating your personalized pencil sketch... (3–6 sec)',
+        sketchLoader: 'Payment Verified! Creating your personalized pencil sketch... (3–6 sec)',
         downloadBtn: '⬇️ Download HD Sketch',
         repLbl1: 'Nakshatra Initials',
         repLbl2: '7th House Match',
@@ -842,7 +740,7 @@
         repSec2: '📍 Where & When You Might Meet',
         repSec3: '💫 Karmic Guidance & Auspicious Tip',
         restartBtn: 'Take a New Quiz Again',
-        footerBrandDesc: 'Vedic-inspired soulmate portraits and astrological love guides crafted for Indian seekers.',
+        footerBrandDesc: 'Vedic-inspired soulmate portraits and astrological love guides crafted for seekers worldwide.',
         footCol1: 'Legal Information',
         footCol2: 'Customer Support',
         footerNote: 'Astrological readings and portraits on Reveal (18+ Only) are strictly for entertainment purposes and should not replace professional advice.',
@@ -853,7 +751,7 @@
         footerCopy: '© 2026 Reveal (thereveal.store). All rights reserved.',
         fallbackMsg: function(err) { return 'Server temporarily busy (' + err + ') — Showing artistic preview sketch.'; },
         legal: {
-          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. Your name, birth date, and preferences are used solely to generate your Reveal sketch and report. We do not sell your personal information to third parties.</p>' },
+          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. Your name, birth date, WhatsApp number, and preferences are used solely to generate and deliver your Reveal sketch and report. We do not sell your personal information to third parties.</p>' },
           terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal. All portraits and love reports on Reveal are digital art intended for entertainment purposes only and do not guarantee real-world matchmaking or predictions.</p>' },
           refund: { title: 'Refund & Cancellation Policy', body: '<p>Digital downloads are generally non-refundable once unlocked. If payment is deducted and technical issues prevent unlocking, a full refund is processed within 7 working days.</p>' },
           contact: { title: 'Contact Us', body: '<p>For any support or questions, reach out at: <strong>support@thereveal.store</strong><br/>Website: thereveal.store • India</p>' }
@@ -877,13 +775,22 @@
         back: '← पीछे',
         qCounter: function(c, t) { return 'सवाल ' + c + ' / ' + t + ' • ज़रूरी'; },
         continueBtn: 'आगे बढ़ें →',
-        dobLabel: 'जन्म तिथि चुनें (DD/MM/YYYY) • उम्र 18+ होनी चाहिए',
-        dobHelper: '📅 कैलेंडर खोलने के लिए ऊपर दिए बॉक्स पर टैप करें (उम्र 18 वर्ष या अधिक जरूरी है)।',
+        finishBtn: 'मेरा प्रीव्यू देखें →',
+        dayPh: 'दिन',
+        monthPh: 'महीना',
+        yearPh: 'साल',
+        dobLabel: 'जन्म तिथि चुनें (दिन • महीना • साल) • उम्र 18+ होनी चाहिए',
+        dobHelper: '📅 ऊपर से दिन, महीना और साल चुनें (हर मोबाइल फोन पर आसानी से काम करता है)।',
         ageVerified: function(age) { return '✓ आपकी उम्र: ' + age + ' वर्ष (18+ मान्य)'; },
         errName: 'आगे बढ़ने के लिए कृपया अपना नाम लिखें (कम से कम 2 अक्षर)।',
-        errDobEmpty: 'आगे बढ़ने के लिए कृपया कैलेंडर से अपनी जन्म तिथि चुनें।',
+        errDobEmpty: 'कृपया अपनी जन्म तिथि के दिन, महीना और साल चुनें।',
         errDobUnder18: '🔞 उम्र सीमा: Reveal का उपयोग करने के लिए आपकी उम्र कम से कम 18 साल होनी चाहिए।',
-        errDobInvalid: 'कृपया अपनी सही जन्म तिथि चुनें (उम्र 18 से 100 वर्ष के बीच)।',
+        errDobInvalid: 'कृपया कैलेंडर के अनुसार सही जन्म तिथि चुनें (18 से 100 वर्ष)।',
+        phoneCountryLbl: 'देश चुनें (सभी देश उपलब्ध)',
+        phoneInputLbl: 'WhatsApp मोबाइल नंबर (ज़रूरी)',
+        phonePh: 'अपना WhatsApp नंबर लिखें (जैसे: 9876543210)',
+        phoneHelper: '💬 आपके WhatsApp पर HD स्केच की जानकारी सुरक्षित रखने के लिए ज़रूरी है।',
+        errPhone: 'कृपया सही मोबाइल नंबर डालें (भारत के लिए 10 अंक, या अन्य देश के लिए 6–15 अंक)।',
         loadingHeading: 'आपकी पर्सनल सोलमेट रिपोर्ट तैयार हो रही है',
         barLbl1: 'दिल की भावनाएं',
         barLbl2: 'कुंडली, मूलांक और सप्तम भाव मिलान',
@@ -897,10 +804,12 @@
         topPayBtn: '₹21 पे करें →',
         previewBadge: '✨ आपकी कुंडली व जन्म तिथि के आधार पर तैयार',
         previewHeading: 'आपका स्केच तैयार है! आज ही अपने सोलमेट को देखें!',
-        previewSubtext: 'आपकी जन्म तिथि, राशि और ज्योतिषीय विवरण के आधार पर तैयार किया गया पर्सनलाइज़्ड पेंसिल पोर्ट्रेट और लव रीडिंग।',
+        previewSubtext: 'यहीं ₹21 पे करें — पेमेंट होते ही बिना पेज छोड़े यहीं तुरंत आपका सोलमेट स्केच बनने लगेगा।',
         payTitle: 'HD सोलमेट स्केच + वैदिक रिपोर्ट',
-        paySub: 'तुरंत UPI / कार्ड से अनलॉक करें',
-        centerPayBtn: '🔒 ₹21 पे करें और स्केच खोलें →',
+        paySub: 'इसी पेज पर तुरंत UPI / कार्ड से अनलॉक करें',
+        centerPayBtn: '🔒 ₹21 पे करें और अभी स्केच देखें →',
+        payOpening: 'Razorpay खुल रहा है...',
+        payError: 'पेमेंट पूरा नहीं हुआ या कैंसिल हो गया। कृपया दोबारा कोशिश करें।',
         paySec: 'Razorpay द्वारा सुरक्षित • PhonePe • GPay • Paytm • कार्ड',
         lockedLabel: 'लॉक्ड HD स्केच',
         teaser1: 'नक्षत्र अक्षर',
@@ -929,14 +838,14 @@
         faqHeading: 'अक्सर पूछे जाने वाले सवाल',
         faqs: [
           { q: 'मेरा सोलमेट स्केच और रिपोर्ट कैसे बनती है?', a: 'आपकी जन्म तिथि (मूलांक व भाग्यांक), वैदिक राशि (सप्तम भाव व त्रिकोण मिलान), नक्षत्र अक्षर और पसंद के आधार पर यह सटीक रिपोर्ट और पेंसिल पोर्ट्रेट तैयार किया जाता है।' },
-          { q: '₹21 पे करने के बाद मुझे क्या मिलेगा?', a: 'आपको तुरंत HD सोलमेट स्केच (डाउनलोड करने योग्य) और पूरी वैदिक लव रिपोर्ट (नक्षत्र अक्षर, राशि मैच, गुण मिलान स्कोर, शुभ दिन/रंग और लकी महीना) मिलेगी।' },
-          { q: 'क्या मेरी जानकारी सुरक्षित है?', a: 'जी हाँ, 100%। आपकी जानकारी सिर्फ आपका स्केच और रिपोर्ट बनाने के लिए उपयोग होती है और किसी को बेची नहीं जाती।' },
-          { q: 'अगर पेमेंट के बाद पेज बंद हो जाए तो?', a: 'UPI पेमेंट करने के बाद 2 सेकंड ब्राउज़र पर रुकें — यह अपने आप आपको अनलॉक किए गए स्केच पर वापस ले जाएगा।' }
+          { q: '₹21 पे करने के बाद क्या होगा?', a: 'आपको कहीं बाहर नहीं भेजा जाएगा — इसी पेज पर पेमेंट होते ही तुरंत आपके सामने आपका HD सोलमेट स्केच और वैदिक लव रिपोर्ट खुल जाएगी।' },
+          { q: 'क्या मेरा WhatsApp नंबर और जानकारी सुरक्षित है?', a: 'जी हाँ, 100%। आपकी जानकारी सिर्फ आपका स्केच और रिपोर्ट डिलीवरी के लिए उपयोग होती है और किसी को बेची नहीं जाती।' },
+          { q: 'क्या मैं स्केच को फोन में डाउनलोड कर सकता हूँ?', a: 'जी हाँ! अनलॉक होने के बाद Download HD Sketch बटन दबाकर आप इसे सीधे फोन की गैलरी में सेव कर सकते हैं।' }
         ],
-        stickyCta: '₹21 पे करें और स्केच देखें →',
+        stickyCta: '₹21 पे करें और अभी स्केच देखें →',
         resultBadge: 'अनलॉक्ड वैदिक डेस्टिनी प्रोफ़ाइल',
         resultHeading: function(name) { return name + ', मिलिए अपने सोलमेट से'; },
-        sketchLoader: 'आपका पर्सनलाइज़्ड पेंसिल स्केच बन रहा है... (3–6 सेकंड)',
+        sketchLoader: 'पेमेंट सफल! आपका पर्सनलाइज़्ड पेंसिल स्केच बन रहा है... (3–6 सेकंड)',
         downloadBtn: '⬇️ HD स्केच डाउनलोड करें',
         repLbl1: 'नक्षत्र अक्षर',
         repLbl2: 'सप्तम भाव मैच',
@@ -948,7 +857,7 @@
         repSec2: '📍 आप कहाँ और कब मिल सकते हैं?',
         repSec3: '💫 कर्मिक सलाह और शुभ उपाय',
         restartBtn: 'नया क्विज़ दोबारा शुरू करें',
-        footerBrandDesc: 'भारतीय उपयोगकर्ताओं के लिए वैदिक ज्योतिष और पर्सनलाइज़्ड सोलमेट पोर्ट्रेट अनुभव।',
+        footerBrandDesc: 'दुनिया भर के लोगों के लिए वैदिक ज्योतिष और पर्सनलाइज़्ड सोलमेट पोर्ट्रेट अनुभव।',
         footCol1: 'कानूनी जानकारी',
         footCol2: 'सहायता केंद्र',
         footerNote: 'Reveal (केवल 18+) पर दिखाए गए सभी ज्योतिषीय विवरण और स्केच केवल मनोरंजन के उद्देश्य से हैं।',
@@ -959,7 +868,7 @@
         footerCopy: '© 2026 Reveal (thereveal.store). सर्वाधिकार सुरक्षित।',
         fallbackMsg: function(err) { return 'सर्वर व्यस्त है (' + err + ') — आर्टिस्टिक प्रीव्यू स्केच दिखाया गया है।'; },
         legal: {
-          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का पूरा सम्मान करते हैं। आपका नाम, जन्म तिथि और पसंद सिर्फ आपका Reveal स्केच और रिपोर्ट बनाने के लिए उपयोग होते हैं। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।</p>' },
+          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का पूरा सम्मान करते हैं। आपका नाम, जन्म तिथि, WhatsApp नंबर और पसंद सिर्फ आपका Reveal स्केच और रिपोर्ट बनाने के लिए उपयोग होते हैं। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।</p>' },
           terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए। यहाँ दिखाए गए सभी पोर्ट्रेट और लव रिपोर्ट डिजिटल कला हैं और केवल मनोरंजन के लिए हैं।</p>' },
           refund: { title: 'रिफंड पॉलिसी', body: '<p>डिजिटल डाउनलोड अनलॉक होने के बाद सामान्यतः रिफंड योग्य नहीं होते। यदि पेमेंट कटने के बाद तकनीकी समस्या से स्केच न खुले, तो 7 कार्यदिवसों में पूरा रिफंड कर दिया जाएगा।</p>' },
           contact: { title: 'संपर्क करें', body: '<p>किसी भी सहायता के लिए हमें ईमेल करें: <strong>support@thereveal.store</strong><br/>वेबसाइट: thereveal.store • भारत</p>' }
@@ -977,7 +886,7 @@
       },
       {
         id: 'dob',
-        type: 'date',
+        type: 'dob3',
         title: { en: 'What is your Date of Birth? (18+)', hi: 'आपकी जन्म तिथि क्या है? (18+)' },
         subtitle: { en: 'Mandatory — calculates your exact Mulank & Bhagyank.', hi: 'जरूरी — इससे आपका सटीक मूलांक और भाग्यांक निकलता है।' }
       },
@@ -1076,12 +985,18 @@
         id: 'goal',
         type: 'choice',
         title: { en: 'What are you seeking in this bond?', hi: 'आप इस रिश्ते से क्या उम्मीद रखते हैं?' },
-        subtitle: { en: 'Final question before we prepare your preview!', hi: 'आखिरी सवाल — इसके बाद आपका प्रीव्यू तैयार होगा!' },
+        subtitle: { en: 'Almost done — just your WhatsApp number next!', hi: 'लगभग पूरा हो गया — बस अगला आखिरी सवाल!' },
         options: [
           { value: 'Marriage-Minded', label: { en: '💍 Serious Long-Term / Marriage', hi: '💍 गंभीर रिश्ता और शादी' } },
           { value: 'Soul Connection', label: { en: '💞 Deep Emotional & Soul Connection', hi: '💞 गहरा इमोशनल और आत्मिक जुड़ाव' } },
           { value: 'Destiny Driven', label: { en: '✨ Whatever Destiny Has Written', hi: '✨ जो किस्मत ने लिखा हो' } }
         ]
+      },
+      {
+        id: 'whatsappNumber',
+        type: 'phone',
+        title: { en: 'Last step: Enter your WhatsApp number', hi: 'आखिरी कदम: अपना WhatsApp नंबर दर्ज करें' },
+        subtitle: { en: 'Mandatory — to receive your HD Soulmate Sketch directly on WhatsApp.', hi: 'जरूरी — आपका HD सोलमेट स्केच सीधे WhatsApp पर पाने के लिए।' }
       }
     ];
 
@@ -1094,22 +1009,25 @@
 
     function pad2(n) { return n < 10 ? '0' + n : String(n); }
 
-    function getMax18PlusDob() {
-      var t = new Date();
-      return (t.getFullYear() - 18) + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate());
+    function calculateAgeFromParts(y, m, d) {
+      var year = Number(y), month = Number(m), day = Number(d);
+      if (!year || !month || !day) return -1;
+      var birth = new Date(year, month - 1, day);
+      if (isNaN(birth.getTime()) || birth.getFullYear() !== year || birth.getMonth() !== (month - 1) || birth.getDate() !== day) {
+        return -2;
+      }
+      var today = new Date();
+      var age = today.getFullYear() - year;
+      var md = (today.getMonth() + 1) - month;
+      if (md < 0 || (md === 0 && today.getDate() < day)) age--;
+      return age;
     }
 
     function calculateAge(dobStr) {
       if (!dobStr) return -1;
       var p = dobStr.split('-');
       if (p.length !== 3) return -1;
-      var b = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-      if (isNaN(b.getTime())) return -1;
-      var today = new Date();
-      var age = today.getFullYear() - b.getFullYear();
-      var md = today.getMonth() - b.getMonth();
-      if (md < 0 || (md === 0 && today.getDate() < b.getDate())) age--;
-      return age;
+      return calculateAgeFromParts(p[0], p[1], p[2]);
     }
 
     function hashString(str) {
@@ -1171,23 +1089,17 @@
       var symbols = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
       for (var i = 0; i < 12; i++) {
         var angleLine = (i * 30 - 90) * Math.PI / 180;
-        var x1 = 180 + Math.cos(angleLine) * 142;
-        var y1 = 180 + Math.sin(angleLine) * 142;
-        var x2 = 180 + Math.cos(angleLine) * 170;
-        var y2 = 180 + Math.sin(angleLine) * 170;
         var ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        ln.setAttribute('x1', x1);
-        ln.setAttribute('y1', y1);
-        ln.setAttribute('x2', x2);
-        ln.setAttribute('y2', y2);
+        ln.setAttribute('x1', 180 + Math.cos(angleLine) * 142);
+        ln.setAttribute('y1', 180 + Math.sin(angleLine) * 142);
+        ln.setAttribute('x2', 180 + Math.cos(angleLine) * 170);
+        ln.setAttribute('y2', 180 + Math.sin(angleLine) * 170);
         linesG.appendChild(ln);
 
         var angleTxt = (i * 30 - 75) * Math.PI / 180;
-        var tx = 180 + Math.cos(angleTxt) * 156;
-        var ty = 180 + Math.sin(angleTxt) * 156;
         var txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        txt.setAttribute('x', tx);
-        txt.setAttribute('y', ty);
+        txt.setAttribute('x', 180 + Math.cos(angleTxt) * 156);
+        txt.setAttribute('y', 180 + Math.sin(angleTxt) * 156);
         txt.textContent = symbols[i];
         glyphsG.appendChild(txt);
       }
@@ -1391,19 +1303,23 @@
       renderQuestion();
     }
 
-    function updateAgePreview(dobVal) {
+    function onDobDropdownChange() {
+      var d = document.getElementById('dob-day') ? document.getElementById('dob-day').value : '';
+      var m = document.getElementById('dob-month') ? document.getElementById('dob-month').value : '';
+      var y = document.getElementById('dob-year') ? document.getElementById('dob-year').value : '';
       var badge = document.getElementById('dob-age-preview');
       var errEl = document.getElementById('input-error');
+      if (errEl) errEl.classList.add('hidden');
       if (!badge) return;
-      if (!dobVal) { badge.classList.add('hidden'); return; }
-      var age = calculateAge(dobVal);
-      if (age >= 18 && age <= 100) {
-        badge.textContent = i18n[currentLang].ageVerified(age);
-        badge.classList.remove('hidden');
-        if (errEl) errEl.classList.add('hidden');
-      } else {
-        badge.classList.add('hidden');
+      if (d && m && y) {
+        var age = calculateAgeFromParts(y, m, d);
+        if (age >= 18 && age <= 100) {
+          badge.textContent = i18n[currentLang].ageVerified(age);
+          badge.classList.remove('hidden');
+          return;
+        }
       }
+      badge.classList.add('hidden');
     }
 
     function renderQuestion() {
@@ -1441,25 +1357,85 @@
           });
           setTimeout(function() { inp.focus(); }, 100);
         }
-      } else if (q.type === 'date') {
-        var max18 = getMax18PlusDob();
+      } else if (q.type === 'dob3') {
+        var savedParts = (answers.dob || '').split('-');
+        var selY = savedParts.length === 3 ? savedParts[0] : '';
+        var selM = savedParts.length === 3 ? String(Number(savedParts[1])) : '';
+        var selD = savedParts.length === 3 ? String(Number(savedParts[2])) : '';
+
+        var dayOpts = '<option value="">' + t.dayPh + '</option>';
+        for (var d = 1; d <= 31; d++) {
+          dayOpts += '<option value="' + d + '"' + (selD === String(d) ? ' selected' : '') + '>' + pad2(d) + '</option>';
+        }
+
+        var mNames = currentLang === 'hi' ? MONTHS_HI : MONTHS_EN;
+        var monthOpts = '<option value="">' + t.monthPh + '</option>';
+        for (var m = 1; m <= 12; m++) {
+          monthOpts += '<option value="' + m + '"' + (selM === String(m) ? ' selected' : '') + '>' + mNames[m - 1] + '</option>';
+        }
+
+        var maxYear = new Date().getFullYear() - 18;
+        var yearOpts = '<option value="">' + t.yearPh + '</option>';
+        for (var y = maxYear; y >= 1930; y--) {
+          yearOpts += '<option value="' + y + '"' + (selY === String(y) ? ' selected' : '') + '>' + y + '</option>';
+        }
+
         container.innerHTML =
           '<div class="space-y-3">' +
-            '<label for="dob-input" class="block text-xs font-semibold text-purple-800">' + t.dobLabel + '</label>' +
-            '<input id="dob-input" type="date" required min="1926-01-01" max="' + max18 + '" value="' + (answers[q.id] || '') + '"' +
-              ' class="w-full px-4 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-base focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-200" />' +
+            '<label class="block text-xs font-semibold text-purple-800">' + t.dobLabel + '</label>' +
+            '<div class="grid grid-cols-3 gap-2">' +
+              '<select id="dob-day" onchange="onDobDropdownChange()" class="w-full px-3 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-sm sm:text-base font-semibold focus:outline-none focus:border-purple-600 min-h-[52px]">' + dayOpts + '</select>' +
+              '<select id="dob-month" onchange="onDobDropdownChange()" class="w-full px-2.5 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-sm sm:text-base font-semibold focus:outline-none focus:border-purple-600 min-h-[52px]">' + monthOpts + '</select>' +
+              '<select id="dob-year" onchange="onDobDropdownChange()" class="w-full px-3 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-sm sm:text-base font-semibold focus:outline-none focus:border-purple-600 min-h-[52px]">' + yearOpts + '</select>' +
+            '</div>' +
             '<p id="dob-age-preview" class="hidden inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 font-semibold"></p>' +
             '<p class="text-[11px] sm:text-xs text-slate-500">' + t.dobHelper + '</p>' +
             '<p id="input-error" class="hidden text-xs text-rose-600 font-semibold"></p>' +
-            '<button type="button" onclick="submitDateQuestion()" class="w-full gold-gradient text-slate-950 font-bold py-3.5 rounded-xl shadow-md active:scale-[0.98] transition text-base min-h-[50px]">' +
+            '<button type="button" onclick="submitDobQuestion()" class="w-full gold-gradient text-slate-950 font-bold py-3.5 rounded-xl shadow-md active:scale-[0.98] transition text-base min-h-[50px]">' +
               t.continueBtn +
             '</button>' +
           '</div>';
-        var dobInp = document.getElementById('dob-input');
-        if (dobInp) {
-          updateAgePreview(dobInp.value);
-          dobInp.addEventListener('change', function(e) { updateAgePreview(e.target.value); });
-          dobInp.addEventListener('input', function(e) { updateAgePreview(e.target.value); });
+        onDobDropdownChange();
+      } else if (q.type === 'phone') {
+        var countryList = COUNTRIES_RAW.split(',');
+        var selCode = answers.countryCode || '+91';
+        var countryOpts = '';
+        for (var c = 0; c < countryList.length; c++) {
+          var item = countryList[c].split('|');
+          countryOpts += '<option value="' + item[1] + '"' + (selCode === item[1] ? ' selected' : '') + '>' + item[0] + '</option>';
+        }
+        var existingPhone = (answers.phoneLocal || '').replace(/"/g, '&quot;');
+
+        container.innerHTML =
+          '<div class="space-y-3">' +
+            '<div class="space-y-1.5">' +
+              '<label for="country-code-select" class="block text-xs font-semibold text-purple-800">' + t.phoneCountryLbl + '</label>' +
+              '<select id="country-code-select" class="w-full px-3.5 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-sm sm:text-base font-medium focus:outline-none focus:border-purple-600 min-h-[52px]">' +
+                countryOpts +
+              '</select>' +
+            '</div>' +
+            '<div class="space-y-1.5">' +
+              '<label for="phone-input" class="block text-xs font-semibold text-purple-800">' + t.phoneInputLbl + '</label>' +
+              '<input id="phone-input" type="tel" inputmode="tel" required value="' + existingPhone + '" placeholder="' + t.phonePh + '"' +
+                ' class="w-full px-4 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-base placeholder-slate-400 focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-200 min-h-[52px]" />' +
+            '</div>' +
+            '<p class="text-[11px] sm:text-xs text-emerald-700 font-medium">' + t.phoneHelper + '</p>' +
+            '<p id="input-error" class="hidden text-xs text-rose-600 font-semibold"></p>' +
+            '<button type="button" onclick="submitPhoneQuestion()" class="w-full gold-gradient text-slate-950 font-extrabold py-3.5 rounded-xl shadow-md active:scale-[0.98] transition text-base min-h-[52px]">' +
+              t.finishBtn +
+            '</button>' +
+          '</div>';
+
+        var pInp = document.getElementById('phone-input');
+        if (pInp) {
+          pInp.addEventListener('input', function() {
+            var e = document.getElementById('input-error');
+            if (e) e.classList.add('hidden');
+          });
+          pInp.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') submitPhoneQuestion();
+          });
+          setTimeout(function() { pInp.focus(); }, 100);
         }
       } else {
         container.className = q.grid ? 'grid grid-cols-2 sm:grid-cols-3 gap-2 w-full' : 'space-y-2.5 w-full';
@@ -1494,36 +1470,56 @@
       nextStep();
     }
 
-    function submitDateQuestion() {
-      var dobInp = document.getElementById('dob-input');
+    function submitDobQuestion() {
+      var d = document.getElementById('dob-day') ? document.getElementById('dob-day').value : '';
+      var m = document.getElementById('dob-month') ? document.getElementById('dob-month').value : '';
+      var y = document.getElementById('dob-year') ? document.getElementById('dob-year').value : '';
       var errEl = document.getElementById('input-error');
-      var val = dobInp ? dobInp.value.trim() : '';
-      if (!val) {
+      if (!d || !m || !y) {
         if (errEl) {
           errEl.textContent = i18n[currentLang].errDobEmpty;
           errEl.classList.remove('hidden');
         }
-        if (dobInp) dobInp.focus();
         return;
       }
-      var age = calculateAge(val);
+      var age = calculateAgeFromParts(y, m, d);
+      if (age === -2 || age > 100) {
+        if (errEl) {
+          errEl.textContent = i18n[currentLang].errDobInvalid;
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
       if (age < 18) {
         if (errEl) {
           errEl.textContent = i18n[currentLang].errDobUnder18;
           errEl.classList.remove('hidden');
         }
-        if (dobInp) dobInp.focus();
         return;
       }
-      if (age > 100) {
+      answers.dob = y + '-' + pad2(Number(m)) + '-' + pad2(Number(d));
+      nextStep();
+    }
+
+    function submitPhoneQuestion() {
+      var sel = document.getElementById('country-code-select');
+      var inp = document.getElementById('phone-input');
+      var errEl = document.getElementById('input-error');
+      var code = sel ? sel.value : '+91';
+      var raw = inp ? inp.value.trim() : '';
+      var digits = raw.replace(/\D/g, '');
+      var valid = code === '+91' ? digits.length === 10 : (digits.length >= 6 && digits.length <= 15);
+      if (!valid) {
         if (errEl) {
-          errEl.textContent = i18n[currentLang].errDobInvalid;
+          errEl.textContent = i18n[currentLang].errPhone;
           errEl.classList.remove('hidden');
         }
-        if (dobInp) dobInp.focus();
+        if (inp) inp.focus();
         return;
       }
-      answers[questions[currentStep].id] = val;
+      answers.countryCode = code;
+      answers.phoneLocal = digits;
+      answers.whatsappNumber = code + ' ' + digits;
       nextStep();
     }
 
@@ -1602,6 +1598,111 @@
         localStorage.setItem('reveal_answers', JSON.stringify(answers));
         localStorage.setItem('reveal_lang', currentLang);
       } catch (e) {}
+    }
+
+    function startInlinePayment() {
+      if (paymentInProgress) return;
+      handlePaymentClick();
+      var t = i18n[currentLang];
+      var centerBtn = document.getElementById('center-pay-btn');
+      var topBtn = document.getElementById('top-pay-btn');
+      var stickyBtn = document.getElementById('sticky-cta-btn');
+      var errMsg = document.getElementById('pay-error-msg');
+      if (errMsg) errMsg.classList.add('hidden');
+
+      paymentInProgress = true;
+      if (centerBtn) centerBtn.textContent = t.payOpening;
+      if (topBtn) topBtn.textContent = t.payOpening;
+      if (stickyBtn) stickyBtn.textContent = t.payOpening;
+
+      function resetPayBtns() {
+        paymentInProgress = false;
+        if (centerBtn) centerBtn.textContent = t.centerPayBtn;
+        if (topBtn) topBtn.textContent = t.topPayBtn;
+        if (stickyBtn) stickyBtn.textContent = t.stickyCta;
+      }
+
+      fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (data.fallbackUrl) {
+            window.location.href = data.fallbackUrl;
+            return;
+          }
+          if (!data.orderId || !data.keyId || typeof Razorpay === 'undefined') {
+            throw new Error(data.error || 'Checkout unavailable');
+          }
+
+          var contactClean = (answers.whatsappNumber || '').replace(/[^+\d]/g, '');
+          var options = {
+            key: data.keyId,
+            amount: data.amount || 2100,
+            currency: 'INR',
+            name: 'Reveal',
+            description: 'HD Soulmate Sketch + Vedic Report',
+            image: window.location.origin + '/logo.png?v=3',
+            order_id: data.orderId,
+            prefill: {
+              name: answers.userName || '',
+              contact: contactClean
+            },
+            theme: { color: '#5b21b6' },
+            handler: function(response) {
+              verifyAndUnlockOnSamePage(response);
+            },
+            modal: {
+              ondismiss: function() {
+                resetPayBtns();
+              }
+            }
+          };
+
+          var rzp = new Razorpay(options);
+          rzp.on('payment.failed', function() {
+            resetPayBtns();
+            if (errMsg) {
+              errMsg.textContent = t.payError;
+              errMsg.classList.remove('hidden');
+            }
+          });
+          rzp.open();
+          resetPayBtns();
+        })
+        .catch(function(err) {
+          resetPayBtns();
+          if (errMsg) {
+            errMsg.textContent = err.message || t.payError;
+            errMsg.classList.remove('hidden');
+          }
+        });
+    }
+
+    function verifyAndUnlockOnSamePage(rzpResponse) {
+      prepareReportAndPreview();
+      showScreen('result-screen');
+
+      fetch('/api/verify-payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(rzpResponse)
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(res) {
+          if (!res.verified) {
+            throw new Error(res.error || 'Payment verification failed');
+          }
+          fetchRealSketch(rzpResponse.razorpay_payment_id || '');
+        })
+        .catch(function(err) {
+          var statusMsg = document.getElementById('status-msg');
+          if (statusMsg) {
+            statusMsg.textContent = err.message;
+            statusMsg.classList.remove('hidden');
+          }
+        });
     }
 
     function getMatchProfile() {
@@ -1993,7 +2094,7 @@
               fetchRealSketch(paymentId);
             }
           }
-        } catch (e) {}
+        } catch (e) {}  
       }
     });
   </script>
