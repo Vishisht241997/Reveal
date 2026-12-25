@@ -1,4 +1,885 @@
-function logQuizLead() {
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Reveal — Discover Your Destined Soulmate (18+)</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background: #fdf9f3;
+      background-image: radial-gradient(circle at top, #fff6e5 0%, #fdf8f0 55%, #f7ecdd 100%);
+      color: #1e1b24;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .font-display {
+      font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+    }
+    .light-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(217, 155, 58, 0.25);
+      box-shadow: 0 12px 32px -10px rgba(120, 72, 20, 0.1);
+    }
+    .light-pill {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(217, 155, 58, 0.3);
+      box-shadow: 0 2px 10px rgba(120, 72, 20, 0.06);
+    }
+    .gold-gradient {
+      background: #f59e0b;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    }
+    .gold-text {
+      color: #b45309;
+      background: linear-gradient(135deg, #d97706 0%, #9a3412 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .blur-sketch {
+      filter: blur(14px) contrast(1.05);
+      -webkit-filter: blur(14px) contrast(1.05);
+      transform: scale(1.05);
+    }
+    button, a, input {
+      touch-action: manipulation;
+    }
+    input[type="date"] {
+      color-scheme: light;
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-height: 52px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .sketch-box {
+      aspect-ratio: 3 / 4;
+      min-height: 220px;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between antialiased">
+
+  <!-- Header -->
+  <header class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="goHome()">
+      <img
+        src="/logo.png"
+        alt="Reveal Logo"
+        class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border border-amber-300/80 shadow-sm bg-[#faf5ec]"
+        onerror="this.style.display='none'; document.getElementById('logo-fallback-icon').classList.remove('hidden');"
+      />
+      <span id="logo-fallback-icon" class="hidden text-xl sm:text-2xl">✨</span>
+      <span class="font-display text-xl sm:text-2xl font-bold tracking-wider gold-text">Reveal</span>
+    </div>
+
+    <!-- Top Right English / Hindi Switcher -->
+    <div class="inline-flex items-center rounded-full light-pill p-1 shrink-0" role="group" aria-label="Language Switcher">
+      <button
+        id="lang-btn-en"
+        type="button"
+        onclick="setLanguage('en')"
+        class="px-3 py-1.5 rounded-full text-xs font-bold transition"
+      >
+        EN
+      </button>
+      <button
+        id="lang-btn-hi"
+        type="button"
+        onclick="setLanguage('hi')"
+        class="px-3 py-1.5 rounded-full text-xs font-bold transition"
+      >
+        हिंदी
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="w-full max-w-xl mx-auto px-3.5 sm:px-4 py-4 sm:py-8 flex-1 flex flex-col justify-center">
+
+    <!-- 1. LANDING SCREEN -->
+    <section id="landing-screen" class="fade-in text-center space-y-5 sm:space-y-6">
+      <div class="pt-1">
+        <img
+          src="/logo.png"
+          alt="Reveal Your Soulmate"
+          class="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-full object-cover shadow-xl border-2 border-amber-200 bg-[#faf5ec]"
+          onerror="this.style.display='none'"
+        />
+      </div>
+
+      <div id="hero-badge" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full light-pill text-[11px] sm:text-xs font-medium text-amber-800 max-w-full"></div>
+
+      <h1 id="hero-title" class="font-display text-2xl sm:text-5xl font-bold leading-tight px-1 text-slate-900 break-words"></h1>
+
+      <p id="hero-subtitle" class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto leading-relaxed px-1"></p>
+
+      <div class="pt-1 space-y-3">
+        <button id="hero-cta" type="button" onclick="startQuiz()" class="gold-gradient text-slate-950 font-bold text-base sm:text-lg px-6 sm:px-8 py-4 rounded-2xl shadow-lg shadow-amber-500/25 active:scale-[0.98] transition w-full sm:w-auto min-h-[54px]"></button>
+        <p id="hero-meta" class="text-[11px] sm:text-xs text-slate-500 font-medium"></p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-left">
+        <div class="light-card p-4 rounded-2xl">
+          <div class="text-xl mb-1">📝</div>
+          <h3 id="step1-title" class="font-bold text-sm text-amber-800"></h3>
+          <p id="step1-desc" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+        </div>
+        <div class="light-card p-4 rounded-2xl">
+          <div class="text-xl mb-1">🔮</div>
+          <h3 id="step2-title" class="font-bold text-sm text-amber-800"></h3>
+          <p id="step2-desc" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+        </div>
+        <div class="light-card p-4 rounded-2xl">
+          <div class="text-xl mb-1">🎨</div>
+          <h3 id="step3-title" class="font-bold text-sm text-amber-800"></h3>
+          <p id="step3-desc" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUIZ SCREEN -->
+    <section id="quiz-screen" class="hidden fade-in light-card rounded-3xl p-4 sm:p-7 space-y-5 w-full">
+      <div class="flex items-center justify-between text-xs text-slate-600 gap-2">
+        <button id="back-btn" type="button" onclick="prevQuestion()" class="py-1.5 pr-3 hover:text-amber-700 transition font-semibold shrink-0"></button>
+        <span id="question-counter" class="text-amber-700 font-bold text-right"></span>
+      </div>
+
+      <div class="w-full h-2 bg-amber-100 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full gold-gradient transition-all duration-300" style="width: 10%;"></div>
+      </div>
+
+      <div class="space-y-1.5">
+        <h2 id="question-title" class="text-lg sm:text-2xl font-bold text-slate-900 leading-snug"></h2>
+        <p id="question-subtitle" class="text-xs sm:text-sm text-slate-500"></p>
+      </div>
+
+      <div id="options-container" class="space-y-2.5 w-full"></div>
+    </section>
+
+    <!-- 3. LOADING SCREEN -->
+    <section id="loading-screen" class="hidden fade-in light-card rounded-3xl p-6 sm:p-8 text-center space-y-6 w-full">
+      <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full border-4 border-amber-200 border-t-amber-600 animate-spin"></div>
+      <div class="space-y-2">
+        <h2 id="loading-heading" class="font-display text-xl sm:text-2xl font-bold gold-text"></h2>
+        <p id="loading-text" class="text-xs sm:text-sm text-slate-600 font-medium"></p>
+      </div>
+      <div class="w-full max-w-xs mx-auto h-2.5 bg-amber-100 rounded-full overflow-hidden">
+        <div id="loading-bar" class="h-full gold-gradient transition-all duration-300" style="width: 10%;"></div>
+      </div>
+    </section>
+
+    <!-- 4. PREVIEW & RAZORPAY BUTTON SCREEN (BUTTON ON TOP!) -->
+    <section id="preview-screen" class="hidden fade-in light-card rounded-3xl p-4 sm:p-7 space-y-5 text-center w-full">
+      <div id="preview-badge" class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold"></div>
+
+      <h2 id="preview-heading" class="font-display text-xl sm:text-2xl font-bold leading-snug text-slate-900"></h2>
+
+      <!-- TOP: Razorpay Payment Button Card -->
+      <div class="bg-gradient-to-b from-amber-50 to-orange-50/70 border-2 border-amber-400/70 rounded-2xl p-4 sm:p-5 space-y-3 shadow-md">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-left">
+            <h3 id="pay-card-title" class="font-bold text-sm sm:text-base text-slate-900"></h3>
+            <p id="pay-card-sub" class="text-[11px] sm:text-xs text-slate-600"></p>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="text-xs line-through text-slate-400">₹199</span>
+            <p class="text-xl font-extrabold text-amber-700 leading-none">₹21</p>
+          </div>
+        </div>
+
+        <!-- Razorpay Official Payment Button -->
+        <div
+          id="razorpay-btn-wrap"
+          onpointerdown="handlePaymentClick()"
+          onclick="handlePaymentClick()"
+          class="flex justify-center items-center min-h-[50px] pt-1 max-w-full overflow-hidden"
+        >
+          <form class="max-w-full">
+            <script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UFuJ4CFMjOBKzn" async></script>
+          </form>
+        </div>
+
+        <p id="pay-card-sec" class="text-[11px] text-slate-500 font-medium"></p>
+      </div>
+
+      <!-- Blurred Sketch Preview -->
+      <div class="relative w-40 sm:w-48 sketch-box mx-auto rounded-2xl overflow-hidden border-2 border-amber-300 shadow-lg bg-[#f7f2e8]">
+        <canvas id="preview-canvas" width="360" height="480" class="w-full h-full blur-sketch block"></canvas>
+        <div class="absolute inset-0 bg-amber-950/25 flex flex-col items-center justify-center p-3">
+          <span class="text-2xl mb-1 drop-shadow">🔒</span>
+          <span id="locked-label" class="text-[11px] font-bold text-white bg-slate-900/80 px-3 py-1 rounded-full shadow"></span>
+        </div>
+      </div>
+
+      <!-- Teaser Grid -->
+      <div class="grid grid-cols-3 gap-2 text-left">
+        <div class="bg-amber-50/70 p-2.5 sm:p-3 rounded-xl border border-amber-200/80">
+          <p id="teaser-lbl-1" class="text-[10px] sm:text-[11px] text-slate-500 font-medium"></p>
+          <p id="teaser-initial" class="text-sm sm:text-base font-bold text-amber-800 mt-0.5"></p>
+        </div>
+        <div class="bg-amber-50/70 p-2.5 sm:p-3 rounded-xl border border-amber-200/80">
+          <p id="teaser-lbl-2" class="text-[10px] sm:text-[11px] text-slate-500 font-medium"></p>
+          <p id="teaser-rashi" class="text-xs sm:text-sm font-bold text-amber-800 mt-0.5 break-words"></p>
+        </div>
+        <div class="bg-amber-50/70 p-2.5 sm:p-3 rounded-xl border border-amber-200/80">
+          <p id="teaser-lbl-3" class="text-[10px] sm:text-[11px] text-slate-500 font-medium"></p>
+          <p id="teaser-vibe" class="text-[11px] sm:text-xs font-bold text-amber-800 mt-0.5 leading-tight break-words"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. UNLOCKED RESULT SCREEN -->
+    <section id="result-screen" class="hidden fade-in light-card rounded-3xl p-4 sm:p-7 space-y-5 w-full">
+      <div class="text-center space-y-1.5">
+        <span id="result-badge" class="text-[11px] uppercase tracking-widest text-amber-700 font-bold"></span>
+        <h2 id="result-heading" class="font-display text-xl sm:text-3xl font-bold leading-snug text-slate-900 break-words"></h2>
+      </div>
+
+      <!-- Sketch Container -->
+      <div class="w-52 sm:w-64 sketch-box mx-auto rounded-2xl overflow-hidden border-2 border-amber-400/70 shadow-xl bg-[#f7f2e8] relative flex items-center justify-center">
+        <div id="sketch-loader" class="p-5 text-center text-slate-800 space-y-3">
+          <div class="w-10 h-10 mx-auto rounded-full border-4 border-amber-300 border-t-amber-600 animate-spin"></div>
+          <p id="sketch-loader-text" class="text-xs font-semibold"></p>
+        </div>
+        <img id="result-image" alt="Reveal Soulmate Sketch" class="hidden w-full h-full object-cover block" />
+        <canvas id="result-canvas" width="360" height="480" class="hidden w-full h-full block"></canvas>
+      </div>
+
+      <p id="status-msg" class="text-center text-xs text-amber-800 font-medium hidden"></p>
+
+      <div class="text-center">
+        <button id="download-btn" type="button" onclick="downloadSketch()" class="px-5 py-3 rounded-xl gold-gradient text-slate-950 shadow-md active:scale-[0.98] text-sm font-bold transition min-h-[46px]"></button>
+      </div>
+
+      <!-- Detailed Report -->
+      <div class="space-y-3 text-sm">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="bg-amber-50/80 p-3 rounded-xl border border-amber-200/80">
+            <p id="rep-lbl-1" class="text-[11px] text-slate-500 font-medium"></p>
+            <p id="report-name-initial" class="font-bold text-amber-800 mt-0.5"></p>
+          </div>
+          <div class="bg-amber-50/80 p-3 rounded-xl border border-amber-200/80">
+            <p id="rep-lbl-2" class="text-[11px] text-slate-500 font-medium"></p>
+            <p id="report-rashi" class="font-bold text-amber-800 mt-0.5"></p>
+          </div>
+          <div class="bg-emerald-50/80 p-3 rounded-xl border border-emerald-200/80">
+            <p id="rep-lbl-3" class="text-[11px] text-slate-500 font-medium"></p>
+            <p id="report-match-score" class="font-bold text-emerald-700 mt-0.5"></p>
+          </div>
+          <div class="bg-amber-50/80 p-3 rounded-xl border border-amber-200/80">
+            <p id="rep-lbl-4" class="text-[11px] text-slate-500 font-medium"></p>
+            <p id="report-lucky" class="font-bold text-amber-800 mt-0.5"></p>
+          </div>
+        </div>
+
+        <div class="bg-amber-50/50 p-4 rounded-2xl border border-amber-200/70 space-y-1.5">
+          <h4 id="rep-sec-1" class="font-bold text-amber-900 text-sm"></h4>
+          <p id="report-personality" class="text-slate-700 leading-relaxed text-xs sm:text-sm"></p>
+        </div>
+
+        <div class="bg-amber-50/50 p-4 rounded-2xl border border-amber-200/70 space-y-1.5">
+          <h4 id="rep-sec-2" class="font-bold text-amber-900 text-sm"></h4>
+          <p id="report-meeting" class="text-slate-700 leading-relaxed text-xs sm:text-sm"></p>
+        </div>
+
+        <div class="bg-amber-50/50 p-4 rounded-2xl border border-amber-200/70 space-y-1.5">
+          <h4 id="rep-sec-3" class="font-bold text-amber-900 text-sm"></h4>
+          <p id="report-advice" class="text-slate-700 leading-relaxed text-xs sm:text-sm"></p>
+        </div>
+      </div>
+
+      <div class="text-center pt-1">
+        <button id="restart-btn" type="button" onclick="goHome()" class="text-xs text-slate-500 hover:text-amber-700 underline py-2 font-medium"></button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full max-w-4xl mx-auto px-4 py-5 text-center text-[11px] sm:text-xs text-slate-500 space-y-2 border-t border-amber-900/10">
+    <p id="footer-note"></p>
+    <div class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-slate-600 font-medium">
+      <button id="foot-privacy" type="button" onclick="openLegal('privacy')" class="hover:text-amber-700 py-1"></button>
+      <button id="foot-terms" type="button" onclick="openLegal('terms')" class="hover:text-amber-700 py-1"></button>
+      <button id="foot-refund" type="button" onclick="openLegal('refund')" class="hover:text-amber-700 py-1"></button>
+      <button id="foot-contact" type="button" onclick="openLegal('contact')" class="hover:text-amber-700 py-1"></button>
+    </div>
+    <p id="footer-copy"></p>
+  </footer>
+
+  <!-- Legal Modal -->
+  <div id="legal-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white border border-amber-200 shadow-2xl max-w-lg w-full rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="legal-title" class="font-bold text-base sm:text-lg text-amber-800"></h3>
+        <button type="button" onclick="closeLegal()" class="text-slate-400 hover:text-slate-800 text-xl px-2 py-1">✕</button>
+      </div>
+      <div id="legal-body" class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2 max-h-[65dvh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = 'en';
+    let currentStep = 0;
+    let answers = {};
+    let generatedImageUrl = '';
+
+    const i18n = {
+      en: {
+        heroBadge: '🌙 Vedic Astrology + Sacred Portrait Art • 18+ Only 🇮🇳',
+        heroTitle: 'See Your <span class="gold-text">Soulmate’s</span> Face & Destiny Story',
+        heroSubtitle: 'Answer 10 quick questions about your birth details, Rashi, and vibe — and reveal your Personalized Soulmate Sketch & Karmic Love Report.',
+        heroCta: 'Start Free Soulmate Quiz →',
+        heroMeta: '🔞 18+ Only • ⏱️ 60 Seconds • Instant Preview • 100% Private',
+        step1Title: '1. Quick Quiz',
+        step1Desc: 'Share your birth date, Rashi, and relationship preferences.',
+        step2Title: '2. Cosmic Mapping',
+        step2Desc: 'Our system aligns your compatibility and birth energy.',
+        step3Title: '3. Soulmate Sketch',
+        step3Desc: 'Unlock your handcrafted pencil portrait and full love guide.',
+        back: '← Back',
+        qCounter: (c, t) => `Question ${c} of ${t} • Required`,
+        continueBtn: 'Continue →',
+        dobLabel: 'Select Birth Date (DD/MM/YYYY) • Must be 18+',
+        dobHelper: '📅 Tap the box above to open the calendar (Age must be 18 years or older).',
+        ageVerified: (age) => `✓ Age: ${age} years (18+ Verified)`,
+        errName: 'Please enter your name (at least 2 letters) to continue.',
+        errDobEmpty: 'Please select your Date of Birth from the calendar to continue.',
+        errDobUnder18: '🔞 Age Limit: You must be at least 18 years old to use Reveal.',
+        errDobInvalid: 'Please select a valid Date of Birth (between 18 and 100 years).',
+        loadingHeading: 'Connecting Your Stars...',
+        loadingSteps: [
+          'Reading your birth date, Rashi, and cosmic vibration...',
+          'Mapping facial harmony and expressive details...',
+          'Preparing your preview and Karmic Love Report...',
+          'Ready! Opening your preview...'
+        ],
+        previewBadge: '✨ Your Soulmate Blueprint is Ready!',
+        previewHeading: 'Unlock Your Destined Partner’s Sketch',
+        lockedLabel: 'Locked HD Sketch',
+        teaser1: 'Name Initial',
+        teaser2: 'Best Rashi',
+        teaser3: 'Aura Vibe',
+        payTitle: 'HD Soulmate Sketch + Love Report',
+        paySub: 'Tap below to unlock instantly',
+        paySec: 'Secured by Razorpay • PhonePe • GPay • Paytm • Cards',
+        resultBadge: 'Unlocked Destiny Profile',
+        resultHeading: (name) => `${name}, Meet Your Soulmate`,
+        sketchLoader: 'Creating your personalized pencil sketch... (3–6 sec)',
+        downloadBtn: '⬇️ Download Sketch',
+        repLbl1: 'Name Initials',
+        repLbl2: 'Best Rashi Match',
+        repLbl3: 'Bond Score',
+        repLbl4: 'Lucky Month',
+        repSec1: '✨ Personality & Looks',
+        repSec2: '📍 Where You Might Meet',
+        repSec3: '💫 Karmic Relationship Advice',
+        restartBtn: 'Take a New Quiz Again',
+        footerNote: 'Note: Reveal (18+ Only) creates digital portrait art and reports strictly for entertainment purposes.',
+        footPrivacy: 'Privacy Policy',
+        footTerms: 'Terms & Conditions',
+        footRefund: 'Refund Policy',
+        footContact: 'Contact Us',
+        footerCopy: '© 2026 Reveal. All rights reserved.',
+        fallbackMsg: (err) => `Server temporarily busy (${err}) — Showing artistic preview sketch.`,
+        legal: {
+          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. Your name, birth date, and preferences are used solely to generate your Reveal sketch and report. We do not sell your personal information to third parties.</p>' },
+          terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal. All portraits and love reports on Reveal are digital art intended for entertainment purposes only and do not guarantee real-world matchmaking or predictions.</p>' },
+          refund: { title: 'Refund & Cancellation Policy', body: '<p>Digital downloads are generally non-refundable once unlocked. If payment is deducted and technical issues prevent unlocking, a full refund is processed within 7 working days.</p>' },
+          contact: { title: 'Contact Us', body: '<p>For any support or questions, reach out at: <strong>support@thereveal.store</strong><br/>Location: India</p>' }
+        }
+      },
+      hi: {
+        heroBadge: '🌙 वैदिक ज्योतिष + सेक्रेड पोर्ट्रेट आर्ट • केवल 18+ 🇮🇳',
+        heroTitle: 'देखिए अपने <span class="gold-text">सोलमेट</span> का चेहरा और किस्मत की कहानी',
+        heroSubtitle: 'अपनी जन्म तिथि, राशि और पसंद के बारे में 10 आसान सवालों के जवाब दें — और पाएं अपना पर्सनलाइज़्ड सोलमेट स्केच और कर्मिक लव रिपोर्ट।',
+        heroCta: 'मुफ़्त सोलमेट क्विज़ शुरू करें →',
+        heroMeta: '🔞 केवल 18+ • ⏱️ 60 सेकंड • तुरंत प्रीव्यू • 100% प्राइवेट',
+        step1Title: '1. आसान क्विज़',
+        step1Desc: 'अपनी जन्म तिथि, राशि और रिश्ते की पसंद बताएं।',
+        step2Title: '2. कॉस्मिक मैपिंग',
+        step2Desc: 'हमारा सिस्टम आपकी जन्म ऊर्जा और कंपैटिबिलिटी मिलाता है।',
+        step3Title: '3. सोलमेट स्केच',
+        step3Desc: 'अपने पार्टनर का पेंसिल स्केच और लव गाइड अनलॉक करें।',
+        back: '← पीछे',
+        qCounter: (c, t) => `सवाल ${c} / ${t} • ज़रूरी`,
+        continueBtn: 'आगे बढ़ें →',
+        dobLabel: 'जन्म तिथि चुनें (DD/MM/YYYY) • उम्र 18+ होनी चाहिए',
+        dobHelper: '📅 कैलेंडर खोलने के लिए ऊपर दिए बॉक्स पर टैप करें (उम्र 18 वर्ष या अधिक जरूरी है)।',
+        ageVerified: (age) => `✓ आपकी उम्र: ${age} वर्ष (18+ मान्य)`,
+        errName: 'आगे बढ़ने के लिए कृपया अपना नाम लिखें (कम से कम 2 अक्षर)।',
+        errDobEmpty: 'आगे बढ़ने के लिए कृपया कैलेंडर से अपनी जन्म तिथि चुनें।',
+        errDobUnder18: '🔞 उम्र सीमा: Reveal का उपयोग करने के लिए आपकी उम्र कम से कम 18 साल होनी चाहिए।',
+        errDobInvalid: 'कृपया अपनी सही जन्म तिथि चुनें (उम्र 18 से 100 वर्ष के बीच)।',
+        loadingHeading: 'आपके सितारे जुड़ रहे हैं...',
+        loadingSteps: [
+          'आपकी जन्म तिथि, राशि और कॉस्मिक एनर्जी पढ़ी जा रही है...',
+          'चेहरे की बनावट और आंखों के भाव मैप हो रहे हैं...',
+          'प्रीव्यू और कर्मिक लव रिपोर्ट तैयार हो रही है...',
+          'तैयार! आपका प्रीव्यू खुल रहा है...'
+        ],
+        previewBadge: '✨ आपका सोलमेट ब्लूप्रिंट तैयार है!',
+        previewHeading: 'अपने जीवनसाथी का स्केच अनलॉक करें',
+        lockedLabel: 'लॉक्ड HD स्केच',
+        teaser1: 'नाम का अक्षर',
+        teaser2: 'बेस्ट राशि',
+        teaser3: 'औरा वाइब',
+        payTitle: 'HD सोलमेट स्केच + लव रिपोर्ट',
+        paySub: 'अनलॉक करने के लिए नीचे क्लिक करें',
+        paySec: 'Razorpay द्वारा सुरक्षित • PhonePe • GPay • Paytm • कार्ड',
+        resultBadge: 'अनलॉक्ड डेस्टिनी प्रोफ़ाइल',
+        resultHeading: (name) => `${name}, मिलिए अपने सोलमेट से`,
+        sketchLoader: 'आपका पर्सनलाइज़्ड पेंसिल स्केच बन रहा है... (3–6 सेकंड)',
+        downloadBtn: '⬇️ स्केच डाउनलोड करें',
+        repLbl1: 'नाम के अक्षर',
+        repLbl2: 'बेस्ट राशि मैच',
+        repLbl3: 'बॉन्ड स्कोर',
+        repLbl4: 'लकी महीना',
+        repSec1: '✨ व्यक्तित्व और रूप-रंग',
+        repSec2: '📍 आप कहाँ मिल सकते हैं?',
+        repSec3: '💫 रिश्ते के लिए खास सलाह',
+        restartBtn: 'नया क्विज़ दोबारा शुरू करें',
+        footerNote: 'नोट: Reveal (केवल 18+) पर दिखाए गए सभी स्केच और रिपोर्ट डिजिटल कला और मनोरंजन के उद्देश्य से हैं।',
+        footPrivacy: 'प्राइवेसी पॉलिसी',
+        footTerms: 'नियम एवं शर्तें',
+        footRefund: 'रिफंड पॉलिसी',
+        footContact: 'संपर्क करें',
+        footerCopy: '© 2026 Reveal. सर्वाधिकार सुरक्षित।',
+        fallbackMsg: (err) => `सर्वर व्यस्त है (${err}) — आर्टिस्टिक प्रीव्यू स्केच दिखाया गया है।`,
+        legal: {
+          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का पूरा सम्मान करते हैं। आपका नाम, जन्म तिथि और पसंद सिर्फ आपका Reveal स्केच और रिपोर्ट बनाने के लिए उपयोग होते हैं। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।</p>' },
+          terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए। यहाँ दिखाए गए सभी पोर्ट्रेट और लव रिपोर्ट डिजिटल कला हैं और केवल मनोरंजन के लिए हैं।</p>' },
+          refund: { title: 'रिफंड पॉलिसी', body: '<p>डिजिटल डाउनलोड अनलॉक होने के बाद सामान्यतः रिफंड योग्य नहीं होते। यदि पेमेंट कटने के बाद तकनीकी समस्या से स्केच न खुले, तो 7 कार्यदिवसों में पूरा रिफंड कर दिया जाएगा।</p>' },
+          contact: { title: 'संपर्क करें', body: '<p>किसी भी सहायता के लिए हमें ईमेल करें: <strong>support@thereveal.store</strong><br/>स्थान: भारत</p>' }
+        }
+      }
+    };
+
+    const questions = [
+      {
+        id: 'userName',
+        type: 'text',
+        title: { en: 'First, what is your good name?', hi: 'सबसे पहले, आपका शुभ नाम क्या है?' },
+        subtitle: { en: 'Mandatory — used to personalize your destiny report.', hi: 'जरूरी — इससे आपकी पर्सनलाइज़्ड रिपोर्ट तैयार होगी।' },
+        placeholder: { en: 'Enter your name (e.g. Aarav / Priya)', hi: 'अपना नाम लिखें (जैसे: आरव / प्रिया)' }
+      },
+      {
+        id: 'dob',
+        type: 'date',
+        title: { en: 'What is your Date of Birth? (18+)', hi: 'आपकी जन्म तिथि क्या है? (18+)' },
+        subtitle: { en: 'Mandatory — You must be 18+ years old to continue.', hi: 'जरूरी — आगे बढ़ने के लिए आपकी उम्र 18+ वर्ष होनी चाहिए।' }
+      },
+      {
+        id: 'lookingFor',
+        type: 'choice',
+        title: { en: 'Who are you looking to reveal?', hi: 'आप किसके लिए सोलमेट देख रहे हैं?' },
+        subtitle: { en: 'Select one option to continue.', hi: 'आगे बढ़ने के लिए एक विकल्प चुनें।' },
+        options: [
+          { value: 'Male', label: { en: '👨 Male Soulmate', hi: '👨 मेल (Male) सोलमेट' } },
+          { value: 'Female', label: { en: '👩 Female Soulmate', hi: '👩 फीमेल (Female) सोलमेट' } }
+        ]
+      },
+      {
+        id: 'rashi',
+        type: 'choice',
+        grid: true,
+        title: { en: 'What is your Rashi (Zodiac Sign)?', hi: 'आपकी राशि (Zodiac Sign) क्या है?' },
+        subtitle: { en: 'Select your sign to match compatibility.', hi: 'सही राशि मैच निकालने के लिए अपनी राशि चुनें।' },
+        options: [
+          { value: 'Mesh', label: { en: '♈ Mesh (Aries)', hi: '♈ मेष' } },
+          { value: 'Vrishabh', label: { en: '♉ Vrishabh (Taurus)', hi: '♉ वृषभ' } },
+          { value: 'Mithun', label: { en: '♊ Mithun (Gemini)', hi: '♊ मिथुन' } },
+          { value: 'Kark', label: { en: '♋ Kark (Cancer)', hi: '♋ कर्क' } },
+          { value: 'Singh', label: { en: '♌ Singh (Leo)', hi: '♌ सिंह' } },
+          { value: 'Kanya', label: { en: '♍ Kanya (Virgo)', hi: '♍ कन्या' } },
+          { value: 'Tula', label: { en: '♎ Tula (Libra)', hi: '♎ तुला' } },
+          { value: 'Vrishchik', label: { en: '♏ Vrishchik (Scorpio)', hi: '♏ वृश्चिक' } },
+          { value: 'Dhanu', label: { en: '♐ Dhanu (Sagittarius)', hi: '♐ धनु' } },
+          { value: 'Makar', label: { en: '♑ Makar (Capricorn)', hi: '♑ मकर' } },
+          { value: 'Kumbh', label: { en: '♒ Kumbh (Aquarius)', hi: '♒ कुंभ' } },
+          { value: 'Meen', label: { en: '♓ Meen (Pisces)', hi: '♓ मीन' } }
+        ]
+      },
+      {
+        id: 'ageVibe',
+        type: 'choice',
+        title: { en: 'Preferred age range of your soulmate?', hi: 'आपके सोलमेट की उम्र किस रेंज में होनी चाहिए?' },
+        subtitle: { en: 'Shapes the facial maturity of your sketch.', hi: 'इससे स्केच में चेहरे की उम्र तय होगी।' },
+        options: [
+          { value: '18-24', label: { en: '✨ 18 – 24 Years (Young & Energetic)', hi: '✨ 18 – 24 साल (युवा और ऊर्जावान)' } },
+          { value: '25-30', label: { en: '🌟 25 – 30 Years (Mature & Driven)', hi: '🌟 25 – 30 साल (समझदार और करियर-फोकस्ड)' } },
+          { value: '31-36', label: { en: '💫 31 – 36 Years (Calm & Settled)', hi: '💫 31 – 36 साल (शांत और सेटल्ड)' } },
+          { value: '36+', label: { en: '👑 36+ Years (Wise & Graceful)', hi: '👑 36+ साल (अनुभवी और शालीन)' } }
+        ]
+      },
+      {
+        id: 'auraVibe',
+        type: 'choice',
+        title: { en: 'Which facial vibe attracts you most?', hi: 'चेहरे और व्यक्तित्व में आपको क्या सबसे ज़्यादा आकर्षित करता है?' },
+        subtitle: { en: 'Trust your first instinct.', hi: 'दिल से पहली पसंद चुनें।' },
+        options: [
+          { value: 'Warm & Kind', label: { en: '😊 Warm Smile & Kind Eyes', hi: '😊 प्यारी मुस्कान और नरम आंखें' } },
+          { value: 'Sharp & Mysterious', label: { en: '🔥 Sharp & Mysterious Look', hi: '🔥 आकर्षक और रहस्यमयी लुक' } },
+          { value: 'Traditional & Graceful', label: { en: '🪷 Graceful & Traditional Indian Vibe', hi: '🪷 शालीन और पारंपरिक भारतीय अंदाज' } },
+          { value: 'Modern & Creative', label: { en: '🎨 Modern, Creative & Expressive', hi: '🎨 मॉडर्न, क्रिएटिव और एक्सप्रेसिव' } }
+        ]
+      },
+      {
+        id: 'hairStyle',
+        type: 'choice',
+        title: { en: 'Which hairstyle suits your soulmate best?', hi: 'उनका हेयरस्टाइल और लुक कैसा होना चाहिए?' },
+        subtitle: { en: 'Used for realistic pencil sketch detailing.', hi: 'पेंसिल स्केच की डिटेलिंग के लिए।' },
+        options: [
+          { value: 'wavy', label: { en: '🌊 Soft Wavy / Natural Flow', hi: '🌊 हल्के वेवी और नेचुरल बाल' } },
+          { value: 'classic', label: { en: '✂️ Neat & Classic Styled', hi: '✂️ सलीकेदार और क्लासिक स्टाइल' } },
+          { value: 'curly', label: { en: '🌀 Soft Curly / Artistic', hi: '🌀 घुंघराले और आर्टिस्टिक बाल' } },
+          { value: 'simple', label: { en: '✨ Simple & Effortless', hi: '✨ सिंपल और सहज लुक' } }
+        ]
+      },
+      {
+        id: 'loveLanguage',
+        type: 'choice',
+        title: { en: 'What is your true Love Language?', hi: 'आपकी सबसे बड़ी लव लैंग्वेज क्या है?' },
+        subtitle: { en: 'What brings you the deepest peace in love?', hi: 'रिश्ते में आपको किस बात से सबसे ज़्यादा सुकून मिलता है?' },
+        options: [
+          { value: 'Deep Talks', label: { en: '💬 Deep Late-Night Conversations', hi: '💬 रात भर दिल की गहरी बातें' } },
+          { value: 'Loyal Support', label: { en: '🤝 Loyal Support Through Everything', hi: '🤝 हर मुश्किल में सच्चा साथ' } },
+          { value: 'Quality Time', label: { en: '⏳ Undivided Quality Time Together', hi: '⏳ साथ बिताया क्वालिटी समय' } },
+          { value: 'Playful Bond', label: { en: '😄 Playful Teasing & Shared Laughter', hi: '😄 हंसी-मज़ाक और प्यारी नोकझोंक' } }
+        ]
+      },
+      {
+        id: 'firstDate',
+        type: 'choice',
+        title: { en: 'What is your dream first date in India?', hi: 'भारत में आपकी ड्रीम फर्स्ट डेट कैसी होगी?' },
+        subtitle: { en: 'Reveals your destiny meeting setting.', hi: 'इससे आपकी पहली मुलाकात का संकेत मिलता है।' },
+        options: [
+          { value: 'Chai & Rain', label: { en: '☕ Hot Chai & Walk in the Rain', hi: '☕ बारिश में गरमा-गरम चाय और वॉक' } },
+          { value: 'Rooftop Dinner', label: { en: '🕯️ Peaceful Rooftop Candlelight Dinner', hi: '🕯️ शांत रूफटॉप डिनर' } },
+          { value: 'Hill Road Trip', label: { en: '🏔️ Scenic Road Trip to the Hills', hi: '🏔️ पहाड़ों की ओर लॉन्ग रोड ट्रिप' } },
+          { value: 'Cozy Cafe', label: { en: '📚 Quiet Bookstore & Cozy Cafe', hi: '📚 किताबों और कॉफ़ी वाला शांत कैफ़े' } }
+        ]
+      },
+      {
+        id: 'goal',
+        type: 'choice',
+        title: { en: 'What are you seeking in this bond?', hi: 'आप इस रिश्ते से क्या उम्मीद रखते हैं?' },
+        subtitle: { en: 'Final question before we prepare your preview!', hi: 'आखिरी सवाल — इसके बाद आपका प्रीव्यू तैयार होगा!' },
+        options: [
+          { value: 'Marriage-Minded', label: { en: '💍 Serious Long-Term / Marriage', hi: '💍 गंभीर रिश्ता और शादी' } },
+          { value: 'Soul Connection', label: { en: '💞 Deep Emotional & Soul Connection', hi: '💞 गहरा इमोशनल और आत्मिक जुड़ाव' } },
+          { value: 'Destiny Driven', label: { en: '✨ Whatever Destiny Has Written', hi: '✨ जो किस्मत ने लिखा हो' } }
+        ]
+      }
+    ];
+
+    const screens = ['landing-screen', 'quiz-screen', 'loading-screen', 'preview-screen', 'result-screen'];
+
+    function getMax18PlusDob() {
+      const today = new Date();
+      const y = today.getFullYear() - 18;
+      const m = String(today.getMonth() + 1).padStart(2, '0');
+      const d = String(today.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function calculateAge(dobStr) {
+      if (!dobStr) return -1;
+      const parts = dobStr.split('-');
+      if (parts.length !== 3) return -1;
+      const year = Number(parts[0]);
+      const month = Number(parts[1]) - 1;
+      const day = Number(parts[2]);
+      const birth = new Date(year, month, day);
+      if (isNaN(birth.getTime())) return -1;
+      const today = new Date();
+      let age = today.getFullYear() - birth.getFullYear();
+      const mDiff = today.getMonth() - birth.getMonth();
+      if (mDiff < 0 || (mDiff === 0 && today.getDate() < birth.getDate())) {
+        age--;
+      }
+      return age;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      try { localStorage.setItem('reveal_lang', lang); } catch (e) {}
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      const t = i18n[currentLang];
+
+      const enBtn = document.getElementById('lang-btn-en');
+      const hiBtn = document.getElementById('lang-btn-hi');
+      if (currentLang === 'en') {
+        enBtn.className = 'px-3 py-1.5 rounded-full text-xs font-bold transition gold-gradient text-slate-950 shadow-sm';
+        hiBtn.className = 'px-3 py-1.5 rounded-full text-xs font-bold transition text-slate-600 hover:text-slate-900';
+      } else {
+        hiBtn.className = 'px-3 py-1.5 rounded-full text-xs font-bold transition gold-gradient text-slate-950 shadow-sm';
+        enBtn.className = 'px-3 py-1.5 rounded-full text-xs font-bold transition text-slate-600 hover:text-slate-900';
+      }
+
+      document.getElementById('hero-badge').textContent = t.heroBadge;
+      document.getElementById('hero-title').innerHTML = t.heroTitle;
+      document.getElementById('hero-subtitle').textContent = t.heroSubtitle;
+      document.getElementById('hero-cta').textContent = t.heroCta;
+      document.getElementById('hero-meta').textContent = t.heroMeta;
+      document.getElementById('step1-title').textContent = t.step1Title;
+      document.getElementById('step1-desc').textContent = t.step1Desc;
+      document.getElementById('step2-title').textContent = t.step2Title;
+      document.getElementById('step2-desc').textContent = t.step2Desc;
+      document.getElementById('step3-title').textContent = t.step3Title;
+      document.getElementById('step3-desc').textContent = t.step3Desc;
+
+      document.getElementById('back-btn').textContent = t.back;
+      if (!document.getElementById('quiz-screen').classList.contains('hidden')) {
+        renderQuestion();
+      }
+
+      document.getElementById('loading-heading').textContent = t.loadingHeading;
+
+      document.getElementById('preview-badge').textContent = t.previewBadge;
+      document.getElementById('preview-heading').textContent = t.previewHeading;
+      document.getElementById('locked-label').textContent = t.lockedLabel;
+      document.getElementById('teaser-lbl-1').textContent = t.teaser1;
+      document.getElementById('teaser-lbl-2').textContent = t.teaser2;
+      document.getElementById('teaser-lbl-3').textContent = t.teaser3;
+      document.getElementById('pay-card-title').textContent = t.payTitle;
+      document.getElementById('pay-card-sub').textContent = t.paySub;
+      document.getElementById('pay-card-sec').textContent = t.paySec;
+
+      document.getElementById('result-badge').textContent = t.resultBadge;
+      document.getElementById('sketch-loader-text').textContent = t.sketchLoader;
+      document.getElementById('download-btn').textContent = t.downloadBtn;
+      document.getElementById('rep-lbl-1').textContent = t.repLbl1;
+      document.getElementById('rep-lbl-2').textContent = t.repLbl2;
+      document.getElementById('rep-lbl-3').textContent = t.repLbl3;
+      document.getElementById('rep-lbl-4').textContent = t.repLbl4;
+      document.getElementById('rep-sec-1').textContent = t.repSec1;
+      document.getElementById('rep-sec-2').textContent = t.repSec2;
+      document.getElementById('rep-sec-3').textContent = t.repSec3;
+      document.getElementById('restart-btn').textContent = t.restartBtn;
+
+      if (Object.keys(answers).length > 0) {
+        prepareReportAndPreview();
+      }
+
+      document.getElementById('footer-note').textContent = t.footerNote;
+      document.getElementById('foot-privacy').textContent = t.footPrivacy;
+      document.getElementById('foot-terms').textContent = t.footTerms;
+      document.getElementById('foot-refund').textContent = t.footRefund;
+      document.getElementById('foot-contact').textContent = t.footContact;
+      document.getElementById('footer-copy').textContent = t.footerCopy;
+    }
+
+    function showScreen(id) {
+      screens.forEach(s => document.getElementById(s).classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      currentStep = 0;
+      answers = {};
+      generatedImageUrl = '';
+      if (window.location.search) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+      showScreen('landing-screen');
+    }
+
+    function startQuiz() {
+      currentStep = 0;
+      answers = {};
+      generatedImageUrl = '';
+      try { sessionStorage.removeItem('reveal_cached_img'); } catch (e) {}
+      showScreen('quiz-screen');
+      renderQuestion();
+    }
+
+    function updateAgePreview(dobVal) {
+      const badge = document.getElementById('dob-age-preview');
+      const errEl = document.getElementById('input-error');
+      if (!badge) return;
+      if (!dobVal) {
+        badge.classList.add('hidden');
+        return;
+      }
+      const age = calculateAge(dobVal);
+      if (age >= 18 && age <= 100) {
+        badge.textContent = i18n[currentLang].ageVerified(age);
+        badge.classList.remove('hidden');
+        errEl?.classList.add('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderQuestion() {
+      const q = questions[currentStep];
+      const t = i18n[currentLang];
+      document.getElementById('question-counter').textContent = t.qCounter(currentStep + 1, questions.length);
+      document.getElementById('progress-bar').style.width = `${((currentStep + 1) / questions.length) * 100}%`;
+      document.getElementById('question-title').textContent = q.title[currentLang];
+      document.getElementById('question-subtitle').textContent = q.subtitle[currentLang];
+      document.getElementById('back-btn').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+      container.className = 'space-y-3 w-full';
+
+      if (q.type === 'text') {
+        container.innerHTML = `
+          <div class="space-y-3">
+            <input id="text-input" type="text" required value="${answers[q.id] || ''}" placeholder="${q.placeholder[currentLang]}"
+              class="w-full px-4 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-base placeholder-slate-400 focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-200 min-h-[52px]" />
+            <p id="input-error" class="hidden text-xs text-rose-600 font-semibold"></p>
+            <button type="button" onclick="submitTextQuestion()" class="w-full gold-gradient text-slate-950 font-bold py-3.5 rounded-xl shadow-md active:scale-[0.98] transition text-base min-h-[50px]">
+              ${t.continueBtn}
+            </button>
+          </div>
+        `;
+        const inp = document.getElementById('text-input');
+        if (inp) {
+          inp.addEventListener('input', () => {
+            document.getElementById('input-error')?.classList.add('hidden');
+          });
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submitTextQuestion();
+          });
+          setTimeout(() => inp.focus(), 100);
+        }
+      } else if (q.type === 'date') {
+        const max18 = getMax18PlusDob();
+        container.innerHTML = `
+          <div class="space-y-3">
+            <label for="dob-input" class="block text-xs font-semibold text-amber-800">${t.dobLabel}</label>
+            <input id="dob-input" type="date" required min="1926-01-01" max="${max18}" value="${answers[q.id] || ''}"
+              class="w-full px-4 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-base focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-200" />
+            <p id="dob-age-preview" class="hidden inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 font-semibold"></p>
+            <p class="text-[11px] sm:text-xs text-slate-500">${t.dobHelper}</p>
+            <p id="input-error" class="hidden text-xs text-rose-600 font-semibold"></p>
+            <button type="button" onclick="submitDateQuestion()" class="w-full gold-gradient text-slate-950 font-bold py-3.5 rounded-xl shadow-md active:scale-[0.98] transition text-base min-h-[50px]">
+              ${t.continueBtn}
+            </button>
+          </div>
+        `;
+        const dobInp = document.getElementById('dob-input');
+        if (dobInp) {
+          updateAgePreview(dobInp.value);
+          dobInp.addEventListener('change', (e) => updateAgePreview(e.target.value));
+          dobInp.addEventListener('input', (e) => updateAgePreview(e.target.value));
+        }
+      } else {
+        container.className = q.grid ? 'grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5 w-full' : 'space-y-2.5 w-full';
+        q.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isSelected = answers[q.id] === opt.value;
+          btn.className = `w-full text-left px-3 sm:px-4 py-3 sm:py-3.5 rounded-xl border transition text-xs sm:text-sm font-medium min-h-[48px] flex items-center leading-tight active:scale-[0.98] ${
+            isSelected
+              ? 'bg-amber-50 border-amber-500 text-amber-950 ring-1 ring-amber-400 shadow-sm font-semibold'
+              : 'bg-white border-amber-900/15 hover:border-amber-500 hover:bg-amber-50/60 text-slate-800 shadow-sm'
+          }`;
+          btn.textContent = opt.label[currentLang];
+          btn.onclick = () => {
+            answers[q.id] = opt.value;
+            nextStep();
+          };
+          container.appendChild(btn);
+        });
+      }
+    }
+
+    function submitTextQuestion() {
+      const inp = document.getElementById('text-input');
+      const errEl = document.getElementById('input-error');
+      const val = (inp?.value || '').trim();
+      if (val.length < 2) {
+        errEl.textContent = i18n[currentLang].errName;
+        errEl.classList.remove('hidden');
+        inp?.focus();
+        return;
+      }
+      answers[questions[currentStep].id] = val;
+      nextStep();
+    }
+
+    function submitDateQuestion() {
+      const dobInp = document.getElementById('dob-input');
+      const errEl = document.getElementById('input-error');
+      const val = (dobInp?.value || '').trim();
+      if (!val) {
+        errEl.textContent = i18n[currentLang].errDobEmpty;
+        errEl.classList.remove('hidden');
+        dobInp?.focus();
+        return;
+      }
+      const age = calculateAge(val);
+      if (age < 18) {
+        errEl.textContent = i18n[currentLang].errDobUnder18;
+        errEl.classList.remove('hidden');
+        dobInp?.focus();
+        return;
+      }
+      if (age > 100) {
+        errEl.textContent = i18n[currentLang].errDobInvalid;
+        errEl.classList.remove('hidden');
+        dobInp?.focus();
+        return;
+      }
+      answers[questions[currentStep].id] = val;
+      nextStep();
+    }
+
+    function prevQuestion() {
+      if (currentStep > 0) {
+        currentStep--;
+        renderQuestion();
+      }
+    }
+
+    function nextStep() {
+      if (currentStep < questions.length - 1) {
+        currentStep++;
+        renderQuestion();
+      } else {
+        startAnalysis();
+      }
+    }
+
+    function logQuizLead() {
       try {
         fetch('/api/save-lead', {
           method: 'POST',
@@ -33,3 +914,262 @@ function logQuizLead() {
         }
       }, 650);
     }
+
+    function handlePaymentClick() {
+      try {
+        localStorage.setItem('reveal_answers', JSON.stringify(answers));
+        localStorage.setItem('reveal_lang', currentLang);
+      } catch (e) {}
+    }
+
+    function getLifePathNumber(dobStr) {
+      if (!dobStr) return 7;
+      let sum = dobStr.replace(/\D/g, '').split('').reduce((a, b) => a + Number(b), 0);
+      while (sum > 9) {
+        sum = String(sum).split('').reduce((a, b) => a + Number(b), 0);
+      }
+      return sum || 7;
+    }
+
+    function getMatchProfile() {
+      const rashiMatchesEn = {
+        Mesh: 'Tula / Singh', Vrishabh: 'Vrishchik / Kanya', Mithun: 'Dhanu / Tula',
+        Kark: 'Makar / Meen', Singh: 'Kumbh / Mesh', Kanya: 'Meen / Vrishabh',
+        Tula: 'Mesh / Mithun', Vrishchik: 'Vrishabh / Kark', Dhanu: 'Mithun / Singh',
+        Makar: 'Kark / Kanya', Kumbh: 'Singh / Tula', Meen: 'Kanya / Kark'
+      };
+      const rashiMatchesHi = {
+        Mesh: 'तुला / सिंह', Vrishabh: 'वृश्चिक / कन्या', Mithun: 'धनु / तुला',
+        Kark: 'मकर / मीन', Singh: 'कुंभ / मेष', Kanya: 'मीन / वृषभ',
+        Tula: 'मेष / मिथुन', Vrishchik: 'वृषभ / कर्क', Dhanu: 'मिथुन / सिंह',
+        Makar: 'कर्क / कन्या', Kumbh: 'सिंह / तुला', Meen: 'कन्या / कर्क'
+      };
+      const vibeHi = {
+        'Warm & Kind': 'शांत और प्यारा',
+        'Sharp & Mysterious': 'गंभीर और आकर्षक',
+        'Traditional & Graceful': 'शालीन और पारंपरिक',
+        'Modern & Creative': 'मॉडर्न और रचनात्मक'
+      };
+      const loveHi = {
+        'Deep Talks': 'दिल की गहरी बातों',
+        'Loyal Support': 'सच्चे साथ और भरोसे',
+        'Quality Time': 'साथ बिताए समय',
+        'Playful Bond': 'हंसी-मज़ाक और अपनेपन'
+      };
+      const goalHi = {
+        'Marriage-Minded': 'गंभीर और जीवनभर के साथ',
+        'Soul Connection': 'गहरे आत्मिक जुड़ाव',
+        'Destiny Driven': 'किस्मत के सुंदर संयोग'
+      };
+
+      const lifePath = getLifePathNumber(answers.dob);
+      const initialsPool = ['A / S', 'R / K', 'V / N', 'M / P', 'D / A', 'S / R'];
+      const seed = (answers.userName?.length || 4) + (answers.rashi?.length || 5) + lifePath;
+      const initial = initialsPool[seed % initialsPool.length];
+      const matchRashi = currentLang === 'hi'
+        ? (rashiMatchesHi[answers.rashi] || 'तुला / मीन')
+        : (rashiMatchesEn[answers.rashi] || 'Tula / Meen');
+
+      const monthsEn = ['October', 'November', 'February', 'April', 'December'];
+      const monthsHi = ['अक्टूबर', 'नवंबर', 'फ़रवरी', 'अप्रैल', 'दिसंबर'];
+      const luckyMonth = currentLang === 'hi' ? monthsHi[seed % monthsHi.length] : monthsEn[seed % monthsEn.length];
+
+      const meetingEn = {
+        'Chai & Rain': 'You may cross paths unexpectedly at a cozy cafe, during a rainy evening walk, or at a friendly college/work hangout.',
+        'Rooftop Dinner': 'Strong cosmic signs point to meeting at a celebration, wedding function, or an intimate dinner with mutual friends.',
+        'Hill Road Trip': 'Your paths are likely to align during travel — a road trip, train/flight journey, or weekend getaway.',
+        'Cozy Cafe': 'Look out for a meaningful spark at a quiet bookstore, creative workshop, or shared online community.'
+      };
+      const meetingHi = {
+        'Chai & Rain': 'किसी कोज़ी कैफ़े, कॉलेज/ऑफिस ब्रेक या बारिश के मौसम में अचानक आपकी नज़र उनसे टकरा सकती है।',
+        'Rooftop Dinner': 'किसी शादी, सेलिब्रेशन या करीबी दोस्तों की गेट-टुगेदर में आपकी पहली मुलाकात के प्रबल योग हैं।',
+        'Hill Road Trip': 'सफ़र के दौरान — किसी ट्रिप, ट्रेन या फ्लाइट की यात्रा में आप दोनों की बातचीत शुरू हो सकती है।',
+        'Cozy Cafe': 'किसी बुकस्टोर, क्रिएटिव वर्कशॉप या कॉमन इंटरेस्ट वाले ऑनलाइन ग्रुप के ज़रिए आप जुड़ सकते हैं।'
+      };
+
+      const name = answers.userName || (currentLang === 'hi' ? 'मित्र' : 'Friend');
+      const genderText = currentLang === 'hi'
+        ? (answers.lookingFor === 'Female' ? 'महिला' : 'पुरुष')
+        : (answers.lookingFor || 'Partner');
+
+      if (currentLang === 'hi') {
+        return {
+          initial,
+          matchRashi,
+          luckyMonth,
+          score: `${88 + (seed % 10)}%`,
+          vibe: vibeHi[answers.auraVibe] || 'शांत और सच्चा',
+          personality: `आपकी जन्म तिथि (भाग्यांक ${lifePath}) के अनुसार आपके सोलमेट (${genderText}, उम्र ${answers.ageVibe || '25-30'}) के चेहरे पर एक स्वाभाविक शांति और ${vibeHi[answers.auraVibe] || 'आकर्षक'} औरा होगा। उनकी आंखें बेहद एक्सप्रेसिव होंगी और वे दिखावे से ज़्यादा ${loveHi[answers.loveLanguage] || 'सच्चे प्यार'} को महत्व देंगे।`,
+          meeting: meetingHi[answers.firstDate] || meetingHi['Chai & Rain'],
+          advice: `${name}, आपका रिश्ता "${goalHi[answers.goal] || 'सच्चे जुड़ाव'}" की ऊर्जा पर आधारित होगा। शुरुआत में जल्दबाज़ी न करें — जब सही इंसान आएगा, तो उनके साथ आपको बिल्कुल घर जैसा सुकून महसूस होगा।`
+        };
+      }
+
+      return {
+        initial,
+        matchRashi,
+        luckyMonth,
+        score: `${88 + (seed % 10)}%`,
+        vibe: answers.auraVibe || 'Calm & Loyal',
+        personality: `Aligned with your birth date (Life Path ${lifePath}), your soulmate (${genderText}, age ${answers.ageVibe || '25-30'}) carries a natural warmth and ${answers.auraVibe || 'kind'} presence. Their expressive eyes and gentle demeanor will instantly make you feel heard, valuing ${answers.loveLanguage || 'loyalty'} far more than superficial gestures.`,
+        meeting: meetingEn[answers.firstDate] || meetingEn['Chai & Rain'],
+        advice: `${name}, your bond is anchored in "${answers.goal || 'genuine connection'}" energy. Do not rush the timing — when the right person arrives, being with them will feel calm, familiar, and effortless.`
+      };
+    }
+
+    function prepareReportAndPreview() {
+      handlePaymentClick();
+      const profile = getMatchProfile();
+      const t = i18n[currentLang];
+
+      document.getElementById('teaser-initial').textContent = profile.initial;
+      document.getElementById('teaser-rashi').textContent = profile.matchRashi;
+      document.getElementById('teaser-vibe').textContent = profile.vibe;
+
+      document.getElementById('result-heading').textContent = t.resultHeading(answers.userName || (currentLang === 'hi' ? 'मित्र' : 'Friend'));
+      document.getElementById('report-name-initial').textContent = profile.initial;
+      document.getElementById('report-rashi').textContent = profile.matchRashi;
+      document.getElementById('report-match-score').textContent = profile.score;
+      document.getElementById('report-lucky').textContent = profile.luckyMonth;
+      document.getElementById('report-personality').textContent = profile.personality;
+      document.getElementById('report-meeting').textContent = profile.meeting;
+      document.getElementById('report-advice').textContent = profile.advice;
+
+      drawFallbackSketch(document.getElementById('preview-canvas'));
+    }
+
+    async function fetchRealSketch(paymentId) {
+      const loader = document.getElementById('sketch-loader');
+      const imgEl = document.getElementById('result-image');
+      const canvasEl = document.getElementById('result-canvas');
+      const statusMsg = document.getElementById('status-msg');
+
+      let cached = '';
+      try { cached = sessionStorage.getItem('reveal_cached_img') || ''; } catch (e) {}
+      if (cached) {
+        generatedImageUrl = cached;
+        loader.classList.add('hidden');
+        imgEl.src = cached;
+        imgEl.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/generate-sketch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ answers, paymentId })
+        });
+        const data = await response.json();
+        if (!response.ok || !data.imageDataUrl) {
+          throw new Error(data.error || 'Generation failed');
+        }
+        generatedImageUrl = data.imageDataUrl;
+        try { sessionStorage.setItem('reveal_cached_img', generatedImageUrl); } catch (e) {}
+        loader.classList.add('hidden');
+        imgEl.src = generatedImageUrl;
+        imgEl.classList.remove('hidden');
+      } catch (err) {
+        loader.classList.add('hidden');
+        drawFallbackSketch(canvasEl);
+        canvasEl.classList.remove('hidden');
+        statusMsg.textContent = i18n[currentLang].fallbackMsg(err.message);
+        statusMsg.classList.remove('hidden');
+      }
+    }
+
+    function drawFallbackSketch(canvas) {
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      const isFemale = answers.lookingFor === 'Female';
+      ctx.fillStyle = '#f6f0e4';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(180, 140, 65, 0.25)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(w / 2, 200, 115, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(40,34,30,0.85)';
+      ctx.lineWidth = 2;
+      const cx = w / 2, cy = 200;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, isFemale ? 58 : 62, 82, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      [-23, 23].forEach(ox => {
+        ctx.beginPath();
+        ctx.arc(cx + ox, cy - 10, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#28221e';
+        ctx.fill();
+      });
+      ctx.beginPath();
+      ctx.moveTo(cx - 17, cy + 42);
+      ctx.quadraticCurveTo(cx, cy + 52, cx + 17, cy + 42);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(70, 58, 45, 0.55)';
+      ctx.font = 'italic 12px serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('Reveal • Destiny Sketch', w - 16, h - 16);
+    }
+
+    function downloadSketch() {
+      const link = document.createElement('a');
+      const safeName = (answers.userName || 'Destiny').replace(/[^a-zA-Z0-9_-]/g, '');
+      if (generatedImageUrl) {
+        link.download = `Reveal-Sketch-${safeName || 'Destiny'}.jpg`;
+        link.href = generatedImageUrl;
+      } else {
+        const canvas = document.getElementById('result-canvas');
+        link.download = `Reveal-Sketch-${safeName || 'Destiny'}.png`;
+        link.href = canvas.toDataURL('image/png');
+      }
+      link.click();
+    }
+
+    function openLegal(key) {
+      const item = i18n[currentLang].legal[key];
+      document.getElementById('legal-title').textContent = item.title;
+      document.getElementById('legal-body').innerHTML = item.body;
+      document.getElementById('legal-modal').classList.remove('hidden');
+    }
+
+    function closeLegal() {
+      document.getElementById('legal-modal').classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const savedLang = localStorage.getItem('reveal_lang');
+        if (savedLang === 'hi' || savedLang === 'en') {
+          currentLang = savedLang;
+        }
+      } catch (e) {}
+
+      applyLanguage();
+
+      const params = new URLSearchParams(window.location.search);
+      const paymentId = params.get('razorpay_payment_id') || '';
+      const isPaidRedirect =
+        params.get('unlocked') === 'true' ||
+        params.get('razorpay_payment_link_status') === 'paid' ||
+        Boolean(paymentId);
+
+      if (isPaidRedirect) {
+        try {
+          const saved = localStorage.getItem('reveal_answers');
+          if (saved) {
+            answers = JSON.parse(saved);
+            if (calculateAge(answers.dob) >= 18) {
+              prepareReportAndPreview();
+              showScreen('result-screen');
+              fetchRealSketch(paymentId);
+            }
+          }
+        } catch (e) {}
+      }
+    });
+  </script>
+</body>
+</html>
