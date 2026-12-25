@@ -7,8 +7,8 @@ module.exports = async function handler(req, res) {
   var keySecret = process.env.RAZORPAY_KEY_SECRET;
 
   if (!keyId || !keySecret) {
-    return res.status(200).json({
-      fallbackUrl: 'https://pages.razorpay.com/revealxJ4m2R5'
+    return res.status(500).json({
+      error: 'Vercel mein RAZORPAY_KEY_ID aur RAZORPAY_KEY_SECRET add karke Redeploy karein.'
     });
   }
 
@@ -29,7 +29,7 @@ module.exports = async function handler(req, res) {
 
     var orderData = await orderRes.json();
     if (!orderRes.ok || !orderData.id) {
-      return res.status(500).json({ error: 'Could not create Razorpay order.' });
+      return res.status(500).json({ error: (orderData.error && orderData.error.description) || 'Razorpay order failed.' });
     }
 
     return res.status(200).json({
