@@ -1,4 +1,4 @@
-// File path: api/generate-sketch.js (Reveal — Replicate Backend)
+// File path: api/generate-sketch.js (Reveal — Replicate + Google Sheet Logger)
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -32,6 +32,21 @@ module.exports = async function handler(req, res) {
       if (!['captured', 'authorized'].includes(rzpData.status) || Number(rzpData.amount) < 2100) {
         return res.status(402).json({ error: 'Payment not verified.' });
       }
+    }
+
+    // Google Sheet mein "Sketch Unlocked" log bhejna (non-blocking)
+    const SHEET_URL = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+    if (SHEET_URL) {
+      fetch(SHEET_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        redirect: 'follow',
+        body: JSON.stringify({
+          status: 'Sketch Unlocked',
+          ...answers,
+          paymentId
+        })
+      }).catch(() => {});
     }
 
     const genderWord = answers.lookingFor === 'Female' ? 'Indian woman' : 'Indian man';
