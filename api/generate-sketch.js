@@ -1,4 +1,3 @@
-// File path: api/generate-sketch.js
 function hashToSeed(str) {
   var hash = 2166136261;
   for (var i = 0; i < str.length; i++) {
@@ -9,10 +8,14 @@ function hashToSeed(str) {
 }
 
 module.exports = async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
 
   var REPLICATE_API_TOKEN = process.env.REPLICATE_API_TOKEN;
-  if (!REPLICATE_API_TOKEN) return res.status(500).json({ error: 'Server configuration missing.' });
+  if (!REPLICATE_API_TOKEN) {
+    return res.status(500).json({ error: 'Server configuration missing.' });
+  }
 
   try {
     var body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
@@ -22,12 +25,16 @@ module.exports = async function handler(req, res) {
     var RZP_KEY = process.env.RAZORPAY_KEY_ID;
     var RZP_SECRET = process.env.RAZORPAY_KEY_SECRET;
     if (RZP_KEY && RZP_SECRET) {
-      if (!paymentId) return res.status(402).json({ error: 'Payment ID missing.' });
+      if (!paymentId) {
+        return res.status(402).json({ error: 'Payment ID missing.' });
+      }
       var auth = Buffer.from(RZP_KEY + ':' + RZP_SECRET).toString('base64');
       var rzpRes = await fetch('https://api.razorpay.com/v1/payments/' + encodeURIComponent(paymentId), {
         headers: { Authorization: 'Basic ' + auth }
       });
-      if (!rzpRes.ok) return res.status(402).json({ error: 'Invalid payment ID.' });
+      if (!rzpRes.ok) {
+        return res.status(402).json({ error: 'Invalid payment ID.' });
+      }
       var rzpData = await rzpRes.json();
       if (!['captured', 'authorized'].includes(rzpData.status) || Number(rzpData.amount) < 2100) {
         return res.status(402).json({ error: 'Payment not verified.' });
@@ -52,6 +59,7 @@ module.exports = async function handler(req, res) {
           loveLanguage: answers.loveLanguage || '',
           firstDate: answers.firstDate || '',
           goal: answers.goal || '',
+          whatsappNumber: answers.whatsappNumber || '',
           paymentId: paymentId
         })
       }).catch(function() {});
@@ -59,15 +67,26 @@ module.exports = async function handler(req, res) {
 
     var seedKey = [
       String(answers.userName || '').trim().toLowerCase(),
-      answers.dob || '', answers.lookingFor || '', answers.rashi || '',
-      answers.ageVibe || '', answers.auraVibe || '', answers.hairStyle || '',
-      answers.loveLanguage || '', answers.firstDate || '', answers.goal || ''
+      answers.dob || '',
+      answers.lookingFor || '',
+      answers.rashi || '',
+      answers.ageVibe || '',
+      answers.auraVibe || '',
+      answers.hairStyle || '',
+      answers.loveLanguage || '',
+      answers.firstDate || '',
+      answers.goal || ''
     ].join('|');
     var deterministicSeed = hashToSeed(seedKey);
 
     var genderWord = answers.lookingFor === 'Female' ? 'Indian woman' : 'Indian man';
     var ageMap = { '18-24': 'early 20s', '25-30': 'late 20s', '31-36': 'early 30s', '36+': 'late 30s' };
-    var hairMap = { wavy: 'soft natural wavy hair', classic: 'neat classic styled hair', curly: 'soft curly artistic hair', simple: 'simple natural hair' };
+    var hairMap = {
+      wavy: 'soft natural wavy hair',
+      classic: 'neat classic styled hair',
+      curly: 'soft curly artistic hair',
+      simple: 'simple natural hair'
+    };
     var vibeText = answers.auraVibe || 'warm kind smile and expressive gentle eyes';
     var traditionalHint = vibeText.indexOf('Traditional') !== -1
       ? (answers.lookingFor === 'Female' ? ', wearing subtle traditional jhumka earrings and tiny bindi' : ', wearing subtle classic Indian kurta collar')
@@ -80,29 +99,51 @@ module.exports = async function handler(req, res) {
 
     var replicateRes = await fetch('https://api.replicate.com/v1/models/black-forest-labs/flux-schnell/predictions', {
       method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + REPLICATE_API_TOKEN, 'Content-Type': 'application/json', 'Prefer': 'wait=50' },
+      headers: {
+        'Authorization': 'Bearer ' + REPLICATE_API_TOKEN,
+        'Content-Type': 'application/json',
+        'Prefer': 'wait=50'
+      },
       body: JSON.stringify({
-        input: { prompt: prompt, seed: deterministicSeed, go_fast: true, num_outputs: 1, aspect_ratio: '3:4', output_format: 'jpg', output_quality: 85, num_inference_steps: 4 }
+        input: {
+          prompt: prompt,
+          seed: deterministicSeed,
+          go_fast: true,
+          num_outputs: 1,
+          aspect_ratio: '3:4',
+          output_format: 'jpg',
+          output_quality: 85,
+          num_inference_steps: 4
+        }
       })
     });
 
     var prediction = await replicateRes.json();
-    if (!replicateRes.ok) return res.status(500).json({ error: prediction.detail || 'Sketch generation failed.' });
+    if (!replicateRes.ok) {
+      return res.status(500).json({ error: prediction.detail || 'Sketch generation failed.' });
+    }
 
     var tries = 0;
     while (prediction.status !== 'succeeded' && prediction.status !== 'failed' && prediction.urls && prediction.urls.get && tries < 8) {
       await new Promise(function(r) { setTimeout(r, 1500); });
-      var pollRes = await fetch(prediction.urls.get, { headers: { Authorization: 'Bearer ' + REPLICATE_API_TOKEN } });
+      var pollRes = await fetch(prediction.urls.get, {
+        headers: { Authorization: 'Bearer ' + REPLICATE_API_TOKEN }
+      });
       prediction = await pollRes.json();
       tries++;
     }
 
     var imageUrl = Array.isArray(prediction.output) ? prediction.output[0] : prediction.output;
-    if (!imageUrl) return res.status(500).json({ error: 'Could not generate portrait.' });
+    if (!imageUrl) {
+      return res.status(500).json({ error: 'Could not generate portrait.' });
+    }
 
     var imgFetch = await fetch(imageUrl);
     var base64 = Buffer.from(await imgFetch.arrayBuffer()).toString('base64');
-    return res.status(200).json({ imageDataUrl: 'data:image/jpeg;base64,' + base64 });
+
+    return res.status(200).json({
+      imageDataUrl: 'data:image/jpeg;base64,' + base64
+    });
   } catch (err) {
     return res.status(500).json({ error: 'Server error: ' + err.message });
   }
