@@ -9,6 +9,7 @@
   <link rel="shortcut icon" href="/logo.png?v=3" />
   <link rel="apple-touch-icon" href="/logo.png?v=3" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
@@ -115,17 +116,17 @@
 </head>
 <body class="flex flex-col justify-between antialiased">
 
-  <!-- 1. TOP OFFER BAR -> MAIN RAZORPAY LINK -->
+  <!-- 1. TOP OFFER BAR -> SAME-PAGE RAZORPAY POPUP -->
   <div id="top-offer-bar" class="hidden w-full bg-white/95 border-b border-amber-200/90 py-2 px-3 text-center sticky top-0 z-30 shadow-sm">
     <div class="max-w-5xl mx-auto flex items-center justify-center flex-wrap text-xs sm:text-sm font-medium text-slate-700">
       <span id="offer-bar-text" class="mr-1.5"></span>
       <span id="offer-timer" class="px-2 py-0.5 rounded-md astro-gradient text-white font-bold text-xs tracking-wide mr-2.5">14:59</span>
-      <a
+      <button
         id="top-pay-btn"
-        href="https://rzp.io/rzp/reveal"
-        onclick="handlePaymentClick()"
+        type="button"
+        onclick="startInlinePayment()"
         class="inline-block px-3.5 py-1.5 rounded-full gold-gradient text-slate-950 font-extrabold text-xs shadow active:scale-[0.97] transition mt-1 sm:mt-0"
-      ></a>
+      ></button>
     </div>
   </div>
 
@@ -303,7 +304,7 @@
       </div>
     </section>
 
-    <!-- 4. PREVIEW & PAYMENT SCREEN -->
+    <!-- 4. PREVIEW & SAME-PAGE RAZORPAY POPUP SCREEN -->
     <section id="preview-screen" class="hidden fade-in space-y-7 pb-24 w-full">
       <div class="astro-card rounded-3xl p-4 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
         <div class="space-y-4 text-center md:text-left">
@@ -311,7 +312,7 @@
           <h2 id="preview-heading" class="font-display text-xl sm:text-4xl font-bold leading-tight text-slate-900 break-words"></h2>
           <p id="preview-subtext" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
 
-          <!-- 2. CENTRE PAYMENT CARD -> MAIN RAZORPAY LINK -->
+          <!-- 2. CENTRE PAYMENT CARD -> SAME-PAGE RAZORPAY POPUP -->
           <div id="pay-card-anchor" class="bg-gradient-to-b from-amber-50 to-orange-50/70 border-2 border-amber-400 rounded-2xl p-4 space-y-3 shadow-md">
             <div class="flex items-center justify-between">
               <div class="text-left pr-2">
@@ -323,12 +324,13 @@
                 <p class="text-xl font-extrabold text-amber-700 leading-none">₹21</p>
               </div>
             </div>
-            <a
+            <button
               id="center-pay-btn"
-              href="https://rzp.io/rzp/reveal"
-              onclick="handlePaymentClick()"
+              type="button"
+              onclick="startInlinePayment()"
               class="flex items-center justify-center w-full min-h-[52px] gold-gradient text-slate-950 font-extrabold py-3.5 px-4 rounded-xl shadow-lg active:scale-[0.98] transition text-sm sm:text-base text-center"
-            ></a>
+            ></button>
+            <p id="pay-error-msg" class="hidden text-xs text-rose-600 font-semibold text-center"></p>
             <p id="pay-card-sec" class="text-[10px] sm:text-[11px] text-slate-500 font-medium text-center"></p>
           </div>
         </div>
@@ -499,15 +501,15 @@
 
   </main>
 
-  <!-- 3. STICKY BOTTOM CTA -> MAIN RAZORPAY LINK -->
+  <!-- 3. STICKY BOTTOM CTA -> SAME-PAGE RAZORPAY POPUP -->
   <div id="sticky-cta-wrap" class="hidden fixed bottom-0 left-0 right-0 bg-white/95 border-t border-amber-200 sticky-safe z-30 shadow-2xl">
     <div class="max-w-md mx-auto">
-      <a
+      <button
         id="sticky-cta-btn"
-        href="https://rzp.io/rzp/reveal"
-        onclick="handlePaymentClick()"
+        type="button"
+        onclick="startInlinePayment()"
         class="flex items-center justify-center w-full astro-gradient text-white font-bold py-3.5 px-6 rounded-full shadow-lg active:scale-[0.98] transition text-sm sm:text-base min-h-[48px] text-center"
-      ></a>
+      ></button>
     </div>
   </div>
 
@@ -561,6 +563,7 @@
     var orbitIdx = 0;
     var timerSeconds = 899;
     var timerInterval = null;
+    var paymentInProgress = false;
 
     var COUNTRIES_RAW =
       '🇮🇳 India (+91)|+91,' +
@@ -684,10 +687,12 @@
         topPayBtn: 'Pay ₹21 →',
         previewBadge: '✨ Calculated from your Kundali & Birth Date',
         previewHeading: 'Your Sketch is Ready! See Your Soulmate Today!',
-        previewSubtext: 'A personalized pencil portrait and Vedic compatibility reading crafted from your birth details and astrological preferences.',
+        previewSubtext: 'Pay ₹21 right here—your personalized portrait generates instantly on this screen without leaving the page.',
         payTitle: 'HD Soulmate Sketch + Vedic Report',
-        paySub: 'Instant UPI / Card unlock',
-        centerPayBtn: '🔒 Pay ₹21 & Unlock Sketch →',
+        paySub: 'Instant same-page UPI / Card unlock',
+        centerPayBtn: '🔒 Pay ₹21 & Reveal Sketch Now →',
+        payOpening: 'Opening Secure Razorpay...',
+        payError: 'Payment was cancelled or could not complete. Please try again.',
         paySec: 'Secured by Razorpay • PhonePe • GPay • Paytm • Cards',
         lockedLabel: 'Locked HD Sketch',
         teaser1: 'Nakshatra Initial',
@@ -716,14 +721,14 @@
         faqHeading: 'Questions, answered',
         faqs: [
           { q: 'How is my Soulmate Sketch & Vedic Reading calculated?', a: 'We combine your Birth Date (Mulank & Bhagyank), Vedic Rashi (7th House Saptam Bhava & Trikona harmony), Nakshatra Aksharas, and personal preferences into a consistent, deterministic reading and pencil portrait.' },
-          { q: 'What will I get after paying ₹21?', a: 'You unlock your full HD downloadable Soulmate Sketch along with your Vedic Love Report (Nakshatra initials, Rashi match, Guna Milan score, lucky day/color/month & meeting clues).' },
+          { q: 'What happens right after I pay ₹21?', a: 'You stay right here on this page—the moment your UPI or Card payment completes, your HD Soulmate Sketch generates immediately on screen along with your full Vedic Love Report.' },
           { q: 'Is my WhatsApp & personal info safe?', a: 'Yes, 100%. Your details are used only for your private sketch and delivery, and are never sold or shared publicly.' },
           { q: 'Can I download the HD sketch to my phone?', a: 'Yes! Once unlocked, tap the Download HD Sketch button to save it straight to your phone gallery.' }
         ],
-        stickyCta: 'Pay ₹21 & Unlock Sketch →',
+        stickyCta: 'Pay ₹21 & Reveal Sketch Now →',
         resultBadge: 'Unlocked Vedic Destiny Profile',
         resultHeading: function(name) { return name + ', Meet Your Soulmate'; },
-        sketchLoader: 'Creating your personalized pencil sketch... (3–6 sec)',
+        sketchLoader: 'Payment Verified! Creating your personalized pencil sketch... (3–6 sec)',
         downloadBtn: '⬇️ Download HD Sketch',
         repLbl1: 'Nakshatra Initials',
         repLbl2: '7th House Match',
@@ -799,10 +804,12 @@
         topPayBtn: '₹21 पे करें →',
         previewBadge: '✨ आपकी कुंडली व जन्म तिथि के आधार पर तैयार',
         previewHeading: 'आपका स्केच तैयार है! आज ही अपने सोलमेट को देखें!',
-        previewSubtext: 'आपकी जन्म तिथि, राशि और ज्योतिषीय विवरण के आधार पर तैयार किया गया पर्सनलाइज़्ड पेंसिल पोर्ट्रेट और लव रीडिंग।',
+        previewSubtext: 'यहीं ₹21 पे करें — पेमेंट होते ही बिना पेज छोड़े यहीं तुरंत आपका सोलमेट स्केच बनने लगेगा।',
         payTitle: 'HD सोलमेट स्केच + वैदिक रिपोर्ट',
-        paySub: 'तुरंत UPI / कार्ड से अनलॉक करें',
-        centerPayBtn: '🔒 ₹21 पे करें और स्केच खोलें →',
+        paySub: 'इसी पेज पर तुरंत UPI / कार्ड से अनलॉक करें',
+        centerPayBtn: '🔒 ₹21 पे करें और अभी स्केच देखें →',
+        payOpening: 'Razorpay खुल रहा है...',
+        payError: 'पेमेंट पूरा नहीं हुआ या कैंसिल हो गया। कृपया दोबारा कोशिश करें।',
         paySec: 'Razorpay द्वारा सुरक्षित • PhonePe • GPay • Paytm • कार्ड',
         lockedLabel: 'लॉक्ड HD स्केच',
         teaser1: 'नक्षत्र अक्षर',
@@ -831,14 +838,14 @@
         faqHeading: 'अक्सर पूछे जाने वाले सवाल',
         faqs: [
           { q: 'मेरा सोलमेट स्केच और रिपोर्ट कैसे बनती है?', a: 'आपकी जन्म तिथि (मूलांक व भाग्यांक), वैदिक राशि (सप्तम भाव व त्रिकोण मिलान), नक्षत्र अक्षर और पसंद के आधार पर यह सटीक रिपोर्ट और पेंसिल पोर्ट्रेट तैयार किया जाता है।' },
-          { q: '₹21 पे करने के बाद मुझे क्या मिलेगा?', a: 'आपको तुरंत HD सोलमेट स्केच (डाउनलोड करने योग्य) और पूरी वैदिक लव रिपोर्ट (नक्षत्र अक्षर, राशि मैच, गुण मिलान स्कोर, शुभ दिन/रंग और लकी महीना) मिलेगी।' },
+          { q: '₹21 पे करने के बाद क्या होगा?', a: 'आपको कहीं बाहर नहीं भेजा जाएगा — इसी पेज पर पेमेंट होते ही तुरंत आपके सामने आपका HD सोलमेट स्केच और वैदिक लव रिपोर्ट खुल जाएगी।' },
           { q: 'क्या मेरा WhatsApp नंबर और जानकारी सुरक्षित है?', a: 'जी हाँ, 100%। आपकी जानकारी सिर्फ आपका स्केच और रिपोर्ट डिलीवरी के लिए उपयोग होती है और किसी को बेची नहीं जाती।' },
           { q: 'क्या मैं स्केच को फोन में डाउनलोड कर सकता हूँ?', a: 'जी हाँ! अनलॉक होने के बाद Download HD Sketch बटन दबाकर आप इसे सीधे फोन की गैलरी में सेव कर सकते हैं।' }
         ],
-        stickyCta: '₹21 पे करें और स्केच देखें →',
+        stickyCta: '₹21 पे करें और अभी स्केच देखें →',
         resultBadge: 'अनलॉक्ड वैदिक डेस्टिनी प्रोफ़ाइल',
         resultHeading: function(name) { return name + ', मिलिए अपने सोलमेट से'; },
-        sketchLoader: 'आपका पर्सनलाइज़्ड पेंसिल स्केच बन रहा है... (3–6 सेकंड)',
+        sketchLoader: 'पेमेंट सफल! आपका पर्सनलाइज़्ड पेंसिल स्केच बन रहा है... (3–6 सेकंड)',
         downloadBtn: '⬇️ HD स्केच डाउनलोड करें',
         repLbl1: 'नक्षत्र अक्षर',
         repLbl2: 'सप्तम भाव मैच',
@@ -1191,6 +1198,107 @@
     }
     function openPreviewFromModal() { document.getElementById('cosmic-modal').classList.add('hidden'); prepareReportAndPreview(); showScreen('preview-screen'); }
     function handlePaymentClick() { try { localStorage.setItem('reveal_answers', JSON.stringify(answers)); localStorage.setItem('reveal_lang', currentLang); } catch (e) {} }
+
+    function startInlinePayment() {
+      if (paymentInProgress) return;
+      handlePaymentClick();
+      var t = i18n[currentLang];
+      var centerBtn = document.getElementById('center-pay-btn');
+      var topBtn = document.getElementById('top-pay-btn');
+      var stickyBtn = document.getElementById('sticky-cta-btn');
+      var errMsg = document.getElementById('pay-error-msg');
+      if (errMsg) errMsg.classList.add('hidden');
+
+      paymentInProgress = true;
+      if (centerBtn) centerBtn.textContent = t.payOpening;
+      if (topBtn) topBtn.textContent = t.payOpening;
+      if (stickyBtn) stickyBtn.textContent = t.payOpening;
+
+      function resetPayBtns() {
+        paymentInProgress = false;
+        if (centerBtn) centerBtn.textContent = t.centerPayBtn;
+        if (topBtn) topBtn.textContent = t.topPayBtn;
+        if (stickyBtn) stickyBtn.textContent = t.stickyCta;
+      }
+
+      fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (!data.orderId || !data.keyId || typeof Razorpay === 'undefined') {
+            throw new Error(data.error || 'Checkout unavailable');
+          }
+
+          var contactClean = (answers.whatsappNumber || '').replace(/[^+\d]/g, '');
+          var options = {
+            key: data.keyId,
+            amount: data.amount || 2100,
+            currency: 'INR',
+            name: 'Reveal',
+            description: 'HD Soulmate Sketch + Vedic Report',
+            image: window.location.origin + '/logo.png?v=3',
+            order_id: data.orderId,
+            prefill: {
+              name: answers.userName || '',
+              contact: contactClean
+            },
+            theme: { color: '#5b21b6' },
+            handler: function(response) {
+              verifyAndUnlockOnSamePage(response);
+            },
+            modal: {
+              ondismiss: function() {
+                resetPayBtns();
+              }
+            }
+          };
+
+          var rzp = new Razorpay(options);
+          rzp.on('payment.failed', function(resp) {
+            resetPayBtns();
+            if (errMsg) {
+              errMsg.textContent = (resp && resp.error && resp.error.description) ? resp.error.description : t.payError;
+              errMsg.classList.remove('hidden');
+            }
+          });
+          rzp.open();
+          resetPayBtns();
+        })
+        .catch(function(err) {
+          resetPayBtns();
+          if (errMsg) {
+            errMsg.textContent = err.message || t.payError;
+            errMsg.classList.remove('hidden');
+          }
+        });
+    }
+
+    function verifyAndUnlockOnSamePage(rzpResponse) {
+      prepareReportAndPreview();
+      showScreen('result-screen');
+
+      fetch('/api/verify-payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(rzpResponse)
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(res) {
+          if (!res.verified) {
+            throw new Error(res.error || 'Payment verification failed');
+          }
+          fetchRealSketch(rzpResponse.razorpay_payment_id || '');
+        })
+        .catch(function(err) {
+          var statusMsg = document.getElementById('status-msg');
+          if (statusMsg) {
+            statusMsg.textContent = err.message;
+            statusMsg.classList.remove('hidden');
+          }
+        });
+    }
 
     function getMatchProfile() {
       var rashiKey = answers.rashi && VEDIC_RASHI[answers.rashi] ? answers.rashi : 'Tula', rData = VEDIC_RASHI[rashiKey];
