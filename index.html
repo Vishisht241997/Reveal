@@ -9,7 +9,6 @@
   <link rel="shortcut icon" href="/logo.png?v=3" />
   <link rel="apple-touch-icon" href="/logo.png?v=3" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
@@ -116,17 +115,17 @@
 </head>
 <body class="flex flex-col justify-between antialiased">
 
-  <!-- 1. TOP OFFER BAR -> SAME-PAGE RAZORPAY POPUP -->
+  <!-- 1. TOP OFFER BAR -> MAIN RAZORPAY LINK -->
   <div id="top-offer-bar" class="hidden w-full bg-white/95 border-b border-amber-200/90 py-2 px-3 text-center sticky top-0 z-30 shadow-sm">
     <div class="max-w-5xl mx-auto flex items-center justify-center flex-wrap text-xs sm:text-sm font-medium text-slate-700">
       <span id="offer-bar-text" class="mr-1.5"></span>
       <span id="offer-timer" class="px-2 py-0.5 rounded-md astro-gradient text-white font-bold text-xs tracking-wide mr-2.5">14:59</span>
-      <button
+      <a
         id="top-pay-btn"
-        type="button"
-        onclick="startInlinePayment()"
+        href="https://rzp.io/rzp/reveal"
+        onclick="handlePaymentClick()"
         class="inline-block px-3.5 py-1.5 rounded-full gold-gradient text-slate-950 font-extrabold text-xs shadow active:scale-[0.97] transition mt-1 sm:mt-0"
-      ></button>
+      ></a>
     </div>
   </div>
 
@@ -304,7 +303,7 @@
       </div>
     </section>
 
-    <!-- 4. PREVIEW & SAME-PAGE PAYMENT SCREEN -->
+    <!-- 4. PREVIEW & PAYMENT SCREEN -->
     <section id="preview-screen" class="hidden fade-in space-y-7 pb-24 w-full">
       <div class="astro-card rounded-3xl p-4 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
         <div class="space-y-4 text-center md:text-left">
@@ -312,7 +311,7 @@
           <h2 id="preview-heading" class="font-display text-xl sm:text-4xl font-bold leading-tight text-slate-900 break-words"></h2>
           <p id="preview-subtext" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
 
-          <!-- 2. CENTRE PAYMENT CARD -> SAME-PAGE RAZORPAY POPUP -->
+          <!-- 2. CENTRE PAYMENT CARD -> MAIN RAZORPAY LINK -->
           <div id="pay-card-anchor" class="bg-gradient-to-b from-amber-50 to-orange-50/70 border-2 border-amber-400 rounded-2xl p-4 space-y-3 shadow-md">
             <div class="flex items-center justify-between">
               <div class="text-left pr-2">
@@ -324,13 +323,12 @@
                 <p class="text-xl font-extrabold text-amber-700 leading-none">₹21</p>
               </div>
             </div>
-            <button
+            <a
               id="center-pay-btn"
-              type="button"
-              onclick="startInlinePayment()"
+              href="https://rzp.io/rzp/reveal"
+              onclick="handlePaymentClick()"
               class="flex items-center justify-center w-full min-h-[52px] gold-gradient text-slate-950 font-extrabold py-3.5 px-4 rounded-xl shadow-lg active:scale-[0.98] transition text-sm sm:text-base text-center"
-            ></button>
-            <p id="pay-error-msg" class="hidden text-xs text-rose-600 font-semibold text-center"></p>
+            ></a>
             <p id="pay-card-sec" class="text-[10px] sm:text-[11px] text-slate-500 font-medium text-center"></p>
           </div>
         </div>
@@ -501,15 +499,15 @@
 
   </main>
 
-  <!-- 3. STICKY BOTTOM CTA -> SAME-PAGE RAZORPAY POPUP -->
+  <!-- 3. STICKY BOTTOM CTA -> MAIN RAZORPAY LINK -->
   <div id="sticky-cta-wrap" class="hidden fixed bottom-0 left-0 right-0 bg-white/95 border-t border-amber-200 sticky-safe z-30 shadow-2xl">
     <div class="max-w-md mx-auto">
-      <button
+      <a
         id="sticky-cta-btn"
-        type="button"
-        onclick="startInlinePayment()"
+        href="https://rzp.io/rzp/reveal"
+        onclick="handlePaymentClick()"
         class="flex items-center justify-center w-full astro-gradient text-white font-bold py-3.5 px-6 rounded-full shadow-lg active:scale-[0.98] transition text-sm sm:text-base min-h-[48px] text-center"
-      ></button>
+      ></a>
     </div>
   </div>
 
@@ -563,7 +561,6 @@
     var orbitIdx = 0;
     var timerSeconds = 899;
     var timerInterval = null;
-    var paymentInProgress = false;
 
     var COUNTRIES_RAW =
       '🇮🇳 India (+91)|+91,' +
@@ -687,12 +684,10 @@
         topPayBtn: 'Pay ₹21 →',
         previewBadge: '✨ Calculated from your Kundali & Birth Date',
         previewHeading: 'Your Sketch is Ready! See Your Soulmate Today!',
-        previewSubtext: 'Pay ₹21 right here—your personalized portrait generates instantly on this screen without leaving the page.',
+        previewSubtext: 'A personalized pencil portrait and Vedic compatibility reading crafted from your birth details and astrological preferences.',
         payTitle: 'HD Soulmate Sketch + Vedic Report',
-        paySub: 'Instant same-page UPI / Card unlock',
-        centerPayBtn: '🔒 Pay ₹21 & Reveal Sketch Now →',
-        payOpening: 'Opening Secure Razorpay...',
-        payError: 'Payment was cancelled or could not complete. Please try again.',
+        paySub: 'Instant UPI / Card unlock',
+        centerPayBtn: '🔒 Pay ₹21 & Unlock Sketch →',
         paySec: 'Secured by Razorpay • PhonePe • GPay • Paytm • Cards',
         lockedLabel: 'Locked HD Sketch',
         teaser1: 'Nakshatra Initial',
@@ -721,14 +716,14 @@
         faqHeading: 'Questions, answered',
         faqs: [
           { q: 'How is my Soulmate Sketch & Vedic Reading calculated?', a: 'We combine your Birth Date (Mulank & Bhagyank), Vedic Rashi (7th House Saptam Bhava & Trikona harmony), Nakshatra Aksharas, and personal preferences into a consistent, deterministic reading and pencil portrait.' },
-          { q: 'What happens right after I pay ₹21?', a: 'You stay right here on this page—the moment your UPI or Card payment completes, your HD Soulmate Sketch generates immediately on screen along with your full Vedic Love Report.' },
+          { q: 'What will I get after paying ₹21?', a: 'You unlock your full HD downloadable Soulmate Sketch along with your Vedic Love Report (Nakshatra initials, Rashi match, Guna Milan score, lucky day/color/month & meeting clues).' },
           { q: 'Is my WhatsApp & personal info safe?', a: 'Yes, 100%. Your details are used only for your private sketch and delivery, and are never sold or shared publicly.' },
           { q: 'Can I download the HD sketch to my phone?', a: 'Yes! Once unlocked, tap the Download HD Sketch button to save it straight to your phone gallery.' }
         ],
-        stickyCta: 'Pay ₹21 & Reveal Sketch Now →',
+        stickyCta: 'Pay ₹21 & Unlock Sketch →',
         resultBadge: 'Unlocked Vedic Destiny Profile',
         resultHeading: function(name) { return name + ', Meet Your Soulmate'; },
-        sketchLoader: 'Payment Verified! Creating your personalized pencil sketch... (3–6 sec)',
+        sketchLoader: 'Creating your personalized pencil sketch... (3–6 sec)',
         downloadBtn: '⬇️ Download HD Sketch',
         repLbl1: 'Nakshatra Initials',
         repLbl2: '7th House Match',
@@ -804,12 +799,10 @@
         topPayBtn: '₹21 पे करें →',
         previewBadge: '✨ आपकी कुंडली व जन्म तिथि के आधार पर तैयार',
         previewHeading: 'आपका स्केच तैयार है! आज ही अपने सोलमेट को देखें!',
-        previewSubtext: 'यहीं ₹21 पे करें — पेमेंट होते ही बिना पेज छोड़े यहीं तुरंत आपका सोलमेट स्केच बनने लगेगा।',
+        previewSubtext: 'आपकी जन्म तिथि, राशि और ज्योतिषीय विवरण के आधार पर तैयार किया गया पर्सनलाइज़्ड पेंसिल पोर्ट्रेट और लव रीडिंग।',
         payTitle: 'HD सोलमेट स्केच + वैदिक रिपोर्ट',
-        paySub: 'इसी पेज पर तुरंत UPI / कार्ड से अनलॉक करें',
-        centerPayBtn: '🔒 ₹21 पे करें और अभी स्केच देखें →',
-        payOpening: 'Razorpay खुल रहा है...',
-        payError: 'पेमेंट पूरा नहीं हुआ या कैंसिल हो गया। कृपया दोबारा कोशिश करें।',
+        paySub: 'तुरंत UPI / कार्ड से अनलॉक करें',
+        centerPayBtn: '🔒 ₹21 पे करें और स्केच खोलें →',
         paySec: 'Razorpay द्वारा सुरक्षित • PhonePe • GPay • Paytm • कार्ड',
         lockedLabel: 'लॉक्ड HD स्केच',
         teaser1: 'नक्षत्र अक्षर',
@@ -838,14 +831,14 @@
         faqHeading: 'अक्सर पूछे जाने वाले सवाल',
         faqs: [
           { q: 'मेरा सोलमेट स्केच और रिपोर्ट कैसे बनती है?', a: 'आपकी जन्म तिथि (मूलांक व भाग्यांक), वैदिक राशि (सप्तम भाव व त्रिकोण मिलान), नक्षत्र अक्षर और पसंद के आधार पर यह सटीक रिपोर्ट और पेंसिल पोर्ट्रेट तैयार किया जाता है।' },
-          { q: '₹21 पे करने के बाद क्या होगा?', a: 'आपको कहीं बाहर नहीं भेजा जाएगा — इसी पेज पर पेमेंट होते ही तुरंत आपके सामने आपका HD सोलमेट स्केच और वैदिक लव रिपोर्ट खुल जाएगी।' },
+          { q: '₹21 पे करने के बाद मुझे क्या मिलेगा?', a: 'आपको तुरंत HD सोलमेट स्केच (डाउनलोड करने योग्य) और पूरी वैदिक लव रिपोर्ट (नक्षत्र अक्षर, राशि मैच, गुण मिलान स्कोर, शुभ दिन/रंग और लकी महीना) मिलेगी।' },
           { q: 'क्या मेरा WhatsApp नंबर और जानकारी सुरक्षित है?', a: 'जी हाँ, 100%। आपकी जानकारी सिर्फ आपका स्केच और रिपोर्ट डिलीवरी के लिए उपयोग होती है और किसी को बेची नहीं जाती।' },
           { q: 'क्या मैं स्केच को फोन में डाउनलोड कर सकता हूँ?', a: 'जी हाँ! अनलॉक होने के बाद Download HD Sketch बटन दबाकर आप इसे सीधे फोन की गैलरी में सेव कर सकते हैं।' }
         ],
-        stickyCta: '₹21 पे करें और अभी स्केच देखें →',
+        stickyCta: '₹21 पे करें और स्केच देखें →',
         resultBadge: 'अनलॉक्ड वैदिक डेस्टिनी प्रोफ़ाइल',
         resultHeading: function(name) { return name + ', मिलिए अपने सोलमेट से'; },
-        sketchLoader: 'पेमेंट सफल! आपका पर्सनलाइज़्ड पेंसिल स्केच बन रहा है... (3–6 सेकंड)',
+        sketchLoader: 'आपका पर्सनलाइज़्ड पेंसिल स्केच बन रहा है... (3–6 सेकंड)',
         downloadBtn: '⬇️ HD स्केच डाउनलोड करें',
         repLbl1: 'नक्षत्र अक्षर',
         repLbl2: 'सप्तम भाव मैच',
@@ -877,294 +870,107 @@
     };
 
     var questions = [
-      {
-        id: 'userName',
-        type: 'text',
-        title: { en: 'First, what is your good name?', hi: 'सबसे पहले, आपका शुभ नाम क्या है?' },
-        subtitle: { en: 'Mandatory — used to personalize your destiny report.', hi: 'जरूरी — इससे आपकी पर्सनलाइज़्ड रिपोर्ट तैयार होगी।' },
-        placeholder: { en: 'Enter your name (e.g. Aarav / Priya)', hi: 'अपना नाम लिखें (जैसे: आरव / प्रिया)' }
-      },
-      {
-        id: 'dob',
-        type: 'dob3',
-        title: { en: 'What is your Date of Birth? (18+)', hi: 'आपकी जन्म तिथि क्या है? (18+)' },
-        subtitle: { en: 'Mandatory — calculates your exact Mulank & Bhagyank.', hi: 'जरूरी — इससे आपका सटीक मूलांक और भाग्यांक निकलता है।' }
-      },
-      {
-        id: 'lookingFor',
-        type: 'choice',
-        title: { en: 'Who are you looking to reveal?', hi: 'आप किसके लिए सोलमेट देख रहे हैं?' },
-        subtitle: { en: 'Select one option to continue.', hi: 'आगे बढ़ने के लिए एक विकल्प चुनें।' },
-        options: [
-          { value: 'Male', label: { en: '👨 Male Soulmate', hi: '👨 मेल (Male) सोलमेट' } },
-          { value: 'Female', label: { en: '👩 Female Soulmate', hi: '👩 फीमेल (Female) सोलमेट' } }
-        ]
-      },
-      {
-        id: 'rashi',
-        type: 'choice',
-        grid: true,
-        title: { en: 'What is your Rashi (Zodiac Sign)?', hi: 'आपकी राशि (Zodiac Sign) क्या है?' },
-        subtitle: { en: 'Select your Janma/Chandra Rashi for 7th House matching.', hi: 'सप्तम भाव मिलान के लिए अपनी जन्म या चंद्र राशि चुनें।' },
-        options: [
-          { value: 'Mesh', label: { en: '♈ Mesh (Aries)', hi: '♈ मेष' } },
-          { value: 'Vrishabh', label: { en: '♉ Vrishabh (Taurus)', hi: '♉ वृषभ' } },
-          { value: 'Mithun', label: { en: '♊ Mithun (Gemini)', hi: '♊ मिथुन' } },
-          { value: 'Kark', label: { en: '♋ Kark (Cancer)', hi: '♋ कर्क' } },
-          { value: 'Singh', label: { en: '♌ Singh (Leo)', hi: '♌ सिंह' } },
-          { value: 'Kanya', label: { en: '♍ Kanya (Virgo)', hi: '♍ कन्या' } },
-          { value: 'Tula', label: { en: '♎ Tula (Libra)', hi: '♎ तुला' } },
-          { value: 'Vrishchik', label: { en: '♏ Vrishchik (Scorpio)', hi: '♏ वृश्चिक' } },
-          { value: 'Dhanu', label: { en: '♐ Dhanu (Sagittarius)', hi: '♐ धनु' } },
-          { value: 'Makar', label: { en: '♑ Makar (Capricorn)', hi: '♑ मकर' } },
-          { value: 'Kumbh', label: { en: '♒ Kumbh (Aquarius)', hi: '♒ कुंभ' } },
-          { value: 'Meen', label: { en: '♓ Meen (Pisces)', hi: '♓ मीन' } }
-        ]
-      },
-      {
-        id: 'ageVibe',
-        type: 'choice',
-        title: { en: 'Preferred age range of your soulmate?', hi: 'आपके सोलमेट की उम्र किस रेंज में होनी चाहिए?' },
-        subtitle: { en: 'Shapes the facial maturity of your sketch.', hi: 'इससे स्केच में चेहरे की उम्र तय होगी।' },
-        options: [
-          { value: '18-24', label: { en: '✨ 18 – 24 Years (Young & Energetic)', hi: '✨ 18 – 24 साल (युवा और ऊर्जावान)' } },
-          { value: '25-30', label: { en: '🌟 25 – 30 Years (Mature & Driven)', hi: '🌟 25 – 30 साल (समझदार और करियर-फोकस्ड)' } },
-          { value: '31-36', label: { en: '💫 31 – 36 Years (Calm & Settled)', hi: '💫 31 – 36 साल (शांत और सेटल्ड)' } },
-          { value: '36+', label: { en: '👑 36+ Years (Wise & Graceful)', hi: '👑 36+ साल (अनुभवी और शालीन)' } }
-        ]
-      },
-      {
-        id: 'auraVibe',
-        type: 'choice',
-        title: { en: 'Which facial vibe attracts you most?', hi: 'चेहरे और व्यक्तित्व में आपको क्या सबसे ज़्यादा आकर्षित करता है?' },
-        subtitle: { en: 'Trust your first instinct.', hi: 'दिल से पहली पसंद चुनें।' },
-        options: [
-          { value: 'Warm & Kind', label: { en: '😊 Warm Smile & Kind Eyes', hi: '😊 प्यारी मुस्कान और नरम आंखें' } },
-          { value: 'Sharp & Mysterious', label: { en: '🔥 Sharp & Mysterious Look', hi: '🔥 आकर्षक और रहस्यमयी लुक' } },
-          { value: 'Traditional & Graceful', label: { en: '🪷 Graceful & Traditional Indian Vibe', hi: '🪷 शालीन और पारंपरिक भारतीय अंदाज' } },
-          { value: 'Modern & Creative', label: { en: '🎨 Modern, Creative & Expressive', hi: '🎨 मॉडर्न, क्रिएटिव और एक्सप्रेसिव' } }
-        ]
-      },
-      {
-        id: 'hairStyle',
-        type: 'choice',
-        title: { en: 'Which hairstyle suits your soulmate best?', hi: 'उनका हेयरस्टाइल और लुक कैसा होना चाहिए?' },
-        subtitle: { en: 'Used for realistic pencil sketch detailing.', hi: 'पेंसिल स्केच की डिटेलिंग के लिए।' },
-        options: [
-          { value: 'wavy', label: { en: '🌊 Soft Wavy / Natural Flow', hi: '🌊 हल्के वेवी और नेचुरल बाल' } },
-          { value: 'classic', label: { en: '✂️ Neat & Classic Styled', hi: '✂️ सलीकेदार और क्लासिक स्टाइल' } },
-          { value: 'curly', label: { en: '🌀 Soft Curly / Artistic', hi: '🌀 घुंघराले और आर्टिस्टिक बाल' } },
-          { value: 'simple', label: { en: '✨ Simple & Effortless', hi: '✨ सिंपल और सहज लुक' } }
-        ]
-      },
-      {
-        id: 'loveLanguage',
-        type: 'choice',
-        title: { en: 'What is your true Love Language?', hi: 'आपकी सबसे बड़ी लव लैंग्वेज क्या है?' },
-        subtitle: { en: 'What brings you the deepest peace in love?', hi: 'रिश्ते में आपको किस बात से सबसे ज़्यादा सुकून मिलता है?' },
-        options: [
-          { value: 'Deep Talks', label: { en: '💬 Deep Late-Night Conversations', hi: '💬 रात भर दिल की गहरी बातें' } },
-          { value: 'Loyal Support', label: { en: '🤝 Loyal Support Through Everything', hi: '🤝 हर मुश्किल में सच्चा साथ' } },
-          { value: 'Quality Time', label: { en: '⏳ Undivided Quality Time Together', hi: '⏳ साथ बिताया क्वालिटी समय' } },
-          { value: 'Playful Bond', label: { en: '😄 Playful Teasing & Shared Laughter', hi: '😄 हंसी-मज़ाक और प्यारी नोकझोंक' } }
-        ]
-      },
-      {
-        id: 'firstDate',
-        type: 'choice',
-        title: { en: 'What is your dream first date in India?', hi: 'भारत में आपकी ड्रीम फर्स्ट डेट कैसी होगी?' },
-        subtitle: { en: 'Reveals your destiny meeting setting.', hi: 'इससे आपकी पहली मुलाकात का संकेत मिलता है।' },
-        options: [
-          { value: 'Chai & Rain', label: { en: '☕ Hot Chai & Walk in the Rain', hi: '☕ बारिश में गरमा-गरम चाय और वॉक' } },
-          { value: 'Rooftop Dinner', label: { en: '🕯️ Peaceful Rooftop Candlelight Dinner', hi: '🕯️ शांत रूफटॉप डिनर' } },
-          { value: 'Hill Road Trip', label: { en: '🏔️ Scenic Road Trip to the Hills', hi: '🏔️ पहाड़ों की ओर लॉन्ग रोड ट्रिप' } },
-          { value: 'Cozy Cafe', label: { en: '📚 Quiet Bookstore & Cozy Cafe', hi: '📚 किताबों और कॉफ़ी वाला शांत कैफ़े' } }
-        ]
-      },
-      {
-        id: 'goal',
-        type: 'choice',
-        title: { en: 'What are you seeking in this bond?', hi: 'आप इस रिश्ते से क्या उम्मीद रखते हैं?' },
-        subtitle: { en: 'Almost done — just your WhatsApp number next!', hi: 'लगभग पूरा हो गया — बस अगला आखिरी सवाल!' },
-        options: [
-          { value: 'Marriage-Minded', label: { en: '💍 Serious Long-Term / Marriage', hi: '💍 गंभीर रिश्ता और शादी' } },
-          { value: 'Soul Connection', label: { en: '💞 Deep Emotional & Soul Connection', hi: '💞 गहरा इमोशनल और आत्मिक जुड़ाव' } },
-          { value: 'Destiny Driven', label: { en: '✨ Whatever Destiny Has Written', hi: '✨ जो किस्मत ने लिखा हो' } }
-        ]
-      },
-      {
-        id: 'whatsappNumber',
-        type: 'phone',
-        title: { en: 'Last step: Enter your WhatsApp number', hi: 'आखिरी कदम: अपना WhatsApp नंबर दर्ज करें' },
-        subtitle: { en: 'Mandatory — to receive your HD Soulmate Sketch directly on WhatsApp.', hi: 'जरूरी — आपका HD सोलमेट स्केच सीधे WhatsApp पर पाने के लिए।' }
-      }
+      { id: 'userName', type: 'text', title: { en: 'First, what is your good name?', hi: 'सबसे पहले, आपका शुभ नाम क्या है?' }, subtitle: { en: 'Mandatory — used to personalize your destiny report.', hi: 'जरूरी — इससे आपकी पर्सनलाइज़्ड रिपोर्ट तैयार होगी।' }, placeholder: { en: 'Enter your name (e.g. Aarav / Priya)', hi: 'अपना नाम लिखें (जैसे: आरव / प्रिया)' } },
+      { id: 'dob', type: 'dob3', title: { en: 'What is your Date of Birth? (18+)', hi: 'आपकी जन्म तिथि क्या है? (18+)' }, subtitle: { en: 'Mandatory — calculates your exact Mulank & Bhagyank.', hi: 'जरूरी — इससे आपका सटीक मूलांक और भाग्यांक निकलता है।' } },
+      { id: 'lookingFor', type: 'choice', title: { en: 'Who are you looking to reveal?', hi: 'आप किसके लिए सोलमेट देख रहे हैं?' }, subtitle: { en: 'Select one option to continue.', hi: 'आगे बढ़ने के लिए एक विकल्प चुनें।' }, options: [{ value: 'Male', label: { en: '👨 Male Soulmate', hi: '👨 मेल (Male) सोलमेट' } }, { value: 'Female', label: { en: '👩 Female Soulmate', hi: '👩 फीमेल (Female) सोलमेट' } }] },
+      { id: 'rashi', type: 'choice', grid: true, title: { en: 'What is your Rashi (Zodiac Sign)?', hi: 'आपकी राशि (Zodiac Sign) क्या है?' }, subtitle: { en: 'Select your Janma/Chandra Rashi for 7th House matching.', hi: 'सप्तम भाव मिलान के लिए अपनी जन्म या चंद्र राशि चुनें।' }, options: [{ value: 'Mesh', label: { en: '♈ Mesh (Aries)', hi: '♈ मेष' } }, { value: 'Vrishabh', label: { en: '♉ Vrishabh (Taurus)', hi: '♉ वृषभ' } }, { value: 'Mithun', label: { en: '♊ Mithun (Gemini)', hi: '♊ मिथुन' } }, { value: 'Kark', label: { en: '♋ Kark (Cancer)', hi: '♋ कर्क' } }, { value: 'Singh', label: { en: '♌ Singh (Leo)', hi: '♌ सिंह' } }, { value: 'Kanya', label: { en: '♍ Kanya (Virgo)', hi: '♍ कन्या' } }, { value: 'Tula', label: { en: '♎ Tula (Libra)', hi: '♎ तुला' } }, { value: 'Vrishchik', label: { en: '♏ Vrishchik (Scorpio)', hi: '♏ वृश्चिक' } }, { value: 'Dhanu', label: { en: '♐ Dhanu (Sagittarius)', hi: '♐ धनु' } }, { value: 'Makar', label: { en: '♑ Makar (Capricorn)', hi: '♑ मकर' } }, { value: 'Kumbh', label: { en: '♒ Kumbh (Aquarius)', hi: '♒ कुंभ' } }, { value: 'Meen', label: { en: '♓ Meen (Pisces)', hi: '♓ मीन' } }] },
+      { id: 'ageVibe', type: 'choice', title: { en: 'Preferred age range of your soulmate?', hi: 'आपके सोलमेट की उम्र किस रेंज में होनी चाहिए?' }, subtitle: { en: 'Shapes the facial maturity of your sketch.', hi: 'इससे स्केच में चेहरे की उम्र तय होगी।' }, options: [{ value: '18-24', label: { en: '✨ 18 – 24 Years (Young & Energetic)', hi: '✨ 18 – 24 साल (युवा और ऊर्जावान)' } }, { value: '25-30', label: { en: '🌟 25 – 30 Years (Mature & Driven)', hi: '🌟 25 – 30 साल (समझदार और करियर-फोकस्ड)' } }, { value: '31-36', label: { en: '💫 31 – 36 Years (Calm & Settled)', hi: '💫 31 – 36 साल (शांत और सेटल्ड)' } }, { value: '36+', label: { en: '👑 36+ Years (Wise & Graceful)', hi: '👑 36+ साल (अनुभवी और शालीन)' } }] },
+      { id: 'auraVibe', type: 'choice', title: { en: 'Which facial vibe attracts you most?', hi: 'चेहरे और व्यक्तित्व में आपको क्या सबसे ज़्यादा आकर्षित करता है?' }, subtitle: { en: 'Trust your first instinct.', hi: 'दिल से पहली पसंद चुनें।' }, options: [{ value: 'Warm & Kind', label: { en: '😊 Warm Smile & Kind Eyes', hi: '😊 प्यारी मुस्कान और नरम आंखें' } }, { value: 'Sharp & Mysterious', label: { en: '🔥 Sharp & Mysterious Look', hi: '🔥 आकर्षक और रहस्यमयी लुक' } }, { value: 'Traditional & Graceful', label: { en: '🪷 Graceful & Traditional Indian Vibe', hi: '🪷 शालीन और पारंपरिक भारतीय अंदाज' } }, { value: 'Modern & Creative', label: { en: '🎨 Modern, Creative & Expressive', hi: '🎨 मॉडर्न, क्रिएटिव और एक्सप्रेसिव' } }] },
+      { id: 'hairStyle', type: 'choice', title: { en: 'Which hairstyle suits your soulmate best?', hi: 'उनका हेयरस्टाइल और लुक कैसा होना चाहिए?' }, subtitle: { en: 'Used for realistic pencil sketch detailing.', hi: 'पेंसिल स्केच की डिटेलिंग के लिए।' }, options: [{ value: 'wavy', label: { en: '🌊 Soft Wavy / Natural Flow', hi: '🌊 हल्के वेवी और नेचुरल बाल' } }, { value: 'classic', label: { en: '✂️ Neat & Classic Styled', hi: '✂️ सलीकेदार और क्लासिक स्टाइल' } }, { value: 'curly', label: { en: '🌀 Soft Curly / Artistic', hi: '🌀 घुंघराले और आर्टिस्टिक बाल' } }, { value: 'simple', label: { en: '✨ Simple & Effortless', hi: '✨ सिंपल और सहज लुक' } }] },
+      { id: 'loveLanguage', type: 'choice', title: { en: 'What is your true Love Language?', hi: 'आपकी सबसे बड़ी लव लैंग्वेज क्या है?' }, subtitle: { en: 'What brings you the deepest peace in love?', hi: 'रिश्ते में आपको किस बात से सबसे ज़्यादा सुकून मिलता है?' }, options: [{ value: 'Deep Talks', label: { en: '💬 Deep Late-Night Conversations', hi: '💬 रात भर दिल की गहरी बातें' } }, { value: 'Loyal Support', label: { en: '🤝 Loyal Support Through Everything', hi: '🤝 हर मुश्किल में सच्चा साथ' } }, { value: 'Quality Time', label: { en: '⏳ Undivided Quality Time Together', hi: '⏳ साथ बिताया क्वालिटी समय' } }, { value: 'Playful Bond', label: { en: '😄 Playful Teasing & Shared Laughter', hi: '😄 हंसी-मज़ाक और प्यारी नोकझोंक' } }] },
+      { id: 'firstDate', type: 'choice', title: { en: 'What is your dream first date in India?', hi: 'भारत में आपकी ड्रीम फर्स्ट डेट कैसी होगी?' }, subtitle: { en: 'Reveals your destiny meeting setting.', hi: 'इससे आपकी पहली मुलाकात का संकेत मिलता है।' }, options: [{ value: 'Chai & Rain', label: { en: '☕ Hot Chai & Walk in the Rain', hi: '☕ बारिश में गरमा-गरम चाय और वॉक' } }, { value: 'Rooftop Dinner', label: { en: '🕯️ Peaceful Rooftop Candlelight Dinner', hi: '🕯️ शांत रूफटॉप डिनर' } }, { value: 'Hill Road Trip', label: { en: '🏔️ Scenic Road Trip to the Hills', hi: '🏔️ पहाड़ों की ओर लॉन्ग रोड ट्रिप' } }, { value: 'Cozy Cafe', label: { en: '📚 Quiet Bookstore & Cozy Cafe', hi: '📚 किताबों और कॉफ़ी वाला शांत कैफ़े' } }] },
+      { id: 'goal', type: 'choice', title: { en: 'What are you seeking in this bond?', hi: 'आप इस रिश्ते से क्या उम्मीद रखते हैं?' }, subtitle: { en: 'Almost done — just your WhatsApp number next!', hi: 'लगभग पूरा हो गया — बस अगला आखिरी सवाल!' }, options: [{ value: 'Marriage-Minded', label: { en: '💍 Serious Long-Term / Marriage', hi: '💍 गंभीर रिश्ता और शादी' } }, { value: 'Soul Connection', label: { en: '💞 Deep Emotional & Soul Connection', hi: '💞 गहरा इमोशनल और आत्मिक जुड़ाव' } }, { value: 'Destiny Driven', label: { en: '✨ Whatever Destiny Has Written', hi: '✨ जो किस्मत ने लिखा हो' } }] },
+      { id: 'whatsappNumber', type: 'phone', title: { en: 'Last step: Enter your WhatsApp number', hi: 'आखिरी कदम: अपना WhatsApp नंबर दर्ज करें' }, subtitle: { en: 'Mandatory — to receive your HD Soulmate Sketch directly on WhatsApp.', hi: 'जरूरी — आपका HD सोलमेट स्केच सीधे WhatsApp पर पाने के लिए।' } }
     ];
 
     var screens = ['landing-screen', 'quiz-screen', 'loading-screen', 'preview-screen', 'result-screen'];
-
-    function safeScrollTop() {
-      try { window.scrollTo({ top: 0, behavior: 'smooth' }); }
-      catch (e) { window.scrollTo(0, 0); }
-    }
-
+    function safeScrollTop() { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); } }
     function pad2(n) { return n < 10 ? '0' + n : String(n); }
-
     function calculateAgeFromParts(y, m, d) {
       var year = Number(y), month = Number(m), day = Number(d);
       if (!year || !month || !day) return -1;
       var birth = new Date(year, month - 1, day);
-      if (isNaN(birth.getTime()) || birth.getFullYear() !== year || birth.getMonth() !== (month - 1) || birth.getDate() !== day) {
-        return -2;
-      }
-      var today = new Date();
-      var age = today.getFullYear() - year;
-      var md = (today.getMonth() + 1) - month;
+      if (isNaN(birth.getTime()) || birth.getFullYear() !== year || birth.getMonth() !== (month - 1) || birth.getDate() !== day) return -2;
+      var today = new Date(), age = today.getFullYear() - year, md = (today.getMonth() + 1) - month;
       if (md < 0 || (md === 0 && today.getDate() < day)) age--;
       return age;
     }
-
     function calculateAge(dobStr) {
-      if (!dobStr) return -1;
-      var p = dobStr.split('-');
-      if (p.length !== 3) return -1;
+      if (!dobStr) return -1; var p = dobStr.split('-'); if (p.length !== 3) return -1;
       return calculateAgeFromParts(p[0], p[1], p[2]);
     }
-
     function hashString(str) {
       var h = 2166136261;
-      for (var i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = (h + (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24)) >>> 0;
-      }
+      for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h + (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24)) >>> 0; }
       return h >>> 0;
     }
-
     function getInputKey() {
       var n = (answers.userName || '').trim().toLowerCase();
-      return [
-        n, answers.dob || '', answers.lookingFor || '', answers.rashi || '',
-        answers.ageVibe || '', answers.auraVibe || '', answers.hairStyle || '',
-        answers.loveLanguage || '', answers.firstDate || '', answers.goal || ''
-      ].join('|');
+      return [n, answers.dob || '', answers.lookingFor || '', answers.rashi || '', answers.ageVibe || '', answers.auraVibe || '', answers.hairStyle || '', answers.loveLanguage || '', answers.firstDate || '', answers.goal || ''].join('|');
     }
-
     function createRng(seed) {
       var a = seed >>> 0;
       return function() {
-        a |= 0;
-        a = (a + 0x6D2B79F5) | 0;
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
         var t = Math.imul ? Math.imul(a ^ (a >>> 15), 1 | a) : ((a ^ (a >>> 15)) * (1 | a));
         t = (t + (Math.imul ? Math.imul(t ^ (t >>> 7), 61 | t) : ((t ^ (t >>> 7)) * (61 | t)))) ^ t;
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
     }
-
     function reduceToSingleDigit(num) {
       var s = Number(num) || 0;
-      while (s > 9) {
-        var d = String(s).split('');
-        s = 0;
-        for (var i = 0; i < d.length; i++) s += Number(d[i]);
-      }
+      while (s > 9) { var d = String(s).split(''); s = 0; for (var i = 0; i < d.length; i++) s += Number(d[i]); }
       return s || 7;
     }
-
-    function getMulank(dobStr) {
-      var p = (dobStr || '').split('-');
-      return p.length === 3 ? reduceToSingleDigit(Number(p[2])) : 6;
-    }
-
+    function getMulank(dobStr) { var p = (dobStr || '').split('-'); return p.length === 3 ? reduceToSingleDigit(Number(p[2])) : 6; }
     function getBhagyank(dobStr) {
-      if (!dobStr) return 7;
-      var d = dobStr.replace(/\D/g, '').split('');
-      var sum = 0;
-      for (var i = 0; i < d.length; i++) sum += Number(d[i]);
-      return reduceToSingleDigit(sum);
+      if (!dobStr) return 7; var d = dobStr.replace(/\D/g, '').split(''), sum = 0;
+      for (var i = 0; i < d.length; i++) sum += Number(d[i]); return reduceToSingleDigit(sum);
     }
-
     function buildZodiacWheel() {
-      var linesG = document.getElementById('zodiac-ring-lines');
-      var glyphsG = document.getElementById('zodiac-ring-glyphs');
+      var linesG = document.getElementById('zodiac-ring-lines'), glyphsG = document.getElementById('zodiac-ring-glyphs');
       if (!linesG || !glyphsG || glyphsG.childNodes.length > 0) return;
       var symbols = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
       for (var i = 0; i < 12; i++) {
-        var angleLine = (i * 30 - 90) * Math.PI / 180;
+        var al = (i * 30 - 90) * Math.PI / 180;
         var ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        ln.setAttribute('x1', 180 + Math.cos(angleLine) * 142);
-        ln.setAttribute('y1', 180 + Math.sin(angleLine) * 142);
-        ln.setAttribute('x2', 180 + Math.cos(angleLine) * 170);
-        ln.setAttribute('y2', 180 + Math.sin(angleLine) * 170);
+        ln.setAttribute('x1', 180 + Math.cos(al) * 142); ln.setAttribute('y1', 180 + Math.sin(al) * 142);
+        ln.setAttribute('x2', 180 + Math.cos(al) * 170); ln.setAttribute('y2', 180 + Math.sin(al) * 170);
         linesG.appendChild(ln);
-
-        var angleTxt = (i * 30 - 75) * Math.PI / 180;
+        var at = (i * 30 - 75) * Math.PI / 180;
         var txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        txt.setAttribute('x', 180 + Math.cos(angleTxt) * 156);
-        txt.setAttribute('y', 180 + Math.sin(angleTxt) * 156);
-        txt.textContent = symbols[i];
-        glyphsG.appendChild(txt);
+        txt.setAttribute('x', 180 + Math.cos(at) * 156); txt.setAttribute('y', 180 + Math.sin(at) * 156);
+        txt.textContent = symbols[i]; glyphsG.appendChild(txt);
       }
     }
-
     function updateOrbitMatchText() {
-      var el = document.getElementById('live-orbit-match');
-      if (!el) return;
-      var arr = currentLang === 'hi' ? ORBIT_PAIRS_HI : ORBIT_PAIRS_EN;
-      el.textContent = arr[orbitIdx % arr.length];
+      var el = document.getElementById('live-orbit-match'); if (!el) return;
+      var arr = currentLang === 'hi' ? ORBIT_PAIRS_HI : ORBIT_PAIRS_EN; el.textContent = arr[orbitIdx % arr.length];
     }
-
-    function setLanguage(lang) {
-      currentLang = lang;
-      try { localStorage.setItem('reveal_lang', lang); } catch (e) {}
-      applyLanguage();
-    }
-
+    function setLanguage(lang) { currentLang = lang; try { localStorage.setItem('reveal_lang', lang); } catch (e) {} applyLanguage(); }
     function renderReviewCard() {
-      var t = i18n[currentLang];
-      var rev = t.reviews[reviewIndex % t.reviews.length];
+      var t = i18n[currentLang], rev = t.reviews[reviewIndex % t.reviews.length];
       document.getElementById('rev-badge').textContent = t.revBadge;
       document.getElementById('rev-title').textContent = rev.title;
       document.getElementById('rev-text').textContent = rev.text;
       document.getElementById('rev-author').textContent = rev.author;
     }
-
-    function shiftReview(dir) {
-      var len = i18n[currentLang].reviews.length;
-      reviewIndex = (reviewIndex + dir + len) % len;
-      renderReviewCard();
-    }
-
+    function shiftReview(dir) { var len = i18n[currentLang].reviews.length; reviewIndex = (reviewIndex + dir + len) % len; renderReviewCard(); }
     function renderFaqs() {
-      var t = i18n[currentLang];
-      var list = document.getElementById('faq-list');
-      list.innerHTML = '';
+      var t = i18n[currentLang], list = document.getElementById('faq-list'); list.innerHTML = '';
       t.faqs.forEach(function(item, idx) {
         var box = document.createElement('div');
         box.className = 'rounded-2xl border border-amber-200/80 bg-amber-50/40 overflow-hidden';
-        box.innerHTML =
-          '<button type="button" onclick="toggleFaq(' + idx + ')" class="w-full px-4 py-3.5 text-left flex items-center justify-between font-bold text-xs sm:text-sm text-slate-900">' +
-            '<span class="pr-2">' + item.q + '</span>' +
-            '<span id="faq-icon-' + idx + '" class="text-purple-700 text-lg leading-none shrink-0">+</span>' +
-          '</button>' +
-          '<div id="faq-ans-' + idx + '" class="hidden px-4 pb-3.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-amber-200/50 pt-2">' +
-            item.a +
-          '</div>';
+        box.innerHTML = '<button type="button" onclick="toggleFaq(' + idx + ')" class="w-full px-4 py-3.5 text-left flex items-center justify-between font-bold text-xs sm:text-sm text-slate-900"><span class="pr-2">' + item.q + '</span><span id="faq-icon-' + idx + '" class="text-purple-700 text-lg leading-none shrink-0">+</span></button><div id="faq-ans-' + idx + '" class="hidden px-4 pb-3.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-amber-200/50 pt-2">' + item.a + '</div>';
         list.appendChild(box);
       });
     }
-
     function toggleFaq(idx) {
-      var ans = document.getElementById('faq-ans-' + idx);
-      var ico = document.getElementById('faq-icon-' + idx);
-      if (!ans) return;
-      var h = ans.classList.contains('hidden');
-      ans.classList.toggle('hidden');
-      if (ico) ico.textContent = h ? '−' : '+';
+      var ans = document.getElementById('faq-ans-' + idx), ico = document.getElementById('faq-icon-' + idx);
+      if (!ans) return; var h = ans.classList.contains('hidden'); ans.classList.toggle('hidden'); if (ico) ico.textContent = h ? '−' : '+';
     }
-
     function applyLanguage() {
-      var t = i18n[currentLang];
-      var enBtn = document.getElementById('lang-btn-en');
-      var hiBtn = document.getElementById('lang-btn-hi');
+      var t = i18n[currentLang], enBtn = document.getElementById('lang-btn-en'), hiBtn = document.getElementById('lang-btn-hi');
       if (currentLang === 'en') {
         enBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition gold-gradient text-slate-950 shadow-sm';
         hiBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition text-slate-600 hover:text-slate-900';
@@ -1172,7 +978,6 @@
         hiBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition gold-gradient text-slate-950 shadow-sm';
         enBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition text-slate-600 hover:text-slate-900';
       }
-
       document.getElementById('hero-badge').textContent = t.heroBadge;
       document.getElementById('hero-title').innerHTML = t.heroTitle;
       document.getElementById('hero-subtitle').textContent = t.heroSubtitle;
@@ -1182,17 +987,14 @@
       document.getElementById('wheel-card-caption').textContent = t.wheelCaption;
       document.getElementById('pillar-lbl').textContent = t.pillarLbl;
       updateOrbitMatchText();
-
       document.getElementById('step1-title').textContent = t.step1Title;
       document.getElementById('step1-desc').textContent = t.step1Desc;
       document.getElementById('step2-title').textContent = t.step2Title;
       document.getElementById('step2-desc').textContent = t.step2Desc;
       document.getElementById('step3-title').textContent = t.step3Title;
       document.getElementById('step3-desc').textContent = t.step3Desc;
-
       document.getElementById('back-btn').textContent = t.back;
       if (!document.getElementById('quiz-screen').classList.contains('hidden')) renderQuestion();
-
       document.getElementById('loading-heading').textContent = t.loadingHeading;
       document.getElementById('bar-lbl-1').textContent = t.barLbl1;
       document.getElementById('bar-lbl-2').textContent = t.barLbl2;
@@ -1202,7 +1004,6 @@
       document.getElementById('modal-desc').textContent = t.modalDesc;
       document.getElementById('modal-privacy').textContent = t.modalPrivacy;
       document.getElementById('modal-btn').textContent = t.modalBtn;
-
       document.getElementById('offer-bar-text').textContent = t.offerBarText;
       document.getElementById('top-pay-btn').textContent = t.topPayBtn;
       document.getElementById('preview-badge').textContent = t.previewBadge;
@@ -1216,25 +1017,20 @@
       document.getElementById('teaser-lbl-1').textContent = t.teaser1;
       document.getElementById('teaser-lbl-2').textContent = t.teaser2;
       document.getElementById('teaser-lbl-3').textContent = t.teaser3;
-
       document.getElementById('sum-tag').textContent = t.sumTag;
       document.getElementById('sum-heading').textContent = t.sumHeading;
       document.getElementById('sum-lbl-1').textContent = t.sumLbl1;
       document.getElementById('sum-lbl-2').textContent = t.sumLbl2;
       document.getElementById('sum-lbl-3').textContent = t.sumLbl3;
       document.getElementById('sum-privacy').textContent = t.sumPrivacy;
-
       document.getElementById('gal-sub-top').textContent = t.galSubTop;
       document.getElementById('gal-heading').innerHTML = t.galHeading;
       document.getElementById('gal-sub-bot').textContent = t.galSubBot;
-
       document.getElementById('rev-heading').textContent = t.revHeading;
       document.getElementById('rev-sub').textContent = t.revSub;
       renderReviewCard();
-
       document.getElementById('faq-heading').textContent = t.faqHeading;
       renderFaqs();
-
       document.getElementById('sticky-cta-btn').textContent = t.stickyCta;
       document.getElementById('result-badge').textContent = t.resultBadge;
       document.getElementById('sketch-loader-text').textContent = t.sketchLoader;
@@ -1249,9 +1045,7 @@
       document.getElementById('rep-sec-2').textContent = t.repSec2;
       document.getElementById('rep-sec-3').textContent = t.repSec3;
       document.getElementById('restart-btn').textContent = t.restartBtn;
-
       if (Object.keys(answers).length > 0) prepareReportAndPreview();
-
       document.getElementById('footer-brand-desc').textContent = t.footerBrandDesc;
       document.getElementById('foot-col-1').textContent = t.footCol1;
       document.getElementById('foot-col-2').textContent = t.footCol2;
@@ -1264,9 +1058,7 @@
     }
 
     function showScreen(id) {
-      screens.forEach(function(s) {
-        document.getElementById(s).classList.add('hidden');
-      });
+      screens.forEach(function(s) { document.getElementById(s).classList.add('hidden'); });
       document.getElementById(id).classList.remove('hidden');
       var isPreview = id === 'preview-screen';
       document.getElementById('top-offer-bar').classList.toggle('hidden', !isPreview);
@@ -1274,7 +1066,6 @@
       if (isPreview) startOfferTimer();
       safeScrollTop();
     }
-
     function startOfferTimer() {
       if (timerInterval) return;
       var el = document.getElementById('offer-timer');
@@ -1283,452 +1074,135 @@
         if (el) el.textContent = pad2(Math.floor(timerSeconds / 60)) + ':' + pad2(timerSeconds % 60);
       }, 1000);
     }
-
     function goHome() {
-      currentStep = 0;
-      answers = {};
-      generatedImageUrl = '';
+      currentStep = 0; answers = {}; generatedImageUrl = '';
       document.getElementById('cosmic-modal').classList.add('hidden');
-      if (window.location.search && window.history && window.history.replaceState) {
-        window.history.replaceState({}, document.title, window.location.pathname);
-      }
+      if (window.location.search && window.history && window.history.replaceState) window.history.replaceState({}, document.title, window.location.pathname);
       showScreen('landing-screen');
     }
-
-    function startQuiz() {
-      currentStep = 0;
-      answers = {};
-      generatedImageUrl = '';
-      showScreen('quiz-screen');
-      renderQuestion();
-    }
-
+    function startQuiz() { currentStep = 0; answers = {}; generatedImageUrl = ''; showScreen('quiz-screen'); renderQuestion(); }
     function onDobDropdownChange() {
       var d = document.getElementById('dob-day') ? document.getElementById('dob-day').value : '';
       var m = document.getElementById('dob-month') ? document.getElementById('dob-month').value : '';
       var y = document.getElementById('dob-year') ? document.getElementById('dob-year').value : '';
-      var badge = document.getElementById('dob-age-preview');
-      var errEl = document.getElementById('input-error');
+      var badge = document.getElementById('dob-age-preview'), errEl = document.getElementById('input-error');
       if (errEl) errEl.classList.add('hidden');
       if (!badge) return;
       if (d && m && y) {
         var age = calculateAgeFromParts(y, m, d);
-        if (age >= 18 && age <= 100) {
-          badge.textContent = i18n[currentLang].ageVerified(age);
-          badge.classList.remove('hidden');
-          return;
-        }
+        if (age >= 18 && age <= 100) { badge.textContent = i18n[currentLang].ageVerified(age); badge.classList.remove('hidden'); return; }
       }
       badge.classList.add('hidden');
     }
 
     function renderQuestion() {
-      var q = questions[currentStep];
-      var t = i18n[currentLang];
+      var q = questions[currentStep], t = i18n[currentLang];
       document.getElementById('question-counter').textContent = t.qCounter(currentStep + 1, questions.length);
       document.getElementById('progress-bar').style.width = (((currentStep + 1) / questions.length) * 100) + '%';
       document.getElementById('question-title').textContent = q.title[currentLang];
       document.getElementById('question-subtitle').textContent = q.subtitle[currentLang];
       document.getElementById('back-btn').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
-
       var container = document.getElementById('options-container');
-      container.innerHTML = '';
-      container.className = 'space-y-3 w-full';
+      container.innerHTML = ''; container.className = 'space-y-3 w-full';
 
       if (q.type === 'text') {
         var existingVal = (answers[q.id] || '').replace(/"/g, '&quot;');
-        container.innerHTML =
-          '<div class="space-y-3">' +
-            '<input id="text-input" type="text" required value="' + existingVal + '" placeholder="' + q.placeholder[currentLang] + '"' +
-              ' class="w-full px-4 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-base placeholder-slate-400 focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-200 min-h-[52px]" />' +
-            '<p id="input-error" class="hidden text-xs text-rose-600 font-semibold"></p>' +
-            '<button type="button" onclick="submitTextQuestion()" class="w-full gold-gradient text-slate-950 font-bold py-3.5 rounded-xl shadow-md active:scale-[0.98] transition text-base min-h-[50px]">' +
-              t.continueBtn +
-            '</button>' +
-          '</div>';
+        container.innerHTML = '<div class="space-y-3"><input id="text-input" type="text" required value="' + existingVal + '" placeholder="' + q.placeholder[currentLang] + '" class="w-full px-4 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-base placeholder-slate-400 focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-200 min-h-[52px]" /><p id="input-error" class="hidden text-xs text-rose-600 font-semibold"></p><button type="button" onclick="submitTextQuestion()" class="w-full gold-gradient text-slate-950 font-bold py-3.5 rounded-xl shadow-md active:scale-[0.98] transition text-base min-h-[50px]">' + t.continueBtn + '</button></div>';
         var inp = document.getElementById('text-input');
         if (inp) {
-          inp.addEventListener('input', function() {
-            var e = document.getElementById('input-error');
-            if (e) e.classList.add('hidden');
-          });
-          inp.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') submitTextQuestion();
-          });
+          inp.addEventListener('input', function() { var e = document.getElementById('input-error'); if (e) e.classList.add('hidden'); });
+          inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') submitTextQuestion(); });
           setTimeout(function() { inp.focus(); }, 100);
         }
       } else if (q.type === 'dob3') {
-        var savedParts = (answers.dob || '').split('-');
-        var selY = savedParts.length === 3 ? savedParts[0] : '';
-        var selM = savedParts.length === 3 ? String(Number(savedParts[1])) : '';
-        var selD = savedParts.length === 3 ? String(Number(savedParts[2])) : '';
-
+        var sp = (answers.dob || '').split('-'), sY = sp.length === 3 ? sp[0] : '', sM = sp.length === 3 ? String(Number(sp[1])) : '', sD = sp.length === 3 ? String(Number(sp[2])) : '';
         var dayOpts = '<option value="">' + t.dayPh + '</option>';
-        for (var d = 1; d <= 31; d++) {
-          dayOpts += '<option value="' + d + '"' + (selD === String(d) ? ' selected' : '') + '>' + pad2(d) + '</option>';
-        }
-
-        var mNames = currentLang === 'hi' ? MONTHS_HI : MONTHS_EN;
-        var monthOpts = '<option value="">' + t.monthPh + '</option>';
-        for (var m = 1; m <= 12; m++) {
-          monthOpts += '<option value="' + m + '"' + (selM === String(m) ? ' selected' : '') + '>' + mNames[m - 1] + '</option>';
-        }
-
-        var maxYear = new Date().getFullYear() - 18;
-        var yearOpts = '<option value="">' + t.yearPh + '</option>';
-        for (var y = maxYear; y >= 1930; y--) {
-          yearOpts += '<option value="' + y + '"' + (selY === String(y) ? ' selected' : '') + '>' + y + '</option>';
-        }
-
-        container.innerHTML =
-          '<div class="space-y-3">' +
-            '<label class="block text-xs font-semibold text-purple-800">' + t.dobLabel + '</label>' +
-            '<div class="grid grid-cols-3 gap-2">' +
-              '<select id="dob-day" onchange="onDobDropdownChange()" class="w-full px-3 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-sm sm:text-base font-semibold focus:outline-none focus:border-purple-600 min-h-[52px]">' + dayOpts + '</select>' +
-              '<select id="dob-month" onchange="onDobDropdownChange()" class="w-full px-2.5 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-sm sm:text-base font-semibold focus:outline-none focus:border-purple-600 min-h-[52px]">' + monthOpts + '</select>' +
-              '<select id="dob-year" onchange="onDobDropdownChange()" class="w-full px-3 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-sm sm:text-base font-semibold focus:outline-none focus:border-purple-600 min-h-[52px]">' + yearOpts + '</select>' +
-            '</div>' +
-            '<p id="dob-age-preview" class="hidden inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 font-semibold"></p>' +
-            '<p class="text-[11px] sm:text-xs text-slate-500">' + t.dobHelper + '</p>' +
-            '<p id="input-error" class="hidden text-xs text-rose-600 font-semibold"></p>' +
-            '<button type="button" onclick="submitDobQuestion()" class="w-full gold-gradient text-slate-950 font-bold py-3.5 rounded-xl shadow-md active:scale-[0.98] transition text-base min-h-[50px]">' +
-              t.continueBtn +
-            '</button>' +
-          '</div>';
+        for (var d = 1; d <= 31; d++) dayOpts += '<option value="' + d + '"' + (sD === String(d) ? ' selected' : '') + '>' + pad2(d) + '</option>';
+        var mNames = currentLang === 'hi' ? MONTHS_HI : MONTHS_EN, monthOpts = '<option value="">' + t.monthPh + '</option>';
+        for (var m = 1; m <= 12; m++) monthOpts += '<option value="' + m + '"' + (sM === String(m) ? ' selected' : '') + '>' + mNames[m - 1] + '</option>';
+        var maxYear = new Date().getFullYear() - 18, yearOpts = '<option value="">' + t.yearPh + '</option>';
+        for (var y = maxYear; y >= 1930; y--) yearOpts += '<option value="' + y + '"' + (sY === String(y) ? ' selected' : '') + '>' + y + '</option>';
+        container.innerHTML = '<div class="space-y-3"><label class="block text-xs font-semibold text-purple-800">' + t.dobLabel + '</label><div class="grid grid-cols-3 gap-2"><select id="dob-day" onchange="onDobDropdownChange()" class="w-full px-3 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-sm sm:text-base font-semibold focus:outline-none focus:border-purple-600 min-h-[52px]">' + dayOpts + '</select><select id="dob-month" onchange="onDobDropdownChange()" class="w-full px-2.5 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-sm sm:text-base font-semibold focus:outline-none focus:border-purple-600 min-h-[52px]">' + monthOpts + '</select><select id="dob-year" onchange="onDobDropdownChange()" class="w-full px-3 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-sm sm:text-base font-semibold focus:outline-none focus:border-purple-600 min-h-[52px]">' + yearOpts + '</select></div><p id="dob-age-preview" class="hidden inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 font-semibold"></p><p class="text-[11px] sm:text-xs text-slate-500">' + t.dobHelper + '</p><p id="input-error" class="hidden text-xs text-rose-600 font-semibold"></p><button type="button" onclick="submitDobQuestion()" class="w-full gold-gradient text-slate-950 font-bold py-3.5 rounded-xl shadow-md active:scale-[0.98] transition text-base min-h-[50px]">' + t.continueBtn + '</button></div>';
         onDobDropdownChange();
       } else if (q.type === 'phone') {
-        var countryList = COUNTRIES_RAW.split(',');
-        var selCode = answers.countryCode || '+91';
-        var countryOpts = '';
+        var countryList = COUNTRIES_RAW.split(','), selCode = answers.countryCode || '+91', countryOpts = '';
         for (var c = 0; c < countryList.length; c++) {
           var item = countryList[c].split('|');
           countryOpts += '<option value="' + item[1] + '"' + (selCode === item[1] ? ' selected' : '') + '>' + item[0] + '</option>';
         }
         var existingPhone = (answers.phoneLocal || '').replace(/"/g, '&quot;');
-
-        container.innerHTML =
-          '<div class="space-y-3">' +
-            '<div class="space-y-1.5">' +
-              '<label for="country-code-select" class="block text-xs font-semibold text-purple-800">' + t.phoneCountryLbl + '</label>' +
-              '<select id="country-code-select" class="w-full px-3.5 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-sm sm:text-base font-medium focus:outline-none focus:border-purple-600 min-h-[52px]">' +
-                countryOpts +
-              '</select>' +
-            '</div>' +
-            '<div class="space-y-1.5">' +
-              '<label for="phone-input" class="block text-xs font-semibold text-purple-800">' + t.phoneInputLbl + '</label>' +
-              '<input id="phone-input" type="tel" inputmode="tel" required value="' + existingPhone + '" placeholder="' + t.phonePh + '"' +
-                ' class="w-full px-4 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-base placeholder-slate-400 focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-200 min-h-[52px]" />' +
-            '</div>' +
-            '<p class="text-[11px] sm:text-xs text-emerald-700 font-medium">' + t.phoneHelper + '</p>' +
-            '<p id="input-error" class="hidden text-xs text-rose-600 font-semibold"></p>' +
-            '<button type="button" onclick="submitPhoneQuestion()" class="w-full gold-gradient text-slate-950 font-extrabold py-3.5 rounded-xl shadow-md active:scale-[0.98] transition text-base min-h-[52px]">' +
-              t.finishBtn +
-            '</button>' +
-          '</div>';
-
+        container.innerHTML = '<div class="space-y-3"><div class="space-y-1.5"><label for="country-code-select" class="block text-xs font-semibold text-purple-800">' + t.phoneCountryLbl + '</label><select id="country-code-select" class="w-full px-3.5 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-sm sm:text-base font-medium focus:outline-none focus:border-purple-600 min-h-[52px]">' + countryOpts + '</select></div><div class="space-y-1.5"><label for="phone-input" class="block text-xs font-semibold text-purple-800">' + t.phoneInputLbl + '</label><input id="phone-input" type="tel" inputmode="tel" required value="' + existingPhone + '" placeholder="' + t.phonePh + '" class="w-full px-4 py-3.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-base placeholder-slate-400 focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-200 min-h-[52px]" /></div><p class="text-[11px] sm:text-xs text-emerald-700 font-medium">' + t.phoneHelper + '</p><p id="input-error" class="hidden text-xs text-rose-600 font-semibold"></p><button type="button" onclick="submitPhoneQuestion()" class="w-full gold-gradient text-slate-950 font-extrabold py-3.5 rounded-xl shadow-md active:scale-[0.98] transition text-base min-h-[52px]">' + t.finishBtn + '</button></div>';
         var pInp = document.getElementById('phone-input');
         if (pInp) {
-          pInp.addEventListener('input', function() {
-            var e = document.getElementById('input-error');
-            if (e) e.classList.add('hidden');
-          });
-          pInp.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') submitPhoneQuestion();
-          });
+          pInp.addEventListener('input', function() { var e = document.getElementById('input-error'); if (e) e.classList.add('hidden'); });
+          pInp.addEventListener('keydown', function(e) { if (e.key === 'Enter') submitPhoneQuestion(); });
           setTimeout(function() { pInp.focus(); }, 100);
         }
       } else {
         container.className = q.grid ? 'grid grid-cols-2 sm:grid-cols-3 gap-2 w-full' : 'space-y-2.5 w-full';
         q.options.forEach(function(opt) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          var isSelected = answers[q.id] === opt.value;
-          btn.className = 'w-full text-left px-2.5 sm:px-4 py-3 sm:py-3.5 rounded-xl border transition text-[11px] sm:text-sm font-medium min-h-[48px] flex items-center leading-tight break-words active:scale-[0.98] ' +
-            (isSelected
-              ? 'bg-purple-50 border-purple-500 text-purple-950 ring-1 ring-purple-400 shadow-sm font-semibold'
-              : 'bg-white border-amber-900/15 hover:border-purple-500 hover:bg-purple-50/40 text-slate-800 shadow-sm');
-          btn.textContent = opt.label[currentLang];
-          btn.onclick = function() { answers[q.id] = opt.value; nextStep(); };
-          container.appendChild(btn);
+          var btn = document.createElement('button'); btn.type = 'button'; var isSelected = answers[q.id] === opt.value;
+          btn.className = 'w-full text-left px-2.5 sm:px-4 py-3 sm:py-3.5 rounded-xl border transition text-[11px] sm:text-sm font-medium min-h-[48px] flex items-center leading-tight break-words active:scale-[0.98] ' + (isSelected ? 'bg-purple-50 border-purple-500 text-purple-950 ring-1 ring-purple-400 shadow-sm font-semibold' : 'bg-white border-amber-900/15 hover:border-purple-500 hover:bg-purple-50/40 text-slate-800 shadow-sm');
+          btn.textContent = opt.label[currentLang]; btn.onclick = function() { answers[q.id] = opt.value; nextStep(); }; container.appendChild(btn);
         });
       }
     }
 
     function submitTextQuestion() {
-      var inp = document.getElementById('text-input');
-      var errEl = document.getElementById('input-error');
-      var val = inp ? inp.value.trim() : '';
-      if (val.length < 2) {
-        if (errEl) {
-          errEl.textContent = i18n[currentLang].errName;
-          errEl.classList.remove('hidden');
-        }
-        if (inp) inp.focus();
-        return;
-      }
-      answers[questions[currentStep].id] = val;
-      nextStep();
+      var inp = document.getElementById('text-input'), errEl = document.getElementById('input-error'), val = inp ? inp.value.trim() : '';
+      if (val.length < 2) { if (errEl) { errEl.textContent = i18n[currentLang].errName; errEl.classList.remove('hidden'); } if (inp) inp.focus(); return; }
+      answers[questions[currentStep].id] = val; nextStep();
     }
-
     function submitDobQuestion() {
       var d = document.getElementById('dob-day') ? document.getElementById('dob-day').value : '';
       var m = document.getElementById('dob-month') ? document.getElementById('dob-month').value : '';
       var y = document.getElementById('dob-year') ? document.getElementById('dob-year').value : '';
       var errEl = document.getElementById('input-error');
-      if (!d || !m || !y) {
-        if (errEl) {
-          errEl.textContent = i18n[currentLang].errDobEmpty;
-          errEl.classList.remove('hidden');
-        }
-        return;
-      }
+      if (!d || !m || !y) { if (errEl) { errEl.textContent = i18n[currentLang].errDobEmpty; errEl.classList.remove('hidden'); } return; }
       var age = calculateAgeFromParts(y, m, d);
-      if (age === -2 || age > 100) {
-        if (errEl) {
-          errEl.textContent = i18n[currentLang].errDobInvalid;
-          errEl.classList.remove('hidden');
-        }
-        return;
-      }
-      if (age < 18) {
-        if (errEl) {
-          errEl.textContent = i18n[currentLang].errDobUnder18;
-          errEl.classList.remove('hidden');
-        }
-        return;
-      }
-      answers.dob = y + '-' + pad2(Number(m)) + '-' + pad2(Number(d));
-      nextStep();
+      if (age === -2 || age > 100) { if (errEl) { errEl.textContent = i18n[currentLang].errDobInvalid; errEl.classList.remove('hidden'); } return; }
+      if (age < 18) { if (errEl) { errEl.textContent = i18n[currentLang].errDobUnder18; errEl.classList.remove('hidden'); } return; }
+      answers.dob = y + '-' + pad2(Number(m)) + '-' + pad2(Number(d)); nextStep();
     }
-
     function submitPhoneQuestion() {
-      var sel = document.getElementById('country-code-select');
-      var inp = document.getElementById('phone-input');
-      var errEl = document.getElementById('input-error');
-      var code = sel ? sel.value : '+91';
-      var raw = inp ? inp.value.trim() : '';
-      var digits = raw.replace(/\D/g, '');
+      var sel = document.getElementById('country-code-select'), inp = document.getElementById('phone-input'), errEl = document.getElementById('input-error');
+      var code = sel ? sel.value : '+91', raw = inp ? inp.value.trim() : '', digits = raw.replace(/\D/g, '');
       var valid = code === '+91' ? digits.length === 10 : (digits.length >= 6 && digits.length <= 15);
-      if (!valid) {
-        if (errEl) {
-          errEl.textContent = i18n[currentLang].errPhone;
-          errEl.classList.remove('hidden');
-        }
-        if (inp) inp.focus();
-        return;
-      }
-      answers.countryCode = code;
-      answers.phoneLocal = digits;
-      answers.whatsappNumber = code + ' ' + digits;
-      nextStep();
+      if (!valid) { if (errEl) { errEl.textContent = i18n[currentLang].errPhone; errEl.classList.remove('hidden'); } if (inp) inp.focus(); return; }
+      answers.countryCode = code; answers.phoneLocal = digits; answers.whatsappNumber = code + ' ' + digits; nextStep();
     }
-
-    function prevQuestion() {
-      if (currentStep > 0) {
-        currentStep--;
-        renderQuestion();
-      }
-    }
-
-    function nextStep() {
-      if (currentStep < questions.length - 1) {
-        currentStep++;
-        renderQuestion();
-      } else {
-        startAnalysis();
-      }
-    }
-
-    function logQuizLead() {
-      try {
-        fetch('/api/save-lead', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          keepalive: true,
-          body: JSON.stringify({ answers: answers })
-        }).catch(function() {});
-      } catch (e) {}
-    }
-
+    function prevQuestion() { if (currentStep > 0) { currentStep--; renderQuestion(); } }
+    function nextStep() { if (currentStep < questions.length - 1) { currentStep++; renderQuestion(); } else { startAnalysis(); } }
+    function logQuizLead() { try { fetch('/api/save-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ answers: answers }) }).catch(function() {}); } catch (e) {} }
     function startAnalysis() {
-      handlePaymentClick();
-      logQuizLead();
-      showScreen('loading-screen');
-      document.getElementById('cosmic-modal').classList.add('hidden');
-      [1, 2, 3].forEach(function(n) {
-        document.getElementById('bar-fill-' + n).style.width = '0%';
-        document.getElementById('bar-pct-' + n).textContent = '0%';
-      });
-
+      handlePaymentClick(); logQuizLead(); showScreen('loading-screen'); document.getElementById('cosmic-modal').classList.add('hidden');
+      [1, 2, 3].forEach(function(n) { document.getElementById('bar-fill-' + n).style.width = '0%'; document.getElementById('bar-pct-' + n).textContent = '0%'; });
       function runBar(num, delay, duration) {
         return new Promise(function(resolve) {
           setTimeout(function() {
-            var pct = 0;
-            var step = setInterval(function() {
-              pct += 10;
-              if (pct >= 100) {
-                pct = 100;
-                clearInterval(step);
-                resolve();
-              }
-              document.getElementById('bar-fill-' + num).style.width = pct + '%';
-              document.getElementById('bar-pct-' + num).textContent = pct + '%';
+            var pct = 0, step = setInterval(function() {
+              pct += 10; if (pct >= 100) { pct = 100; clearInterval(step); resolve(); }
+              document.getElementById('bar-fill-' + num).style.width = pct + '%'; document.getElementById('bar-pct-' + num).textContent = pct + '%';
             }, duration / 10);
           }, delay);
         });
       }
-
-      Promise.all([
-        runBar(1, 100, 900),
-        runBar(2, 600, 1000),
-        runBar(3, 1200, 1000)
-      ]).then(function() {
-        document.getElementById('cosmic-modal').classList.remove('hidden');
-      });
+      Promise.all([runBar(1, 100, 900), runBar(2, 600, 1000), runBar(3, 1200, 1000)]).then(function() { document.getElementById('cosmic-modal').classList.remove('hidden'); });
     }
-
-    function openPreviewFromModal() {
-      document.getElementById('cosmic-modal').classList.add('hidden');
-      prepareReportAndPreview();
-      showScreen('preview-screen');
-    }
-
-    function handlePaymentClick() {
-      try {
-        localStorage.setItem('reveal_answers', JSON.stringify(answers));
-        localStorage.setItem('reveal_lang', currentLang);
-      } catch (e) {}
-    }
-
-    function startInlinePayment() {
-      if (paymentInProgress) return;
-      handlePaymentClick();
-      var t = i18n[currentLang];
-      var centerBtn = document.getElementById('center-pay-btn');
-      var topBtn = document.getElementById('top-pay-btn');
-      var stickyBtn = document.getElementById('sticky-cta-btn');
-      var errMsg = document.getElementById('pay-error-msg');
-      if (errMsg) errMsg.classList.add('hidden');
-
-      paymentInProgress = true;
-      if (centerBtn) centerBtn.textContent = t.payOpening;
-      if (topBtn) topBtn.textContent = t.payOpening;
-      if (stickyBtn) stickyBtn.textContent = t.payOpening;
-
-      function resetPayBtns() {
-        paymentInProgress = false;
-        if (centerBtn) centerBtn.textContent = t.centerPayBtn;
-        if (topBtn) topBtn.textContent = t.topPayBtn;
-        if (stickyBtn) stickyBtn.textContent = t.stickyCta;
-      }
-
-      fetch('/api/create-order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' }
-      })
-        .then(function(r) { return r.json(); })
-        .then(function(data) {
-          if (data.fallbackUrl) {
-            window.location.href = data.fallbackUrl;
-            return;
-          }
-          if (!data.orderId || !data.keyId || typeof Razorpay === 'undefined') {
-            throw new Error(data.error || 'Checkout unavailable');
-          }
-
-          var contactClean = (answers.whatsappNumber || '').replace(/[^+\d]/g, '');
-          var options = {
-            key: data.keyId,
-            amount: data.amount || 2100,
-            currency: 'INR',
-            name: 'Reveal',
-            description: 'HD Soulmate Sketch + Vedic Report',
-            image: window.location.origin + '/logo.png?v=3',
-            order_id: data.orderId,
-            prefill: {
-              name: answers.userName || '',
-              contact: contactClean
-            },
-            theme: { color: '#5b21b6' },
-            handler: function(response) {
-              verifyAndUnlockOnSamePage(response);
-            },
-            modal: {
-              ondismiss: function() {
-                resetPayBtns();
-              }
-            }
-          };
-
-          var rzp = new Razorpay(options);
-          rzp.on('payment.failed', function() {
-            resetPayBtns();
-            if (errMsg) {
-              errMsg.textContent = t.payError;
-              errMsg.classList.remove('hidden');
-            }
-          });
-          rzp.open();
-          resetPayBtns();
-        })
-        .catch(function(err) {
-          resetPayBtns();
-          if (errMsg) {
-            errMsg.textContent = err.message || t.payError;
-            errMsg.classList.remove('hidden');
-          }
-        });
-    }
-
-    function verifyAndUnlockOnSamePage(rzpResponse) {
-      prepareReportAndPreview();
-      showScreen('result-screen');
-
-      fetch('/api/verify-payment', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(rzpResponse)
-      })
-        .then(function(r) { return r.json(); })
-        .then(function(res) {
-          if (!res.verified) {
-            throw new Error(res.error || 'Payment verification failed');
-          }
-          fetchRealSketch(rzpResponse.razorpay_payment_id || '');
-        })
-        .catch(function(err) {
-          var statusMsg = document.getElementById('status-msg');
-          if (statusMsg) {
-            statusMsg.textContent = err.message;
-            statusMsg.classList.remove('hidden');
-          }
-        });
-    }
+    function openPreviewFromModal() { document.getElementById('cosmic-modal').classList.add('hidden'); prepareReportAndPreview(); showScreen('preview-screen'); }
+    function handlePaymentClick() { try { localStorage.setItem('reveal_answers', JSON.stringify(answers)); localStorage.setItem('reveal_lang', currentLang); } catch (e) {} }
 
     function getMatchProfile() {
-      var rashiKey = answers.rashi && VEDIC_RASHI[answers.rashi] ? answers.rashi : 'Tula';
-      var rData = VEDIC_RASHI[rashiKey];
-      var mulank = getMulank(answers.dob);
-      var bhagyank = getBhagyank(answers.dob);
-      var mData = VEDIC_MULANK[mulank] || VEDIC_MULANK[6];
-      var bData = VEDIC_MULANK[bhagyank] || VEDIC_MULANK[7];
-
-      var inputHash = hashString(getInputKey());
-      var initial = rData.initials[inputHash % rData.initials.length];
-      var matchRashiList = currentLang === 'hi' ? rData.matchesHi : rData.matchesEn;
-      var primaryMatch = matchRashiList[0];
-      var secondaryMatch = matchRashiList[1];
-      var luckyMonth = currentLang === 'hi'
-        ? rData.monthsHi[(mulank + bhagyank) % rData.monthsHi.length]
-        : rData.monthsEn[(mulank + bhagyank) % rData.monthsEn.length];
-
-      var gunaScore = Math.min(34.5, rData.baseGuna + ((mulank + bhagyank) % 5) * 0.5);
-      var matchPct = Math.round((gunaScore / 36) * 100);
-
+      var rashiKey = answers.rashi && VEDIC_RASHI[answers.rashi] ? answers.rashi : 'Tula', rData = VEDIC_RASHI[rashiKey];
+      var mulank = getMulank(answers.dob), bhagyank = getBhagyank(answers.dob);
+      var mData = VEDIC_MULANK[mulank] || VEDIC_MULANK[6], bData = VEDIC_MULANK[bhagyank] || VEDIC_MULANK[7];
+      var inputHash = hashString(getInputKey()), initial = rData.initials[inputHash % rData.initials.length];
+      var matchRashiList = currentLang === 'hi' ? rData.matchesHi : rData.matchesEn, primaryMatch = matchRashiList[0], secondaryMatch = matchRashiList[1];
+      var luckyMonth = currentLang === 'hi' ? rData.monthsHi[(mulank + bhagyank) % rData.monthsHi.length] : rData.monthsEn[(mulank + bhagyank) % rData.monthsEn.length];
+      var gunaScore = Math.min(34.5, rData.baseGuna + ((mulank + bhagyank) % 5) * 0.5), matchPct = Math.round((gunaScore / 36) * 100);
       var vibeHi = { 'Warm & Kind': 'शांत और प्यारा', 'Sharp & Mysterious': 'गंभीर और आकर्षक', 'Traditional & Graceful': 'शालीन और पारंपरिक', 'Modern & Creative': 'मॉडर्न और रचनात्मक' };
       var loveHi = { 'Deep Talks': 'दिल की गहरी बातों', 'Loyal Support': 'सच्चे साथ और भरोसे', 'Quality Time': 'साथ बिताए समय', 'Playful Bond': 'हंसी-मज़ाक और अपनेपन' };
       var goalHi = { 'Marriage-Minded': 'गंभीर और जीवनभर के साथ', 'Soul Connection': 'गहरे आत्मिक जुड़ाव', 'Destiny Driven': 'किस्मत के सुंदर संयोग' };
-
       var meetingEn = {
         'Chai & Rain': 'During the favorable ' + luckyMonth + ' transit, you may cross paths unexpectedly at a cozy cafe, during a rainy evening walk, or at a creative/work gathering.',
         'Rooftop Dinner': 'Strong 7th House signs during ' + luckyMonth + ' point to meeting at a family celebration, wedding function, or an intimate dinner with mutual friends.',
@@ -1741,22 +1215,14 @@
         'Hill Road Trip': luckyMonth + ' के आसपास सफ़र के दौरान — किसी ट्रिप, ट्रेन या फ्लाइट की यात्रा में आप दोनों की बातचीत शुरू होने के मजबूत संकेत हैं।',
         'Cozy Cafe': luckyMonth + ' में किसी बुकस्टोर, वर्कशॉप या कॉमन इंटरेस्ट वाले ग्रुप के ज़रिए आपका उनसे जुड़ाव हो सकता है।'
       };
-
       var name = answers.userName || (currentLang === 'hi' ? 'मित्र' : 'Friend');
       var genderText = currentLang === 'hi' ? (answers.lookingFor === 'Female' ? 'महिला' : 'पुरुष') : (answers.lookingFor || 'Partner');
 
       if (currentLang === 'hi') {
         return {
-          seed: inputHash,
-          mulank: mulank,
-          bhagyank: bhagyank,
-          genderText: genderText,
-          initial: initial,
-          matchRashi: primaryMatch + ' / ' + secondaryMatch,
-          shortMatchRashi: primaryMatch,
-          gunaDisplay: gunaScore.toFixed(1) + '/36 (' + matchPct + '%)',
-          luckyMonth: luckyMonth,
-          vibe: rData.tattvaHi + ' • ' + (vibeHi[answers.auraVibe] || 'सौम्य'),
+          seed: inputHash, mulank: mulank, bhagyank: bhagyank, genderText: genderText, initial: initial,
+          matchRashi: primaryMatch + ' / ' + secondaryMatch, shortMatchRashi: primaryMatch, gunaDisplay: gunaScore.toFixed(1) + '/36 (' + matchPct + '%)',
+          luckyMonth: luckyMonth, vibe: rData.tattvaHi + ' • ' + (vibeHi[answers.auraVibe] || 'सौम्य'),
           grahaText: rData.rulerHi + ' • ' + rData.tattvaHi + ' (' + rData.nakshatraHi + ')',
           remedyMeta: 'मूलांक ' + mulank + ' (' + mData.planetHi + ') • भाग्यांक ' + bhagyank + ' • ' + rData.dayHi + ' / ' + rData.colorHi,
           personality: 'आपकी चंद्र राशि ' + rashiKey + ' (स्वामी: ' + rData.rulerHi + ', ' + rData.ganaHi + ') और मूलांक ' + mulank + ' (' + mData.planetHi + ') के अनुसार आपके सप्तम भाव (विवाह/साथी भाव) का स्वामी ' + primaryMatch + ' से जुड़ रहा है। आपके सोलमेट (' + genderText + ', उम्र ' + (answers.ageVibe || '25-30') + ') स्वभाव से ' + mData.traitHi + ' होंगे, और उनके चेहरे पर ' + (vibeHi[answers.auraVibe] || 'आकर्षक') + ' आभा होगी। वे दिखावे से ज़्यादा ' + (loveHi[answers.loveLanguage] || 'सच्चे प्यार') + ' को महत्व देंगे।',
@@ -1764,18 +1230,10 @@
           advice: name + ', आपका भाग्यांक ' + bhagyank + ' (' + bData.planetHi + ') "' + (goalHi[answers.goal] || 'सच्चे जुड़ाव') + '" को बल देता है। ' + rData.dayHi + ' के दिन ' + rData.colorHi + ' रंग का उपयोग शुभ रहेगा। धैर्य रखें — जब सही समय आएगा तो यह बंधन खुद ही सरल और स्थिर महसूस होगा।'
         };
       }
-
       return {
-        seed: inputHash,
-        mulank: mulank,
-        bhagyank: bhagyank,
-        genderText: genderText,
-        initial: initial,
-        matchRashi: primaryMatch + ' / ' + secondaryMatch,
-        shortMatchRashi: primaryMatch,
-        gunaDisplay: gunaScore.toFixed(1) + '/36 (' + matchPct + '%)',
-        luckyMonth: luckyMonth,
-        vibe: rData.tattvaEn.split(' ')[0] + ' • ' + (answers.auraVibe || 'Warm'),
+        seed: inputHash, mulank: mulank, bhagyank: bhagyank, genderText: genderText, initial: initial,
+        matchRashi: primaryMatch + ' / ' + secondaryMatch, shortMatchRashi: primaryMatch, gunaDisplay: gunaScore.toFixed(1) + '/36 (' + matchPct + '%)',
+        luckyMonth: luckyMonth, vibe: rData.tattvaEn.split(' ')[0] + ' • ' + (answers.auraVibe || 'Warm'),
         grahaText: rData.rulerEn + ' • ' + rData.tattvaEn + ' (' + rData.nakshatraEn + ')',
         remedyMeta: 'Mulank ' + mulank + ' (' + mData.planetEn + ') • Bhagyank ' + bhagyank + ' • ' + rData.dayEn + ' / ' + rData.colorEn,
         personality: 'Based on your Vedic Rashi ' + rashiKey + ' (Ruled by ' + rData.rulerEn + ', ' + rData.ganaEn + ') and Mulank ' + mulank + ' (' + mData.planetEn + '), your 7th House (Kalatra Bhava) aligns strongest with ' + primaryMatch + '. Your destined partner (' + genderText + ', age ' + (answers.ageVibe || '25-30') + ') is naturally ' + mData.traitEn + ', carrying a ' + (answers.auraVibe || 'warm') + ' aura and valuing ' + (answers.loveLanguage || 'loyalty') + ' above superficial gestures.',
@@ -1786,17 +1244,13 @@
 
     function prepareReportAndPreview() {
       handlePaymentClick();
-      var profile = getMatchProfile();
-      var t = i18n[currentLang];
-
+      var profile = getMatchProfile(), t = i18n[currentLang];
       document.getElementById('teaser-initial').textContent = profile.initial;
       document.getElementById('teaser-rashi').textContent = profile.shortMatchRashi;
       document.getElementById('teaser-vibe').textContent = profile.vibe;
-
       document.getElementById('sum-val-1').textContent = profile.genderText;
       document.getElementById('sum-val-2').textContent = answers.rashi || 'Tula';
       document.getElementById('sum-val-3').textContent = '#' + profile.mulank + ' • #' + profile.bhagyank;
-
       document.getElementById('result-heading').textContent = t.resultHeading(answers.userName || (currentLang === 'hi' ? 'मित्र' : 'Friend'));
       document.getElementById('report-name-initial').textContent = profile.initial;
       document.getElementById('report-rashi').textContent = profile.matchRashi;
@@ -1807,7 +1261,6 @@
       document.getElementById('report-personality').textContent = profile.personality;
       document.getElementById('report-meeting').textContent = profile.meeting;
       document.getElementById('report-advice').textContent = profile.advice;
-
       drawArtisticPortrait(document.getElementById('preview-canvas'), answers.lookingFor === 'Female', answers.hairStyle || 'wavy', false, profile.seed);
       build10SampleGallery();
     }
@@ -1820,281 +1273,99 @@
         (function(idx) {
           var card = document.createElement('div');
           card.className = 'astro-card p-1.5 rounded-2xl shrink-0 w-36 sm:w-44';
-
           var img = document.createElement('img');
-          img.src = '/sample-' + idx + '.jpg';
-          img.alt = 'Sample Soulmate Sketch ' + idx;
+          img.src = '/sample-' + idx + '.jpg'; img.alt = 'Sample Soulmate Sketch ' + idx;
           img.className = 'w-full h-48 sm:h-56 object-cover rounded-xl bg-[#f6f0e4] block';
-
           var cvs = document.createElement('canvas');
-          cvs.width = 240;
-          cvs.height = 320;
+          cvs.width = 240; cvs.height = 320;
           cvs.className = 'hidden w-full h-auto rounded-xl bg-[#f6f0e4] block';
-
-          img.onerror = function() {
-            img.style.display = 'none';
-            cvs.classList.remove('hidden');
-            drawArtisticPortrait(cvs, idx % 2 === 0, hairs[idx - 1], idx % 4 === 1, idx * 137);
-          };
-
-          card.appendChild(img);
-          card.appendChild(cvs);
-          strip.appendChild(card);
+          img.onerror = function() { img.style.display = 'none'; cvs.classList.remove('hidden'); drawArtisticPortrait(cvs, idx % 2 === 0, hairs[idx - 1], idx % 4 === 1, idx * 137); };
+          card.appendChild(img); card.appendChild(cvs); strip.appendChild(card);
         })(i);
       }
     }
 
     function drawArtisticPortrait(canvas, isFemale, hair, hasBeard, seed) {
-      if (!canvas) return;
-      hair = hair || 'wavy';
-      var rng = createRng(seed || 777);
-      var ctx = canvas.getContext('2d');
-      var w = canvas.width;
-      var h = canvas.height;
-      var scale = w / 360;
-
-      ctx.fillStyle = '#f6f0e4';
-      ctx.fillRect(0, 0, w, h);
-
-      for (var i = 0; i < 800; i++) {
-        ctx.fillStyle = i % 2 === 0 ? 'rgba(70,55,40,0.03)' : 'rgba(255,255,255,0.04)';
-        ctx.fillRect(rng() * w, rng() * h, 1.5, 1.5);
-      }
-
-      ctx.save();
-      ctx.scale(scale, scale);
-
-      ctx.strokeStyle = 'rgba(180, 140, 65, 0.22)';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.arc(180, 200, 118, 0, Math.PI * 2);
-      ctx.stroke();
-
-      var grad = ctx.createRadialGradient(170, 190, 18, 180, 200, 100);
-      grad.addColorStop(0, 'rgba(60,48,40,0.03)');
-      grad.addColorStop(1, 'rgba(60,48,40,0.13)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.ellipse(180, 200, isFemale ? 56 : 60, 80, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      function pStroke(fn, col, lw) {
-        col = col || 'rgba(38,32,28,0.82)';
-        lw = lw || 1.8;
-        for (var p = 0; p < 2; p++) {
-          ctx.beginPath();
-          ctx.strokeStyle = col;
-          ctx.lineWidth = lw - p * 0.5;
-          fn(p * 0.7);
-          ctx.stroke();
-        }
-      }
-
+      if (!canvas) return; hair = hair || 'wavy';
+      var rng = createRng(seed || 777), ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height, scale = w / 360;
+      ctx.fillStyle = '#f6f0e4'; ctx.fillRect(0, 0, w, h);
+      for (var i = 0; i < 800; i++) { ctx.fillStyle = i % 2 === 0 ? 'rgba(70,55,40,0.03)' : 'rgba(255,255,255,0.04)'; ctx.fillRect(rng() * w, rng() * h, 1.5, 1.5); }
+      ctx.save(); ctx.scale(scale, scale);
+      ctx.strokeStyle = 'rgba(180, 140, 65, 0.22)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(180, 200, 118, 0, Math.PI * 2); ctx.stroke();
+      var grad = ctx.createRadialGradient(170, 190, 18, 180, 200, 100); grad.addColorStop(0, 'rgba(60,48,40,0.03)'); grad.addColorStop(1, 'rgba(60,48,40,0.13)');
+      ctx.fillStyle = grad; ctx.beginPath(); ctx.ellipse(180, 200, isFemale ? 56 : 60, 80, 0, 0, Math.PI * 2); ctx.fill();
+      function pStroke(fn, col, lw) { col = col || 'rgba(38,32,28,0.82)'; lw = lw || 1.8; for (var p = 0; p < 2; p++) { ctx.beginPath(); ctx.strokeStyle = col; ctx.lineWidth = lw - p * 0.5; fn(p * 0.7); ctx.stroke(); } }
+      pStroke(function(o) { ctx.moveTo(180 - (isFemale ? 22 : 28), 268); ctx.quadraticCurveTo(156, 315, 80 + o, 440); ctx.moveTo(180 + (isFemale ? 22 : 28), 268); ctx.quadraticCurveTo(204, 315, 280 + o, 440); }, 'rgba(42,36,32,0.75)', 2);
+      pStroke(function(o) { ctx.moveTo(132, 322); ctx.quadraticCurveTo(180, 355 + o, 228, 322); }, 'rgba(55,45,38,0.55)', 1.6);
       pStroke(function(o) {
-        ctx.moveTo(180 - (isFemale ? 22 : 28), 268);
-        ctx.quadraticCurveTo(156, 315, 80 + o, 440);
-        ctx.moveTo(180 + (isFemale ? 22 : 28), 268);
-        ctx.quadraticCurveTo(204, 315, 280 + o, 440);
-      }, 'rgba(42,36,32,0.75)', 2);
-
-      pStroke(function(o) {
-        ctx.moveTo(132, 322);
-        ctx.quadraticCurveTo(180, 355 + o, 228, 322);
-      }, 'rgba(55,45,38,0.55)', 1.6);
-
-      pStroke(function(o) {
-        if (isFemale) {
-          ctx.moveTo(124, 178);
-          ctx.bezierCurveTo(122, 240, 152, 276 + o, 180, 278);
-          ctx.bezierCurveTo(208, 276 + o, 238, 240, 236, 178);
-        } else {
-          ctx.moveTo(120, 175);
-          ctx.lineTo(128, 238);
-          ctx.quadraticCurveTo(152, 274 + o, 180, 278);
-          ctx.quadraticCurveTo(208, 274 + o, 232, 238);
-          ctx.lineTo(240, 175);
-        }
+        if (isFemale) { ctx.moveTo(124, 178); ctx.bezierCurveTo(122, 240, 152, 276 + o, 180, 278); ctx.bezierCurveTo(208, 276 + o, 238, 240, 236, 178); }
+        else { ctx.moveTo(120, 175); ctx.lineTo(128, 238); ctx.quadraticCurveTo(152, 274 + o, 180, 278); ctx.quadraticCurveTo(208, 274 + o, 232, 238); ctx.lineTo(240, 175); }
       }, 'rgba(32,27,24,0.86)', 2);
-
-      pStroke(function(o) {
-        var arch = isFemale ? 7 : 4;
-        ctx.moveTo(138, 174);
-        ctx.quadraticCurveTo(155, 170 - arch + o, 170, 173);
-        ctx.moveTo(190, 173);
-        ctx.quadraticCurveTo(205, 170 - arch + o, 222, 174);
-      }, 'rgba(32,26,22,0.85)', isFemale ? 2 : 3);
-
+      pStroke(function(o) { var arch = isFemale ? 7 : 4; ctx.moveTo(138, 174); ctx.quadraticCurveTo(155, 170 - arch + o, 170, 173); ctx.moveTo(190, 173); ctx.quadraticCurveTo(205, 170 - arch + o, 222, 174); }, 'rgba(32,26,22,0.85)', isFemale ? 2 : 3);
       [-25, 25].forEach(function(ox) {
-        var ex = 180 + ox;
-        var ey = 190;
-        pStroke(function() {
-          ctx.moveTo(ex - 14, ey);
-          ctx.quadraticCurveTo(ex, ey - (isFemale ? 9 : 7), ex + 14, ey + 1);
-          ctx.quadraticCurveTo(ex, ey + 7, ex - 14, ey);
-        }, 'rgba(28,23,20,0.9)', 1.7);
-        ctx.fillStyle = 'rgba(32,26,22,0.85)';
-        ctx.beginPath();
-        ctx.arc(ex, ey, 4.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#f6f0e4';
-        ctx.beginPath();
-        ctx.arc(ex - 1.3, ey - 1.3, 1.3, 0, Math.PI * 2);
-        ctx.fill();
+        var ex = 180 + ox, ey = 190;
+        pStroke(function() { ctx.moveTo(ex - 14, ey); ctx.quadraticCurveTo(ex, ey - (isFemale ? 9 : 7), ex + 14, ey + 1); ctx.quadraticCurveTo(ex, ey + 7, ex - 14, ey); }, 'rgba(28,23,20,0.9)', 1.7);
+        ctx.fillStyle = 'rgba(32,26,22,0.85)'; ctx.beginPath(); ctx.arc(ex, ey, 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f6f0e4'; ctx.beginPath(); ctx.arc(ex - 1.3, ey - 1.3, 1.3, 0, Math.PI * 2); ctx.fill();
       });
-
-      pStroke(function() {
-        ctx.moveTo(178, 190);
-        ctx.quadraticCurveTo(176, 214, 173, 223);
-        ctx.quadraticCurveTo(180, 228, 187, 223);
-      }, 'rgba(45,38,34,0.68)', 1.5);
-
-      pStroke(function() {
-        ctx.moveTo(161, 244);
-        ctx.quadraticCurveTo(180, 251, 199, 244);
-        ctx.moveTo(163, 244);
-        ctx.quadraticCurveTo(174, 238, 180, 241);
-        ctx.quadraticCurveTo(186, 238, 197, 244);
-        ctx.moveTo(168, 249);
-        ctx.quadraticCurveTo(180, 255, 192, 249);
-      }, 'rgba(38,30,26,0.82)', 1.7);
-
-      if (!isFemale && hasBeard) {
-        ctx.fillStyle = 'rgba(40,32,28,0.18)';
-        for (var b = 0; b < 180; b++) {
-          ctx.fillRect(140 + rng() * 80, 238 + rng() * 38, 1.3, 1.3);
-        }
-      }
-
+      pStroke(function() { ctx.moveTo(178, 190); ctx.quadraticCurveTo(176, 214, 173, 223); ctx.quadraticCurveTo(180, 228, 187, 223); }, 'rgba(45,38,34,0.68)', 1.5);
+      pStroke(function() { ctx.moveTo(161, 244); ctx.quadraticCurveTo(180, 251, 199, 244); ctx.moveTo(163, 244); ctx.quadraticCurveTo(174, 238, 180, 241); ctx.quadraticCurveTo(186, 238, 197, 244); ctx.moveTo(168, 249); ctx.quadraticCurveTo(180, 255, 192, 249); }, 'rgba(38,30,26,0.82)', 1.7);
+      if (!isFemale && hasBeard) { ctx.fillStyle = 'rgba(40,32,28,0.18)'; for (var b = 0; b < 180; b++) ctx.fillRect(140 + rng() * 80, 238 + rng() * 38, 1.3, 1.3); }
       ctx.strokeStyle = 'rgba(28,23,20,0.82)';
       if (isFemale) {
         for (var s = 0; s < 24; s++) {
-          ctx.beginPath();
-          ctx.lineWidth = 1.5;
-          var sp = (s - 12) * 4.8;
-          var wv = hair === 'curly' ? Math.sin(s) * 12 : (hair === 'wavy' ? Math.sin(s * 0.5) * 8 : 2);
-          ctx.moveTo(180 + sp * 0.45, 122);
-          ctx.bezierCurveTo(180 + sp * 1.1 + wv, 152, 180 + sp * 1.2 - wv, 250, 180 + sp * 1.02, hair === 'classic' ? 255 : 325);
-          ctx.stroke();
+          ctx.beginPath(); ctx.lineWidth = 1.5; var sp = (s - 12) * 4.8, wv = hair === 'curly' ? Math.sin(s) * 12 : (hair === 'wavy' ? Math.sin(s * 0.5) * 8 : 2);
+          ctx.moveTo(180 + sp * 0.45, 122); ctx.bezierCurveTo(180 + sp * 1.1 + wv, 152, 180 + sp * 1.2 - wv, 250, 180 + sp * 1.02, hair === 'classic' ? 255 : 325); ctx.stroke();
         }
       } else {
         for (var m = 0; m < 30; m++) {
-          ctx.beginPath();
-          ctx.lineWidth = 1.9;
-          var hx = 120 + m * 4.1;
-          var hv = hair === 'curly' ? 24 + Math.sin(m) * 7 : 20;
-          ctx.moveTo(hx, 158);
-          ctx.quadraticCurveTo(hx + 6, 126 - hv, hx + 8, 148);
-          ctx.stroke();
+          ctx.beginPath(); ctx.lineWidth = 1.9; var hx = 120 + m * 4.1, hv = hair === 'curly' ? 24 + Math.sin(m) * 7 : 20;
+          ctx.moveTo(hx, 158); ctx.quadraticCurveTo(hx + 6, 126 - hv, hx + 8, 148); ctx.stroke();
         }
       }
-
-      ctx.fillStyle = 'rgba(70, 58, 45, 0.55)';
-      ctx.font = 'italic 11px serif';
-      ctx.textAlign = 'right';
-      ctx.fillText('Reveal • Destiny Sketch', 344, 464);
-      ctx.restore();
+      ctx.fillStyle = 'rgba(70, 58, 45, 0.55)'; ctx.font = 'italic 11px serif'; ctx.textAlign = 'right'; ctx.fillText('Reveal • Destiny Sketch', 344, 464); ctx.restore();
     }
 
     function fetchRealSketch(paymentId) {
-      var loader = document.getElementById('sketch-loader');
-      var imgEl = document.getElementById('result-image');
-      var canvasEl = document.getElementById('result-canvas');
-      var statusMsg = document.getElementById('status-msg');
-      var cacheKey = 'reveal_img_' + hashString(getInputKey());
-
-      var cached = '';
+      var loader = document.getElementById('sketch-loader'), imgEl = document.getElementById('result-image'), canvasEl = document.getElementById('result-canvas'), statusMsg = document.getElementById('status-msg');
+      var cacheKey = 'reveal_img_' + hashString(getInputKey()), cached = '';
       try { cached = sessionStorage.getItem(cacheKey) || ''; } catch (e) {}
-      if (cached) {
-        generatedImageUrl = cached;
-        loader.classList.add('hidden');
-        imgEl.src = cached;
-        imgEl.classList.remove('hidden');
-        return;
-      }
-
-      fetch('/api/generate-sketch', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ answers: answers, paymentId: paymentId })
-      })
-        .then(function(response) {
-          return response.json().then(function(data) {
-            return { ok: response.ok, data: data };
-          });
-        })
+      if (cached) { generatedImageUrl = cached; loader.classList.add('hidden'); imgEl.src = cached; imgEl.classList.remove('hidden'); return; }
+      fetch('/api/generate-sketch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answers: answers, paymentId: paymentId }) })
+        .then(function(response) { return response.json().then(function(data) { return { ok: response.ok, data: data }; }); })
         .then(function(res) {
-          if (!res.ok || !res.data.imageDataUrl) {
-            throw new Error((res.data && res.data.error) ? res.data.error : 'Generation failed');
-          }
+          if (!res.ok || !res.data.imageDataUrl) throw new Error((res.data && res.data.error) ? res.data.error : 'Generation failed');
           generatedImageUrl = res.data.imageDataUrl;
           try { sessionStorage.setItem(cacheKey, generatedImageUrl); } catch (e) {}
-          loader.classList.add('hidden');
-          imgEl.src = generatedImageUrl;
-          imgEl.classList.remove('hidden');
+          loader.classList.add('hidden'); imgEl.src = generatedImageUrl; imgEl.classList.remove('hidden');
         })
         .catch(function(err) {
           loader.classList.add('hidden');
           drawArtisticPortrait(canvasEl, answers.lookingFor === 'Female', answers.hairStyle || 'wavy', true, hashString(getInputKey()));
           canvasEl.classList.remove('hidden');
-          statusMsg.textContent = i18n[currentLang].fallbackMsg(err.message);
-          statusMsg.classList.remove('hidden');
+          statusMsg.textContent = i18n[currentLang].fallbackMsg(err.message); statusMsg.classList.remove('hidden');
         });
     }
 
     function downloadSketch() {
-      var link = document.createElement('a');
-      var safeName = (answers.userName || 'Destiny').replace(/[^a-zA-Z0-9_-]/g, '');
-      if (generatedImageUrl) {
-        link.download = 'Reveal-Sketch-' + (safeName || 'Destiny') + '.jpg';
-        link.href = generatedImageUrl;
-      } else {
-        var c = document.getElementById('result-canvas');
-        link.download = 'Reveal-Sketch-' + (safeName || 'Destiny') + '.png';
-        link.href = c.toDataURL('image/png');
-      }
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      var link = document.createElement('a'), safeName = (answers.userName || 'Destiny').replace(/[^a-zA-Z0-9_-]/g, '');
+      if (generatedImageUrl) { link.download = 'Reveal-Sketch-' + (safeName || 'Destiny') + '.jpg'; link.href = generatedImageUrl; }
+      else { var c = document.getElementById('result-canvas'); link.download = 'Reveal-Sketch-' + (safeName || 'Destiny') + '.png'; link.href = c.toDataURL('image/png'); }
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
     }
-
-    function openLegal(key) {
-      var item = i18n[currentLang].legal[key];
-      document.getElementById('legal-title').textContent = item.title;
-      document.getElementById('legal-body').innerHTML = item.body;
-      document.getElementById('legal-modal').classList.remove('hidden');
-    }
-
-    function closeLegal() {
-      document.getElementById('legal-modal').classList.add('hidden');
-    }
+    function openLegal(key) { var item = i18n[currentLang].legal[key]; document.getElementById('legal-title').textContent = item.title; document.getElementById('legal-body').innerHTML = item.body; document.getElementById('legal-modal').classList.remove('hidden'); }
+    function closeLegal() { document.getElementById('legal-modal').classList.add('hidden'); }
 
     window.addEventListener('DOMContentLoaded', function() {
-      try {
-        var sl = localStorage.getItem('reveal_lang');
-        if (sl === 'hi' || sl === 'en') currentLang = sl;
-      } catch (e) {}
-
-      buildZodiacWheel();
-      applyLanguage();
-      setInterval(function() {
-        orbitIdx++;
-        updateOrbitMatchText();
-      }, 2800);
-
-      var params = new URLSearchParams(window.location.search);
-      var paymentId = params.get('razorpay_payment_id') || '';
+      try { var sl = localStorage.getItem('reveal_lang'); if (sl === 'hi' || sl === 'en') currentLang = sl; } catch (e) {}
+      buildZodiacWheel(); applyLanguage();
+      setInterval(function() { orbitIdx++; updateOrbitMatchText(); }, 2800);
+      var params = new URLSearchParams(window.location.search), paymentId = params.get('razorpay_payment_id') || '';
       if (params.get('unlocked') === 'true' || params.get('razorpay_payment_link_status') === 'paid' || Boolean(paymentId)) {
         try {
           var saved = localStorage.getItem('reveal_answers');
-          if (saved) {
-            answers = JSON.parse(saved);
-            if (calculateAge(answers.dob) >= 18) {
-              prepareReportAndPreview();
-              showScreen('result-screen');
-              fetchRealSketch(paymentId);
-            }
-          }
-        } catch (e) {}  
+          if (saved) { answers = JSON.parse(saved); if (calculateAge(answers.dob) >= 18) { prepareReportAndPreview(); showScreen('result-screen'); fetchRealSketch(paymentId); } }
+        } catch (e) {}
       }
     });
   </script>
