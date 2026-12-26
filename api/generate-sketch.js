@@ -24,10 +24,7 @@ module.exports = async function handler(req, res) {
 
     var RZP_KEY = process.env.RAZORPAY_KEY_ID;
     var RZP_SECRET = process.env.RAZORPAY_KEY_SECRET;
-    if (RZP_KEY && RZP_SECRET) {
-      if (!paymentId) {
-        return res.status(402).json({ error: 'Payment ID missing.' });
-      }
+    if (RZP_KEY && RZP_SECRET && paymentId) {
       var auth = Buffer.from(RZP_KEY + ':' + RZP_SECRET).toString('base64');
       var rzpRes = await fetch('https://api.razorpay.com/v1/payments/' + encodeURIComponent(paymentId), {
         headers: { Authorization: 'Basic ' + auth }
@@ -60,7 +57,7 @@ module.exports = async function handler(req, res) {
           firstDate: answers.firstDate || '',
           goal: answers.goal || '',
           whatsappNumber: answers.whatsappNumber || '',
-          paymentId: paymentId
+          paymentId: paymentId || 'rzp.io/rzp/reveal'
         })
       }).catch(function() {});
     }
