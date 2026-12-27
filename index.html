@@ -513,7 +513,7 @@
     </div>
   </div>
 
-  <!-- Footer with WhatsApp Support Number -->
+  <!-- Clean Footer (Email & Number inside Contact Us Popup) -->
   <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 text-xs text-slate-500 border-t border-amber-900/10 space-y-6">
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
       <div class="space-y-2">
@@ -534,11 +534,8 @@
       <div class="space-y-2">
         <h4 id="foot-col-2" class="font-bold text-slate-800"></h4>
         <div class="flex flex-col items-start space-y-1.5 text-slate-600">
-          <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:text-emerald-900 font-semibold py-0.5">
-            💬 WhatsApp: +91 9219161117
-          </a>
           <button id="foot-contact" type="button" onclick="openLegal('contact')" class="hover:text-purple-800 py-0.5"></button>
-          <span class="text-slate-500">support@thereveal.store • India 🇮🇳</span>
+          <span class="text-slate-500">thereveal.store • India 🇮🇳</span>
         </div>
       </div>
     </div>
@@ -758,7 +755,7 @@
           privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. Your name, birth date, WhatsApp number, and preferences are used solely to generate and deliver your Reveal sketch and report. We do not sell your personal information to third parties.</p>' },
           terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal. All portraits and love reports on Reveal are digital art intended for entertainment purposes only and do not guarantee real-world matchmaking or predictions.</p>' },
           refund: { title: 'Refund & Cancellation Policy', body: '<p>Digital downloads are generally non-refundable once unlocked. If payment is deducted and technical issues prevent unlocking, a full refund is processed within 7 working days.</p>' },
-          contact: { title: 'Contact Us', body: '<p>For any support, order help, or questions, reach out to us:<br/><br/>📱 <strong>Phone / WhatsApp Support:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer" class="text-purple-700 underline font-semibold">+91 9219161117</a><br/>📧 <strong>Email:</strong> support@thereveal.store<br/>🌐 <strong>Website:</strong> thereveal.store • India</p>' }
+          contact: { title: 'Contact Us', body: '<p>For any support, order help, or questions, reach out to us:<br/><br/>📱 <strong>Phone / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer" class="text-purple-700 underline font-semibold">+91 9219161117</a><br/>📧 <strong>Email:</strong> <a href="mailto:support@thereveal.store" class="text-purple-700 underline font-semibold">support@thereveal.store</a><br/>🌐 <strong>Website:</strong> thereveal.store • India</p>' }
         }
       },
       hi: {
@@ -875,7 +872,7 @@
           privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का पूरा सम्मान करते हैं। आपका नाम, जन्म तिथि, WhatsApp नंबर और पसंद सिर्फ आपका Reveal स्केच और रिपोर्ट बनाने के लिए उपयोग होते हैं। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।</p>' },
           terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए। यहाँ दिखाए गए सभी पोर्ट्रेट और लव रिपोर्ट डिजिटल कला हैं और केवल मनोरंजन के लिए हैं।</p>' },
           refund: { title: 'रिफंड पॉलिसी', body: '<p>डिजिटल डाउनलोड अनलॉक होने के बाद सामान्यतः रिफंड योग्य नहीं होते। यदि पेमेंट कटने के बाद तकनीकी समस्या से स्केच न खुले, तो 7 कार्यदिवसों में पूरा रिफंड कर दिया जाएगा।</p>' },
-          contact: { title: 'संपर्क करें', body: '<p>किसी भी सहायता या ऑर्डर से जुड़े सवाल के लिए संपर्क करें:<br/><br/>📱 <strong>फोन / WhatsApp सपोर्ट:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer" class="text-purple-700 underline font-semibold">+91 9219161117</a><br/>📧 <strong>ईमेल:</strong> support@thereveal.store<br/>🌐 <strong>वेबसाइट:</strong> thereveal.store • भारत</p>' }
+          contact: { title: 'संपर्क करें', body: '<p>किसी भी सहायता या ऑर्डर से जुड़े सवाल के लिए संपर्क करें:<br/><br/>📱 <strong>फोन / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer" class="text-purple-700 underline font-semibold">+91 9219161117</a><br/>📧 <strong>ईमेल:</strong> <a href="mailto:support@thereveal.store" class="text-purple-700 underline font-semibold">support@thereveal.store</a><br/>🌐 <strong>वेबसाइट:</strong> thereveal.store • भारत</p>' }
         }
       }
     };
@@ -1227,7 +1224,8 @@
 
       fetch('/api/create-order', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ answers: answers })
       })
         .then(function(r) { return r.json(); })
         .then(function(data) {
