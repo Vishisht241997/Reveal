@@ -38,28 +38,17 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    var SHEET_URL = process.env.GOOGLE_SHEET_WEBHOOK_URL;
-    if (SHEET_URL) {
-      fetch(SHEET_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        redirect: 'follow',
-        body: JSON.stringify({
-          status: 'Sketch Unlocked',
-          userName: answers.userName || '',
-          dob: answers.dob || '',
-          lookingFor: answers.lookingFor || '',
-          rashi: answers.rashi || '',
-          ageVibe: answers.ageVibe || '',
-          auraVibe: answers.auraVibe || '',
-          hairStyle: answers.hairStyle || '',
-          loveLanguage: answers.loveLanguage || '',
-          firstDate: answers.firstDate || '',
-          goal: answers.goal || '',
-          whatsappNumber: answers.whatsappNumber || '',
-          paymentId: paymentId
-        })
-      }).catch(function() {});
+    var LINK_SHEET_URL = process.env.SKETCH_LINK_SHEET_URL;
+    if (LINK_SHEET_URL && paymentId) {
+      var cCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var cTimer = cCtrl ? setTimeout(function() { cCtrl.abort(); }, 2500) : null;
+      try {
+        await fetch(LINK_SHEET_URL + '?claimPaymentId=' + encodeURIComponent(paymentId), {
+          redirect: 'follow',
+          signal: cCtrl ? cCtrl.signal : undefined
+        });
+      } catch (e) {}
+      if (cTimer) clearTimeout(cTimer);
     }
 
     var seedKey = [
@@ -138,7 +127,7 @@ module.exports = async function handler(req, res) {
     var imgFetch = await fetch(imageUrl);
     var base64 = Buffer.from(await imgFetch.arrayBuffer()).toString('base64');
 
-    var LINK_SHEET_URL = process.env.SKETCH_LINK_SHEET_URL;
+    // Nayi Sheet + Google Drive Link Save
     if (LINK_SHEET_URL) {
       var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       var timer = controller ? setTimeout(function() { controller.abort(); }, 6000) : null;
@@ -157,6 +146,37 @@ module.exports = async function handler(req, res) {
         });
       } catch (e) {}
       if (timer) clearTimeout(timer);
+    }
+
+    // Purani Sheet mein sirf existing row ko "Paid • Sketch Unlocked" update karega
+    var SHEET_URL = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+    if (SHEET_URL && paymentId) {
+      var sCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var sTimer = sCtrl ? setTimeout(function() { sCtrl.abort(); }, 4000) : null;
+      try {
+        await fetch(SHEET_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          redirect: 'follow',
+          signal: sCtrl ? sCtrl.signal : undefined,
+          body: JSON.stringify({
+            status: 'Paid • Sketch Unlocked',
+            userName: answers.userName || '',
+            dob: answers.dob || '',
+            lookingFor: answers.lookingFor || '',
+            rashi: answers.rashi || '',
+            ageVibe: answers.ageVibe || '',
+            auraVibe: answers.auraVibe || '',
+            hairStyle: answers.hairStyle || '',
+            loveLanguage: answers.loveLanguage || '',
+            firstDate: answers.firstDate || '',
+            goal: answers.goal || '',
+            whatsappNumber: answers.whatsappNumber || '',
+            paymentId: paymentId
+          })
+        });
+      } catch (e) {}
+      if (sTimer) clearTimeout(sTimer);
     }
 
     return res.status(200).json({
