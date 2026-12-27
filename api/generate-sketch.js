@@ -38,7 +38,6 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    // Old Sheet Logger (Untouched — waise hi kaam karega)
     var SHEET_URL = process.env.GOOGLE_SHEET_WEBHOOK_URL;
     if (SHEET_URL) {
       fetch(SHEET_URL, {
@@ -139,7 +138,6 @@ module.exports = async function handler(req, res) {
     var imgFetch = await fetch(imageUrl);
     var base64 = Buffer.from(await imgFetch.arrayBuffer()).toString('base64');
 
-    // New Sheet + Google Drive Permanent Sketch Link Logger
     var LINK_SHEET_URL = process.env.SKETCH_LINK_SHEET_URL;
     if (LINK_SHEET_URL) {
       var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -153,7 +151,8 @@ module.exports = async function handler(req, res) {
           body: JSON.stringify({
             userName: answers.userName || '',
             whatsappNumber: answers.whatsappNumber || '',
-            imageBase64: base64
+            imageBase64: base64,
+            paymentId: paymentId
           })
         });
       } catch (e) {}
