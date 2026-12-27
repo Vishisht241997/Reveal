@@ -10,24 +10,43 @@ function hashToSeed(str) {
   return (hash >>> 0) % 2147483646 + 1;
 }
 
-async function processWebhookPayment(paymentId, notes, payment) {
+async function processWebhookPayment(paymentId, rawNotes, payment) {
   var LINK_SHEET_URL = process.env.SKETCH_LINK_SHEET_URL;
   var SHEET_URL = process.env.GOOGLE_SHEET_WEBHOOK_URL;
   var REPLICATE_API_TOKEN = process.env.REPLICATE_API_TOKEN;
+  var RZP_KEY = process.env.RAZORPAY_KEY_ID;
+  var RZP_SECRET = process.env.RAZORPAY_KEY_SECRET;
 
   try {
-    // 6 second wait taaki agar user website par hi hai toh frontend pehle process kar le
-    await new Promise(function(r) { setTimeout(r, 6000); });
+    // 5 second wait taaki agar user site par hi hai toh frontend pehle claim kar le
+    await new Promise(function(r) { setTimeout(r, 5000); });
 
-    // Check karein ki yeh Payment ID pehle se New Sheet mein save ho chuki hai ya nahi
+    // Atomic Duplicate Claim Check
     if (LINK_SHEET_URL && paymentId) {
       try {
-        var chkRes = await fetch(LINK_SHEET_URL + '?checkPaymentId=' + encodeURIComponent(paymentId), {
+        var claimRes = await fetch(LINK_SHEET_URL + '?claimPaymentId=' + encodeURIComponent(paymentId), {
           redirect: 'follow'
         });
-        var chkData = await chkRes.json();
-        if (chkData && chkData.done) {
-          return; // Frontend se pehle hi ban chuki hai — duplicate nahi banayenge
+        var claimData = await claimRes.json();
+        if (claimData && claimData.claimed === false) {
+          return; // Frontend ne pehle hi process kar liya — stop!
+        }
+      } catch (e) {}
+    }
+
+    // Order API se asli quiz notes (Divanshi, DOB, Rashi, WhatsApp) nikalna
+    var notes = (rawNotes && !Array.isArray(rawNotes)) ? Object.assign({}, rawNotes) : {};
+    if (payment.order_id && RZP_KEY && RZP_SECRET) {
+      try {
+        var auth = Buffer.from(RZP_KEY + ':' + RZP_SECRET).toString('base64');
+        var ordRes = await fetch('https://api.razorpay.com/v1/orders/' + encodeURIComponent(payment.order_id), {
+          headers: { Authorization: 'Basic ' + auth }
+        });
+        if (ordRes.ok) {
+          var ordData = await ordRes.json();
+          if (ordData && ordData.notes && !Array.isArray(ordData.notes)) {
+            notes = Object.assign({}, ordData.notes, notes);
+          }
         }
       } catch (e) {}
     }
@@ -128,13 +147,14 @@ async function processWebhookPayment(paymentId, notes, payment) {
       });
     }
 
+    // Purani Sheet mein nayi row nahi banayega — sirf existing row ko "Paid • Sketch Unlocked" update karega
     if (SHEET_URL) {
       await fetch(SHEET_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         redirect: 'follow',
         body: JSON.stringify({
-          status: 'Sketch Unlocked (Webhook)',
+          status: 'Paid • Sketch Unlocked',
           userName: answers.userName,
           dob: answers.dob,
           lookingFor: answers.lookingFor,
