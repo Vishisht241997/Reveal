@@ -38,6 +38,7 @@ module.exports = async function handler(req, res) {
       }
     }
 
+    // Old Sheet Logger (Untouched — waise hi kaam karega)
     var SHEET_URL = process.env.GOOGLE_SHEET_WEBHOOK_URL;
     if (SHEET_URL) {
       fetch(SHEET_URL, {
@@ -57,7 +58,7 @@ module.exports = async function handler(req, res) {
           firstDate: answers.firstDate || '',
           goal: answers.goal || '',
           whatsappNumber: answers.whatsappNumber || '',
-          paymentId: paymentId || 'rzp.io/rzp/reveal'
+          paymentId: paymentId
         })
       }).catch(function() {});
     }
@@ -137,6 +138,27 @@ module.exports = async function handler(req, res) {
 
     var imgFetch = await fetch(imageUrl);
     var base64 = Buffer.from(await imgFetch.arrayBuffer()).toString('base64');
+
+    // New Sheet + Google Drive Permanent Sketch Link Logger
+    var LINK_SHEET_URL = process.env.SKETCH_LINK_SHEET_URL;
+    if (LINK_SHEET_URL) {
+      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = controller ? setTimeout(function() { controller.abort(); }, 6000) : null;
+      try {
+        await fetch(LINK_SHEET_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          redirect: 'follow',
+          signal: controller ? controller.signal : undefined,
+          body: JSON.stringify({
+            userName: answers.userName || '',
+            whatsappNumber: answers.whatsappNumber || '',
+            imageBase64: base64
+          })
+        });
+      } catch (e) {}
+      if (timer) clearTimeout(timer);
+    }
 
     return res.status(200).json({
       imageDataUrl: 'data:image/jpeg;base64,' + base64
