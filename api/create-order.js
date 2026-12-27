@@ -13,6 +13,23 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    var body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
+    var answers = body.answers || {};
+
+    var notes = {
+      userName: String(answers.userName || '').slice(0, 100),
+      dob: String(answers.dob || '').slice(0, 20),
+      lookingFor: String(answers.lookingFor || '').slice(0, 20),
+      rashi: String(answers.rashi || '').slice(0, 30),
+      ageVibe: String(answers.ageVibe || '').slice(0, 20),
+      auraVibe: String(answers.auraVibe || '').slice(0, 40),
+      hairStyle: String(answers.hairStyle || '').slice(0, 20),
+      loveLanguage: String(answers.loveLanguage || '').slice(0, 40),
+      firstDate: String(answers.firstDate || '').slice(0, 40),
+      goal: String(answers.goal || '').slice(0, 40),
+      whatsappNumber: String(answers.whatsappNumber || '').slice(0, 30)
+    };
+
     var auth = Buffer.from(keyId + ':' + keySecret).toString('base64');
     var orderRes = await fetch('https://api.razorpay.com/v1/orders', {
       method: 'POST',
@@ -23,7 +40,8 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         amount: 2100,
         currency: 'INR',
-        receipt: 'reveal_' + Date.now()
+        receipt: 'reveal_' + Date.now(),
+        notes: notes
       })
     });
 
