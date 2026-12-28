@@ -446,7 +446,11 @@
           <p id="sketch-loader-text" class="text-xs font-semibold"></p>
         </div>
         <img id="result-image" alt="Reveal Soulmate Sketch" class="hidden w-full h-full object-cover block" />
-        <canvas id="result-canvas" width="360" height="480" class="hidden w-full h-full block"></canvas>
+        <div id="sketch-pending" class="hidden p-5 text-center text-slate-800 space-y-3">
+          <div class="text-3xl">⏳</div>
+          <p id="sketch-pending-text" class="text-xs font-semibold"></p>
+          <button id="sketch-retry-btn" type="button" onclick="retrySketch()" class="px-5 py-3 rounded-xl gold-gradient text-slate-950 shadow-md active:scale-[0.98] text-sm font-bold transition min-h-[46px]"></button>
+        </div>
       </div>
       <p id="status-msg" class="text-center text-xs text-amber-800 font-medium hidden"></p>
       <div class="text-center">
@@ -750,7 +754,9 @@
         footRefund: 'Refund Policy',
         footContact: 'Contact Us',
         footerCopy: '© 2026 Reveal (thereveal.store). All rights reserved.',
-        fallbackMsg: function(err) { return 'Server temporarily busy (' + err + ') — Showing artistic preview sketch.'; },
+        sketchPending: 'Your payment is safe. The sketch is taking longer than usual.',
+        sketchRetryBtn: 'Try again',
+        sketchHelp: function(id) { return 'If it still does not appear, WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
         legal: {
           privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. Your name, birth date, WhatsApp number, and preferences are used solely to generate and deliver your Reveal sketch and report. We do not sell your personal information to third parties.</p>' },
           terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal. All portraits and love reports on Reveal are digital art intended for entertainment purposes only and do not guarantee real-world matchmaking or predictions.</p>' },
@@ -867,7 +873,9 @@
         footRefund: 'रिफंड पॉलिसी',
         footContact: 'संपर्क करें',
         footerCopy: '© 2026 Reveal (thereveal.store). सर्वाधिकार सुरक्षित।',
-        fallbackMsg: function(err) { return 'सर्वर व्यस्त है (' + err + ') — आर्टिस्टिक प्रीव्यू स्केच दिखाया गया है।'; },
+        sketchPending: 'आपका पेमेंट सुरक्षित है। स्केच बनने में थोड़ा ज़्यादा समय लग रहा है।',
+        sketchRetryBtn: 'दोबारा कोशिश करें',
+        sketchHelp: function(id) { return 'अगर स्केच फिर भी न आए, तो यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
         legal: {
           privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का पूरा सम्मान करते हैं। आपका नाम, जन्म तिथि, WhatsApp नंबर और पसंद सिर्फ आपका Reveal स्केच और रिपोर्ट बनाने के लिए उपयोग होते हैं। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।</p>' },
           terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए। यहाँ दिखाए गए सभी पोर्ट्रेट और लव रिपोर्ट डिजिटल कला हैं और केवल मनोरंजन के लिए हैं।</p>' },
@@ -1043,6 +1051,8 @@
       document.getElementById('result-badge').textContent = t.resultBadge;
       document.getElementById('sketch-loader-text').textContent = t.sketchLoader;
       document.getElementById('download-btn').textContent = t.downloadBtn;
+      document.getElementById('sketch-pending-text').textContent = t.sketchPending;
+      document.getElementById('sketch-retry-btn').textContent = t.sketchRetryBtn;
       document.getElementById('rep-lbl-1').textContent = t.repLbl1;
       document.getElementById('rep-lbl-2').textContent = t.repLbl2;
       document.getElementById('rep-lbl-3').textContent = t.repLbl3;
@@ -1277,29 +1287,40 @@
         });
     }
 
+    // state: 'loading', 'ready' or 'pending' (paid, but the sketch has not arrived yet)
+    function setSketchState(state) {
+      document.getElementById('sketch-loader').classList.toggle('hidden', state !== 'loading');
+      document.getElementById('result-image').classList.toggle('hidden', state !== 'ready');
+      document.getElementById('sketch-pending').classList.toggle('hidden', state !== 'pending');
+      document.getElementById('download-btn').classList.toggle('hidden', state !== 'ready');
+      var statusMsg = document.getElementById('status-msg');
+      statusMsg.classList.toggle('hidden', state !== 'pending');
+      if (state === 'pending') statusMsg.textContent = i18n[currentLang].sketchHelp(paidResponse.razorpay_payment_id || '');
+    }
+
+    var paidResponse = null;
     function verifyAndUnlockOnSamePage(rzpResponse) {
+      paidResponse = rzpResponse;
       prepareReportAndPreview();
       showScreen('result-screen');
+      retrySketch();
+    }
 
+    function retrySketch() {
+      setSketchState('loading');
       fetch('/api/verify-payment', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(rzpResponse)
+        body: JSON.stringify(paidResponse)
       })
         .then(function(r) { return r.json(); })
         .then(function(res) {
           if (!res.verified) {
             throw new Error(res.error || 'Payment verification failed');
           }
-          fetchRealSketch(rzpResponse.razorpay_payment_id || '');
+          return fetchRealSketch(paidResponse.razorpay_payment_id);
         })
-        .catch(function(err) {
-          var statusMsg = document.getElementById('status-msg');
-          if (statusMsg) {
-            statusMsg.textContent = err.message;
-            statusMsg.classList.remove('hidden');
-          }
-        });
+        .catch(function() { setSketchState('pending'); });
     }
 
     function getMatchProfile() {
@@ -1437,30 +1458,20 @@
     }
 
     function fetchRealSketch(paymentId) {
-      var loader = document.getElementById('sketch-loader'), imgEl = document.getElementById('result-image'), canvasEl = document.getElementById('result-canvas'), statusMsg = document.getElementById('status-msg');
-      var cacheKey = 'reveal_img_' + hashString(getInputKey()), cached = '';
-      try { cached = sessionStorage.getItem(cacheKey) || ''; } catch (e) {}
-      if (cached) { generatedImageUrl = cached; loader.classList.add('hidden'); imgEl.src = cached; imgEl.classList.remove('hidden'); return; }
-      fetch('/api/generate-sketch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answers: answers, paymentId: paymentId }) })
+      return fetch('/api/generate-sketch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ paymentId: paymentId }) })
         .then(function(response) { return response.json().then(function(data) { return { ok: response.ok, data: data }; }); })
         .then(function(res) {
           if (!res.ok || !res.data.imageDataUrl) throw new Error((res.data && res.data.error) ? res.data.error : 'Generation failed');
           generatedImageUrl = res.data.imageDataUrl;
-          try { sessionStorage.setItem(cacheKey, generatedImageUrl); } catch (e) {}
-          loader.classList.add('hidden'); imgEl.src = generatedImageUrl; imgEl.classList.remove('hidden');
-        })
-        .catch(function(err) {
-          loader.classList.add('hidden');
-          drawArtisticPortrait(canvasEl, answers.lookingFor === 'Female', answers.hairStyle || 'wavy', true, hashString(getInputKey()));
-          canvasEl.classList.remove('hidden');
-          statusMsg.textContent = i18n[currentLang].fallbackMsg(err.message); statusMsg.classList.remove('hidden');
+          document.getElementById('result-image').src = generatedImageUrl;
+          setSketchState('ready');
         });
     }
 
     function downloadSketch() {
+      if (!generatedImageUrl) return;
       var link = document.createElement('a'), safeName = (answers.userName || 'Destiny').replace(/[^a-zA-Z0-9_-]/g, '');
-      if (generatedImageUrl) { link.download = 'Reveal-Sketch-' + (safeName || 'Destiny') + '.jpg'; link.href = generatedImageUrl; }
-      else { var c = document.getElementById('result-canvas'); link.download = 'Reveal-Sketch-' + (safeName || 'Destiny') + '.png'; link.href = c.toDataURL('image/png'); }
+      link.download = 'Reveal-Sketch-' + (safeName || 'Destiny') + '.jpg'; link.href = generatedImageUrl;
       document.body.appendChild(link); link.click(); document.body.removeChild(link);
     }
     function openLegal(key) { var item = i18n[currentLang].legal[key]; document.getElementById('legal-title').textContent = item.title; document.getElementById('legal-body').innerHTML = item.body; document.getElementById('legal-modal').classList.remove('hidden'); }
@@ -1470,13 +1481,6 @@
       try { var sl = localStorage.getItem('reveal_lang'); if (sl === 'hi' || sl === 'en') currentLang = sl; } catch (e) {}
       buildZodiacWheel(); applyLanguage();
       setInterval(function() { orbitIdx++; updateOrbitMatchText(); }, 2800);
-      var params = new URLSearchParams(window.location.search), paymentId = params.get('razorpay_payment_id') || '';
-      if (params.get('unlocked') === 'true' || params.get('razorpay_payment_link_status') === 'paid' || Boolean(paymentId)) {
-        try {
-          var saved = localStorage.getItem('reveal_answers');
-          if (saved) { answers = JSON.parse(saved); if (calculateAge(answers.dob) >= 18) { prepareReportAndPreview(); showScreen('result-screen'); fetchRealSketch(paymentId); } }
-        } catch (e) {}
-      }
     });
   </script>
 </body>
