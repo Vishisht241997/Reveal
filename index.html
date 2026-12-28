@@ -1044,7 +1044,7 @@
       wrap.classList.toggle('hidden', r.top < window.innerHeight - 20 && r.bottom > 0);
       document.getElementById('sticky-cta-btn').textContent = i18n[currentLang].heroCta;
     }
-    // ---- Price and the 10 minute offer. The server decides the price; this only shows it. ----
+    // ---- Price and the 24 hour offer. The server decides the price; this only shows it. ----
     var offer = null;     // { token, offerPrice, regularPrice, endsAt }
     var offerTimer = null;
     function offerRuns() { return !!offer && offer.regularPrice > offer.offerPrice; }
@@ -1052,17 +1052,15 @@
     // While the offer is still loading its price is shown; startInlinePayment tells the visitor if the server wants more
     function currentPrice() { return !offer ? 49 : (offerLeft() > 0 ? offer.offerPrice : offer.regularPrice); }
     function loadOffer() {
-      if (!offer) { try { offer = JSON.parse(localStorage.getItem('reveal_offer')); } catch (e) {} }
-      // 10 minutes of offer, 24 hours at the regular price, then a new offer.
-      // A refresh or a new quiz in between does not restart it.
-      if (offer && offer.endsAt > Date.now() - 86400000 && offer.startedAt <= Date.now()) { showOffer(); return; }
-      offer = null;
+      if (!offer) { try { offer = JSON.parse(localStorage.getItem('reveal_offer_24h')); } catch (e) {} }
+      // One offer for each visitor: a refresh or a new quiz does not restart it
+      if (offer) { showOffer(); return; }
       showOffer();
       fetch('/api/offer', { method: 'POST' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(d) {
         if (!d || !d.token) return;
-        offer = { token: d.token, offerPrice: d.offerPrice, regularPrice: d.regularPrice, startedAt: Date.now(), endsAt: Date.now() + d.msLeft };
+        offer = { token: d.token, offerPrice: d.offerPrice, regularPrice: d.regularPrice, endsAt: Date.now() + d.msLeft };
         // Not kept while there is no real offer, so that a later one starts for everybody
-        if (offerRuns()) { try { localStorage.setItem('reveal_offer', JSON.stringify(offer)); } catch (e) {} }
+        if (offerRuns()) { try { localStorage.setItem('reveal_offer_24h', JSON.stringify(offer)); } catch (e) {} }
         showOffer();
       }).catch(function() {});
     }
@@ -1074,7 +1072,7 @@
       if (on) {
         var sec = Math.ceil(left / 1000);
         document.getElementById('offer-text').textContent = t.offerText(offer.offerPrice, offer.regularPrice);
-        document.getElementById('offer-left').textContent = pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
+        document.getElementById('offer-left').textContent = [Math.floor(sec / 3600), Math.floor(sec / 60) % 60, sec % 60].map(pad2).join(':');
         offerTimer = setTimeout(showOffer, left % 1000 || 1000);
       }
       document.getElementById('price-now').textContent = '₹' + currentPrice();
@@ -1485,7 +1483,7 @@
 
           // Never open a checkout for more than the page showed
           if (data.amount > shownPrice * 100) {
-            offer = { token: '', offerPrice: shownPrice, regularPrice: data.amount / 100, startedAt: Date.now(), endsAt: Date.now() };
+            offer = { token: '', offerPrice: shownPrice, regularPrice: data.amount / 100, endsAt: Date.now() };
             showOffer();
             throw new Error(t.offerOver(data.amount / 100));
           }
