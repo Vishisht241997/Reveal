@@ -45,7 +45,8 @@ async function processWebhookPayment(paymentId, rawNotes, payment) {
     firstDate: notes.firstDate || '',
     goal: notes.goal || '',
     whatsappNumber: notes.whatsappNumber || payment.contact || '',
-    extra: notes.extra || ''
+    extra: notes.extra || '',
+    sketchId: notes.sketchId || ''
   };
 
   var leadSaved = lib.markLeadPaid(answers, paymentId, 20000);

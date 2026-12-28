@@ -1,3 +1,6 @@
+var lib = require('./_lib/sketch.js');
+var offer = require('./_lib/offer.js');
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -14,23 +17,11 @@ module.exports = async function handler(req, res) {
 
   try {
     var body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-    var answers = body.answers || {};
-
-    var notes = {
-      userName: String(answers.userName || '').slice(0, 100),
-      dob: String(answers.dob || '').slice(0, 20),
-      lookingFor: String(answers.lookingFor || '').slice(0, 20),
-      rashi: String(answers.rashi || '').slice(0, 30),
-      ageVibe: String(answers.ageVibe || '').slice(0, 20),
-      auraVibe: String(answers.auraVibe || '').slice(0, 40),
-      hairStyle: String(answers.hairStyle || '').slice(0, 20),
-      loveLanguage: String(answers.loveLanguage || '').slice(0, 40),
-      firstDate: String(answers.firstDate || '').slice(0, 40),
-      goal: String(answers.goal || '').slice(0, 40),
-      whatsappNumber: String(answers.whatsappNumber || '').slice(0, 30),
-      // Birth time, birth place and the other newer answers. Razorpay allows 15 notes of 256 characters.
-      extra: String(answers.extra || '').slice(0, 250)
-    };
+    var notes = lib.cleanAnswers(body.answers);
+    // The sketch shown blurred before payment, so the same one can be delivered
+    var sketchId = offer.sketchIdFrom(body.sketchToken, lib.seedFor(notes));
+    if (sketchId) notes.sketchId = sketchId;
+    var amount = offer.priceFor(body.offerToken) * 100;
 
     var auth = Buffer.from(keyId + ':' + keySecret).toString('base64');
     var orderRes = await fetch('https://api.razorpay.com/v1/orders', {
@@ -40,7 +31,7 @@ module.exports = async function handler(req, res) {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        amount: 2100,
+        amount: amount,
         currency: 'INR',
         receipt: 'reveal_' + Date.now(),
         notes: notes
@@ -55,7 +46,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({
       orderId: orderData.id,
       keyId: keyId,
-      amount: 2100
+      amount: amount
     });
   } catch (err) {
     return res.status(500).json({ error: 'Server error: ' + err.message });

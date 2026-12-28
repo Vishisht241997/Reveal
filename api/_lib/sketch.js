@@ -71,14 +71,17 @@ async function razorpayGet(path) {
   return { ok: false, notFound: false };
 }
 
-// One image from Replicate. err.permanent = trying again will not help.
+function replicateHeaders() {
+  return { Authorization: 'Bearer ' + process.env.REPLICATE_API_TOKEN };
+}
+
+// Makes one image and returns { id, image }. err.permanent = trying again will not help.
 async function generateOnce(prompt, seed, deadline) {
-  var headers = { Authorization: 'Bearer ' + process.env.REPLICATE_API_TOKEN };
   var left = function() { return Math.max(1000, deadline - Date.now()); };
 
   var res = await fetchWithTimeout('https://api.replicate.com/v1/models/black-forest-labs/flux-schnell/predictions', {
     method: 'POST',
-    headers: Object.assign({ 'Content-Type': 'application/json', 'Prefer': 'wait=15' }, headers),
+    headers: Object.assign({ 'Content-Type': 'application/json', 'Prefer': 'wait=15' }, replicateHeaders()),
     body: JSON.stringify({
       input: {
         prompt: prompt,
@@ -102,20 +105,62 @@ async function generateOnce(prompt, seed, deadline) {
   var prediction = await res.json();
   while ((prediction.status === 'starting' || prediction.status === 'processing') && prediction.urls && prediction.urls.get && Date.now() < deadline) {
     await sleep(1500);
-    var poll = await fetchWithTimeout(prediction.urls.get, { headers: headers }, Math.min(8000, left()));
+    var poll = await fetchWithTimeout(prediction.urls.get, { headers: replicateHeaders() }, Math.min(8000, left()));
     if (poll.ok) prediction = await poll.json();
   }
+  return { id: prediction.id, image: await downloadImage(prediction, Math.min(10000, left())) };
+}
 
+async function downloadImage(prediction, ms) {
   var imageUrl = Array.isArray(prediction.output) ? prediction.output[0] : prediction.output;
   if (!imageUrl) throw new Error('Replicate prediction ' + prediction.status);
-
-  var img = await fetchWithTimeout(imageUrl, {}, Math.min(10000, left()));
+  var img = await fetchWithTimeout(imageUrl, {}, ms);
   if (!img.ok) throw new Error('Image download HTTP ' + img.status);
-  return Buffer.from(await img.arrayBuffer()).toString('base64');
+  return Buffer.from(await img.arrayBuffer());
+}
+
+// The sketch made before payment. Replicate deletes it after an hour.
+async function loadSketch(id) {
+  var res = await fetchWithTimeout('https://api.replicate.com/v1/predictions/' + encodeURIComponent(id), { headers: replicateHeaders() }, 8000);
+  if (!res.ok) throw new Error('Replicate HTTP ' + res.status);
+  return downloadImage(await res.json(), 10000);
+}
+
+// True if the last `count` sketches on this Replicate account were all made within `ms`.
+// Replicate lists the newest 100 first, so count cannot be above 100.
+async function sketchesMadeWithin(count, ms) {
+  var res = await fetchWithTimeout('https://api.replicate.com/v1/predictions', { headers: replicateHeaders() }, 5000);
+  if (!res.ok) throw new Error('Replicate HTTP ' + res.status);
+  var oldest = ((await res.json()).results || [])[count - 1];
+  return !!oldest && Date.now() - Date.parse(oldest.created_at) < ms;
+}
+
+function previewSketch(answers) {
+  return generateOnce(buildPrompt(answers), seedFor(answers), Date.now() + 25000);
+}
+
+// The answers as they are stored in a Razorpay order, which holds at most 15 notes of 256 characters
+var ANSWER_LENGTHS = {
+  userName: 100, dob: 20, lookingFor: 20, rashi: 30, ageVibe: 20, auraVibe: 40, hairStyle: 20,
+  loveLanguage: 40, firstDate: 40, goal: 40, whatsappNumber: 30,
+  extra: 250 // birth time, birth place and the other newer answers
+};
+function cleanAnswers(raw) {
+  var out = {};
+  Object.keys(ANSWER_LENGTHS).forEach(function(k) { out[k] = String((raw && raw[k]) || '').slice(0, ANSWER_LENGTHS[k]); });
+  return out;
 }
 
 // Returns the sketch as base64, trying up to 3 times. Throws if every try fails.
 async function generateSketch(answers) {
+  if (answers.sketchId) {
+    // Give them the same sketch they saw blurred
+    try {
+      return (await loadSketch(answers.sketchId)).toString('base64');
+    } catch (e) {
+      console.error('Earlier sketch not available:', e.message);
+    }
+  }
   var prompt = buildPrompt(answers);
   var seed = seedFor(answers);
   var deadline = Date.now() + TOTAL_BUDGET_MS;
@@ -127,7 +172,7 @@ async function generateSketch(answers) {
     }
     try {
       // The first try keeps the usual seed; a retry changes it in case that image was the problem
-      return await generateOnce(prompt, seed + attempt, deadline);
+      return (await generateOnce(prompt, seed + attempt, deadline)).image.toString('base64');
     } catch (e) {
       lastErr = e;
       console.error('Sketch attempt ' + (attempt + 1) + ' failed:', e.message);
@@ -189,6 +234,10 @@ module.exports = {
   sleep: sleep,
   razorpayGet: razorpayGet,
   generateSketch: generateSketch,
+  previewSketch: previewSketch,
+  sketchesMadeWithin: sketchesMadeWithin,
+  cleanAnswers: cleanAnswers,
+  seedFor: seedFor,
   saveSketchRow: saveSketchRow,
   markLeadPaid: markLeadPaid
 };
