@@ -27,7 +27,9 @@ module.exports = async function handler(req, res) {
       loveLanguage: String(answers.loveLanguage || '').slice(0, 40),
       firstDate: String(answers.firstDate || '').slice(0, 40),
       goal: String(answers.goal || '').slice(0, 40),
-      whatsappNumber: String(answers.whatsappNumber || '').slice(0, 30)
+      whatsappNumber: String(answers.whatsappNumber || '').slice(0, 30),
+      // Birth time, birth place and the other newer answers. Razorpay allows 15 notes of 256 characters.
+      extra: String(answers.extra || '').slice(0, 250)
     };
 
     var auth = Buffer.from(keyId + ':' + keySecret).toString('base64');

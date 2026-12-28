@@ -29,6 +29,7 @@ module.exports = async function handler(req, res) {
         firstDate: answers.firstDate || '',
         goal: answers.goal || '',
         whatsappNumber: answers.whatsappNumber || '',
+        extra: answers.extra || '',
         paymentId: ''
       })
     });

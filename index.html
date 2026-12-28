@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Reveal: See the Face of Your Soulmate (18+)</title>
-  <meta name="description" content="Answer a few quick questions and get a personal pencil sketch of your soulmate with a Vedic love report. ₹21, one time. 18+ only, for entertainment." />
+  <meta name="description" content="Answer a few quick questions and get a personal pencil sketch of your soulmate with a Vedic love report. 18+ only, for entertainment." />
   <meta name="theme-color" content="#fafaf8" />
   <link rel="icon" type="image/png" href="/img/logo-192.png" />
   <link rel="apple-touch-icon" href="/img/logo-192.png" />
@@ -93,9 +93,9 @@
     .hero-side { display: contents; }
     .wheel { position: relative; width: min(72vw, 38vh, 320px); min-width: 210px; aspect-ratio: 1; margin: 20px 0 18px; order: 1; }
     .hero-text { order: 2; width: 100%; max-width: 420px; }
-    .hero-text > p:first-child { max-width: 32ch; margin: 0 auto 18px; color: var(--muted); }
+    .hero-text h2 { font-size: 20px; }
+    .hero-text h2 + p { max-width: 30ch; margin: 6px auto 18px; color: var(--muted); }
     .hero .terms { margin-top: 10px; font-size: 13px; color: var(--muted); }
-    .price-line { margin-top: 12px; font-size: 15px; font-weight: 500; }
     .wheel svg { width: 100%; height: 100%; overflow: visible; animation: turn 160s linear infinite; }
     .w-line { fill: none; stroke: #9b9fa8; stroke-width: .9; }
     .w-glyph { fill: var(--ink); }
@@ -107,6 +107,41 @@
     .strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; padding: 26px var(--gutter) 6px; margin: 0 calc(var(--gutter) * -1); scrollbar-width: none; }
     .strip::-webkit-scrollbar { display: none; }
     .strip img { width: 170px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); background: #f6efe2; flex: none; scroll-snap-align: center; }
+
+    .based { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 20px; padding-top: 34px; color: #7b808a; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+    .based span { font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+
+    .features { display: grid; gap: 44px; max-width: 480px; margin: 34px auto 0; }
+    .features h3 + p { margin-top: 6px; color: var(--muted); }
+    .demo { margin-top: 18px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; font-size: 14px; }
+    .demo-top { display: flex; justify-content: space-between; margin-bottom: 12px; font-weight: 500; }
+    .demo-top span { color: var(--muted); font-weight: 400; }
+    .demo-draw { display: grid; grid-template-columns: 1fr 20px 1fr; gap: 10px; align-items: center; }
+    .demo-draw > * { width: 100%; }
+    .demo-draw img, .demo-draw .sheet-mini { height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; background: #f6f0e4; }
+    .demo .facts > div { padding: 9px 0; }
+    .demo .facts > div:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .people { display: grid; gap: 14px; max-width: 480px; margin: 30px auto 0; }
+    .person { padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+    .person header { display: flex; align-items: center; gap: 14px; }
+    .person img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; }
+    .person p { color: var(--muted); }
+    .person > p { margin: 12px 0 14px; }
+    .btn-line { width: 100%; min-height: 46px; border: 1px solid #c9cbc8; border-radius: 999px; font-weight: 500; }
+    .btn-line:hover { border-color: var(--blue); color: var(--blue); }
+
+    .plus { max-width: 620px; margin: 26px auto 0; }
+    .plus details { border-top: 1px solid var(--line); }
+    .plus details:last-child { border-bottom: 1px solid var(--line); }
+    .plus summary { display: flex; justify-content: space-between; align-items: center; padding: 16px 2px; font-weight: 500; cursor: pointer; list-style: none; }
+    .plus summary::-webkit-details-marker { display: none; }
+    .plus summary::after { content: '+'; font-size: 22px; line-height: 1; font-weight: 400; color: var(--muted); }
+    .plus details[open] summary::after { content: '−'; }
+    .plus details p { padding: 0 32px 18px 2px; color: var(--muted); }
+
+    .start { max-width: 520px; margin: 0 auto; padding: 28px 22px 24px; background: var(--blue-tint); border-radius: 22px; }
+    .start h2 { text-align: center; }
 
     .steps { max-width: 480px; margin: 30px auto 0; }
     .steps li { display: grid; grid-template-columns: 40px 1fr; padding: 18px 0; border-top: 1px solid var(--line); }
@@ -125,10 +160,33 @@
     /* Quiz */
     .quiz-top { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
     #back-btn { min-height: 44px; padding-right: 16px; font-weight: 500; }
-    .bar { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
-    .bar div { height: 100%; background: var(--blue); border-radius: 4px; transition: width .3s; }
-    .q-head { padding: 30px 0 22px; }
+    .board { display: grid; grid-template-columns: 78px 1fr; gap: 16px; align-items: center; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+    .sheet-mini { background: #f6f0e4; border-radius: 10px; overflow: hidden; }
+    .board .sheet-mini { width: 78px; height: 104px; }
+    .board p { font-size: 14px; color: var(--muted); }
+    .board strong { display: block; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+    .levels { display: flex; gap: 5px; margin: 10px 0 7px; }
+    .levels i { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--blue) var(--v, 0%), var(--line) var(--v, 0%)); }
+    .portrait { width: 100%; height: 100%; fill: none; stroke: #4c463d; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .portrait .guide { stroke: #a89e8d; stroke-width: 1.1; }
+    .portrait .fine { stroke-width: 1.1; }
+    .portrait .draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .8s ease-out forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .q-head { padding: 24px 0 18px; }
     .q-head p { color: var(--muted); margin-top: 8px; }
+    .q-in { animation: qin .25s ease-out; }
+    @keyframes qin { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chips button { min-height: 42px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 15px; font-weight: 500; }
+    .chips button:hover { border-color: var(--blue); }
+    .found { padding: 22px 18px 18px; border-radius: 18px; background: var(--blue-tint); text-align: center; }
+    .found strong { display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+    .level-up { text-align: center; padding-top: 4px; }
+    .level-up .sheet-mini { width: 120px; height: 160px; margin: 0 auto 16px; }
+    .level-up > p { margin-top: 8px; color: var(--muted); }
+    .level-up .facts { text-align: left; margin-top: 18px; }
+    .level-up .btn { margin-top: 22px; }
+
     .opts { display: grid; gap: 10px; }
     .opts.two { grid-template-columns: 1fr 1fr; }
     .opt { min-height: 58px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); text-align: left; font-weight: 500; line-height: 1.35; transition: border-color .15s, background-color .15s; }
@@ -163,17 +221,16 @@
     .preview { display: grid; gap: 26px; padding-top: 14px; }
     .preview h2 { font-size: 30px; }
     .paper { position: relative; width: min(44vw, 200px); aspect-ratio: 3 / 4; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #f6f0e4; border: 1px solid var(--line); }
-    .paper svg { width: 100%; height: 100%; fill: none; stroke: #6b6358; stroke-width: 1.3; stroke-linecap: round; }
-    .facts > div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 1px solid var(--line); }
+    .facts > div, .facts > div > div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 1px solid var(--line); }
     .facts > div:last-child { border-bottom: 1px solid var(--line); }
     .facts dt { color: var(--muted); flex: none; max-width: 48%; }
     .facts dd { font-weight: 500; text-align: right; overflow-wrap: anywhere; }
     .pay { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
     .pay-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
     .pay-head strong { font-size: 32px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; text-align: right; }
-    .pay ul { margin: 14px 0 18px; }
-    .pay li { position: relative; padding: 4px 0 4px 26px; color: var(--muted); }
-    .pay li::before { content: ''; position: absolute; left: 4px; top: 10px; width: 6px; height: 11px; border: solid var(--blue); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .ticks { margin: 14px 0 18px; }
+    .ticks li { position: relative; padding: 4px 0 4px 26px; color: var(--muted); }
+    .ticks li::before { content: ''; position: absolute; left: 4px; top: 10px; width: 6px; height: 11px; border: solid var(--blue); border-width: 0 2px 2px 0; transform: rotate(45deg); }
     .pay .note { text-align: center; }
 
     /* Result */
@@ -209,12 +266,17 @@
       .hero { flex-direction: row; justify-content: space-between; gap: 48px; text-align: left; padding-top: 32px; }
       .hero-side { display: block; max-width: 480px; }
       .hero h1 { font-size: 60px; margin-bottom: 20px; }
-      .hero-text > p:first-child { margin: 0 0 26px; font-size: 18px; }
+      .hero-text h2 { font-size: 22px; }
+      .hero-text h2 + p { margin: 8px 0 26px; font-size: 18px; }
       .hero-text .btn { width: auto; padding: 12px 44px; display: inline-flex; }
       .wheel { width: min(44vw, 64vh, 500px); margin: 0; }
       .strip { justify-content: safe center; }
       .strip img { width: 190px; }
-      .steps { max-width: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
+      .features { max-width: none; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 44px; }
+      .features > div { display: flex; flex-direction: column; }
+      .features .demo { flex: 1; }
+      .people { max-width: none; grid-template-columns: 1fr 1fr; }
+      .steps { max-width: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 40px; }
       .steps li { display: block; border-top: 1px solid var(--line); }
       .steps li:first-child { border-top: 1px solid var(--line); }
       .steps b { display: block; margin-bottom: 10px; }
@@ -227,7 +289,9 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .wheel svg { animation: none; }
-      .face img, .bar div, .btn { transition: none; }
+      .face img, .btn { transition: none; }
+      .q-in { animation: none; }
+      .portrait .draw path { animation: none; stroke-dashoffset: 0; }
     }
   </style>
 </head>
@@ -248,9 +312,9 @@
         <div class="hero-side">
           <h1 data-t="heroTitle"></h1>
           <div class="hero-text">
+            <h2 data-t="heroCaption"></h2>
             <p data-t="heroSubtitle"></p>
             <button id="hero-cta" type="button" class="btn" onclick="startQuiz()" data-t="heroCta"></button>
-            <p class="price-line" data-t="priceLine"></p>
             <p class="terms"><span data-t="heroMeta"></span> <button type="button" class="link" onclick="openLegal('terms')" data-t="footTerms"></button>&nbsp;&nbsp;<button type="button" class="link" onclick="openLegal('privacy')" data-t="footPrivacy"></button></p>
           </div>
         </div>
@@ -275,10 +339,84 @@
         </div>
       </div>
 
+      <div class="based"><span data-t="basedOn"></span><b data-t="based1"></b><b data-t="based2"></b><b data-t="based3"></b><b data-t="based4"></b></div>
+
       <div class="block">
-        <h2 data-t="galHeading"></h2>
-        <p class="muted" data-t="galSub"></p>
-        <div class="strip" id="landing-gallery"></div>
+        <h2 data-t="featHeading"></h2>
+        <p class="muted" data-t="featSub"></p>
+        <div class="features">
+          <div>
+            <h3 data-t="feat1Title"></h3>
+            <p data-t="feat1Desc"></p>
+            <div class="demo">
+              <p class="demo-top"><b data-t="feat1Card"></b><span data-t="example"></span></p>
+              <div class="demo-draw">
+                <div class="sheet-mini" id="demo-outline"></div>
+                <svg viewBox="0 0 20 20" fill="none" stroke="#5c616b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg>
+                <img src="/img/sketch-6.webp" width="480" height="617" loading="lazy" alt="" />
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 data-t="feat2Title"></h3>
+            <p data-t="feat2Desc"></p>
+            <div class="demo">
+              <p class="demo-top"><b data-t="feat2Card"></b><span data-t="example"></span></p>
+              <dl class="facts">
+                <div><dt data-t="lblMoon"></dt><dd data-t="exMoon"></dd></div>
+                <div><dt data-t="lblNakshatra"></dt><dd data-t="exNakshatra"></dd></div>
+                <div><dt data-t="lblLagna"></dt><dd data-t="exLagna"></dd></div>
+                <div><dt data-t="lblMulank"></dt><dd data-t="exMulank"></dd></div>
+              </dl>
+            </div>
+          </div>
+          <div>
+            <h3 data-t="feat3Title"></h3>
+            <p data-t="feat3Desc"></p>
+            <div class="demo">
+              <p class="demo-top"><b data-t="feat3Card"></b><span data-t="example"></span></p>
+              <dl class="facts">
+                <div><dt data-t="teaser2"></dt><dd data-t="exMatch"></dd></div>
+                <div><dt data-t="repLbl3"></dt><dd>30.0/36</dd></div>
+                <div><dt data-t="teaser1"></dt><dd>J / K</dd></div>
+                <div><dt data-t="repLbl4"></dt><dd data-t="exMonth"></dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2 data-t="vibeHeading"></h2>
+        <p class="muted" data-t="vibeSub"></p>
+        <div class="people">
+          <article class="person">
+            <header><img src="/img/sketch-6.webp" width="58" height="58" loading="lazy" alt="" /><div><h3 data-t="vibe1Title"></h3><p class="small" data-t="vibe1Tag"></p></div></header>
+            <p data-t="vibe1Desc"></p>
+            <button type="button" class="btn-line" onclick="startQuiz()" data-t="vibeBtn"></button>
+          </article>
+          <article class="person">
+            <header><img src="/img/sketch-3.webp" width="58" height="58" loading="lazy" alt="" /><div><h3 data-t="vibe2Title"></h3><p class="small" data-t="vibe2Tag"></p></div></header>
+            <p data-t="vibe2Desc"></p>
+            <button type="button" class="btn-line" onclick="startQuiz()" data-t="vibeBtn"></button>
+          </article>
+          <article class="person">
+            <header><img src="/img/sketch-2.webp" width="58" height="58" loading="lazy" alt="" /><div><h3 data-t="vibe3Title"></h3><p class="small" data-t="vibe3Tag"></p></div></header>
+            <p data-t="vibe3Desc"></p>
+            <button type="button" class="btn-line" onclick="startQuiz()" data-t="vibeBtn"></button>
+          </article>
+          <article class="person">
+            <header><img src="/img/sketch-7.webp" width="58" height="58" loading="lazy" alt="" /><div><h3 data-t="vibe4Title"></h3><p class="small" data-t="vibe4Tag"></p></div></header>
+            <p data-t="vibe4Desc"></p>
+            <button type="button" class="btn-line" onclick="startQuiz()" data-t="vibeBtn"></button>
+          </article>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2 data-t="insideHeading"></h2>
+        <p class="muted" data-t="insideSub"></p>
+        <div class="plus" id="inside-list"></div>
       </div>
 
       <div class="block">
@@ -287,12 +425,25 @@
           <li><b>01</b><div><h3 data-t="step1Title"></h3><p data-t="step1Desc"></p></div></li>
           <li><b>02</b><div><h3 data-t="step2Title"></h3><p data-t="step2Desc"></p></div></li>
           <li><b>03</b><div><h3 data-t="step3Title"></h3><p data-t="step3Desc"></p></div></li>
+          <li><b>04</b><div><h3 data-t="step4Title"></h3><p data-t="step4Desc"></p></div></li>
         </ol>
       </div>
 
       <div class="block">
+        <div class="start">
+          <h2 data-t="startHeading"></h2>
+          <ul class="ticks">
+            <li data-t="startItem1"></li>
+            <li data-t="startItem2"></li>
+            <li data-t="startItem3"></li>
+          </ul>
+          <button type="button" class="btn" onclick="startQuiz()" data-t="startBtn"></button>
+        </div>
+      </div>
+
+      <div class="block">
         <h2 data-t="faqHeading"></h2>
-        <div class="faq"></div>
+        <div class="faq" id="landing-faq"></div>
       </div>
     </section>
 
@@ -302,12 +453,21 @@
         <button id="back-btn" type="button" onclick="prevQuestion()" data-t="back"></button>
         <span id="question-counter"></span>
       </div>
-      <div class="bar"><div id="progress-bar" style="width: 9%;"></div></div>
-      <div class="q-head">
-        <h2 id="question-title"></h2>
-        <p id="question-subtitle"></p>
+      <div class="board" id="quiz-board">
+        <div class="sheet-mini" id="quiz-portrait" aria-hidden="true"></div>
+        <div>
+          <p><span id="level-label"></span><strong id="level-name"></strong></p>
+          <div class="levels" id="level-bars" aria-hidden="true"></div>
+          <p id="level-note"></p>
+        </div>
       </div>
-      <div id="options-container"></div>
+      <div id="question-body">
+        <div class="q-head">
+          <h2 id="question-title"></h2>
+          <p id="question-subtitle"></p>
+        </div>
+        <div id="options-container"></div>
+      </div>
     </section>
 
     <!-- 3. LOADING -->
@@ -327,13 +487,7 @@
           <p class="muted" style="margin-top: 10px;" data-t="previewSubtext"></p>
         </div>
         <div class="p-art">
-          <div class="paper">
-            <!-- The first pencil lines of a portrait that is not drawn yet -->
-            <svg viewBox="0 0 180 240" aria-hidden="true">
-              <g opacity=".38"><path d="M90 28V178M44 96C70 104 110 104 136 96M52 124C76 131 104 131 128 124M90 40m-50 52a50 50 0 1 0 100 0a50 50 0 1 0-100 0"/></g>
-              <g opacity=".8"><path d="M50 78C47 112 60 152 90 160C120 152 133 112 130 78M52 80C48 112 62 149 89 157"/><path d="M44 92C36 52 62 28 92 29C124 30 144 56 135 94M42 84C40 50 66 33 90 33M50 78C62 70 74 58 78 44M130 78C116 72 92 60 80 43"/><path d="M75 156C75 172 68 180 48 186C34 190 24 197 18 208M105 156C105 172 112 180 132 186C146 190 156 197 162 208M77 160C77 173 71 181 52 187"/></g>
-              <g opacity=".22"><path d="M56 116L68 146M60 112L76 151M64 110L82 154M22 206L40 192M30 206L48 190M38 206L56 188"/></g>
-            </svg>
+          <div class="paper" id="preview-portrait" aria-hidden="true">
           </div>
         </div>
         <div class="pay">
@@ -341,7 +495,7 @@
             <h3 data-t="payTitle"></h3>
             <strong>₹21</strong>
           </div>
-          <ul>
+          <ul class="ticks">
             <li data-t="payItem1"></li>
             <li data-t="payItem2"></li>
             <li data-t="payItem3"></li>
@@ -351,9 +505,9 @@
           <p class="note" data-t="paySec"></p>
         </div>
         <dl class="facts">
+          <div id="preview-chart" style="display: contents;"></div>
           <div><dt data-t="teaser2"></dt><dd id="teaser-rashi"></dd></div>
           <div><dt data-t="teaser1"></dt><dd id="teaser-initial"></dd></div>
-          <div><dt data-t="teaser3"></dt><dd id="teaser-vibe"></dd></div>
         </dl>
       </div>
 
@@ -365,7 +519,7 @@
 
       <div class="block">
         <h2 data-t="faqHeading"></h2>
-        <div class="faq"></div>
+        <div class="faq" id="preview-faq"></div>
       </div>
     </section>
 
@@ -387,6 +541,7 @@
       <button id="download-btn" type="button" class="btn hidden" onclick="downloadSketch()" data-t="downloadBtn"></button>
       <div class="report">
         <dl class="facts">
+          <div id="report-chart" style="display: contents;"></div>
           <div><dt data-t="repLbl2"></dt><dd id="report-rashi"></dd></div>
           <div><dt data-t="repLbl3"></dt><dd id="report-match-score"></dd></div>
           <div><dt data-t="repLbl1"></dt><dd id="report-name-initial"></dd></div>
@@ -394,6 +549,7 @@
           <div><dt data-t="repAstro1Lbl"></dt><dd id="report-graha"></dd></div>
           <div><dt data-t="repAstro2Lbl"></dt><dd id="report-remedy-meta"></dd></div>
         </dl>
+        <article><h3 id="report-question"></h3><p id="report-answer"></p></article>
         <article><h3 data-t="repSec1"></h3><p id="report-personality"></p></article>
         <article><h3 data-t="repSec2"></h3><p id="report-meeting"></p></article>
         <article><h3 data-t="repSec3"></h3><p id="report-advice"></p></article>
@@ -435,6 +591,8 @@
     var answers = {};
     var generatedImageUrl = '';
     var currentScreen = 'landing-screen';
+    var levelUpShown = 0;
+    var tapLocked = false;
     var paymentInProgress = false;
 
     var COUNTRIES_RAW =
@@ -512,24 +670,13 @@
     var i18n = {
       en: {
         heroTitle: 'See the face of your soulmate',
-        heroSubtitle: 'Answer a few quick questions and get a pencil sketch made just for you.',
         heroCta: 'See my soulmate',
-        priceLine: '₹21, one time. No login needed.',
         heroMeta: '18+ only, for entertainment. By continuing you agree to our',
         galHeading: 'Sample sketches',
         galSub: 'Yours is made from your own answers.',
-        stepsHeading: 'How it works',
-        step1Title: 'Answer a few questions',
-        step1Desc: 'Mostly taps. It takes about a minute.',
-        step2Title: 'See your match',
-        step2Desc: 'We match your Rashi and birth date, and show you a part of your reading for free.',
-        step3Title: 'Get your sketch',
-        step3Desc: 'Pay ₹21 and your sketch and full love report open on the same page.',
         back: '← Back',
-        qCounter: function(c, t) { return c + ' of ' + t; },
         continueBtn: 'Continue',
         finishBtn: 'Show my match',
-        rashiUnsure: 'I don’t know my Rashi',
         dayPh: 'Day',
         monthPh: 'Month',
         yearPh: 'Year',
@@ -557,15 +704,75 @@
         paySec: 'Secure payment by Razorpay. UPI and cards.',
         teaser1: 'Name may start with',
         teaser2: 'Best matching Rashi',
-        teaser3: 'Element and vibe',
         faqHeading: 'Frequently asked questions',
         faqs: [
-          { q: 'How is my sketch made?', a: 'It is made from your birth date, your Rashi and the look you choose. It is digital art for entertainment, not a photo of a real person or a prediction.' },
+          { q: 'How is my sketch made?', a: 'It is made from your answers and the look you choose. It is digital art for entertainment, not a photo of a real person or a prediction.' },
+          { q: 'What if I do not know my birth time?', a: 'That is fine. Tap “I don’t know” and we will use your birth date. With the time and place we can also show your Nakshatra and Lagna.' },
+          { q: 'Do I need to log in?', a: 'No. There is no account and no password. Just answer and see your match.' },
+          { q: 'How long does it take?', a: 'About two minutes. Most answers are a single tap.' },
+          { q: 'Is my information safe?', a: 'Yes. Your details are used only for your reading and to deliver your sketch. We never sell them.' }
+        ],
+        payFaqs: [
           { q: 'What happens after I pay ₹21?', a: 'You stay on this page. Your sketch and full love report open here, usually within a few seconds.' },
           { q: 'Will I be charged again?', a: 'No. ₹21 is a one-time payment. There is no subscription.' },
-          { q: 'Is my information safe?', a: 'Yes. Your details are used only for your sketch and to deliver it. We never sell them.' },
-          { q: 'What if my sketch does not open?', a: 'Your payment stays safe and you can try again on the same page. If it still does not open, message us on WhatsApp at +91 92191 61117 and we will help or refund you.' }
+          { q: 'What if my sketch does not open?', a: 'Your payment stays safe and you can try again on the same page. If it still does not open, message us on WhatsApp at +91 92191 61117 and we will help or refund you.' },
+          { q: 'How is my sketch made?', a: 'It is made from your answers and the look you choose. It is digital art for entertainment, not a photo of a real person or a prediction.' }
         ],
+        heroCaption: 'Your soulmate sketch',
+        heroSubtitle: 'Drawn from your birth details and your answers.',
+        basedOn: 'Based on', based1: 'Rashi', based2: 'Nakshatra', based3: 'Lagna', based4: 'Mulank',
+        example: 'Example',
+        featHeading: 'A love reading made for you',
+        featSub: 'Your sketch, your birth details and your match, read together.',
+        feat1Title: 'Your soulmate sketch',
+        feat1Desc: 'Choose the age, look and hair you are drawn to. Your answers turn into a pencil portrait you can keep.',
+        feat1Card: 'From answers to portrait',
+        feat2Title: 'Your birth details, explained',
+        feat2Desc: 'Your date, time and place of birth show where the Moon was when you were born. Your whole reading starts from there.',
+        feat2Card: 'Your birth reading',
+        lblMoon: 'Moon sign (Rashi)', lblNakshatra: 'Nakshatra', lblLagna: 'Lagna (rising sign)', lblMulank: 'Mulank',
+        exMoon: 'Kark (Cancer)', exNakshatra: 'Pushya', exLagna: 'Tula (Libra)', exMulank: '6, Shukra (Venus)',
+        feat3Title: 'Compatibility and match',
+        feat3Desc: 'See which Rashi suits you best, your Guna Milan score, and the first letter of their name.',
+        feat3Card: 'Your match', exMatch: 'Makar (Capricorn)', exMonth: 'July',
+        vibeHeading: 'Who are you drawn to?',
+        vibeSub: 'Sample sketches for the four looks you can choose from.',
+        vibeBtn: 'Start with my answers',
+        vibe1Title: 'Warm and kind', vibe1Tag: 'Soft smile, gentle eyes', vibe1Desc: 'Someone who makes a hard day feel lighter, and listens before they speak.',
+        vibe2Title: 'Sharp and mysterious', vibe2Tag: 'Strong features, calm look', vibe2Desc: 'Someone who says little at first, and is worth getting to know slowly.',
+        vibe3Title: 'Graceful and traditional', vibe3Tag: 'Classic Indian look', vibe3Desc: 'Someone close to family and roots, with a quiet kind of confidence.',
+        vibe4Title: 'Modern and creative', vibe4Tag: 'Expressive, full of ideas', vibe4Desc: 'Someone who always has a plan, a playlist or a place to show you.',
+        insideHeading: 'Inside your reading',
+        insideSub: 'Everything comes together in one report.',
+        inside: [
+          { q: 'Rashi and Nakshatra', a: 'Your Moon sign and birth star, worked out from your date and time of birth.' },
+          { q: 'Lagna, your rising sign', a: 'The sign that was rising in the east when you were born. It needs your birth time and city.' },
+          { q: 'Mulank and Bhagyank', a: 'Your two birth numbers and the planet behind each one.' },
+          { q: 'Where and when you may meet', a: 'The month and the kind of place to look out for.' },
+          { q: 'Lucky day and colour', a: 'Small details to carry with you, based on your Rashi.' }
+        ],
+        stepsHeading: 'How Reveal works',
+        step1Title: 'Build their look', step1Desc: 'Pick the age, vibe and hair. The outline starts to appear as you answer.',
+        step2Title: 'Share your heart', step2Desc: 'A few quick taps about love and what you are looking for.',
+        step3Title: 'Unlock your stars', step3Desc: 'Add your birth date, time and place to find your Rashi and Nakshatra.',
+        step4Title: 'Meet your match', step4Desc: 'See the Rashi that suits you best and the first letter of their name.',
+        startHeading: 'Start your reading',
+        startItem1: 'Four short levels, about two minutes', startItem2: 'No account and no password', startItem3: 'In English and Hindi',
+        startBtn: 'Begin level 1',
+        levelLabel: function(n, total) { return 'Level ' + n + ' of ' + total; },
+        levelNames: ['Their look', 'Your heart', 'Your stars', 'Final step'],
+        levelNote: function(pct) { return pct === 0 ? 'Answer to start the outline' : 'Outline ' + pct + '% done'; },
+        levelDone: function(n) { return 'Level ' + n + ' complete'; },
+        levelDoneText: ['The outline has begun. Now tell us about you.', 'Your heart is clear. Next, your stars.', 'This is what your birth details say.'],
+        levelNext: ['Go to level 2', 'Go to level 3', 'Go to the final step'],
+        unsure: 'I don’t know',
+        hourPh: 'Hour', minutePh: 'Minute', ampm: ['AM', 'PM'],
+        errTime: 'Please select the hour and minute, or tap “I don’t know”.',
+        errPlace: 'Please enter your birth city.',
+        rashiFound: function(sure) { return sure ? 'Your Moon sign is' : 'Your Moon sign is most likely'; },
+        rashiUse: 'Yes, use this',
+        rashiOther: 'Mine is different',
+        chartNote: 'Worked out with Indian Standard Time.',
         stickyCta: 'Pay ₹21 and see my sketch',
         resultHeading: function(name) { return name + ', meet your soulmate'; },
         sketchLoader: 'Payment received. Drawing your sketch now, please keep this page open.',
@@ -591,7 +798,7 @@
         sketchRetryBtn: 'Try again',
         sketchHelp: function(id) { return 'If it still does not appear, WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
         legal: {
-          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. Your name, birth date, WhatsApp number, and preferences are used solely to generate and deliver your Reveal sketch and report. We do not sell your personal information to third parties.</p>' },
+          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. Your name, birth date, birth time, birth place, WhatsApp number, and quiz answers are used solely to generate and deliver your Reveal sketch and report. We do not sell your personal information to third parties.</p>' },
           terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal. All portraits and love reports on Reveal are digital art intended for entertainment purposes only and do not guarantee real-world matchmaking or predictions.</p>' },
           refund: { title: 'Refund & Cancellation Policy', body: '<p>Digital downloads are generally non-refundable once unlocked. If payment is deducted and technical issues prevent unlocking, a full refund is processed within 7 working days.</p>' },
           contact: { title: 'Contact Us', body: '<p>For any support, order help, or questions, reach out to us:<br/><br/><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>Email:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>Website:</strong> thereveal.store • India</p>' }
@@ -599,24 +806,13 @@
       },
       hi: {
         heroTitle: 'देखिए अपने सोलमेट का चेहरा',
-        heroSubtitle: 'कुछ आसान सवालों के जवाब दें और अपने लिए बना पेंसिल स्केच पाएं।',
         heroCta: 'मेरा सोलमेट देखें',
-        priceLine: 'सिर्फ ₹21, एक बार। लॉगिन की ज़रूरत नहीं।',
         heroMeta: 'केवल 18+, मनोरंजन के लिए। आगे बढ़कर आप इनसे सहमत होते हैं:',
         galHeading: 'सैंपल स्केच',
         galSub: 'आपका स्केच आपके अपने जवाबों से बनेगा।',
-        stepsHeading: 'यह कैसे काम करता है',
-        step1Title: 'कुछ सवालों के जवाब दें',
-        step1Desc: 'ज़्यादातर बस टैप करना है। करीब एक मिनट लगता है।',
-        step2Title: 'अपना मैच देखें',
-        step2Desc: 'हम आपकी राशि और जन्म तिथि का मिलान करके रीडिंग का एक हिस्सा मुफ़्त दिखाते हैं।',
-        step3Title: 'अपना स्केच पाएं',
-        step3Desc: '₹21 पे करें, और स्केच व पूरी लव रिपोर्ट इसी पेज पर खुल जाएगी।',
         back: '← पीछे',
-        qCounter: function(c, t) { return c + ' / ' + t; },
         continueBtn: 'आगे बढ़ें',
         finishBtn: 'मेरा मैच दिखाएं',
-        rashiUnsure: 'मुझे अपनी राशि नहीं पता',
         dayPh: 'दिन',
         monthPh: 'महीना',
         yearPh: 'साल',
@@ -644,15 +840,75 @@
         paySec: 'Razorpay द्वारा सुरक्षित पेमेंट। UPI और कार्ड।',
         teaser1: 'नाम का पहला अक्षर',
         teaser2: 'सबसे अच्छी मैच राशि',
-        teaser3: 'तत्व और अंदाज़',
         faqHeading: 'अक्सर पूछे जाने वाले सवाल',
         faqs: [
-          { q: 'मेरा स्केच कैसे बनता है?', a: 'यह आपकी जन्म तिथि, राशि और आपके चुने हुए लुक से बनता है। यह मनोरंजन के लिए डिजिटल कला है, किसी असली व्यक्ति की फोटो या भविष्यवाणी नहीं।' },
+          { q: 'मेरा स्केच कैसे बनता है?', a: 'यह आपके जवाबों और आपके चुने हुए लुक से बनता है। यह मनोरंजन के लिए डिजिटल कला है, किसी असली व्यक्ति की फोटो या भविष्यवाणी नहीं।' },
+          { q: 'अगर जन्म का समय न पता हो?', a: 'कोई बात नहीं। “मुझे नहीं पता” दबाएं, हम जन्म तिथि से काम चला लेंगे। समय और जगह हो तो आपका नक्षत्र और लग्न भी दिखा सकते हैं।' },
+          { q: 'क्या लॉगिन करना होगा?', a: 'नहीं। न अकाउंट, न पासवर्ड। बस जवाब दें और अपना मैच देखें।' },
+          { q: 'कितना समय लगता है?', a: 'करीब दो मिनट। ज़्यादातर जवाब बस एक टैप में हो जाते हैं।' },
+          { q: 'क्या मेरी जानकारी सुरक्षित है?', a: 'जी हाँ। आपकी जानकारी सिर्फ आपकी रीडिंग और स्केच पहुँचाने के लिए उपयोग होती है। हम इसे कभी नहीं बेचते।' }
+        ],
+        payFaqs: [
           { q: '₹21 पे करने के बाद क्या होगा?', a: 'आप इसी पेज पर रहेंगे। आपका स्केच और पूरी लव रिपोर्ट यहीं खुलेगी, आम तौर पर कुछ ही सेकंड में।' },
           { q: 'क्या दोबारा पैसे कटेंगे?', a: 'नहीं। ₹21 सिर्फ एक बार का पेमेंट है। कोई सब्सक्रिप्शन नहीं है।' },
-          { q: 'क्या मेरी जानकारी सुरक्षित है?', a: 'जी हाँ। आपकी जानकारी सिर्फ आपका स्केच बनाने और पहुँचाने के लिए उपयोग होती है। हम इसे कभी नहीं बेचते।' },
-          { q: 'अगर स्केच न खुले तो?', a: 'आपका पेमेंट सुरक्षित रहता है और आप इसी पेज पर दोबारा कोशिश कर सकते हैं। फिर भी न खुले तो WhatsApp +91 92191 61117 पर मैसेज करें, हम मदद या रिफंड करेंगे।' }
+          { q: 'अगर स्केच न खुले तो?', a: 'आपका पेमेंट सुरक्षित रहता है और आप इसी पेज पर दोबारा कोशिश कर सकते हैं। फिर भी न खुले तो WhatsApp +91 92191 61117 पर मैसेज करें, हम मदद या रिफंड करेंगे।' },
+          { q: 'मेरा स्केच कैसे बनता है?', a: 'यह आपके जवाबों और आपके चुने हुए लुक से बनता है। यह मनोरंजन के लिए डिजिटल कला है, किसी असली व्यक्ति की फोटो या भविष्यवाणी नहीं।' }
         ],
+        heroCaption: 'आपके सोलमेट का स्केच',
+        heroSubtitle: 'आपके जन्म विवरण और जवाबों से बनाया गया।',
+        basedOn: 'आधार', based1: 'राशि', based2: 'नक्षत्र', based3: 'लग्न', based4: 'मूलांक',
+        example: 'उदाहरण',
+        featHeading: 'सिर्फ आपके लिए बनी लव रीडिंग',
+        featSub: 'आपका स्केच, जन्म विवरण और मैच, सब एक साथ।',
+        feat1Title: 'आपके सोलमेट का स्केच',
+        feat1Desc: 'उम्र, लुक और बाल चुनें। आपके जवाब एक पेंसिल पोर्ट्रेट बन जाते हैं, जिसे आप अपने पास रख सकते हैं।',
+        feat1Card: 'जवाबों से पोर्ट्रेट तक',
+        feat2Title: 'आपके जन्म विवरण का मतलब',
+        feat2Desc: 'जन्म की तारीख, समय और जगह से पता चलता है कि उस पल चंद्रमा कहाँ था। आपकी पूरी रीडिंग वहीं से शुरू होती है।',
+        feat2Card: 'आपकी जन्म रीडिंग',
+        lblMoon: 'चंद्र राशि', lblNakshatra: 'नक्षत्र', lblLagna: 'लग्न', lblMulank: 'मूलांक',
+        exMoon: 'कर्क', exNakshatra: 'पुष्य', exLagna: 'तुला', exMulank: '6, शुक्र',
+        feat3Title: 'मिलान और मैच',
+        feat3Desc: 'जानें कौन सी राशि आपके लिए सबसे अच्छी है, गुण मिलान कितना है और उनके नाम का पहला अक्षर क्या हो सकता है।',
+        feat3Card: 'आपका मैच', exMatch: 'मकर', exMonth: 'जुलाई',
+        vibeHeading: 'आपको कैसा साथी पसंद है?',
+        vibeSub: 'चार लुक जिनमें से आप चुन सकते हैं, और उनके सैंपल स्केच।',
+        vibeBtn: 'मेरे जवाबों से शुरू करें',
+        vibe1Title: 'प्यारा और दयालु', vibe1Tag: 'नरम मुस्कान, कोमल आंखें', vibe1Desc: 'जो मुश्किल दिन को हल्का कर दे, और बोलने से पहले सुने।',
+        vibe2Title: 'आकर्षक और रहस्यमयी', vibe2Tag: 'तीखे नैन-नक्श, शांत अंदाज़', vibe2Desc: 'जो शुरू में कम बोले, और जिसे धीरे-धीरे जानने में मज़ा आए।',
+        vibe3Title: 'शालीन और पारंपरिक', vibe3Tag: 'क्लासिक भारतीय लुक', vibe3Desc: 'जो परिवार और जड़ों से जुड़ा हो, और जिसमें शांत आत्मविश्वास हो।',
+        vibe4Title: 'मॉडर्न और क्रिएटिव', vibe4Tag: 'खुलकर जीने वाला, नए आइडिया', vibe4Desc: 'जिसके पास हमेशा कोई प्लान, कोई गाना या कोई नई जगह हो।',
+        insideHeading: 'आपकी रीडिंग में क्या है',
+        insideSub: 'सब कुछ एक ही रिपोर्ट में।',
+        inside: [
+          { q: 'राशि और नक्षत्र', a: 'आपकी चंद्र राशि और जन्म नक्षत्र, जन्म की तारीख और समय से निकाले गए।' },
+          { q: 'लग्न', a: 'आपके जन्म के समय पूर्व में उदय हो रही राशि। इसके लिए जन्म का समय और शहर चाहिए।' },
+          { q: 'मूलांक और भाग्यांक', a: 'आपके दो जन्म अंक और उनके ग्रह।' },
+          { q: 'कहाँ और कब मिल सकते हैं', a: 'वह महीना और वैसी जगह, जिन पर ध्यान देना है।' },
+          { q: 'शुभ दिन और रंग', a: 'आपकी राशि के अनुसार छोटी-छोटी काम की बातें।' }
+        ],
+        stepsHeading: 'Reveal कैसे काम करता है',
+        step1Title: 'उनका लुक बनाएं', step1Desc: 'उम्र, अंदाज़ और बाल चुनें। जवाब देते ही आउटलाइन बनने लगती है।',
+        step2Title: 'दिल की बात बताएं', step2Desc: 'प्यार और आपकी पसंद के बारे में कुछ आसान टैप।',
+        step3Title: 'अपने सितारे खोलें', step3Desc: 'जन्म की तारीख, समय और जगह डालें, और राशि व नक्षत्र जानें।',
+        step4Title: 'अपने मैच से मिलें', step4Desc: 'देखें कौन सी राशि आपके लिए सबसे अच्छी है और उनके नाम का पहला अक्षर।',
+        startHeading: 'अपनी रीडिंग शुरू करें',
+        startItem1: 'चार छोटे लेवल, करीब दो मिनट', startItem2: 'न अकाउंट, न पासवर्ड', startItem3: 'हिंदी और अंग्रेज़ी में',
+        startBtn: 'लेवल 1 शुरू करें',
+        levelLabel: function(n, total) { return 'लेवल ' + n + ' / ' + total; },
+        levelNames: ['उनका लुक', 'आपका दिल', 'आपके सितारे', 'आखिरी कदम'],
+        levelNote: function(pct) { return pct === 0 ? 'जवाब दें, आउटलाइन शुरू होगी' : 'आउटलाइन ' + pct + '% तैयार'; },
+        levelDone: function(n) { return 'लेवल ' + n + ' पूरा'; },
+        levelDoneText: ['आउटलाइन शुरू हो गई है। अब अपने बारे में बताएं।', 'दिल की बात समझ ली। अब आपके सितारे।', 'आपके जन्म विवरण यह बताते हैं।'],
+        levelNext: ['लेवल 2 पर चलें', 'लेवल 3 पर चलें', 'आखिरी कदम पर चलें'],
+        unsure: 'मुझे नहीं पता',
+        hourPh: 'घंटा', minutePh: 'मिनट', ampm: ['AM', 'PM'],
+        errTime: 'कृपया घंटा और मिनट चुनें, या “मुझे नहीं पता” दबाएं।',
+        errPlace: 'कृपया अपने जन्म का शहर लिखें।',
+        rashiFound: function(sure) { return sure ? 'आपकी चंद्र राशि है' : 'आपकी चंद्र राशि शायद यह है'; },
+        rashiUse: 'हाँ, यही रखें',
+        rashiOther: 'मेरी राशि दूसरी है',
+        chartNote: 'भारतीय मानक समय (IST) के अनुसार।',
         stickyCta: '₹21 पे करें और स्केच देखें',
         resultHeading: function(name) { return name + ', मिलिए अपने सोलमेट से'; },
         sketchLoader: 'पेमेंट मिल गया। आपका स्केच बन रहा है, कृपया यह पेज खुला रखें।',
@@ -678,7 +934,7 @@
         sketchRetryBtn: 'दोबारा कोशिश करें',
         sketchHelp: function(id) { return 'अगर स्केच फिर भी न आए, तो यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
         legal: {
-          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का पूरा सम्मान करते हैं। आपका नाम, जन्म तिथि, WhatsApp नंबर और पसंद सिर्फ आपका Reveal स्केच और रिपोर्ट बनाने के लिए उपयोग होते हैं। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।</p>' },
+          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का पूरा सम्मान करते हैं। आपका नाम, जन्म तिथि, जन्म समय, जन्म स्थान, WhatsApp नंबर और क्विज़ के जवाब सिर्फ आपका Reveal स्केच और रिपोर्ट बनाने के लिए उपयोग होते हैं। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।</p>' },
           terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए। यहाँ दिखाए गए सभी पोर्ट्रेट और लव रिपोर्ट डिजिटल कला हैं और केवल मनोरंजन के लिए हैं।</p>' },
           refund: { title: 'रिफंड पॉलिसी', body: '<p>डिजिटल डाउनलोड अनलॉक होने के बाद सामान्यतः रिफंड योग्य नहीं होते। यदि पेमेंट कटने के बाद तकनीकी समस्या से स्केच न खुले, तो 7 कार्यदिवसों में पूरा रिफंड कर दिया जाएगा।</p>' },
           contact: { title: 'संपर्क करें', body: '<p>किसी भी सहायता या ऑर्डर से जुड़े सवाल के लिए संपर्क करें:<br/><br/><strong>फोन / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>ईमेल:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>वेबसाइट:</strong> thereveal.store • भारत</p>' }
@@ -686,19 +942,24 @@
       }
     };
 
-    // Easy taps first, personal details last
+    // Four levels: easy taps first, personal details last
     var questions = [
-      { id: 'lookingFor', type: 'choice', title: { en: 'Who would you like to see?', hi: 'आप किसे देखना चाहते हैं?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Male', label: { en: 'Male Soulmate', hi: 'मेल सोलमेट' } }, { value: 'Female', label: { en: 'Female Soulmate', hi: 'फीमेल सोलमेट' } }] },
-      { id: 'auraVibe', type: 'choice', title: { en: 'What draws you to someone?', hi: 'आपको किसी में क्या आकर्षित करता है?' }, subtitle: { en: 'Go with your first instinct.', hi: 'जो पहले मन में आए, वही चुनें।' }, options: [{ value: 'Warm & Kind', label: { en: 'Warm Smile & Kind Eyes', hi: 'प्यारी मुस्कान और नरम आंखें' } }, { value: 'Sharp & Mysterious', label: { en: 'Sharp & Mysterious Look', hi: 'आकर्षक और रहस्यमयी लुक' } }, { value: 'Traditional & Graceful', label: { en: 'Graceful & Traditional Indian Vibe', hi: 'शालीन और पारंपरिक भारतीय अंदाज' } }, { value: 'Modern & Creative', label: { en: 'Modern, Creative & Expressive', hi: 'मॉडर्न, क्रिएटिव और एक्सप्रेसिव' } }] },
-      { id: 'ageVibe', type: 'choice', title: { en: 'How old are they?', hi: 'उनकी उम्र क्या होनी चाहिए?' }, subtitle: { en: '', hi: '' }, options: [{ value: '18-24', label: { en: '18 – 24 Years (Young & Energetic)', hi: '18 – 24 साल (युवा और ऊर्जावान)' } }, { value: '25-30', label: { en: '25 – 30 Years (Mature & Driven)', hi: '25 – 30 साल (समझदार और करियर-फोकस्ड)' } }, { value: '31-36', label: { en: '31 – 36 Years (Calm & Settled)', hi: '31 – 36 साल (शांत और सेटल्ड)' } }, { value: '36+', label: { en: '36+ Years (Wise & Graceful)', hi: '36+ साल (अनुभवी और शालीन)' } }] },
-      { id: 'hairStyle', type: 'choice', title: { en: 'What is their hair like?', hi: 'उनके बाल कैसे हों?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'wavy', label: { en: 'Soft Wavy / Natural Flow', hi: 'हल्के वेवी और नेचुरल बाल' } }, { value: 'classic', label: { en: 'Neat & Classic Styled', hi: 'सलीकेदार और क्लासिक स्टाइल' } }, { value: 'curly', label: { en: 'Soft Curly / Artistic', hi: 'घुंघराले और आर्टिस्टिक बाल' } }, { value: 'simple', label: { en: 'Simple & Effortless', hi: 'सिंपल और सहज लुक' } }] },
-      { id: 'loveLanguage', type: 'choice', title: { en: 'What matters most to you in love?', hi: 'प्यार में आपके लिए सबसे ज़रूरी क्या है?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Deep Talks', label: { en: 'Deep Late-Night Conversations', hi: 'रात भर दिल की गहरी बातें' } }, { value: 'Loyal Support', label: { en: 'Loyal Support Through Everything', hi: 'हर मुश्किल में सच्चा साथ' } }, { value: 'Quality Time', label: { en: 'Undivided Quality Time Together', hi: 'साथ बिताया क्वालिटी समय' } }, { value: 'Playful Bond', label: { en: 'Playful Teasing & Shared Laughter', hi: 'हंसी-मज़ाक और प्यारी नोकझोंक' } }] },
-      { id: 'firstDate', type: 'choice', title: { en: 'Your dream first date?', hi: 'आपकी ड्रीम फर्स्ट डेट कैसी होगी?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Chai & Rain', label: { en: 'Hot Chai & Walk in the Rain', hi: 'बारिश में गरमा-गरम चाय और वॉक' } }, { value: 'Rooftop Dinner', label: { en: 'Peaceful Rooftop Candlelight Dinner', hi: 'शांत रूफटॉप डिनर' } }, { value: 'Hill Road Trip', label: { en: 'Scenic Road Trip to the Hills', hi: 'पहाड़ों की ओर लॉन्ग रोड ट्रिप' } }, { value: 'Cozy Cafe', label: { en: 'Quiet Bookstore & Cozy Cafe', hi: 'किताबों और कॉफ़ी वाला शांत कैफ़े' } }] },
-      { id: 'goal', type: 'choice', title: { en: 'What are you looking for?', hi: 'आप क्या ढूंढ रहे हैं?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Marriage-Minded', label: { en: 'Serious Long-Term / Marriage', hi: 'गंभीर रिश्ता और शादी' } }, { value: 'Soul Connection', label: { en: 'Deep Emotional & Soul Connection', hi: 'गहरा इमोशनल और आत्मिक जुड़ाव' } }, { value: 'Destiny Driven', label: { en: 'Whatever Destiny Has Written', hi: 'जो किस्मत ने लिखा हो' } }] },
-      { id: 'dob', type: 'dob3', title: { en: 'When were you born?', hi: 'आपका जन्म कब हुआ?' }, subtitle: { en: 'Used for your Mulank and Bhagyank. You must be 18 or older.', hi: 'इससे आपका मूलांक और भाग्यांक निकलता है। उम्र 18 या उससे ज़्यादा होनी चाहिए।' } },
-      { id: 'rashi', type: 'choice', grid: true, title: { en: 'What is your Rashi?', hi: 'आपकी राशि क्या है?' }, subtitle: { en: 'If you are not sure, we will use your birth date.', hi: 'पक्का न हो, तो हम आपकी जन्म तिथि से निकाल लेंगे।' }, options: [{ value: 'Mesh', label: { en: 'Mesh (Aries)', hi: 'मेष' } }, { value: 'Vrishabh', label: { en: 'Vrishabh (Taurus)', hi: 'वृषभ' } }, { value: 'Mithun', label: { en: 'Mithun (Gemini)', hi: 'मिथुन' } }, { value: 'Kark', label: { en: 'Kark (Cancer)', hi: 'कर्क' } }, { value: 'Singh', label: { en: 'Singh (Leo)', hi: 'सिंह' } }, { value: 'Kanya', label: { en: 'Kanya (Virgo)', hi: 'कन्या' } }, { value: 'Tula', label: { en: 'Tula (Libra)', hi: 'तुला' } }, { value: 'Vrishchik', label: { en: 'Vrishchik (Scorpio)', hi: 'वृश्चिक' } }, { value: 'Dhanu', label: { en: 'Dhanu (Sagittarius)', hi: 'धनु' } }, { value: 'Makar', label: { en: 'Makar (Capricorn)', hi: 'मकर' } }, { value: 'Kumbh', label: { en: 'Kumbh (Aquarius)', hi: 'कुंभ' } }, { value: 'Meen', label: { en: 'Meen (Pisces)', hi: 'मीन' } }] },
-      { id: 'userName', type: 'text', title: { en: 'What is your name?', hi: 'आपका नाम क्या है?' }, subtitle: { en: 'It goes on your report.', hi: 'यह आपकी रिपोर्ट पर लिखा जाएगा।' }, placeholder: { en: 'Your name', hi: 'अपना नाम लिखें' } },
-      { id: 'whatsappNumber', type: 'phone', title: { en: 'Your WhatsApp number?', hi: 'आपका WhatsApp नंबर?' }, subtitle: { en: 'Last step. We use it to deliver your sketch and help with your order.', hi: 'आखिरी कदम। स्केच पहुँचाने और ऑर्डर में मदद के लिए।' } }
+      { level: 1, id: 'lookingFor', type: 'choice', title: { en: 'Who would you like to see?', hi: 'आप किसे देखना चाहते हैं?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Male', label: { en: 'Male Soulmate', hi: 'मेल सोलमेट' } }, { value: 'Female', label: { en: 'Female Soulmate', hi: 'फीमेल सोलमेट' } }] },
+      { level: 1, id: 'ageVibe', type: 'choice', title: { en: 'How old are they?', hi: 'उनकी उम्र क्या होनी चाहिए?' }, subtitle: { en: '', hi: '' }, options: [{ value: '18-24', label: { en: '18 – 24 Years (Young & Energetic)', hi: '18 – 24 साल (युवा और ऊर्जावान)' } }, { value: '25-30', label: { en: '25 – 30 Years (Mature & Driven)', hi: '25 – 30 साल (समझदार और करियर-फोकस्ड)' } }, { value: '31-36', label: { en: '31 – 36 Years (Calm & Settled)', hi: '31 – 36 साल (शांत और सेटल्ड)' } }, { value: '36+', label: { en: '36+ Years (Wise & Graceful)', hi: '36+ साल (अनुभवी और शालीन)' } }] },
+      { level: 1, id: 'auraVibe', type: 'choice', title: { en: 'What draws you to someone?', hi: 'आपको किसी में क्या आकर्षित करता है?' }, subtitle: { en: 'Go with your first instinct.', hi: 'जो पहले मन में आए, वही चुनें।' }, options: [{ value: 'Warm & Kind', label: { en: 'Warm Smile & Kind Eyes', hi: 'प्यारी मुस्कान और नरम आंखें' } }, { value: 'Sharp & Mysterious', label: { en: 'Sharp & Mysterious Look', hi: 'आकर्षक और रहस्यमयी लुक' } }, { value: 'Traditional & Graceful', label: { en: 'Graceful & Traditional Indian Vibe', hi: 'शालीन और पारंपरिक भारतीय अंदाज' } }, { value: 'Modern & Creative', label: { en: 'Modern, Creative & Expressive', hi: 'मॉडर्न, क्रिएटिव और एक्सप्रेसिव' } }] },
+      { level: 1, id: 'hairStyle', type: 'choice', title: { en: 'What is their hair like?', hi: 'उनके बाल कैसे हों?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'wavy', label: { en: 'Soft Wavy / Natural Flow', hi: 'हल्के वेवी और नेचुरल बाल' } }, { value: 'classic', label: { en: 'Neat & Classic Styled', hi: 'सलीकेदार और क्लासिक स्टाइल' } }, { value: 'curly', label: { en: 'Soft Curly / Artistic', hi: 'घुंघराले और आर्टिस्टिक बाल' } }, { value: 'simple', label: { en: 'Simple & Effortless', hi: 'सिंपल और सहज लुक' } }] },
+      { level: 2, id: 'status', type: 'choice', title: { en: 'Where is your heart right now?', hi: 'अभी आपका दिल कहाँ है?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Single', label: { en: 'Single and ready', hi: 'सिंगल और तैयार' } }, { value: 'Talking', label: { en: 'Talking to someone', hi: 'किसी से बातचीत चल रही है' } }, { value: 'In a relationship', label: { en: 'In a relationship', hi: 'रिश्ते में हूँ' } }, { value: 'Healing', label: { en: 'Healing from the past', hi: 'पुरानी बातों से उबर रहे हैं' } }] },
+      { level: 2, id: 'loveLanguage', type: 'choice', title: { en: 'What matters most to you in love?', hi: 'प्यार में आपके लिए सबसे ज़रूरी क्या है?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Deep Talks', label: { en: 'Deep Late-Night Conversations', hi: 'रात भर दिल की गहरी बातें' } }, { value: 'Loyal Support', label: { en: 'Loyal Support Through Everything', hi: 'हर मुश्किल में सच्चा साथ' } }, { value: 'Quality Time', label: { en: 'Undivided Quality Time Together', hi: 'साथ बिताया क्वालिटी समय' } }, { value: 'Playful Bond', label: { en: 'Playful Teasing & Shared Laughter', hi: 'हंसी-मज़ाक और प्यारी नोकझोंक' } }] },
+      { level: 2, id: 'firstDate', type: 'choice', title: { en: 'Your dream first date?', hi: 'आपकी ड्रीम फर्स्ट डेट कैसी होगी?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Chai & Rain', label: { en: 'Hot Chai & Walk in the Rain', hi: 'बारिश में गरमा-गरम चाय और वॉक' } }, { value: 'Rooftop Dinner', label: { en: 'Peaceful Rooftop Candlelight Dinner', hi: 'शांत रूफटॉप डिनर' } }, { value: 'Hill Road Trip', label: { en: 'Scenic Road Trip to the Hills', hi: 'पहाड़ों की ओर लॉन्ग रोड ट्रिप' } }, { value: 'Cozy Cafe', label: { en: 'Quiet Bookstore & Cozy Cafe', hi: 'किताबों और कॉफ़ी वाला शांत कैफ़े' } }] },
+      { level: 2, id: 'goal', type: 'choice', title: { en: 'What are you looking for?', hi: 'आप क्या ढूंढ रहे हैं?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Marriage-Minded', label: { en: 'Serious Long-Term / Marriage', hi: 'गंभीर रिश्ता और शादी' } }, { value: 'Soul Connection', label: { en: 'Deep Emotional & Soul Connection', hi: 'गहरा इमोशनल और आत्मिक जुड़ाव' } }, { value: 'Destiny Driven', label: { en: 'Whatever Destiny Has Written', hi: 'जो किस्मत ने लिखा हो' } }] },
+      { level: 2, id: 'wantToKnow', type: 'choice', title: { en: 'What do you want to know most?', hi: 'आप सबसे ज़्यादा क्या जानना चाहते हैं?' }, subtitle: { en: 'Your report answers this first.', hi: 'आपकी रिपोर्ट सबसे पहले इसी का जवाब देगी।' }, options: [{ value: 'When', label: { en: 'When will we meet?', hi: 'हम कब मिलेंगे?' } }, { value: 'Where', label: { en: 'Where will we meet?', hi: 'हम कहाँ मिलेंगे?' } }, { value: 'Recognise', label: { en: 'How will I recognise them?', hi: 'मैं उन्हें कैसे पहचानूं?' } }, { value: 'Last', label: { en: 'Will it last?', hi: 'क्या यह रिश्ता टिकेगा?' } }] },
+      { level: 3, id: 'dob', type: 'dob3', title: { en: 'When were you born?', hi: 'आपका जन्म कब हुआ?' }, subtitle: { en: 'Used for your Mulank and Bhagyank. You must be 18 or older.', hi: 'इससे आपका मूलांक और भाग्यांक निकलता है। उम्र 18 या उससे ज़्यादा होनी चाहिए।' } },
+      { level: 3, id: 'birthTime', type: 'time', title: { en: 'What time were you born?', hi: 'आपका जन्म किस समय हुआ?' }, subtitle: { en: 'It is often on your birth certificate or Kundali.', hi: 'यह अक्सर जन्म प्रमाण पत्र या कुंडली में लिखा होता है।' } },
+      { level: 3, id: 'birthPlace', type: 'place', title: { en: 'Where were you born?', hi: 'आपका जन्म कहाँ हुआ?' }, subtitle: { en: 'City or town.', hi: 'शहर या कस्बा।' }, placeholder: { en: 'Type your city', hi: 'अपना शहर लिखें' } },
+      { level: 3, id: 'rashi', type: 'choice', grid: true, title: { en: 'What is your Rashi?', hi: 'आपकी राशि क्या है?' }, subtitle: { en: 'Pick your Moon sign (Janma Rashi).', hi: 'अपनी चंद्र राशि (जन्म राशि) चुनें।' }, options: [{ value: 'Mesh', label: { en: 'Mesh (Aries)', hi: 'मेष' } }, { value: 'Vrishabh', label: { en: 'Vrishabh (Taurus)', hi: 'वृषभ' } }, { value: 'Mithun', label: { en: 'Mithun (Gemini)', hi: 'मिथुन' } }, { value: 'Kark', label: { en: 'Kark (Cancer)', hi: 'कर्क' } }, { value: 'Singh', label: { en: 'Singh (Leo)', hi: 'सिंह' } }, { value: 'Kanya', label: { en: 'Kanya (Virgo)', hi: 'कन्या' } }, { value: 'Tula', label: { en: 'Tula (Libra)', hi: 'तुला' } }, { value: 'Vrishchik', label: { en: 'Vrishchik (Scorpio)', hi: 'वृश्चिक' } }, { value: 'Dhanu', label: { en: 'Dhanu (Sagittarius)', hi: 'धनु' } }, { value: 'Makar', label: { en: 'Makar (Capricorn)', hi: 'मकर' } }, { value: 'Kumbh', label: { en: 'Kumbh (Aquarius)', hi: 'कुंभ' } }, { value: 'Meen', label: { en: 'Meen (Pisces)', hi: 'मीन' } }] },
+      { level: 3, id: 'manglik', type: 'choice', title: { en: 'Are you Manglik?', hi: 'क्या आप मांगलिक हैं?' }, subtitle: { en: 'Many families check this in a Kundali.', hi: 'कई परिवार कुंडली में यह देखते हैं।' }, options: [{ value: 'Yes', label: { en: 'Yes', hi: 'हाँ' } }, { value: 'No', label: { en: 'No', hi: 'नहीं' } }, { value: 'Not sure', label: { en: 'I don’t know', hi: 'मुझे नहीं पता' } }] },
+      { level: 4, id: 'userName', type: 'text', title: { en: 'What is your name?', hi: 'आपका नाम क्या है?' }, subtitle: { en: 'It goes on your report.', hi: 'यह आपकी रिपोर्ट पर लिखा जाएगा।' }, placeholder: { en: 'Your name', hi: 'अपना नाम लिखें' } },
+      { level: 4, id: 'whatsappNumber', type: 'phone', title: { en: 'Your WhatsApp number?', hi: 'आपका WhatsApp नंबर?' }, subtitle: { en: 'Last step. We use it to deliver your sketch and help with your order.', hi: 'आखिरी कदम। स्केच पहुँचाने और ऑर्डर में मदद के लिए।' } }
     ];
 
     var screens = ['landing-screen', 'quiz-screen', 'loading-screen', 'preview-screen', 'result-screen'];
@@ -736,9 +997,10 @@
       for (var i = 0; i < d.length; i++) sum += Number(d[i]); return reduceToSingleDigit(sum);
     }
     function setLanguage(lang) { currentLang = lang; try { localStorage.setItem('reveal_lang', lang); } catch (e) {} applyLanguage(); }
-    function renderFaqs() {
-      var html = i18n[currentLang].faqs.map(function(item) { return '<details><summary>' + item.q + '</summary><p>' + item.a + '</p></details>'; }).join('');
-      document.querySelectorAll('.faq').forEach(function(box) { box.innerHTML = html; });
+    function renderList(id, items) {
+      document.getElementById(id).innerHTML = items.map(function(item, i) {
+        return '<details' + (id === 'inside-list' && i === 0 ? ' open' : '') + '><summary>' + item.q + '</summary><p>' + item.a + '</p></details>';
+      }).join('');
     }
     function applyLanguage() {
       var t = i18n[currentLang];
@@ -746,9 +1008,11 @@
       document.getElementById('lang-btn-en').setAttribute('aria-pressed', String(currentLang === 'en'));
       document.getElementById('lang-btn-hi').setAttribute('aria-pressed', String(currentLang === 'hi'));
       document.querySelectorAll('[data-t]').forEach(function(el) { el.textContent = t[el.getAttribute('data-t')]; });
-      renderFaqs();
+      renderList('landing-faq', t.faqs);
+      renderList('preview-faq', t.payFaqs);
+      renderList('inside-list', t.inside);
       if (currentScreen === 'quiz-screen') renderQuestion();
-      if (Object.keys(answers).length > 0) prepareReportAndPreview();
+      if (currentScreen === 'preview-screen' || currentScreen === 'result-screen') prepareReportAndPreview();
       updateSticky();
     }
 
@@ -772,13 +1036,13 @@
       updateSticky();
     }
     function goHome() {
-      currentStep = 0; answers = {}; generatedImageUrl = '';
+      currentStep = 0; levelUpShown = 0; answers = {}; generatedImageUrl = '';
       if (window.location.search && window.history && window.history.replaceState) window.history.replaceState({}, document.title, window.location.pathname);
       showScreen('landing-screen');
     }
     // The logo must not throw away a sketch that was just paid for
     function headerHome() { if (currentScreen !== 'result-screen') goHome(); }
-    function startQuiz() { currentStep = 0; answers = {}; generatedImageUrl = ''; showScreen('quiz-screen'); renderQuestion(); }
+    function startQuiz() { currentStep = 0; levelUpShown = 0; answers = {}; generatedImageUrl = ''; showScreen('quiz-screen'); renderQuestion(); }
     function onDobDropdownChange() {
       var d = document.getElementById('dob-day') ? document.getElementById('dob-day').value : '';
       var m = document.getElementById('dob-month') ? document.getElementById('dob-month').value : '';
@@ -793,10 +1057,45 @@
       badge.classList.add('hidden');
     }
 
-    function renderQuestion() {
+    function answeredCount() { return questions.filter(function(q) { return answers[q.id]; }).length; }
+    function renderBoard(animate) {
+      var t = i18n[currentLang], level = questions[currentStep].level, done = answeredCount(), names = t.levelNames;
+      document.getElementById('level-label').textContent = t.levelLabel(level, names.length);
+      document.getElementById('level-name').textContent = names[level - 1];
+      document.getElementById('level-note').textContent = t.levelNote(Math.round(done / questions.length * 100));
+      document.getElementById('level-bars').innerHTML = names.map(function(n, i) {
+        var qs = questions.filter(function(q) { return q.level === i + 1; }), got = qs.filter(function(q) { return answers[q.id]; }).length;
+        return '<i style="flex: ' + qs.length + '; --v: ' + Math.round(got / qs.length * 100) + '%"></i>';
+      }).join('');
+      document.getElementById('quiz-portrait').innerHTML = portrait(answers, done, animate);
+    }
+    // Shown between levels
+    function renderLevelUp(level) {
+      var t = i18n[currentLang], body = document.getElementById('question-body');
+      levelUpShown = level;
+      document.getElementById('quiz-board').classList.add('hidden');
+      document.getElementById('question-title').textContent = '';
+      document.getElementById('question-subtitle').textContent = '';
+      document.querySelector('.q-head').classList.add('hidden');
+      var box = document.getElementById('options-container');
+      box.className = 'level-up';
+      box.innerHTML = '<div class="sheet-mini" aria-hidden="true">' + portrait(answers, answeredCount(), true) + '</div><h2>' + t.levelDone(level) + '</h2><p>' + t.levelDoneText[level - 1] + '</p>' +
+        (level === 3 ? '<dl class="facts">' + chartRows() + '</dl>' + (/^\d/.test(answers.birthTime || '') ? '<p class="small">' + t.chartNote + '</p>' : '') : '') +
+        '<button type="button" class="btn" onclick="leaveLevelUp()">' + t.levelNext[level - 1] + '</button>';
+      restartAnimation(body);
+      window.scrollTo(0, 0);
+    }
+    function leaveLevelUp() { levelUpShown = 0; currentStep++; renderQuestion(); }
+    function restartAnimation(el) { el.classList.remove('q-in'); void el.offsetWidth; el.classList.add('q-in'); }
+
+    function renderQuestion(animate) {
+      if (levelUpShown) { renderLevelUp(levelUpShown); return; }
       var q = questions[currentStep], t = i18n[currentLang];
-      document.getElementById('question-counter').textContent = t.qCounter(currentStep + 1, questions.length);
-      document.getElementById('progress-bar').style.width = (((currentStep + 1) / questions.length) * 100) + '%';
+      document.getElementById('quiz-board').classList.remove('hidden');
+      document.querySelector('.q-head').classList.remove('hidden');
+      renderBoard(animate);
+      restartAnimation(document.getElementById('question-body'));
+      document.getElementById('question-counter').textContent = (currentStep + 1) + ' / ' + questions.length;
       document.getElementById('question-title').textContent = q.title[currentLang];
       document.getElementById('question-subtitle').textContent = q.subtitle[currentLang];
       document.getElementById('back-btn').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
@@ -822,6 +1121,25 @@
           dobSelect('dob-year', t.yearPh, years, has ? Number(sp[0]) : 0) +
           '</div><p id="dob-age-preview" class="ok hidden"></p>' + errLine + '<button type="button" class="btn" onclick="submitDobQuestion()">' + t.continueBtn + '</button></div>';
         onDobDropdownChange();
+      } else if (q.type === 'time') {
+        var tm = /^\d/.test(answers.birthTime || '') ? answers.birthTime.split(':').map(Number) : null, hrs = [], mins = [];
+        for (var h = 1; h <= 12; h++) hrs.push([h, h]);
+        for (var n = 0; n < 60; n++) mins.push([n, pad2(n)]);
+        container.innerHTML = '<div><div class="row3">' +
+          dobSelect('time-hour', t.hourPh, hrs, tm ? (tm[0] % 12 || 12) : -1) +
+          dobSelect('time-minute', t.minutePh, mins, tm ? tm[1] : -1) +
+          '<select id="time-ampm" class="field" aria-label="AM / PM"><option value="0">' + t.ampm[0] + '</option><option value="12"' + (tm && tm[0] >= 12 ? ' selected' : '') + '>' + t.ampm[1] + '</option></select>' +
+          '</div>' + errLine + '<button type="button" class="btn" onclick="submitTime()">' + t.continueBtn + '</button></div><button type="button" class="opt wide" onclick="answer(\'birthTime\', \'Not known\')">' + t.unsure + '</button>';
+      } else if (q.type === 'place') {
+        container.innerHTML = '<div><input id="place-input" class="field" type="text" autocomplete="off" maxlength="60" aria-labelledby="question-title" placeholder="' + q.placeholder[currentLang] + '" />' + errLine + '<div class="chips" id="place-chips"></div><button type="button" class="btn" onclick="submitPlace()">' + t.continueBtn + '</button></div>';
+        document.getElementById('place-input').value = answers.birthPlace || '';
+        wireInput('place-input', submitPlace);
+        document.getElementById('place-input').addEventListener('input', renderPlaceChips);
+        renderPlaceChips();
+      } else if (q.id === 'rashi' && !answers.rashiPick && getChart(answers)) {
+        var chart = getChart(answers);
+        document.getElementById('question-subtitle').textContent = '';
+        container.innerHTML = '<div class="found"><p class="muted">' + t.rashiFound(chart.sure) + '</p><strong>' + rashiLabel(chart.moon) + '</strong><button type="button" class="btn" onclick="answer(\'rashi\', \'' + chart.moon + '\')">' + t.rashiUse + '</button></div><button type="button" class="opt wide" onclick="answers.rashiPick = true; renderQuestion()">' + t.rashiOther + '</button>';
       } else if (q.type === 'phone') {
         var selCode = answers.countryCode || '+91';
         var countryOpts = COUNTRIES_RAW.split(',').map(function(c) {
@@ -846,15 +1164,38 @@
             btn.appendChild(img);
           }
           btn.appendChild(document.createTextNode(opt.label[currentLang]));
-          btn.onclick = function() { answers[q.id] = opt.value; nextStep(); };
+          btn.onclick = function() { btn.setAttribute('aria-pressed', 'true'); answer(q.id, opt.value); };
           container.appendChild(btn);
         });
-        if (q.id === 'rashi') {
-          var unsure = document.createElement('button'); unsure.type = 'button'; unsure.className = 'opt wide'; unsure.textContent = t.rashiUnsure;
-          unsure.onclick = function() { answers.rashi = rashiFromDob(answers.dob); nextStep(); };
-          container.appendChild(unsure);
-        }
       }
+    }
+    // Short pause so the tapped answer is seen before the next question; ignores double taps
+    function answer(id, value) {
+      if (tapLocked) return;
+      tapLocked = true;
+      answers[id] = value;
+      setTimeout(function() { tapLocked = false; if (currentScreen === 'quiz-screen') nextStep(); }, 180);
+    }
+    function renderPlaceChips() {
+      var typed = document.getElementById('place-input').value.trim().toLowerCase(), box = document.getElementById('place-chips');
+      var list = (typed ? CITIES.filter(function(c) { return c.en.toLowerCase().indexOf(typed) === 0 || c.hi.indexOf(typed) === 0; }) : CITIES).slice(0, 6);
+      box.innerHTML = '';
+      list.forEach(function(c) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = c[currentLang];
+        b.onclick = function() { answer('birthPlace', c.en); };
+        box.appendChild(b);
+      });
+    }
+    function showInputError(text) { var e = document.getElementById('input-error'); e.textContent = text; e.classList.remove('hidden'); }
+    function submitPlace() {
+      var v = document.getElementById('place-input').value.trim(), city = findCity(v);
+      if (v.length < 2) { showInputError(i18n[currentLang].errPlace); return; }
+      answer('birthPlace', city ? city.en : v);
+    }
+    function submitTime() {
+      var h = document.getElementById('time-hour').value, m = document.getElementById('time-minute').value;
+      if (h === '' || m === '') { showInputError(i18n[currentLang].errTime); return; }
+      answer('birthTime', pad2(Number(h) % 12 + Number(document.getElementById('time-ampm').value)) + ':' + pad2(Number(m)));
     }
     function dobSelect(id, label, items, selected) {
       return '<select id="' + id + '" class="field" aria-label="' + label + '" onchange="onDobDropdownChange()"><option value="">' + label + '</option>' +
@@ -867,12 +1208,119 @@
       inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') submit(); });
       setTimeout(function() { inp.focus({ preventScroll: true }); }, 100);
     }
-    // Vedic Sun sign (Surya Rashi). Start dates are approximate and can shift by a day.
-    function rashiFromDob(dob) {
-      var starts = [[114, 'Makar'], [213, 'Kumbh'], [314, 'Meen'], [414, 'Mesh'], [515, 'Vrishabh'], [615, 'Mithun'], [716, 'Kark'], [817, 'Singh'], [917, 'Kanya'], [1017, 'Tula'], [1116, 'Vrishchik'], [1216, 'Dhanu']];
-      var p = (dob || '').split('-'), md = Number(p[1]) * 100 + Number(p[2]), sign = 'Dhanu';
-      starts.forEach(function(s) { if (md >= s[0]) sign = s[1]; });
-      return sign;
+    // ---- Birth chart: Moon and rising sign, sidereal zodiac (Lahiri ayanamsa) ----
+    var RASHI_KEYS = ['Mesh', 'Vrishabh', 'Mithun', 'Kark', 'Singh', 'Kanya', 'Tula', 'Vrishchik', 'Dhanu', 'Makar', 'Kumbh', 'Meen'];
+    var NAKSHATRAS = 'Ashwini|अश्विनी,Bharani|भरणी,Krittika|कृत्तिका,Rohini|रोहिणी,Mrigashira|मृगशिरा,Ardra|आर्द्रा,Punarvasu|पुनर्वसु,Pushya|पुष्य,Ashlesha|अश्लेषा,Magha|मघा,Purva Phalguni|पूर्वा फाल्गुनी,Uttara Phalguni|उत्तरा फाल्गुनी,Hasta|हस्त,Chitra|चित्रा,Swati|स्वाति,Vishakha|विशाखा,Anuradha|अनुराधा,Jyeshtha|ज्येष्ठा,Mula|मूल,Purva Ashadha|पूर्वाषाढ़ा,Uttara Ashadha|उत्तराषाढ़ा,Shravana|श्रवण,Dhanishta|धनिष्ठा,Shatabhisha|शतभिषा,Purva Bhadrapada|पूर्वाभाद्रपद,Uttara Bhadrapada|उत्तराभाद्रपद,Revati|रेवती'.split(',');
+    // name|Hindi name|latitude|longitude
+    var CITIES = ('Delhi|दिल्ली|28.61|77.21,Mumbai|मुंबई|19.08|72.88,Bengaluru|बेंगलुरु|12.97|77.59,Hyderabad|हैदराबाद|17.39|78.49,Kolkata|कोलकाता|22.57|88.36,Chennai|चेन्नई|13.08|80.27,' +
+      'Pune|पुणे|18.52|73.86,Ahmedabad|अहमदाबाद|23.02|72.57,Jaipur|जयपुर|26.91|75.79,Lucknow|लखनऊ|26.85|80.95,Kanpur|कानपुर|26.45|80.33,Patna|पटना|25.59|85.14,Indore|इंदौर|22.72|75.86,Bhopal|भोपाल|23.26|77.41,' +
+      'Nagpur|नागपुर|21.15|79.09,Surat|सूरत|21.17|72.83,Vadodara|वडोदरा|22.31|73.18,Rajkot|राजकोट|22.30|70.80,Nashik|नासिक|20.00|73.79,Aurangabad|औरंगाबाद|19.88|75.34,Agra|आगरा|27.18|78.01,Varanasi|वाराणसी|25.32|82.97,' +
+      'Prayagraj|प्रयागराज|25.44|81.85,Meerut|मेरठ|28.98|77.71,Ghaziabad|गाज़ियाबाद|28.67|77.45,Noida|नोएडा|28.54|77.39,Gurugram|गुरुग्राम|28.46|77.03,Faridabad|फरीदाबाद|28.41|77.32,Bareilly|बरेली|28.37|79.43,Aligarh|अलीगढ़|27.90|78.08,' +
+      'Gorakhpur|गोरखपुर|26.76|83.37,Mathura|मथुरा|27.49|77.67,Chandigarh|चंडीगढ़|30.73|76.78,Ludhiana|लुधियाना|30.90|75.86,Amritsar|अमृतसर|31.63|74.87,Jalandhar|जालंधर|31.33|75.58,Dehradun|देहरादून|30.32|78.03,Haridwar|हरिद्वार|29.95|78.16,' +
+      'Shimla|शिमला|31.10|77.17,Jammu|जम्मू|32.73|74.86,Srinagar|श्रीनगर|34.08|74.80,Jodhpur|जोधपुर|26.24|73.02,Udaipur|उदयपुर|24.59|73.71,Kota|कोटा|25.21|75.86,Ajmer|अजमेर|26.45|74.64,Bikaner|बीकानेर|28.02|73.31,' +
+      'Gwalior|ग्वालियर|26.22|78.18,Jabalpur|जबलपुर|23.18|79.99,Ujjain|उज्जैन|23.18|75.78,Raipur|रायपुर|21.25|81.63,Ranchi|रांची|23.34|85.31,Jamshedpur|जमशेदपुर|22.80|86.20,Dhanbad|धनबाद|23.80|86.43,Gaya|गया|24.80|85.00,' +
+      'Muzaffarpur|मुज़फ़्फ़रपुर|26.12|85.36,Bhubaneswar|भुवनेश्वर|20.30|85.82,Cuttack|कटक|20.46|85.88,Guwahati|गुवाहाटी|26.14|91.74,Siliguri|सिलीगुड़ी|26.73|88.40,Visakhapatnam|विशाखापत्तनम|17.69|83.22,Vijayawada|विजयवाड़ा|16.51|80.65,' +
+      'Coimbatore|कोयंबटूर|11.02|76.96,Madurai|मदुरै|9.93|78.12,Kochi|कोच्चि|9.93|76.27,Thiruvananthapuram|तिरुवनंतपुरम|8.52|76.94,Mysuru|मैसूर|12.30|76.64,Mangaluru|मंगलुरु|12.91|74.86,Hubballi|हुबली|15.36|75.12,Goa|गोवा|15.49|73.83').split(',').map(function(c) {
+      var p = c.split('|'); return { en: p[0], hi: p[1], lat: Number(p[2]), lon: Number(p[3]) };
+    });
+    function findCity(name) {
+      var n = (name || '').trim().toLowerCase();
+      return CITIES.filter(function(c) { return c.en.toLowerCase() === n || c.hi === n; })[0] || null;
+    }
+    function norm360(x) { return ((x % 360) + 360) % 360; }
+    function sinDeg(x) { return Math.sin(x * Math.PI / 180); }
+    function cosDeg(x) { return Math.cos(x * Math.PI / 180); }
+    // Birth times are read as Indian Standard Time
+    function julianDay(dob, hours) {
+      var p = dob.split('-').map(Number);
+      return Date.UTC(p[0], p[1] - 1, p[2]) / 86400000 + 2440587.5 + (hours - 5.5) / 24;
+    }
+    function ayanamsa(jd) { return 23.853 + (jd - 2451545) / 365.25 * 0.013969; }
+    function moonLongitude(jd) {
+      var T = (jd - 2451545) / 36525;
+      var D = 297.8501921 + 445267.1114034 * T, M = 357.5291092 + 35999.0502909 * T, N = 134.9633964 + 477198.8675055 * T, F = 93.272095 + 483202.0175233 * T;
+      var lon = 218.3164477 + 481267.88123421 * T;
+      // Largest periodic terms (Meeus, Astronomical Algorithms, ch. 47): amplitude, then multiples of D, M, N, F
+      [[6.288774, 0, 0, 1, 0], [1.274027, 2, 0, -1, 0], [0.658314, 2, 0, 0, 0], [0.213618, 0, 0, 2, 0], [-0.185116, 0, 1, 0, 0], [-0.114332, 0, 0, 0, 2],
+        [0.058793, 2, 0, -2, 0], [0.057066, 2, -1, -1, 0], [0.053322, 2, 0, 1, 0], [0.045758, 2, -1, 0, 0], [-0.040923, 0, 1, -1, 0], [-0.03472, 1, 0, 0, 0],
+        [-0.030383, 0, 1, 1, 0], [0.015327, 2, 0, 0, -2], [-0.012528, 0, 0, 1, 2], [0.01098, 0, 0, 1, -2], [0.010675, 4, 0, -1, 0], [0.010034, 0, 0, 3, 0]
+      ].forEach(function(k) { lon += k[0] * sinDeg(k[1] * D + k[2] * M + k[3] * N + k[4] * F); });
+      return norm360(lon - ayanamsa(jd));
+    }
+    function risingLongitude(jd, lat, lon) {
+      var lst = 280.46061837 + 360.98564736629 * (jd - 2451545) + lon, eps = 23.4393 - 0.013 * (jd - 2451545) / 36525;
+      var asc = Math.atan2(cosDeg(lst), -(sinDeg(lst) * cosDeg(eps) + Math.tan(lat * Math.PI / 180) * sinDeg(eps))) * 180 / Math.PI;
+      return norm360(asc - ayanamsa(jd));
+    }
+    // moon: Rashi key. sure: false when the Moon changed sign that day and the time is unknown.
+    // nakshatra and lagna are filled only when the answers allow it.
+    function getChart(a) {
+      if (!a.dob) return null;
+      var signOf = function(h) { return RASHI_KEYS[Math.floor(moonLongitude(julianDay(a.dob, h)) / 30)]; };
+      if (!/^\d\d:\d\d$/.test(a.birthTime || '')) return { moon: signOf(12), sure: signOf(0) === signOf(24), nakshatra: null, lagna: null };
+      var hm = a.birthTime.split(':'), hours = Number(hm[0]) + Number(hm[1]) / 60, jd = julianDay(a.dob, hours), city = findCity(a.birthPlace);
+      return {
+        moon: signOf(hours), sure: true,
+        nakshatra: NAKSHATRAS[Math.floor(moonLongitude(jd) / (360 / 27))].split('|'),
+        lagna: city ? RASHI_KEYS[Math.floor(risingLongitude(jd, city.lat, city.lon) / 30)] : null
+      };
+    }
+    function rashiLabel(key) {
+      var q = questions.filter(function(x) { return x.id === 'rashi'; })[0];
+      return (q.options.filter(function(o) { return o.value === key; })[0] || q.options[0]).label[currentLang];
+    }
+    function chartRows() {
+      var t = i18n[currentLang], c = getChart(answers), rows = [];
+      if (!c) return '';
+      rows.push([t.lblMoon, rashiLabel(answers.rashi || c.moon)]);
+      // A nakshatra belongs to one Moon sign, so leave it out if they picked another sign
+      if (c.nakshatra && (!answers.rashi || answers.rashi === c.moon)) rows.push([t.lblNakshatra, c.nakshatra[currentLang === 'hi' ? 1 : 0]]);
+      if (c.lagna) rows.push([t.lblLagna, rashiLabel(c.lagna)]);
+      var m = getMulank(answers.dob), planet = VEDIC_MULANK[m];
+      rows.push([t.lblMulank, m + ', ' + (currentLang === 'hi' ? planet.planetHi : planet.planetEn)]);
+      return rows.map(function(r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
+    }
+
+    // ---- The outline that fills in with every answer. The face stays blank until the real sketch. ----
+    var HAIR = {
+      Female: {
+        wavy: 'M90 30C52 28 36 60 41 92C44 112 32 122 36 142C39 158 28 166 33 184',
+        classic: 'M90 30C54 28 41 60 43 92C44 114 45 128 56 140',
+        curly: 'M90 28C74 20 60 28 56 40C42 42 36 56 42 68C30 76 32 92 40 98C28 106 30 122 39 128C28 138 32 154 42 158C34 168 40 180 50 180',
+        simple: 'M90 30C52 28 38 62 40 100C41 130 38 156 34 180'
+      },
+      Male: {
+        wavy: 'M46 86C34 66 42 48 52 44C52 30 70 22 82 28C92 18 112 22 118 32C134 34 146 54 134 86M46 86C50 70 56 62 66 60C74 66 86 56 94 62C104 54 116 64 124 60C130 68 132 76 134 86',
+        classic: 'M46 86C40 52 58 28 92 27C126 26 142 52 134 86M46 86C52 74 54 66 56 58C80 66 108 60 122 48C126 60 130 72 134 86',
+        curly: 'M46 86C34 78 34 64 44 60C38 48 48 38 58 40C58 28 72 22 82 28C92 18 108 22 112 30C126 28 136 40 132 50C146 56 146 76 134 86M46 86C48 72 58 70 62 62C70 68 78 58 86 64C94 56 102 66 110 60C118 66 124 62 128 70C132 74 132 78 134 86',
+        simple: 'M48 82C44 50 62 30 90 30C118 30 136 50 132 82M48 82C54 62 70 54 90 54C110 54 126 62 132 82'
+      }
+    };
+    function portrait(a, done, animate) {
+      var f = a.lookingFor === 'Female', hair = HAIR[f ? 'Female' : 'Male'][a.hairStyle] || HAIR[f ? 'Female' : 'Male'].simple;
+      var mirror = function(d) { return [['', d], [' transform="translate(180) scale(-1 1)"', d]]; };
+      var one = function(d) { return [['', d]]; };
+      var layers = [
+        ['guide', one('M90 40m-50 52a50 50 0 1 0 100 0a50 50 0 1 0-100 0')],
+        ['', one(f ? 'M52 84C50 118 66 152 90 158C114 152 130 118 128 84' : 'M48 84C48 112 52 132 64 146C74 156 82 160 90 160C98 160 106 156 116 146C128 132 132 112 132 84')],
+        ['guide', one('M90 34V160M42 98C70 106 110 106 138 98')],
+        ['', f ? mirror(hair) : one(hair)],
+        ['', mirror(f ? 'M76 154C76 172 68 180 50 186' : 'M70 152C70 172 64 180 46 186')],
+        ['', mirror(f ? 'M50 186C34 191 24 200 18 214' : 'M46 186C28 192 16 200 8 216')],
+        ['guide', one('M56 124C76 132 104 132 124 124')],
+        ['fine', f ? mirror('M90 34C78 52 60 64 52 88') : one('M66 44C76 38 90 36 102 38')],
+        ['fine', f ? mirror('M84 34C62 44 47 68 47 100') : one('M60 54C72 44 92 42 112 46')],
+        ['fine', mirror(f ? 'M72 186C78 198 84 206 90 212' : 'M70 182C74 194 82 204 90 210')],
+        ['fine', mirror('M47 94C42 92 41 104 46 112')],
+        ['fine', f ? mirror('M78 38C60 52 52 70 50 92') : one('M74 32C86 28 100 28 112 34')],
+        ['fine', one('M56 116L68 146M60 112L76 151M64 110L82 154')],
+        ['fine', mirror('M30 208L46 192M38 210L54 193M46 212L60 195')],
+        ['fine', one('M78 164L96 172M78 170L94 177M78 176L90 181')],
+        ['fine', one('M124 116L114 144M120 112L108 148')]
+      ];
+      return '<svg class="portrait" viewBox="0 0 180 240">' + layers.slice(0, done).map(function(l, i) {
+        return '<g class="' + l[0] + (animate && i === done - 1 ? ' draw' : '') + '">' + l[1].map(function(p) { return '<path pathLength="1" d="' + p[1] + '"' + p[0] + '/>'; }).join('') + '</g>';
+      }).join('') + '</svg>';
     }
 
     function submitTextQuestion() {
@@ -889,7 +1337,7 @@
       var age = calculateAgeFromParts(y, m, d);
       if (age === -2 || age > 100) { if (errEl) { errEl.textContent = i18n[currentLang].errDobInvalid; errEl.classList.remove('hidden'); } return; }
       if (age < 18) { if (errEl) { errEl.textContent = i18n[currentLang].errDobUnder18; errEl.classList.remove('hidden'); } return; }
-      answers.dob = y + '-' + pad2(Number(m)) + '-' + pad2(Number(d)); nextStep();
+      answers.dob = y + '-' + pad2(Number(m)) + '-' + pad2(Number(d)); answers.rashiPick = false; nextStep();
     }
     function submitPhoneQuestion() {
       var sel = document.getElementById('country-code-select'), inp = document.getElementById('phone-input'), errEl = document.getElementById('input-error');
@@ -898,9 +1346,24 @@
       if (!valid) { if (errEl) { errEl.textContent = i18n[currentLang].errPhone; errEl.classList.remove('hidden'); } if (inp) inp.focus(); return; }
       answers.countryCode = code; answers.phoneLocal = digits; answers.whatsappNumber = code + ' ' + digits; nextStep();
     }
-    function prevQuestion() { if (currentStep > 0) { currentStep--; renderQuestion(); } }
-    function nextStep() { if (currentStep < questions.length - 1) { currentStep++; renderQuestion(); } else { startAnalysis(); } }
-    function logQuizLead() { try { fetch('/api/save-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ answers: answers }) }).catch(function() {}); } catch (e) {} }
+    function prevQuestion() {
+      if (levelUpShown) { levelUpShown = 0; renderQuestion(); return; }
+      if (currentStep > 0) { currentStep--; renderQuestion(); }
+    }
+    function nextStep() {
+      if (currentStep === questions.length - 1) { startAnalysis(); return; }
+      var level = questions[currentStep].level;
+      if (questions[currentStep + 1].level !== level) { renderLevelUp(level); return; }
+      currentStep++; renderQuestion(true);
+    }
+    // The newer answers travel together in one field, because a Razorpay order holds at most 15 notes
+    function answersToSend() {
+      var out = {};
+      Object.keys(answers).forEach(function(k) { out[k] = answers[k]; });
+      out.extra = 'Time: ' + (answers.birthTime || '-') + ' | Place: ' + (answers.birthPlace || '-') + ' | Manglik: ' + (answers.manglik || '-') + ' | Status: ' + (answers.status || '-') + ' | Wants to know: ' + (answers.wantToKnow || '-');
+      return out;
+    }
+    function logQuizLead() { try { fetch('/api/save-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ answers: answersToSend() }) }).catch(function() {}); } catch (e) {} }
     function startAnalysis() {
       handlePaymentClick(); logQuizLead(); showScreen('loading-screen');
       var step = 0;
@@ -935,7 +1398,7 @@
       fetch('/api/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ answers: answers })
+        body: JSON.stringify({ answers: answersToSend() })
       })
         .then(function(r) { return r.json(); })
         .then(function(data) {
@@ -1049,27 +1512,53 @@
       var name = answers.userName || (currentLang === 'hi' ? 'मित्र' : 'Friend');
       var genderText = currentLang === 'hi' ? (answers.lookingFor === 'Female' ? 'महिला' : 'पुरुष') : (answers.lookingFor || 'Partner');
 
+      var chart = getChart(answers), star = chart && chart.nakshatra && chart.moon === rashiKey ? chart.nakshatra[currentLang === 'hi' ? 1 : 0] : '';
+      var hiLang = currentLang === 'hi', wantQ = questions.filter(function(q) { return q.id === 'wantToKnow'; })[0];
+      var picked = wantQ.options.filter(function(o) { return o.value === answers.wantToKnow; })[0] || wantQ.options[0];
+      var trait = hiLang ? mData.traitHi : mData.traitEn;
+      var replies = hiLang ? {
+        When: 'आपकी राशि और अंकों में ' + luckyMonth + ' सबसे अनुकूल महीना दिखता है। उस समय नए लोगों से मिलने के मौके खुले रखें।',
+        Where: meetingHi[answers.firstDate] || meetingHi['Chai & Rain'],
+        Recognise: 'वे स्वभाव से ' + trait + ' होंगे। नाम ' + initial + ' में से किसी अक्षर से शुरू हो सकता है, और उनसे बात करना पहली बार में ही आसान लगेगा।',
+        Last: 'गुण मिलान ' + gunaScore.toFixed(1) + '/36 है, और 18 से ऊपर को अच्छा माना जाता है। खुलकर बात करने की आदत इस रिश्ते को लंबा चला सकती है।'
+      } : {
+        When: 'Your Rashi and numbers point to ' + luckyMonth + ' as the most favourable month. Keep some room for new people around then.',
+        Where: meetingEn[answers.firstDate] || meetingEn['Chai & Rain'],
+        Recognise: 'They are likely to be ' + trait + '. The name may start with ' + initial + ', and talking to them should feel easy from the first day.',
+        Last: 'Your Guna Milan is ' + gunaScore.toFixed(1) + '/36, and anything above 18 is considered good. Talking openly is what can make this one last.'
+      };
+      var statusLine = (hiLang ? {
+        'Single': ' आप सिंगल हैं, इसलिए जल्दबाज़ी की ज़रूरत नहीं है।', 'Talking': ' जिनसे बात चल रही है, उनमें ये बातें दिखती हैं या नहीं, ध्यान दें।',
+        'In a relationship': ' आप रिश्ते में हैं, तो देखें कि इनमें से कौन सी बातें आपके साथी में पहले से हैं।', 'Healing': ' पहले खुद को समय दें, सही रिश्ता इंतज़ार कर सकता है।'
+      } : {
+        'Single': ' You are single, so there is no need to rush.', 'Talking': ' Notice whether the person you are talking to shows these signs.',
+        'In a relationship': ' As you are in a relationship, see how many of these you already find in your partner.', 'Healing': ' Give yourself time to heal first. The right bond can wait.'
+      })[answers.status] || '';
+      var manglikLine = answers.manglik === 'Yes' ? (hiLang ? ' आप मांगलिक हैं, इसलिए कई परिवार मांगलिक साथी को प्राथमिकता देते हैं। शादी से पहले पूरी कुंडली किसी ज्योतिषी को दिखा लें।' : ' As you are Manglik, many families prefer a Manglik partner. Show the full Kundali to an astrologer before marriage.') : '';
+
       if (currentLang === 'hi') {
         return {
+          question: picked.label.hi, answer: replies[picked.value],
           mulank: mulank, bhagyank: bhagyank, genderText: genderText, initial: initial,
           matchRashi: primaryMatch + ' / ' + secondaryMatch, shortMatchRashi: primaryMatch, gunaDisplay: gunaScore.toFixed(1) + '/36 (' + matchPct + '%)',
           luckyMonth: luckyMonth, vibe: rData.tattvaHi + ' • ' + (vibeHi[answers.auraVibe] || 'सौम्य'),
-          grahaText: rData.rulerHi + ' • ' + rData.tattvaHi + ' (' + rData.nakshatraHi + ')',
+          grahaText: rData.rulerHi + ' • ' + rData.tattvaHi + (star ? ' (' + star + ')' : ''),
           remedyMeta: 'मूलांक ' + mulank + ' (' + mData.planetHi + ') • भाग्यांक ' + bhagyank + ' • ' + rData.dayHi + ' / ' + rData.colorHi,
           personality: 'आपकी राशि ' + rashiKey + ' (स्वामी: ' + rData.rulerHi + ', ' + rData.ganaHi + ') और मूलांक ' + mulank + ' (' + mData.planetHi + ') के अनुसार आपके सप्तम भाव (विवाह/साथी भाव) का स्वामी ' + primaryMatch + ' से जुड़ रहा है। आपके सोलमेट (' + genderText + ', उम्र ' + (answers.ageVibe || '25-30') + ') स्वभाव से ' + mData.traitHi + ' होंगे, और उनके चेहरे पर ' + (vibeHi[answers.auraVibe] || 'आकर्षक') + ' आभा होगी। वे दिखावे से ज़्यादा ' + (loveHi[answers.loveLanguage] || 'सच्चे प्यार') + ' को महत्व देंगे।',
           meeting: meetingHi[answers.firstDate] || meetingHi['Chai & Rain'],
-          advice: name + ', आपका भाग्यांक ' + bhagyank + ' (' + bData.planetHi + ') "' + (goalHi[answers.goal] || 'सच्चे जुड़ाव') + '" को बल देता है। ' + rData.dayHi + ' के दिन ' + rData.colorHi + ' रंग का उपयोग शुभ रहेगा। धैर्य रखें — जब सही समय आएगा तो यह बंधन खुद ही सरल और स्थिर महसूस होगा।'
+          advice: name + ', आपका भाग्यांक ' + bhagyank + ' (' + bData.planetHi + ') "' + (goalHi[answers.goal] || 'सच्चे जुड़ाव') + '" को बल देता है। ' + rData.dayHi + ' के दिन ' + rData.colorHi + ' रंग का उपयोग शुभ रहेगा। धैर्य रखें — जब सही समय आएगा तो यह बंधन खुद ही सरल और स्थिर महसूस होगा।' + statusLine + manglikLine
         };
       }
       return {
+        question: picked.label.en, answer: replies[picked.value],
         mulank: mulank, bhagyank: bhagyank, genderText: genderText, initial: initial,
         matchRashi: primaryMatch + ' / ' + secondaryMatch, shortMatchRashi: primaryMatch, gunaDisplay: gunaScore.toFixed(1) + '/36 (' + matchPct + '%)',
         luckyMonth: luckyMonth, vibe: rData.tattvaEn.split(' ')[0] + ' • ' + (answers.auraVibe || 'Warm'),
-        grahaText: rData.rulerEn + ' • ' + rData.tattvaEn + ' (' + rData.nakshatraEn + ')',
+        grahaText: rData.rulerEn + ' • ' + rData.tattvaEn + (star ? ' (' + star + ')' : ''),
         remedyMeta: 'Mulank ' + mulank + ' (' + mData.planetEn + ') • Bhagyank ' + bhagyank + ' • ' + rData.dayEn + ' / ' + rData.colorEn,
         personality: 'Based on your Vedic Rashi ' + rashiKey + ' (Ruled by ' + rData.rulerEn + ', ' + rData.ganaEn + ') and Mulank ' + mulank + ' (' + mData.planetEn + '), your 7th House (Kalatra Bhava) aligns strongest with ' + primaryMatch + '. Your destined partner (' + genderText + ', age ' + (answers.ageVibe || '25-30') + ') is naturally ' + mData.traitEn + ', carrying a ' + (answers.auraVibe || 'warm') + ' aura and valuing ' + (answers.loveLanguage || 'loyalty') + ' above superficial gestures.',
         meeting: meetingEn[answers.firstDate] || meetingEn['Chai & Rain'],
-        advice: name + ', your Bhagyank ' + bhagyank + ' (' + bData.planetEn + ') supports "' + (answers.goal || 'genuine connection') + '". Wearing or keeping ' + rData.colorEn + ' on ' + rData.dayEn + 's enhances your Venusian harmony. Trust divine timing — the right bond will feel peaceful and grounded.'
+        advice: name + ', your Bhagyank ' + bhagyank + ' (' + bData.planetEn + ') supports "' + (answers.goal || 'genuine connection') + '". Wearing or keeping ' + rData.colorEn + ' on ' + rData.dayEn + 's enhances your Venusian harmony. Trust divine timing — the right bond will feel peaceful and grounded.' + statusLine + manglikLine
       };
     }
 
@@ -1078,7 +1567,11 @@
       var profile = getMatchProfile(), t = i18n[currentLang];
       document.getElementById('teaser-initial').textContent = profile.initial;
       document.getElementById('teaser-rashi').textContent = profile.shortMatchRashi;
-      document.getElementById('teaser-vibe').textContent = profile.vibe;
+      document.getElementById('preview-chart').innerHTML = chartRows();
+      document.getElementById('report-chart').innerHTML = chartRows();
+      document.getElementById('preview-portrait').innerHTML = portrait(answers, questions.length, false);
+      document.getElementById('report-question').textContent = profile.question;
+      document.getElementById('report-answer').textContent = profile.answer;
       document.getElementById('preview-heading').textContent = t.previewHeading(answers.userName || (currentLang === 'hi' ? 'मित्र' : 'Friend'));
       document.getElementById('result-heading').textContent = t.resultHeading(answers.userName || (currentLang === 'hi' ? 'मित्र' : 'Friend'));
       document.getElementById('report-name-initial').textContent = profile.initial;
@@ -1138,7 +1631,7 @@
       if (/^hi\b/i.test(navigator.language || '')) currentLang = 'hi';
       try { var sl = localStorage.getItem('reveal_lang'); if (sl === 'hi' || sl === 'en') currentLang = sl; } catch (e) {}
       applyLanguage();
-      fillGallery('landing-gallery', [3, 2, 7, 6, 4, 5, 1, 10, 8, 9]);
+      document.getElementById('demo-outline').innerHTML = portrait({ lookingFor: 'Female', hairStyle: 'wavy' }, questions.length, false);
       startFaces();
       window.addEventListener('scroll', updateSticky, { passive: true });
       window.addEventListener('resize', updateSticky);
