@@ -2,7 +2,6 @@
   "name": "reveal-app",
   "private": true,
   "dependencies": {
-    "@vercel/functions": "^3.0.0",
-    "sharp": "^0.35.6"
+    "@vercel/functions": "^3.0.0"
   }
 }

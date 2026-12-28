@@ -220,9 +220,8 @@
     /* Preview and payment */
     #offer-bar { position: sticky; top: 0; z-index: 20; background: var(--ink); color: #fff; text-align: center; font-size: 15px; font-weight: 500; padding: 10px var(--gutter); }
     #offer-bar b { font-variant-numeric: tabular-nums; font-weight: 600; }
-    .paper img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(9px); -webkit-filter: blur(9px); transform: scale(1.12); animation: appear .8s ease-out; }
+    .paper img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .paper .lock { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; padding: 15px; border-radius: 50%; background: var(--card); color: var(--ink); }
-    @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
     .p-art .note { text-align: center; }
     .p-art .btn { max-width: 340px; margin: 16px auto 0; }
     .pay-head s { display: block; margin-bottom: 6px; font-size: 16px; color: var(--muted); text-align: right; }
@@ -493,7 +492,7 @@
       <div class="preview">
         <div class="p-head center">
           <h2 id="preview-heading"></h2>
-          <p class="muted" style="margin-top: 10px;" id="preview-subtext"></p>
+          <p class="muted" style="margin-top: 10px;" data-t="previewSubtext"></p>
         </div>
         <div class="p-art">
           <div class="paper" id="preview-portrait" aria-hidden="true">
@@ -703,9 +702,7 @@
         loadingHeading: 'Preparing your reading',
         loadingSteps: ['Reading your birth date', 'Matching your Rashi', 'Getting your preview ready'],
         previewHeading: function(name) { return name + ', your match is here'; },
-        previewDrawing: 'Drawing your sketch now...',
-        previewReady: 'Your sketch is ready. Unlock it to see it clearly.',
-        previewLater: 'Your sketch is drawn right after you pay, on this same page.',
+        previewSubtext: 'Your sketch is drawn and unlocked right here after you pay.',
         offerText: function(price, later) { return '₹' + price + ' offer, then ₹' + later + '. Ends in'; },
         offerOver: function(price) { return 'The offer has ended. The price is now ₹' + price + '.'; },
         photoPayBtn: function(price) { return 'Unlock my sketch for ₹' + price; },
@@ -843,9 +840,7 @@
         loadingHeading: 'आपकी रीडिंग तैयार हो रही है',
         loadingSteps: ['जन्म तिथि देख रहे हैं', 'राशि का मिलान कर रहे हैं', 'प्रीव्यू तैयार कर रहे हैं'],
         previewHeading: function(name) { return name + ', आपका मैच मिल गया'; },
-        previewDrawing: 'आपका स्केच बन रहा है...',
-        previewReady: 'आपका स्केच तैयार है। साफ़ देखने के लिए अनलॉक करें।',
-        previewLater: 'पेमेंट होते ही आपका स्केच इसी पेज पर बनेगा।',
+        previewSubtext: 'पेमेंट होते ही आपका स्केच बनकर यहीं खुलेगा।',
         offerText: function(price, later) { return '₹' + price + ' का ऑफर, फिर ₹' + later + '। बचा समय'; },
         offerOver: function(price) { return 'ऑफर खत्म हो गया है। अब कीमत ₹' + price + ' है।'; },
         photoPayBtn: function(price) { return '₹' + price + ' में मेरा स्केच खोलें'; },
@@ -1051,7 +1046,8 @@
     var offerTimer = null;
     function offerRuns() { return !!offer && offer.regularPrice > offer.offerPrice; }
     function offerLeft() { return offer ? Math.max(0, offer.endsAt - Date.now()) : 0; }
-    function currentPrice() { return !offer ? 21 : (offerLeft() > 0 ? offer.offerPrice : offer.regularPrice); }
+    // Before the server has answered, show the price that a visitor without an offer pays
+    function currentPrice() { return !offer ? 99 : (offerLeft() > 0 ? offer.offerPrice : offer.regularPrice); }
     function loadOffer() {
       if (!offer) { try { offer = JSON.parse(localStorage.getItem('reveal_offer')); } catch (e) {} }
       // One offer a day for each visitor: a refresh or a new quiz does not restart it
@@ -1090,29 +1086,10 @@
       if (currentScreen === 'preview-screen') document.getElementById('sticky-cta-btn').textContent = text || t.centerPayBtn(price);
     }
 
-    // ---- The customer's own sketch, made before payment. Only a tiny blurred copy reaches this page. ----
-    var blurred = { key: '', state: 'later', image: '', token: '' };
-    function requestBlurred() {
-      var key = getInputKey() + '|' + (answers.whatsappNumber || '');
-      if (blurred.key === key && blurred.state !== 'later') return;
-      var mine = blurred = { key: key, state: 'drawing', image: '', token: '' };
-      fetch('/api/preview-sketch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answers: answersToSend() }) })
-        .then(function(r) { return r.ok ? r.json() : {}; })
-        .then(function(d) {
-          mine.state = d.blurred ? 'ready' : 'later';
-          mine.image = d.blurred || ''; mine.token = d.sketchToken || '';
-        })
-        .catch(function() { mine.state = 'later'; })
-        .then(function() { if (blurred === mine) renderBlurred(); });
-    }
+    // A ready-made blurred picture. The customer's own sketch is only drawn after payment.
     function renderBlurred() {
-      var t = i18n[currentLang], box = document.getElementById('preview-portrait');
-      document.getElementById('preview-subtext').textContent = { drawing: t.previewDrawing, ready: t.previewReady, later: t.previewLater }[blurred.state];
-      box.innerHTML = portrait(answers, questions.length, false);
-      if (blurred.state !== 'ready') return;
-      var img = document.createElement('img'); img.alt = ''; img.src = blurred.image;
-      box.appendChild(img);
-      box.insertAdjacentHTML('beforeend', '<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>');
+      document.getElementById('preview-portrait').innerHTML = '<img src="/img/blur-' + (answers.lookingFor === 'Male' ? 'male' : 'female') + '.webp" alt="">' +
+        '<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
     }
 
     function stickyAction() { if (currentScreen === 'preview-screen') startInlinePayment(); else startQuiz(); }
@@ -1457,7 +1434,7 @@
     }
     function logQuizLead() { try { fetch('/api/save-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ answers: answersToSend() }) }).catch(function() {}); } catch (e) {} }
     function startAnalysis() {
-      handlePaymentClick(); logQuizLead(); requestBlurred(); showScreen('loading-screen');
+      handlePaymentClick(); logQuizLead(); showScreen('loading-screen');
       var step = 0;
       (function tick() {
         if (currentScreen !== 'loading-screen') return;
@@ -1493,7 +1470,7 @@
       fetch('/api/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ answers: answersToSend(), sketchToken: blurred.token, offerToken: offer ? offer.token : '' })
+        body: JSON.stringify({ answers: answersToSend(), offerToken: offer ? offer.token : '' })
       })
         .then(function(r) { return r.json(); })
         .then(function(data) {
