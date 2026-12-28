@@ -1048,7 +1048,7 @@
     // While the offer is still loading its price is shown; startInlinePayment tells the visitor if the server wants more
     function currentPrice() { return !offer ? 49 : (offerLeft() > 0 ? offer.offerPrice : offer.regularPrice); }
     function loadOffer() {
-      if (!offer) { try { offer = JSON.parse(localStorage.getItem('reveal_offer_999')); } catch (e) {} }
+      if (!offer) { try { offer = JSON.parse(localStorage.getItem('reveal_offer')); } catch (e) {} }
       // One offer a day for each visitor: a refresh or a new quiz does not restart it
       if (offer && offer.startedAt > Date.now() - 86400000 && offer.startedAt <= Date.now()) { showOffer(); return; }
       offer = null;
@@ -1057,7 +1057,7 @@
         if (!d || !d.token) return;
         offer = { token: d.token, offerPrice: d.offerPrice, regularPrice: d.regularPrice, startedAt: Date.now(), endsAt: Date.now() + d.msLeft };
         // Not kept while there is no real offer, so that a later one starts for everybody
-        if (offerRuns()) { try { localStorage.setItem('reveal_offer_999', JSON.stringify(offer)); } catch (e) {} }
+        if (offerRuns()) { try { localStorage.setItem('reveal_offer', JSON.stringify(offer)); } catch (e) {} }
         showOffer();
       }).catch(function() {});
     }
