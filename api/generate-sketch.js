@@ -25,7 +25,7 @@ module.exports = async function handler(req, res) {
         : res.status(503).json({ error: 'Could not check the payment right now.' });
     }
     var payment = payRes.data;
-    if (!['captured', 'authorized'].includes(payment.status) || payment.currency !== 'INR' || Number(payment.amount) < 2100 || !payment.order_id) {
+    if (!['captured', 'authorized'].includes(payment.status) || payment.currency !== 'INR' || !payment.order_id) {
       return res.status(402).json({ error: 'Payment not verified.' });
     }
 
@@ -34,6 +34,10 @@ module.exports = async function handler(req, res) {
     var orderRes = await lib.razorpayGet('orders/' + encodeURIComponent(payment.order_id));
     if (!orderRes.ok) {
       return res.status(503).json({ error: 'Could not check the order right now.' });
+    }
+    // create-order.js sets the order's amount, so this also accepts orders made at an older price
+    if (Number(payment.amount) < Number(orderRes.data.amount)) {
+      return res.status(402).json({ error: 'Payment not verified.' });
     }
     var answers = orderRes.data.notes;
     if (!answers || Array.isArray(answers) || !answers.userName) {

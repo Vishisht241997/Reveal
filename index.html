@@ -218,9 +218,16 @@
     .loading p { margin-top: 10px; color: var(--muted); min-height: 1.5em; }
 
     /* Preview and payment */
+    #offer-bar { position: sticky; top: 0; z-index: 20; background: var(--ink); color: #fff; text-align: center; font-size: 15px; font-weight: 500; padding: 10px var(--gutter); }
+    #offer-bar b { font-variant-numeric: tabular-nums; font-weight: 600; }
+    .paper img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .paper .lock { position: absolute; left: 50%; bottom: 14px; width: 52px; height: 52px; margin-left: -26px; padding: 15px; border-radius: 50%; background: var(--card); color: var(--ink); }
+    .p-art .note { text-align: center; }
+    .p-art .btn { max-width: 340px; margin: 16px auto 0; }
+    .pay-head s { display: block; margin-bottom: 6px; font-size: 16px; color: var(--muted); text-align: right; }
     .preview { display: grid; gap: 26px; padding-top: 14px; }
     .preview h2 { font-size: 30px; }
-    .paper { position: relative; width: min(44vw, 200px); aspect-ratio: 3 / 4; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #f6f0e4; border: 1px solid var(--line); }
+    .paper { position: relative; width: min(56vw, 230px); aspect-ratio: 3 / 4; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #f6f0e4; border: 1px solid var(--line); }
     .facts > div, .facts > div > div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 1px solid var(--line); }
     .facts > div:last-child { border-bottom: 1px solid var(--line); }
     .facts dt { color: var(--muted); flex: none; max-width: 48%; }
@@ -296,6 +303,7 @@
   </style>
 </head>
 <body>
+  <div id="offer-bar" class="hidden" role="timer"><span id="offer-text"></span> <b id="offer-left"></b></div>
 
   <header class="wrap top">
     <button type="button" class="brand" onclick="headerHome()">Reveal</button>
@@ -489,18 +497,19 @@
         <div class="p-art">
           <div class="paper" id="preview-portrait" aria-hidden="true">
           </div>
+          <button id="photo-pay-btn" type="button" class="btn" onclick="startInlinePayment()"></button>
         </div>
         <div class="pay">
           <div class="pay-head">
             <h3 data-t="payTitle"></h3>
-            <strong>₹21</strong>
+            <div><s id="price-regular" class="hidden"></s><strong id="price-now"></strong></div>
           </div>
           <ul class="ticks">
             <li data-t="payItem1"></li>
             <li data-t="payItem2"></li>
             <li data-t="payItem3"></li>
           </ul>
-          <button id="center-pay-btn" type="button" class="btn" onclick="startInlinePayment()" data-t="centerPayBtn"></button>
+          <button id="center-pay-btn" type="button" class="btn" onclick="startInlinePayment()"></button>
           <p id="pay-error-msg" class="err center hidden" role="alert"></p>
           <p class="note" data-t="paySec"></p>
         </div>
@@ -693,12 +702,15 @@
         loadingHeading: 'Preparing your reading',
         loadingSteps: ['Reading your birth date', 'Matching your Rashi', 'Getting your preview ready'],
         previewHeading: function(name) { return name + ', your match is here'; },
-        previewSubtext: 'Your sketch is drawn right after you pay, on this same page.',
+        previewSubtext: 'Your sketch is drawn and unlocked right here after you pay.',
+        offerText: function(price, later) { return '₹' + price + ' offer, then ₹' + later + '. Ends in'; },
+        offerOver: function(price) { return 'The offer has ended. The price is now ₹' + price + '.'; },
+        photoPayBtn: function(price) { return 'Unlock my sketch for ₹' + price; },
         payTitle: 'Your sketch and full report',
         payItem1: 'Pencil sketch you can download',
         payItem2: 'Personality, and where and when you may meet',
         payItem3: 'One-time payment, no subscription',
-        centerPayBtn: 'Pay ₹21 and see my sketch',
+        centerPayBtn: function(price) { return 'Pay ₹' + price + ' and see my sketch'; },
         payOpening: 'Opening secure payment...',
         payError: 'Payment was cancelled or could not complete. Please try again.',
         paySec: 'Secure payment by Razorpay. UPI and cards.',
@@ -713,8 +725,8 @@
           { q: 'Is my information safe?', a: 'Yes. Your details are used only for your reading and to deliver your sketch. We never sell them.' }
         ],
         payFaqs: [
-          { q: 'What happens after I pay ₹21?', a: 'You stay on this page. Your sketch and full love report open here, usually within a few seconds.' },
-          { q: 'Will I be charged again?', a: 'No. ₹21 is a one-time payment. There is no subscription.' },
+          { q: 'What happens after I pay?', a: 'You stay on this page. Your sketch and full love report open here, usually within a few seconds.' },
+          { q: 'Will I be charged again?', a: 'No. It is a one-time payment. There is no subscription.' },
           { q: 'What if my sketch does not open?', a: 'Your payment stays safe and you can try again on the same page. If it still does not open, message us on WhatsApp at +91 92191 61117 and we will help or refund you.' },
           { q: 'How is my sketch made?', a: 'It is made from your answers and the look you choose. It is digital art for entertainment, not a photo of a real person or a prediction.' }
         ],
@@ -773,7 +785,6 @@
         rashiUse: 'Yes, use this',
         rashiOther: 'Mine is different',
         chartNote: 'Worked out with Indian Standard Time.',
-        stickyCta: 'Pay ₹21 and see my sketch',
         resultHeading: function(name) { return name + ', meet your soulmate'; },
         sketchLoader: 'Payment received. Drawing your sketch now, please keep this page open.',
         downloadBtn: 'Download sketch',
@@ -829,12 +840,15 @@
         loadingHeading: 'आपकी रीडिंग तैयार हो रही है',
         loadingSteps: ['जन्म तिथि देख रहे हैं', 'राशि का मिलान कर रहे हैं', 'प्रीव्यू तैयार कर रहे हैं'],
         previewHeading: function(name) { return name + ', आपका मैच मिल गया'; },
-        previewSubtext: 'पेमेंट होते ही आपका स्केच इसी पेज पर बनेगा।',
+        previewSubtext: 'पेमेंट होते ही आपका स्केच बनकर यहीं खुलेगा।',
+        offerText: function(price, later) { return '₹' + price + ' का ऑफर, फिर ₹' + later + '। बचा समय'; },
+        offerOver: function(price) { return 'ऑफर खत्म हो गया है। अब कीमत ₹' + price + ' है।'; },
+        photoPayBtn: function(price) { return '₹' + price + ' में मेरा स्केच खोलें'; },
         payTitle: 'आपका स्केच और पूरी रिपोर्ट',
         payItem1: 'पेंसिल स्केच, जिसे आप डाउनलोड कर सकते हैं',
         payItem2: 'स्वभाव, और आप कहाँ व कब मिल सकते हैं',
         payItem3: 'एक बार का पेमेंट, कोई सब्सक्रिप्शन नहीं',
-        centerPayBtn: '₹21 पे करें और स्केच देखें',
+        centerPayBtn: function(price) { return '₹' + price + ' पे करें और स्केच देखें'; },
         payOpening: 'सुरक्षित पेमेंट खुल रहा है...',
         payError: 'पेमेंट पूरा नहीं हुआ या कैंसिल हो गया। कृपया दोबारा कोशिश करें।',
         paySec: 'Razorpay द्वारा सुरक्षित पेमेंट। UPI और कार्ड।',
@@ -849,8 +863,8 @@
           { q: 'क्या मेरी जानकारी सुरक्षित है?', a: 'जी हाँ। आपकी जानकारी सिर्फ आपकी रीडिंग और स्केच पहुँचाने के लिए उपयोग होती है। हम इसे कभी नहीं बेचते।' }
         ],
         payFaqs: [
-          { q: '₹21 पे करने के बाद क्या होगा?', a: 'आप इसी पेज पर रहेंगे। आपका स्केच और पूरी लव रिपोर्ट यहीं खुलेगी, आम तौर पर कुछ ही सेकंड में।' },
-          { q: 'क्या दोबारा पैसे कटेंगे?', a: 'नहीं। ₹21 सिर्फ एक बार का पेमेंट है। कोई सब्सक्रिप्शन नहीं है।' },
+          { q: 'पेमेंट करने के बाद क्या होगा?', a: 'आप इसी पेज पर रहेंगे। आपका स्केच और पूरी लव रिपोर्ट यहीं खुलेगी, आम तौर पर कुछ ही सेकंड में।' },
+          { q: 'क्या दोबारा पैसे कटेंगे?', a: 'नहीं। यह सिर्फ एक बार का पेमेंट है। कोई सब्सक्रिप्शन नहीं है।' },
           { q: 'अगर स्केच न खुले तो?', a: 'आपका पेमेंट सुरक्षित रहता है और आप इसी पेज पर दोबारा कोशिश कर सकते हैं। फिर भी न खुले तो WhatsApp +91 92191 61117 पर मैसेज करें, हम मदद या रिफंड करेंगे।' },
           { q: 'मेरा स्केच कैसे बनता है?', a: 'यह आपके जवाबों और आपके चुने हुए लुक से बनता है। यह मनोरंजन के लिए डिजिटल कला है, किसी असली व्यक्ति की फोटो या भविष्यवाणी नहीं।' }
         ],
@@ -909,7 +923,6 @@
         rashiUse: 'हाँ, यही रखें',
         rashiOther: 'मेरी राशि दूसरी है',
         chartNote: 'भारतीय मानक समय (IST) के अनुसार।',
-        stickyCta: '₹21 पे करें और स्केच देखें',
         resultHeading: function(name) { return name + ', मिलिए अपने सोलमेट से'; },
         sketchLoader: 'पेमेंट मिल गया। आपका स्केच बन रहा है, कृपया यह पेज खुला रखें।',
         downloadBtn: 'स्केच डाउनलोड करें',
@@ -1014,17 +1027,71 @@
       if (currentScreen === 'quiz-screen') renderQuestion();
       if (currentScreen === 'preview-screen' || currentScreen === 'result-screen') prepareReportAndPreview();
       updateSticky();
+      showOffer();
     }
 
     // The bottom button shows only while the page's own main button is off screen
     function updateSticky() {
-      var mainBtn = currentScreen === 'landing-screen' ? 'hero-cta' : (currentScreen === 'preview-screen' ? 'center-pay-btn' : '');
+      var mainBtn = currentScreen === 'landing-screen' ? 'hero-cta' : '';
       var wrap = document.getElementById('sticky-cta-wrap');
+      // On the payment page it always stays
+      if (currentScreen === 'preview-screen') { wrap.classList.remove('hidden'); return; }
       if (!mainBtn) { wrap.classList.add('hidden'); return; }
       var r = document.getElementById(mainBtn).getBoundingClientRect();
       wrap.classList.toggle('hidden', r.top < window.innerHeight - 20 && r.bottom > 0);
-      if (!paymentInProgress) document.getElementById('sticky-cta-btn').textContent = currentScreen === 'preview-screen' ? i18n[currentLang].stickyCta : i18n[currentLang].heroCta;
+      document.getElementById('sticky-cta-btn').textContent = i18n[currentLang].heroCta;
     }
+    // ---- Price and the 10 minute offer. The server decides the price; this only shows it. ----
+    var offer = null;     // { token, offerPrice, regularPrice, endsAt }
+    var offerTimer = null;
+    function offerRuns() { return !!offer && offer.regularPrice > offer.offerPrice; }
+    function offerLeft() { return offer ? Math.max(0, offer.endsAt - Date.now()) : 0; }
+    // Before the server has answered, show the price that a visitor without an offer pays
+    function currentPrice() { return !offer ? 99 : (offerLeft() > 0 ? offer.offerPrice : offer.regularPrice); }
+    function loadOffer() {
+      if (!offer) { try { offer = JSON.parse(localStorage.getItem('reveal_offer')); } catch (e) {} }
+      // One offer a day for each visitor: a refresh or a new quiz does not restart it
+      if (offer && offer.startedAt > Date.now() - 86400000 && offer.startedAt <= Date.now()) { showOffer(); return; }
+      offer = null;
+      showOffer();
+      fetch('/api/offer', { method: 'POST' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(d) {
+        if (!d || !d.token) return;
+        offer = { token: d.token, offerPrice: d.offerPrice, regularPrice: d.regularPrice, startedAt: Date.now(), endsAt: Date.now() + d.msLeft };
+        // Not kept while there is no real offer, so that a later one starts for everybody
+        if (offerRuns()) { try { localStorage.setItem('reveal_offer', JSON.stringify(offer)); } catch (e) {} }
+        showOffer();
+      }).catch(function() {});
+    }
+    function showOffer() {
+      var t = i18n[currentLang], left = offerLeft(), bar = document.getElementById('offer-bar');
+      var on = currentScreen === 'preview-screen' && offerRuns() && left > 0;
+      clearTimeout(offerTimer);
+      bar.classList.toggle('hidden', !on);
+      if (on) {
+        var sec = Math.ceil(left / 1000);
+        document.getElementById('offer-text').textContent = t.offerText(offer.offerPrice, offer.regularPrice);
+        document.getElementById('offer-left').textContent = pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
+        offerTimer = setTimeout(showOffer, left % 1000 || 1000);
+      }
+      document.getElementById('price-now').textContent = '₹' + currentPrice();
+      var reg = document.getElementById('price-regular');
+      reg.classList.toggle('hidden', !on);
+      if (on) reg.textContent = '₹' + offer.regularPrice;
+      if (!paymentInProgress) setPayButtons();
+    }
+    function setPayButtons(text) {
+      var t = i18n[currentLang], price = currentPrice();
+      document.getElementById('center-pay-btn').textContent = text || t.centerPayBtn(price);
+      document.getElementById('photo-pay-btn').textContent = text || t.photoPayBtn(price);
+      if (currentScreen === 'preview-screen') document.getElementById('sticky-cta-btn').textContent = text || t.centerPayBtn(price);
+    }
+
+    // A ready-made blurred picture. The customer's own sketch is only drawn after payment.
+    function renderBlurred() {
+      document.getElementById('preview-portrait').innerHTML = '<img src="/img/blur-' + (answers.lookingFor === 'Male' ? 'male' : 'female') + '.webp" alt="">' +
+        '<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+    }
+
     function stickyAction() { if (currentScreen === 'preview-screen') startInlinePayment(); else startQuiz(); }
 
     function showScreen(id) {
@@ -1034,6 +1101,8 @@
       document.getElementById('site-footer').classList.toggle('hidden', id === 'quiz-screen' || id === 'loading-screen');
       window.scrollTo(0, 0);
       updateSticky();
+      showOffer();
+      if (id === 'preview-screen') loadOffer();
     }
     function goHome() {
       currentStep = 0; levelUpShown = 0; answers = {}; generatedImageUrl = '';
@@ -1380,25 +1449,28 @@
       if (paymentInProgress) return;
       handlePaymentClick();
       var t = i18n[currentLang];
-      var centerBtn = document.getElementById('center-pay-btn');
-      var stickyBtn = document.getElementById('sticky-cta-btn');
       var errMsg = document.getElementById('pay-error-msg');
-      if (errMsg) errMsg.classList.add('hidden');
+      errMsg.classList.add('hidden');
+      function showPayError(text) {
+        errMsg.textContent = text || t.payError;
+        errMsg.classList.remove('hidden');
+        // The tapped button may be far from the message
+        errMsg.scrollIntoView({ block: 'center' });
+      }
 
       paymentInProgress = true;
-      if (centerBtn) centerBtn.textContent = t.payOpening;
-      if (stickyBtn) stickyBtn.textContent = t.payOpening;
+      var shownPrice = currentPrice();
+      setPayButtons(t.payOpening);
 
       function resetPayBtns() {
         paymentInProgress = false;
-        if (centerBtn) centerBtn.textContent = t.centerPayBtn;
-        if (stickyBtn) stickyBtn.textContent = t.stickyCta;
+        setPayButtons();
       }
 
       fetch('/api/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ answers: answersToSend() })
+        body: JSON.stringify({ answers: answersToSend(), offerToken: offer ? offer.token : '' })
       })
         .then(function(r) { return r.json(); })
         .then(function(data) {
@@ -1406,10 +1478,17 @@
             throw new Error(data.error || 'Checkout unavailable');
           }
 
+          // Never open a checkout for more than the page showed
+          if (data.amount > shownPrice * 100) {
+            offer = { token: '', offerPrice: shownPrice, regularPrice: data.amount / 100, startedAt: Date.now(), endsAt: 0 };
+            showOffer();
+            throw new Error(t.offerOver(data.amount / 100));
+          }
+
           var contactClean = (answers.whatsappNumber || '').replace(/[^+\d]/g, '');
           var options = {
             key: data.keyId,
-            amount: data.amount || 2100,
+            amount: data.amount,
             currency: 'INR',
             name: 'Reveal',
             description: 'HD Soulmate Sketch + Vedic Report',
@@ -1433,20 +1512,14 @@
           var rzp = new Razorpay(options);
           rzp.on('payment.failed', function(resp) {
             resetPayBtns();
-            if (errMsg) {
-              errMsg.textContent = (resp && resp.error && resp.error.description) ? resp.error.description : t.payError;
-              errMsg.classList.remove('hidden');
-            }
+            showPayError(resp && resp.error && resp.error.description);
           });
           rzp.open();
           resetPayBtns();
         })
         .catch(function(err) {
           resetPayBtns();
-          if (errMsg) {
-            errMsg.textContent = err.message || t.payError;
-            errMsg.classList.remove('hidden');
-          }
+          showPayError(err.message);
         });
     }
 
@@ -1569,7 +1642,7 @@
       document.getElementById('teaser-rashi').textContent = profile.shortMatchRashi;
       document.getElementById('preview-chart').innerHTML = chartRows();
       document.getElementById('report-chart').innerHTML = chartRows();
-      document.getElementById('preview-portrait').innerHTML = portrait(answers, questions.length, false);
+      renderBlurred();
       document.getElementById('report-question').textContent = profile.question;
       document.getElementById('report-answer').textContent = profile.answer;
       document.getElementById('preview-heading').textContent = t.previewHeading(answers.userName || (currentLang === 'hi' ? 'मित्र' : 'Friend'));

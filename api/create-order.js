@@ -1,3 +1,5 @@
+var offer = require('./_lib/offer.js');
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -32,6 +34,8 @@ module.exports = async function handler(req, res) {
       extra: String(answers.extra || '').slice(0, 250)
     };
 
+    var amount = offer.priceFor(body.offerToken) * 100;
+
     var auth = Buffer.from(keyId + ':' + keySecret).toString('base64');
     var orderRes = await fetch('https://api.razorpay.com/v1/orders', {
       method: 'POST',
@@ -40,7 +44,7 @@ module.exports = async function handler(req, res) {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        amount: 2100,
+        amount: amount,
         currency: 'INR',
         receipt: 'reveal_' + Date.now(),
         notes: notes
@@ -55,7 +59,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({
       orderId: orderData.id,
       keyId: keyId,
-      amount: 2100
+      amount: amount
     });
   } catch (err) {
     return res.status(500).json({ error: 'Server error: ' + err.message });
