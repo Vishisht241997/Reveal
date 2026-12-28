@@ -1,4 +1,4 @@
-// Adds one to today's count in the leads sheet's "Ginti" tab. The payment never waits for this.
+// Adds one to today's count in the leads sheet's "Ginti" tab and marks the step on the visitor's own row. The payment never waits for this.
 var STEPS = ['page', 'button', 'popup', 'closed', 'failed'];
 var RECHECK_MS = 5 * 60 * 1000;
 
@@ -28,7 +28,7 @@ module.exports = async function handler(req, res) {
       headers: { 'Content-Type': 'application/json' },
       redirect: 'follow',
       signal: AbortSignal.timeout(15000),
-      body: JSON.stringify({ count: body.step })
+      body: JSON.stringify({ count: body.step, whatsappNumber: String(body.whatsappNumber || '').slice(0, 30) })
     });
     return res.status(200).json({ ok: true });
   } catch (err) {
