@@ -1057,7 +1057,7 @@
       wrap.classList.toggle('hidden', r.top < window.innerHeight - 20 && r.bottom > 0);
       document.getElementById('sticky-cta-btn').textContent = i18n[currentLang].heroCta;
     }
-    // ---- Price and the 10 minute offer. The server decides the price; this only shows it. ----
+    // ---- Price and the 15 minute offer. The server decides the price; this only shows it. ----
     var offer = null;     // { token, offerPrice, regularPrice, endsAt }
     var offerTimer = null;
     function offerRuns() { return !!offer && offer.regularPrice > offer.offerPrice; }
@@ -1065,9 +1065,9 @@
     var popupPrice = 0;   // price in the open Razorpay popup, which stays the same when the offer ends
     var shownPrice = 0;   // price on the page right now
     // While the offer is still loading its price is shown; startInlinePayment tells the visitor if the server wants more
-    function currentPrice() { return popupPrice || (!offer ? 49 : (offerLeft() > 0 ? offer.offerPrice : offer.regularPrice)); }
+    function currentPrice() { return popupPrice || (!offer ? 21 : (offerLeft() > 0 ? offer.offerPrice : offer.regularPrice)); }
     function loadOffer() {
-      if (!offer) { try { offer = JSON.parse(localStorage.getItem('reveal_offer_999')); } catch (e) {} }
+      if (!offer) { try { offer = JSON.parse(localStorage.getItem('reveal_offer_21')); } catch (e) {} }
       // One offer a day for each visitor: a refresh or a new quiz does not restart it
       if (offer && offer.startedAt > Date.now() - 86400000 && offer.startedAt <= Date.now()) { showOffer(); return; }
       offer = null;
@@ -1076,7 +1076,7 @@
         if (!d || !d.token) return;
         offer = { token: d.token, offerPrice: d.offerPrice, regularPrice: d.regularPrice, startedAt: Date.now(), endsAt: Date.now() + d.msLeft };
         // Not kept while there is no real offer, so that a later one starts for everybody
-        if (offerRuns()) { try { localStorage.setItem('reveal_offer_999', JSON.stringify(offer)); } catch (e) {} }
+        if (offerRuns()) { try { localStorage.setItem('reveal_offer_21', JSON.stringify(offer)); } catch (e) {} }
         showOffer();
       }).catch(function() {});
     }
