@@ -2,9 +2,10 @@
 // that it cannot change, so nothing is stored on the server.
 var crypto = require('crypto');
 
+// index.html shows this price while /api/offer is loading
 var OFFER_RUPEES = 49;
-// Price once a visitor's 10 minutes are over. index.html shows it too until /api/offer answers.
-var REGULAR_RUPEES = 99;
+// Price once a visitor's 10 minutes are over
+var REGULAR_RUPEES = 999;
 var OFFER_MS = 10 * 60 * 1000;
 // Someone who taps Pay in the last seconds still gets the offer price
 var GRACE_MS = 60 * 1000;
