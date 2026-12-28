@@ -1,12 +1,12 @@
-// The price and the 10 minute offer. The browser keeps the end time in a signed token
-// that it cannot change, so nothing is stored on the server.
+// The price and the 15 minute offer. The browser keeps the end time and price in a signed
+// token that it cannot change, so nothing is stored on the server.
 var crypto = require('crypto');
 
 // index.html shows this price while /api/offer is loading
-var OFFER_RUPEES = 49;
-// Price once a visitor's 10 minutes are over
+var OFFER_RUPEES = 21;
+// Price once a visitor's 15 minutes are over
 var REGULAR_RUPEES = 999;
-var OFFER_MS = 10 * 60 * 1000;
+var OFFER_MS = 15 * 60 * 1000;
 // For a tap in the last second on a slow network. The page stops sending the token once its timer is at zero.
 var GRACE_MS = 10 * 1000;
 
@@ -20,12 +20,16 @@ function matches(text, signature) {
 
 function newOffer() {
   var endsAt = Date.now() + OFFER_MS;
-  return { token: endsAt + '.' + sign('offer|' + endsAt), msLeft: OFFER_MS, offerPrice: OFFER_RUPEES, regularPrice: REGULAR_RUPEES };
+  return { token: endsAt + '.' + sign('offer|' + endsAt + '|' + OFFER_RUPEES) + '.' + OFFER_RUPEES, msLeft: OFFER_MS, offerPrice: OFFER_RUPEES, regularPrice: REGULAR_RUPEES };
 }
 function priceFor(token) {
   var p = String(token || '').split('.');
-  var live = matches('offer|' + p[0], p[1]) && Date.now() < Number(p[0]) + GRACE_MS;
-  return live ? OFFER_RUPEES : REGULAR_RUPEES;
+  if (!(Date.now() < Number(p[0]) + GRACE_MS)) return REGULAR_RUPEES;
+  // The price is in the token, so an open page keeps the price it shows when OFFER_RUPEES changes
+  if (matches('offer|' + p[0] + '|' + p[2], p[1])) return Number(p[2]);
+  // Tokens from before the price was in them were all for 49 rupees
+  if (p.length === 2 && matches('offer|' + p[0], p[1])) return 49;
+  return REGULAR_RUPEES;
 }
 
 module.exports = { newOffer: newOffer, priceFor: priceFor };
