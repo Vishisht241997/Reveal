@@ -1049,8 +1049,10 @@
     var offerTimer = null;
     function offerRuns() { return !!offer && offer.regularPrice > offer.offerPrice; }
     function offerLeft() { return offer ? Math.max(0, offer.endsAt - Date.now()) : 0; }
+    var popupPrice = 0;   // price in the open Razorpay popup, which stays the same when the offer ends
+    var shownPrice = 0;   // price on the page right now
     // While the offer is still loading its price is shown; startInlinePayment tells the visitor if the server wants more
-    function currentPrice() { return !offer ? 49 : (offerLeft() > 0 ? offer.offerPrice : offer.regularPrice); }
+    function currentPrice() { return popupPrice || (!offer ? 49 : (offerLeft() > 0 ? offer.offerPrice : offer.regularPrice)); }
     function loadOffer() {
       if (!offer) { try { offer = JSON.parse(localStorage.getItem('reveal_offer_999')); } catch (e) {} }
       // One offer a day for each visitor: a refresh or a new quiz does not restart it
@@ -1076,7 +1078,8 @@
         document.getElementById('offer-left').textContent = pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
         offerTimer = setTimeout(showOffer, left % 1000 || 1000);
       }
-      document.getElementById('price-now').textContent = '₹' + currentPrice();
+      shownPrice = currentPrice();
+      document.getElementById('price-now').textContent = '₹' + shownPrice;
       document.getElementById('price-was').classList.toggle('hidden', !on);
       if (on) {
         document.getElementById('price-regular').textContent = '₹' + offer.regularPrice;
@@ -1084,8 +1087,9 @@
       }
       if (!paymentInProgress) setPayButtons();
     }
+    document.addEventListener('visibilitychange', function() { if (!document.hidden) showOffer(); });
     function setPayButtons(text) {
-      var t = i18n[currentLang], price = currentPrice();
+      var t = i18n[currentLang], price = shownPrice;
       document.getElementById('photo-pay-btn').textContent = text || t.photoPayBtn(price);
       if (currentScreen === 'preview-screen') document.getElementById('sticky-cta-btn').textContent = text || t.stickyPayBtn(price);
     }
@@ -1462,19 +1466,24 @@
         errMsg.scrollIntoView({ block: 'center' });
       }
 
+      // A phone that was asleep may still show the offer after it ended
+      var tappedPrice = shownPrice;
+      popupPrice = 0;
+      showOffer();
+      if (shownPrice !== tappedPrice) { showPayError(t.offerOver(shownPrice)); return; }
+
       paymentInProgress = true;
-      var shownPrice = currentPrice();
       setPayButtons(t.payOpening);
 
       function resetPayBtns() {
         paymentInProgress = false;
-        setPayButtons();
+        showOffer();
       }
 
       fetch('/api/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ answers: answersToSend(), offerToken: offer ? offer.token : '' })
+        body: JSON.stringify({ answers: answersToSend(), offerToken: offerLeft() > 0 ? offer.token : '' })
       })
         .then(function(r) { return r.json(); })
         .then(function(data) {
@@ -1482,10 +1491,9 @@
             throw new Error(data.error || 'Checkout unavailable');
           }
 
-          // Never open a checkout for more than the page showed
-          if (data.amount > shownPrice * 100) {
-            offer = { token: '', offerPrice: shownPrice, regularPrice: data.amount / 100, startedAt: Date.now(), endsAt: 0 };
-            showOffer();
+          // Never open a checkout for another price than the one that was tapped
+          if (data.amount !== tappedPrice * 100) {
+            offer = { token: '', offerPrice: tappedPrice, regularPrice: data.amount / 100, startedAt: Date.now(), endsAt: 0 };
             throw new Error(t.offerOver(data.amount / 100));
           }
 
@@ -1504,10 +1512,12 @@
             },
             theme: { color: '#1450c4' },
             handler: function(response) {
+              popupPrice = 0;
               verifyAndUnlockOnSamePage(response);
             },
             modal: {
               ondismiss: function() {
+                popupPrice = 0;
                 resetPayBtns();
               }
             }
@@ -1519,6 +1529,7 @@
             showPayError(resp && resp.error && resp.error.description);
           });
           rzp.open();
+          popupPrice = tappedPrice;
           resetPayBtns();
         })
         .catch(function(err) {
