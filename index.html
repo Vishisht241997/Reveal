@@ -279,7 +279,7 @@
       .hero-text h2 + p { margin: 8px 0 26px; font-size: 18px; }
       .hero-text .btn { width: auto; padding: 12px 44px; display: inline-flex; }
       .wheel { width: min(44vw, 64vh, 500px); margin: 0; }
-      .strip { justify-content: safe center; }
+      .strip { justify-content: center; flex-wrap: wrap; }
       .strip img { width: 190px; }
       .features { max-width: none; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 44px; }
       .features > div { display: flex; flex-direction: column; }
@@ -1671,8 +1671,8 @@
       document.getElementById('report-personality').textContent = profile.personality;
       document.getElementById('report-meeting').textContent = profile.meeting;
       document.getElementById('report-advice').textContent = profile.advice;
-      // Show samples of the gender they picked; 3 and 7 are the men
-      fillGallery('preview-gallery', answers.lookingFor === 'Male' ? [3, 7] : [2, 6, 1, 5, 4, 10, 8, 9]);
+      // All ten samples, men (3 and 7) mixed in near the start; the gender they picked comes first
+      fillGallery('preview-gallery', answers.lookingFor === 'Male' ? [3, 6, 7, 2, 1, 5, 4, 10, 8, 9] : [6, 3, 2, 7, 1, 5, 4, 10, 8, 9]);
     }
 
     function fillGallery(id, numbers) {
