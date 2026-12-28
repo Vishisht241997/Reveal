@@ -498,6 +498,7 @@
           <div class="paper" id="preview-portrait" aria-hidden="true">
           </div>
           <button id="photo-pay-btn" type="button" class="btn" onclick="startInlinePayment()"></button>
+          <p id="pay-error-msg" class="err center hidden" role="alert"></p>
         </div>
         <div class="pay">
           <div class="pay-head">
@@ -509,8 +510,6 @@
             <li data-t="payItem2"></li>
             <li data-t="payItem3"></li>
           </ul>
-          <button id="center-pay-btn" type="button" class="btn" onclick="startInlinePayment()"></button>
-          <p id="pay-error-msg" class="err center hidden" role="alert"></p>
           <p class="note" data-t="paySec"></p>
         </div>
         <dl class="facts">
@@ -710,7 +709,7 @@
         payItem1: 'Pencil sketch you can download',
         payItem2: 'Personality, and where and when you may meet',
         payItem3: 'One-time payment, no subscription',
-        centerPayBtn: function(price) { return 'Pay ₹' + price + ' and see my sketch'; },
+        stickyPayBtn: function(price) { return 'Pay ₹' + price + ' and see my sketch'; },
         payOpening: 'Opening secure payment...',
         payError: 'Payment was cancelled or could not complete. Please try again.',
         paySec: 'Secure payment by Razorpay. UPI and cards.',
@@ -848,7 +847,7 @@
         payItem1: 'पेंसिल स्केच, जिसे आप डाउनलोड कर सकते हैं',
         payItem2: 'स्वभाव, और आप कहाँ व कब मिल सकते हैं',
         payItem3: 'एक बार का पेमेंट, कोई सब्सक्रिप्शन नहीं',
-        centerPayBtn: function(price) { return '₹' + price + ' पे करें और स्केच देखें'; },
+        stickyPayBtn: function(price) { return '₹' + price + ' पे करें और स्केच देखें'; },
         payOpening: 'सुरक्षित पेमेंट खुल रहा है...',
         payError: 'पेमेंट पूरा नहीं हुआ या कैंसिल हो गया। कृपया दोबारा कोशिश करें।',
         paySec: 'Razorpay द्वारा सुरक्षित पेमेंट। UPI और कार्ड।',
@@ -1046,10 +1045,10 @@
     var offerTimer = null;
     function offerRuns() { return !!offer && offer.regularPrice > offer.offerPrice; }
     function offerLeft() { return offer ? Math.max(0, offer.endsAt - Date.now()) : 0; }
-    // Before the server has answered, show the price that a visitor without an offer pays
-    function currentPrice() { return !offer ? 99 : (offerLeft() > 0 ? offer.offerPrice : offer.regularPrice); }
+    // While the offer is still loading its price is shown; startInlinePayment tells the visitor if the server wants more
+    function currentPrice() { return !offer ? 49 : (offerLeft() > 0 ? offer.offerPrice : offer.regularPrice); }
     function loadOffer() {
-      if (!offer) { try { offer = JSON.parse(localStorage.getItem('reveal_offer')); } catch (e) {} }
+      if (!offer) { try { offer = JSON.parse(localStorage.getItem('reveal_offer_999')); } catch (e) {} }
       // One offer a day for each visitor: a refresh or a new quiz does not restart it
       if (offer && offer.startedAt > Date.now() - 86400000 && offer.startedAt <= Date.now()) { showOffer(); return; }
       offer = null;
@@ -1058,7 +1057,7 @@
         if (!d || !d.token) return;
         offer = { token: d.token, offerPrice: d.offerPrice, regularPrice: d.regularPrice, startedAt: Date.now(), endsAt: Date.now() + d.msLeft };
         // Not kept while there is no real offer, so that a later one starts for everybody
-        if (offerRuns()) { try { localStorage.setItem('reveal_offer', JSON.stringify(offer)); } catch (e) {} }
+        if (offerRuns()) { try { localStorage.setItem('reveal_offer_999', JSON.stringify(offer)); } catch (e) {} }
         showOffer();
       }).catch(function() {});
     }
@@ -1081,9 +1080,8 @@
     }
     function setPayButtons(text) {
       var t = i18n[currentLang], price = currentPrice();
-      document.getElementById('center-pay-btn').textContent = text || t.centerPayBtn(price);
       document.getElementById('photo-pay-btn').textContent = text || t.photoPayBtn(price);
-      if (currentScreen === 'preview-screen') document.getElementById('sticky-cta-btn').textContent = text || t.centerPayBtn(price);
+      if (currentScreen === 'preview-screen') document.getElementById('sticky-cta-btn').textContent = text || t.stickyPayBtn(price);
     }
 
     // A ready-made blurred picture. The customer's own sketch is only drawn after payment.
