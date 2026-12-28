@@ -248,6 +248,11 @@
     .facts dt { color: var(--muted); flex: none; max-width: 48%; }
     .facts dd { font-weight: 500; text-align: right; overflow-wrap: anywhere; }
     .pay { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+    .peek > p { margin-top: 8px; color: #3a3e46; }
+    .peek .peek-note { margin-top: 18px; color: var(--muted); font-size: 14px; }
+    .peek ul { list-style: none; margin: 6px 0 0; padding: 0; }
+    .peek li { padding: 12px 30px 12px 0; border-top: 1px solid var(--line); font-weight: 500; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c616b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") no-repeat right center / 18px; }
+    .peek li:last-child { border-bottom: 1px solid var(--line); }
     .pay-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
     .pay-head strong { font-size: 32px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; text-align: right; }
     .ticks { margin: 14px 0 18px; }
@@ -304,7 +309,7 @@
       .steps b { display: block; margin-bottom: 10px; }
       .preview { grid-template-columns: 1fr 1fr; gap: 28px 64px; max-width: 900px; margin: 0 auto; align-items: start; padding-top: 32px; }
       .preview .p-head { grid-column: 1 / -1; text-align: center; }
-      .preview .p-art { grid-row: span 2; }
+      .preview .p-art { grid-row: span 3; }
       .paper { width: 300px; }
       .foot-links { grid-template-columns: repeat(4, auto); justify-content: start; gap: 0 36px; }
       footer p { max-width: 70ch; }
@@ -515,6 +520,17 @@
           <button id="photo-pay-btn" type="button" class="btn" onclick="startInlinePayment()"></button>
           <p id="pay-error-msg" class="err center hidden" role="alert"></p>
         </div>
+        <div class="peek">
+          <h3 data-t="repSec1"></h3>
+          <p id="peek-personality"></p>
+          <p class="peek-note" data-t="peekLocked"></p>
+          <ul>
+            <li id="peek-question"></li>
+            <li data-t="repSec2"></li>
+            <li data-t="peekScore"></li>
+            <li data-t="repSec3"></li>
+          </ul>
+        </div>
         <div class="pay">
           <div class="pay-head">
             <h3 data-t="payTitle"></h3>
@@ -721,6 +737,8 @@
         offerOff: function(percent) { return percent + '% OFF'; },
         offerOver: function(price) { return 'The offer has ended. The price is now ₹' + price + '.'; },
         photoPayBtn: function(price) { return 'Unlock my sketch for ₹' + price; },
+        peekLocked: 'Opens with your full report',
+        peekScore: 'Guna Milan score and best month',
         payTitle: 'Your sketch and full report',
         payItem1: 'Pencil sketch you can download',
         payItem2: 'Personality, and where and when you may meet',
@@ -860,6 +878,8 @@
         offerOff: function(percent) { return percent + '% की छूट'; },
         offerOver: function(price) { return 'ऑफर खत्म हो गया है। अब कीमत ₹' + price + ' है।'; },
         photoPayBtn: function(price) { return '₹' + price + ' में मेरा स्केच खोलें'; },
+        peekLocked: 'पूरी रिपोर्ट के साथ खुलेगा',
+        peekScore: 'गुण मिलान स्कोर और सबसे अच्छा महीना',
         payTitle: 'आपका स्केच और पूरी रिपोर्ट',
         payItem1: 'पेंसिल स्केच, जिसे आप डाउनलोड कर सकते हैं',
         payItem2: 'स्वभाव, और आप कहाँ व कब मिल सकते हैं',
@@ -1132,7 +1152,7 @@
     }
     // The logo must not throw away a sketch that was just paid for
     function headerHome() { if (currentScreen !== 'result-screen') goHome(); }
-    function startQuiz() { currentStep = 0; levelUpShown = 0; answers = {}; generatedImageUrl = ''; showScreen('quiz-screen'); renderQuestion(); }
+    function startQuiz() { counted = {}; currentStep = 0; levelUpShown = 0; answers = {}; generatedImageUrl = ''; showScreen('quiz-screen'); renderQuestion(); }
     function onDobDropdownChange() {
       var d = document.getElementById('dob-day') ? document.getElementById('dob-day').value : '';
       var m = document.getElementById('dob-month') ? document.getElementById('dob-month').value : '';
@@ -1461,10 +1481,18 @@
         if (currentScreen !== 'loading-screen') return;
         var steps = i18n[currentLang].loadingSteps;
         if (step < steps.length) { document.getElementById('loading-step').textContent = steps[step++]; setTimeout(tick, 600); return; }
-        prepareReportAndPreview(); showScreen('preview-screen');
+        prepareReportAndPreview(); showScreen('preview-screen'); count('page');
       })();
     }
     function handlePaymentClick() { try { localStorage.setItem('reveal_answers', JSON.stringify(answers)); localStorage.setItem('reveal_lang', currentLang); } catch (e) {} }
+
+    // Counts how far visitors get, once per quiz and without any personal details. Nothing waits for it or needs it.
+    var counted = {};
+    function count(step) {
+      if (counted[step]) return;
+      counted[step] = true;
+      try { fetch('/api/count', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ step: step }) }).catch(function() {}); } catch (e) {}
+    }
 
     function startInlinePayment() {
       if (paymentInProgress) return;
@@ -1487,6 +1515,7 @@
 
       paymentInProgress = true;
       setPayButtons(t.payOpening);
+      count('button');
 
       function resetPayBtns() {
         paymentInProgress = false;
@@ -1530,6 +1559,7 @@
             },
             modal: {
               ondismiss: function() {
+                count('closed');
                 popupPrice = 0;
                 resetPayBtns();
               }
@@ -1538,11 +1568,13 @@
 
           var rzp = new Razorpay(options);
           rzp.on('payment.failed', function(resp) {
+            count('failed');
             resetPayBtns();
             showPayError(resp && resp.error && resp.error.description);
           });
           rzp.open();
           popupPrice = tappedPrice;
+          count('popup');
           resetPayBtns();
         })
         .catch(function(err) {
@@ -1645,7 +1677,8 @@
           luckyMonth: luckyMonth, vibe: rData.tattvaHi + ' • ' + (vibeHi[answers.auraVibe] || 'सौम्य'),
           grahaText: rData.rulerHi + ' • ' + rData.tattvaHi + (star ? ' (' + star + ')' : ''),
           remedyMeta: 'मूलांक ' + mulank + ' (' + mData.planetHi + ') • भाग्यांक ' + bhagyank + ' • ' + rData.dayHi + ' / ' + rData.colorHi,
-          personality: 'आपकी राशि ' + rashiKey + ' (स्वामी: ' + rData.rulerHi + ', ' + rData.ganaHi + ') और मूलांक ' + mulank + ' (' + mData.planetHi + ') के अनुसार आपके सप्तम भाव (विवाह/साथी भाव) का स्वामी ' + primaryMatch + ' से जुड़ रहा है। आपके सोलमेट (' + genderText + ', उम्र ' + (answers.ageVibe || '25-30') + ') स्वभाव से ' + mData.traitHi + ' होंगे, और उनके चेहरे पर ' + (vibeHi[answers.auraVibe] || 'आकर्षक') + ' आभा होगी। वे दिखावे से ज़्यादा ' + (loveHi[answers.loveLanguage] || 'सच्चे प्यार') + ' को महत्व देंगे।',
+          personalityStars: 'आपकी राशि ' + rashiKey + ' (स्वामी: ' + rData.rulerHi + ', ' + rData.ganaHi + ') और मूलांक ' + mulank + ' (' + mData.planetHi + ') के अनुसार आपके सप्तम भाव (विवाह/साथी भाव) का स्वामी ' + primaryMatch + ' से जुड़ रहा है।',
+          personalityOpen: 'आपके सोलमेट (' + genderText + ', उम्र ' + (answers.ageVibe || '25-30') + ') का स्वभाव ' + mData.traitHi + ' होगा, और उनका अंदाज़ ' + (vibeHi[answers.auraVibe] || 'आकर्षक') + ' होगा। वे दिखावे से ज़्यादा ' + (loveHi[answers.loveLanguage] || 'सच्चे प्यार') + ' को महत्व देंगे।',
           meeting: meetingHi[answers.firstDate] || meetingHi['Chai & Rain'],
           advice: name + ', आपका भाग्यांक ' + bhagyank + ' (' + bData.planetHi + ') "' + (goalHi[answers.goal] || 'सच्चे जुड़ाव') + '" को बल देता है। ' + rData.dayHi + ' के दिन ' + rData.colorHi + ' रंग का उपयोग शुभ रहेगा। धैर्य रखें — जब सही समय आएगा तो यह बंधन खुद ही सरल और स्थिर महसूस होगा।' + statusLine + manglikLine
         };
@@ -1657,7 +1690,8 @@
         luckyMonth: luckyMonth, vibe: rData.tattvaEn.split(' ')[0] + ' • ' + (answers.auraVibe || 'Warm'),
         grahaText: rData.rulerEn + ' • ' + rData.tattvaEn + (star ? ' (' + star + ')' : ''),
         remedyMeta: 'Mulank ' + mulank + ' (' + mData.planetEn + ') • Bhagyank ' + bhagyank + ' • ' + rData.dayEn + ' / ' + rData.colorEn,
-        personality: 'Based on your Vedic Rashi ' + rashiKey + ' (Ruled by ' + rData.rulerEn + ', ' + rData.ganaEn + ') and Mulank ' + mulank + ' (' + mData.planetEn + '), your 7th House (Kalatra Bhava) aligns strongest with ' + primaryMatch + '. Your destined partner (' + genderText + ', age ' + (answers.ageVibe || '25-30') + ') is naturally ' + mData.traitEn + ', carrying a ' + (answers.auraVibe || 'warm') + ' aura and valuing ' + (answers.loveLanguage || 'loyalty') + ' above superficial gestures.',
+        personalityStars: 'Based on your Vedic Rashi ' + rashiKey + ' (Ruled by ' + rData.rulerEn + ', ' + rData.ganaEn + ') and Mulank ' + mulank + ' (' + mData.planetEn + '), your 7th House (Kalatra Bhava) aligns strongest with ' + primaryMatch + '.',
+        personalityOpen: 'Your destined partner (' + genderText + ', age ' + (answers.ageVibe || '25-30') + ') is naturally ' + mData.traitEn + ', carrying a ' + (answers.auraVibe || 'warm') + ' aura. They value ' + (answers.loveLanguage || 'loyalty') + ' above superficial gestures.',
         meeting: meetingEn[answers.firstDate] || meetingEn['Chai & Rain'],
         advice: name + ', your Bhagyank ' + bhagyank + ' (' + bData.planetEn + ') supports "' + (answers.goal || 'genuine connection') + '". Wearing or keeping ' + rData.colorEn + ' on ' + rData.dayEn + 's enhances your Venusian harmony. Trust divine timing — the right bond will feel peaceful and grounded.' + statusLine + manglikLine
       };
@@ -1681,7 +1715,9 @@
       document.getElementById('report-lucky').textContent = profile.luckyMonth;
       document.getElementById('report-graha').textContent = profile.grahaText;
       document.getElementById('report-remedy-meta').textContent = profile.remedyMeta;
-      document.getElementById('report-personality').textContent = profile.personality;
+      document.getElementById('report-personality').textContent = profile.personalityStars + ' ' + profile.personalityOpen;
+      document.getElementById('peek-personality').textContent = profile.personalityOpen;
+      document.getElementById('peek-question').textContent = profile.question;
       document.getElementById('report-meeting').textContent = profile.meeting;
       document.getElementById('report-advice').textContent = profile.advice;
       // All ten samples, men (3 and 7) mixed in near the start; the gender they picked comes first
