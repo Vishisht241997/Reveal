@@ -7,8 +7,8 @@ var OFFER_RUPEES = 49;
 // Price once a visitor's 10 minutes are over
 var REGULAR_RUPEES = 999;
 var OFFER_MS = 10 * 60 * 1000;
-// Someone who taps Pay in the last seconds still gets the offer price
-var GRACE_MS = 60 * 1000;
+// For a tap in the last second on a slow network. The page stops sending the token once its timer is at zero.
+var GRACE_MS = 10 * 1000;
 
 function sign(text) {
   return crypto.createHmac('sha256', String(process.env.RAZORPAY_KEY_SECRET)).update('reveal|' + text).digest('hex');
