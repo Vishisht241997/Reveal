@@ -224,7 +224,9 @@
     .paper .lock { position: absolute; left: 50%; bottom: 14px; width: 52px; height: 52px; margin-left: -26px; padding: 15px; border-radius: 50%; background: var(--card); color: var(--ink); }
     .p-art .note { text-align: center; }
     .p-art .btn { max-width: 340px; margin: 16px auto 0; }
-    .pay-head s { display: block; margin-bottom: 6px; font-size: 16px; color: var(--muted); text-align: right; }
+    .pay-head > div { flex: none; text-align: right; }
+    #price-was { margin-bottom: 6px; font-size: 15px; color: var(--muted); }
+    #price-off { font-weight: 600; color: var(--blue); }
     .preview { display: grid; gap: 26px; padding-top: 14px; }
     .preview h2 { font-size: 30px; }
     .paper { position: relative; width: min(56vw, 230px); aspect-ratio: 3 / 4; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #f6f0e4; border: 1px solid var(--line); }
@@ -503,7 +505,7 @@
         <div class="pay">
           <div class="pay-head">
             <h3 data-t="payTitle"></h3>
-            <div><s id="price-regular" class="hidden"></s><strong id="price-now"></strong></div>
+            <div><p id="price-was" class="hidden"><s id="price-regular"></s> <span id="price-off"></span></p><strong id="price-now"></strong></div>
           </div>
           <ul class="ticks">
             <li data-t="payItem1"></li>
@@ -703,6 +705,7 @@
         previewHeading: function(name) { return name + ', your match is here'; },
         previewSubtext: 'Your sketch is drawn and unlocked right here after you pay.',
         offerText: function(price, later) { return '₹' + price + ' offer, then ₹' + later + '. Ends in'; },
+        offerOff: function(percent) { return percent + '% off'; },
         offerOver: function(price) { return 'The offer has ended. The price is now ₹' + price + '.'; },
         photoPayBtn: function(price) { return 'Unlock my sketch for ₹' + price; },
         payTitle: 'Your sketch and full report',
@@ -841,6 +844,7 @@
         previewHeading: function(name) { return name + ', आपका मैच मिल गया'; },
         previewSubtext: 'पेमेंट होते ही आपका स्केच बनकर यहीं खुलेगा।',
         offerText: function(price, later) { return '₹' + price + ' का ऑफर, फिर ₹' + later + '। बचा समय'; },
+        offerOff: function(percent) { return percent + '% की छूट'; },
         offerOver: function(price) { return 'ऑफर खत्म हो गया है। अब कीमत ₹' + price + ' है।'; },
         photoPayBtn: function(price) { return '₹' + price + ' में मेरा स्केच खोलें'; },
         payTitle: 'आपका स्केच और पूरी रिपोर्ट',
@@ -1049,8 +1053,9 @@
     function currentPrice() { return !offer ? 49 : (offerLeft() > 0 ? offer.offerPrice : offer.regularPrice); }
     function loadOffer() {
       if (!offer) { try { offer = JSON.parse(localStorage.getItem('reveal_offer')); } catch (e) {} }
-      // One offer a day for each visitor: a refresh or a new quiz does not restart it
-      if (offer && offer.startedAt > Date.now() - 86400000 && offer.startedAt <= Date.now()) { showOffer(); return; }
+      // 10 minutes of offer, 24 hours at the regular price, then a new offer.
+      // A refresh or a new quiz in between does not restart it.
+      if (offer && offer.endsAt > Date.now() - 86400000 && offer.startedAt <= Date.now()) { showOffer(); return; }
       offer = null;
       showOffer();
       fetch('/api/offer', { method: 'POST' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(d) {
@@ -1073,9 +1078,11 @@
         offerTimer = setTimeout(showOffer, left % 1000 || 1000);
       }
       document.getElementById('price-now').textContent = '₹' + currentPrice();
-      var reg = document.getElementById('price-regular');
-      reg.classList.toggle('hidden', !on);
-      if (on) reg.textContent = '₹' + offer.regularPrice;
+      document.getElementById('price-was').classList.toggle('hidden', !on);
+      if (on) {
+        document.getElementById('price-regular').textContent = '₹' + offer.regularPrice;
+        document.getElementById('price-off').textContent = t.offerOff(Math.floor(100 - offer.offerPrice / offer.regularPrice * 100));
+      }
       if (!paymentInProgress) setPayButtons();
     }
     function setPayButtons(text) {
@@ -1478,7 +1485,7 @@
 
           // Never open a checkout for more than the page showed
           if (data.amount > shownPrice * 100) {
-            offer = { token: '', offerPrice: shownPrice, regularPrice: data.amount / 100, startedAt: Date.now(), endsAt: 0 };
+            offer = { token: '', offerPrice: shownPrice, regularPrice: data.amount / 100, startedAt: Date.now(), endsAt: Date.now() };
             showOffer();
             throw new Error(t.offerOver(data.amount / 100));
           }
