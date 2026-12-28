@@ -180,6 +180,7 @@ function markLeadPaid(answers, paymentId, ms) {
     firstDate: answers.firstDate || '',
     goal: answers.goal || '',
     whatsappNumber: answers.whatsappNumber || '',
+    extra: answers.extra || '',
     paymentId: paymentId
   }, ms);
 }
