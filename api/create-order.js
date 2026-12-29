@@ -1,4 +1,5 @@
 var offer = require('./_lib/offer.js');
+var sign = require('./_lib/sign.js').sign;
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -58,6 +59,8 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json({
       orderId: orderData.id,
+      // Lets this browser ask find-payment.js about its own order later
+      orderKey: sign('order|' + orderData.id),
       keyId: keyId,
       amount: amount
     });

@@ -343,6 +343,7 @@
             <h2 data-t="heroCaption"></h2>
             <p data-t="heroSubtitle"></p>
             <button id="hero-cta" type="button" class="btn" onclick="startQuiz()" data-t="heroCta"></button>
+            <button id="my-sketch-btn" type="button" class="btn-line hidden" style="margin-top: 10px;" onclick="openPaid()" data-t="mySketch"></button>
             <p class="terms"><span data-t="heroMeta"></span> <button type="button" class="link" onclick="openLegal('terms')" data-t="footTerms"></button>&nbsp;&nbsp;<button type="button" class="link" onclick="openLegal('privacy')" data-t="footPrivacy"></button></p>
           </div>
         </div>
@@ -578,6 +579,7 @@
       </div>
       <p id="status-msg" class="hidden"></p>
       <button id="download-btn" type="button" class="btn hidden" onclick="downloadSketch()" data-t="downloadBtn"></button>
+      <p id="download-hint" class="note center hidden" data-t="downloadHint"></p>
       <div class="report">
         <dl class="facts">
           <div id="report-chart" style="display: contents;"></div>
@@ -593,7 +595,7 @@
         <article><h3 data-t="repSec2"></h3><p id="report-meeting"></p></article>
         <article><h3 data-t="repSec3"></h3><p id="report-advice"></p></article>
       </div>
-      <p class="center" style="padding-top: 36px;"><button type="button" class="link muted" onclick="goHome()" data-t="restartBtn"></button></p>
+      <button type="button" class="btn-line" style="margin-top: 36px;" onclick="newQuiz()" data-t="restartBtn"></button>
     </section>
   </main>
 
@@ -760,7 +762,7 @@
         payFaqs: [
           { q: 'What happens after I pay?', a: 'You stay on this page. Your sketch and full love report open here, usually within a few seconds.' },
           { q: 'Will I be charged again?', a: 'No. It is a one-time payment. There is no subscription.' },
-          { q: 'What if my sketch does not open?', a: 'Your payment stays safe and you can try again on the same page. If it still does not open, message us on WhatsApp at +91 92191 61117 and we will help or refund you.' },
+          { q: 'What if my sketch does not open?', a: 'Your payment stays safe. Open this site again on the same phone and your sketch will load. If it still does not open, message us on WhatsApp at +91 92191 61117 and we will help or refund you.' },
           { q: 'How is my sketch made?', a: 'It is made from your answers and the look you choose. It is digital art for entertainment, not a photo of a real person or a prediction.' }
         ],
         heroCaption: 'Your soulmate sketch',
@@ -819,8 +821,10 @@
         rashiOther: 'Mine is different',
         chartNote: 'Worked out with Indian Standard Time.',
         resultHeading: function(name) { return name + ', meet your soulmate'; },
-        sketchLoader: 'Payment received. Drawing your sketch now, please keep this page open.',
+        sketchLoader: 'Payment received. Drawing your sketch now, please keep this page open. If it closes, open this site again on this phone.',
         downloadBtn: 'Download sketch',
+        downloadHint: 'If it does not download, take a screenshot. You can also open this site again on this phone to see your sketch.',
+        mySketch: 'Open my sketch',
         repLbl1: 'Name may start with',
         repLbl2: 'Best matching Rashi',
         repLbl3: 'Guna Milan',
@@ -830,7 +834,7 @@
         repSec1: 'Looks and personality',
         repSec2: 'Where and when you may meet',
         repSec3: 'Advice for you',
-        restartBtn: 'Take the quiz again',
+        restartBtn: 'Take a new quiz',
         close: 'Close',
         footerNote: 'Readings and sketches on Reveal are for entertainment only and should not replace professional advice. 18+ only.',
         footPrivacy: 'Privacy Policy',
@@ -901,7 +905,7 @@
         payFaqs: [
           { q: 'पेमेंट करने के बाद क्या होगा?', a: 'आप इसी पेज पर रहेंगे। आपका स्केच और पूरी लव रिपोर्ट यहीं खुलेगी, आम तौर पर कुछ ही सेकंड में।' },
           { q: 'क्या दोबारा पैसे कटेंगे?', a: 'नहीं। यह सिर्फ एक बार का पेमेंट है। कोई सब्सक्रिप्शन नहीं है।' },
-          { q: 'अगर स्केच न खुले तो?', a: 'आपका पेमेंट सुरक्षित रहता है और आप इसी पेज पर दोबारा कोशिश कर सकते हैं। फिर भी न खुले तो WhatsApp +91 92191 61117 पर मैसेज करें, हम मदद या रिफंड करेंगे।' },
+          { q: 'अगर स्केच न खुले तो?', a: 'आपका पेमेंट सुरक्षित रहता है। इसी फ़ोन पर यह साइट दोबारा खोलें, आपका स्केच आ जाएगा। फिर भी न खुले तो WhatsApp +91 92191 61117 पर मैसेज करें, हम मदद या रिफंड करेंगे।' },
           { q: 'मेरा स्केच कैसे बनता है?', a: 'यह आपके जवाबों और आपके चुने हुए लुक से बनता है। यह मनोरंजन के लिए डिजिटल कला है, किसी असली व्यक्ति की फोटो या भविष्यवाणी नहीं।' }
         ],
         heroCaption: 'आपके सोलमेट का स्केच',
@@ -960,8 +964,10 @@
         rashiOther: 'मेरी राशि दूसरी है',
         chartNote: 'भारतीय मानक समय (IST) के अनुसार।',
         resultHeading: function(name) { return name + ', मिलिए अपने सोलमेट से'; },
-        sketchLoader: 'पेमेंट मिल गया। आपका स्केच बन रहा है, कृपया यह पेज खुला रखें।',
+        sketchLoader: 'पेमेंट मिल गया। आपका स्केच बन रहा है, कृपया यह पेज खुला रखें। बंद हो जाए तो इसी फ़ोन पर साइट दोबारा खोलें।',
         downloadBtn: 'स्केच डाउनलोड करें',
+        downloadHint: 'डाउनलोड न हो तो स्क्रीनशॉट ले लें। इसी फ़ोन पर यह साइट दोबारा खोलकर भी आप अपना स्केच देख सकते हैं।',
+        mySketch: 'मेरा स्केच खोलें',
         repLbl1: 'नाम का पहला अक्षर',
         repLbl2: 'सबसे अच्छी मैच राशि',
         repLbl3: 'गुण मिलान',
@@ -971,7 +977,7 @@
         repSec1: 'रूप-रंग और स्वभाव',
         repSec2: 'आप कहाँ और कब मिल सकते हैं',
         repSec3: 'आपके लिए सलाह',
-        restartBtn: 'क्विज़ दोबारा करें',
+        restartBtn: 'नई क्विज़ भरें',
         close: 'बंद करें',
         footerNote: 'Reveal की रीडिंग और स्केच केवल मनोरंजन के लिए हैं और पेशेवर सलाह की जगह नहीं ले सकते। केवल 18+।',
         footPrivacy: 'प्राइवेसी पॉलिसी',
@@ -1120,7 +1126,12 @@
       }
       if (!paymentInProgress) setPayButtons();
     }
-    document.addEventListener('visibilitychange', function() { if (!document.hidden) showOffer(); });
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden) return;
+      showOffer();
+      // Back from the UPI app. The popup normally reports the payment itself, so give it time first.
+      if (openPopup) { clearTimeout(watchTimer); watchTimer = setTimeout(function() { findPayment(); }, 12000); }
+    });
     function setPayButtons(text) {
       var t = i18n[currentLang], price = shownPrice;
       document.getElementById('photo-pay-btn').textContent = text || t.photoPayBtn(price);
@@ -1135,10 +1146,12 @@
 
     function stickyAction() { if (currentScreen === 'preview-screen') startInlinePayment(); else startQuiz(); }
 
+    function showMySketchButton() { document.getElementById('my-sketch-btn').classList.toggle('hidden', !readSaved('reveal_paid')); }
     function showScreen(id) {
       screens.forEach(function(s) { document.getElementById(s).classList.add('hidden'); });
       document.getElementById(id).classList.remove('hidden');
       currentScreen = id;
+      showMySketchButton();
       document.getElementById('site-footer').classList.toggle('hidden', id === 'quiz-screen' || id === 'loading-screen');
       window.scrollTo(0, 0);
       updateSticky();
@@ -1539,6 +1552,7 @@
             throw new Error(t.offerOver(data.amount / 100));
           }
 
+          rememberOrder(data);
           var contactClean = (answers.whatsappNumber || '').replace(/[^+\d]/g, '');
           var options = {
             key: data.keyId,
@@ -1555,13 +1569,18 @@
             theme: { color: '#1450c4' },
             handler: function(response) {
               popupPrice = 0;
+              openPopup = null;
               verifyAndUnlockOnSamePage(response);
             },
             modal: {
               ondismiss: function() {
+                if (!openPopup) return; // findPayment closed it
+                openPopup = null;
                 count('closed');
                 popupPrice = 0;
                 resetPayBtns();
+                // The payment may still have gone through in the UPI app
+                watchForPayment();
               }
             }
           };
@@ -1573,6 +1592,7 @@
             showPayError(resp && resp.error && resp.error.description);
           });
           rzp.open();
+          openPopup = rzp;
           popupPrice = tappedPrice;
           count('popup');
           resetPayBtns();
@@ -1589,6 +1609,7 @@
       document.getElementById('result-image').classList.toggle('hidden', state !== 'ready');
       document.getElementById('sketch-pending').classList.toggle('hidden', state !== 'pending');
       document.getElementById('download-btn').classList.toggle('hidden', state !== 'ready');
+      document.getElementById('download-hint').classList.toggle('hidden', state !== 'ready');
       var statusMsg = document.getElementById('status-msg');
       statusMsg.classList.toggle('hidden', state !== 'pending');
       if (state === 'pending') statusMsg.textContent = i18n[currentLang].sketchHelp(paidResponse.razorpay_payment_id || '');
@@ -1597,6 +1618,10 @@
     var paidResponse = null;
     function verifyAndUnlockOnSamePage(rzpResponse) {
       paidResponse = rzpResponse;
+      // Kept before the sketch exists, so that a page that closes now can still get it later
+      savePaid({ paymentId: rzpResponse.razorpay_payment_id, answers: answers });
+      try { localStorage.removeItem('reveal_orders'); } catch (e) {}
+      clearTimeout(watchTimer);
       prepareReportAndPreview();
       showScreen('result-screen');
       retrySketch();
@@ -1604,6 +1629,11 @@
 
     function retrySketch() {
       setSketchState('loading');
+      // A payment found again has no signature; generate-sketch.js checks it with Razorpay either way
+      if (!paidResponse.razorpay_signature) {
+        fetchRealSketch(paidResponse.razorpay_payment_id).catch(function() { setSketchState('pending'); });
+        return;
+      }
       fetch('/api/verify-payment', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1745,14 +1775,93 @@
     }
 
     function fetchRealSketch(paymentId) {
-      return fetch('/api/generate-sketch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ paymentId: paymentId }) })
+      // A phone that slept can leave a request that never answers. The server itself needs at most about 80 seconds.
+      var stop = new AbortController();
+      var timer = setTimeout(function() { stop.abort(); }, 90000);
+      return fetch('/api/generate-sketch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: stop.signal, body: JSON.stringify({ paymentId: paymentId }) })
         .then(function(response) { return response.json().then(function(data) { return { ok: response.ok, data: data }; }); })
         .then(function(res) {
           if (!res.ok || !res.data.imageDataUrl) throw new Error((res.data && res.data.error) ? res.data.error : 'Generation failed');
-          generatedImageUrl = res.data.imageDataUrl;
-          document.getElementById('result-image').src = generatedImageUrl;
-          setSketchState('ready');
+          clearTimeout(timer);
+          var paid = readSaved('reveal_paid');
+          if (paid && paid.paymentId === paymentId) { paid.image = res.data.imageDataUrl; savePaid(paid); }
+          showSketch(res.data.imageDataUrl);
         });
+    }
+    function showSketch(url) {
+      generatedImageUrl = url;
+      document.getElementById('result-image').src = url;
+      setSketchState('ready');
+    }
+
+    // ---- A paid customer gets the sketch even if the page closed or reloaded. Only this browser holds the keys. ----
+    var openPopup = null;
+    var watchTimer = null;
+    function readSaved(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
+    // reveal_paid: { paymentId, answers, image, left }. No image if the browser has no room for it; left: went on to a new quiz.
+    function savePaid(paid) {
+      try { localStorage.setItem('reveal_paid', JSON.stringify(paid)); } catch (e) {
+        if (paid.image) savePaid({ paymentId: paid.paymentId, answers: paid.answers, left: paid.left });
+      }
+    }
+    // reveal_orders: the last orders that were started here, each { id, key, answers, at }
+    function rememberOrder(data) {
+      var list = (readSaved('reveal_orders') || []).slice(0, 4);
+      list.unshift({ id: data.orderId, key: data.orderKey, answers: answers, at: Date.now() });
+      try { localStorage.setItem('reveal_orders', JSON.stringify(list)); } catch (e) {}
+    }
+    // Unlocks the sketch if one of those orders was paid
+    function findPayment() {
+      var list = (readSaved('reveal_orders') || []).filter(function(o) { return o.at > Date.now() - 3 * 86400000; });
+      if (!list.length || currentScreen === 'result-screen') return Promise.resolve();
+      return fetch('/api/find-payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orders: list.map(function(o) { return { id: o.id, key: o.key }; }) })
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          var order = d.paid && list.filter(function(o) { return o.id === d.paid.orderId; })[0];
+          // The popup may have reported the payment while this was loading
+          if (!order || currentScreen === 'result-screen') return;
+          var popup = openPopup;
+          openPopup = null;
+          popupPrice = 0;
+          answers = order.answers;
+          verifyAndUnlockOnSamePage({ razorpay_payment_id: d.paid.paymentId });
+          if (popup) { try { popup.close(); } catch (e) {} }
+        })
+        .catch(function() {});
+    }
+    // A UPI payment can be confirmed a little after the customer is back
+    function watchForPayment() {
+      var waits = [2000, 6000, 12000, 25000];
+      clearTimeout(watchTimer);
+      (function next() {
+        if (!waits.length) return;
+        watchTimer = setTimeout(function() { findPayment().then(next); }, waits.shift());
+      })();
+    }
+    function openPaid() {
+      var paid = readSaved('reveal_paid');
+      if (!paid) return;
+      if (paid.left) { paid.left = false; savePaid(paid); }
+      answers = paid.answers;
+      paidResponse = { razorpay_payment_id: paid.paymentId };
+      prepareReportAndPreview();
+      showScreen('result-screen');
+      if (paid.image) showSketch(paid.image); else retrySketch();
+    }
+    // The old sketch stays behind the "Open my sketch" button on the home page
+    function newQuiz() {
+      var paid = readSaved('reveal_paid');
+      if (paid) { paid.left = true; savePaid(paid); }
+      startQuiz();
+    }
+    // A refresh or a new visit opens the paid sketch, until the customer asks for a new quiz
+    function restorePaid() {
+      var paid = readSaved('reveal_paid');
+      if (paid && !paid.left) openPaid(); else findPayment();
     }
 
     function downloadSketch() {
@@ -1770,6 +1879,8 @@
       applyLanguage();
       document.getElementById('demo-outline').innerHTML = portrait({ lookingFor: 'Female', hairStyle: 'wavy' }, questions.length, false);
       startFaces();
+      showMySketchButton();
+      restorePaid();
       window.addEventListener('scroll', updateSticky, { passive: true });
       window.addEventListener('resize', updateSticky);
     });
