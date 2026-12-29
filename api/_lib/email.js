@@ -1,0 +1,95 @@
+// Emails a paid sketch and its report. A small Google Apps Script, made in the account the emails
+// come from, does the sending and keeps a record in a sheet. Its web app address is in EMAIL_SCRIPT_URL; without it the site asks for no email.
+var report = require('./report.js');
+
+var TEXT = {
+  en: {
+    subject: function(n) { return n + ', your soulmate sketch is here'; },
+    hello: function(n) { return n + ', meet your soulmate'; },
+    intro: 'Here is your sketch, with your report below it. The sketch is also attached, so you can save it.',
+    help: 'Need help? WhatsApp us on +91 92191 61117. Your payment ID:',
+    why: 'You got this email because this address was entered on thereveal.store. For entertainment only.'
+  },
+  hi: {
+    subject: function(n) { return n + ', आपका सोलमेट स्केच आ गया है'; },
+    hello: function(n) { return n + ', मिलिए अपने सोलमेट से'; },
+    intro: 'यह रहा आपका स्केच, और उसके नीचे आपकी रिपोर्ट। स्केच साथ में अटैच भी है, ताकि आप उसे सेव कर सकें।',
+    help: 'मदद चाहिए? WhatsApp करें: +91 92191 61117। आपकी पेमेंट ID:',
+    why: 'यह ईमेल इसलिए आया क्योंकि यह पता thereveal.store पर डाला गया था। केवल मनोरंजन के लिए।'
+  }
+};
+
+function isReady() { return !!process.env.EMAIL_SCRIPT_URL; }
+
+// Does the script really answer? A wrong address or a deployment that is not open to "Anyone" does not.
+var RECHECK_MS = 60 * 1000;
+var checkedAt = 0;
+var working = null;
+function checkScript() {
+  if (!isReady()) return Promise.resolve('no-url');
+  if (working && Date.now() - checkedAt < RECHECK_MS) return working;
+  checkedAt = Date.now();
+  working = fetch(process.env.EMAIL_SCRIPT_URL, { redirect: 'follow', signal: AbortSignal.timeout(15000) }).then(async function(r) {
+    return (await r.text()).indexOf('Reveal Email Sender Active') !== -1 ? 'ok' : 'wrong-answer';
+  }).catch(function() { return 'no-answer'; });
+  return working;
+}
+
+// One plain address, or '' if it is not one
+function cleanEmail(value) {
+  var v = String(value || '').trim();
+  return v.length <= 100 && /^[^\s@<>"',;:()\\]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(v) ? v : '';
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+}
+
+function compose(answers, lang, paymentId) {
+  var t = TEXT[lang], name = String(answers.userName || '').replace(/\s+/g, ' ').trim();
+  var rep = { rows: [], parts: [] };
+  // The sketch is worth sending even without the report
+  try { rep = report.buildReport(answers, lang); } catch (e) { console.error('Email report error:', e.message); }
+
+  var rows = rep.rows.map(function(r) {
+    return '<tr><td style="padding:9px 12px 9px 0;border-top:1px solid #e4e4df;color:#5c616b;vertical-align:top">' + esc(r[0]) + '</td><td style="padding:9px 0;border-top:1px solid #e4e4df;font-weight:600">' + esc(r[1]) + '</td></tr>';
+  }).join('');
+  var parts = rep.parts.map(function(p) {
+    return '<h2 style="margin:26px 0 6px;font-size:18px">' + esc(p[0]) + '</h2><p style="margin:0">' + esc(p[1]) + '</p>';
+  }).join('');
+  return {
+    subject: t.subject(name),
+    html: '<div style="max-width:520px;margin:0 auto;padding:20px;font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#16181d">' +
+      '<h1 style="margin:0 0 8px;font-size:25px;line-height:1.25">' + esc(t.hello(name)) + '</h1><p style="margin:0 0 20px">' + t.intro + '</p>' +
+      '<img src="cid:sketch" alt="" width="320" style="display:block;width:100%;max-width:320px;margin:0 auto 24px;border-radius:12px">' +
+      '<table style="width:100%;border-collapse:collapse;font-size:15px">' + rows + '</table>' + parts +
+      '<p style="margin:30px 0 0;padding-top:16px;border-top:1px solid #e4e4df;font-size:13px;color:#5c616b">' + t.help + ' ' + esc(paymentId) + '<br><br>' + t.why + '</p></div>',
+    text: [t.hello(name), t.intro].concat(rep.rows.map(function(r) { return r[0] + ': ' + r[1]; }), rep.parts.map(function(p) { return p[0] + '\n' + p[1]; }), [t.help + ' ' + paymentId, t.why]).join('\n\n')
+  };
+}
+
+// auto: sent by itself after the payment. The script sends that one only once for each payment,
+// so the page and the webhook can both ask. Never throws; returns whether the email went out.
+async function sendSketchEmail(opts) {
+  var to = cleanEmail(opts.to);
+  if (!to || !isReady()) return false;
+  try {
+    var mail = compose(opts.answers, opts.lang === 'hi' ? 'hi' : 'en', opts.paymentId);
+    var r = await fetch(process.env.EMAIL_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(40000),
+      // The script also writes each email into a sheet, with the name and number
+      body: JSON.stringify({ to: to, userName: opts.answers.userName || '', whatsappNumber: opts.answers.whatsappNumber || '', subject: mail.subject, html: mail.html, text: mail.text, imageBase64: opts.base64, paymentId: opts.paymentId, auto: !!opts.auto })
+    });
+    var data = await r.json();
+    if (!data.ok) throw new Error(data.error || 'not sent');
+    return true;
+  } catch (e) {
+    console.error('Email for ' + opts.paymentId + ' not sent:', e.message);
+    return false;
+  }
+}
+
+module.exports = { isReady: isReady, checkScript: checkScript, cleanEmail: cleanEmail, sendSketchEmail: sendSketchEmail };

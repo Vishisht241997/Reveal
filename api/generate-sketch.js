@@ -1,7 +1,8 @@
+var crypto = require('crypto');
+var waitUntil = require('@vercel/functions').waitUntil;
 var lib = require('./_lib/sketch.js');
-
-// The sheet's script skips a payment it has already saved, but it only remembers it for 6 hours
-var SHEET_REMEMBERS_S = 6 * 60 * 60;
+var mailer = require('./_lib/email.js');
+var sign = require('./_lib/sign.js').sign;
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -16,39 +17,11 @@ module.exports = async function handler(req, res) {
     var body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     var paymentId = String(body.paymentId || '');
 
-    // No payment, no sketch
-    if (!/^pay_[A-Za-z0-9]+$/.test(paymentId)) {
-      return res.status(402).json({ error: 'Payment required.' });
-    }
-
-    var payRes = await lib.razorpayGet('payments/' + paymentId);
-    if (!payRes.ok) {
-      return payRes.notFound
-        ? res.status(402).json({ error: 'Invalid payment ID.' })
-        : res.status(503).json({ error: 'Could not check the payment right now.' });
-    }
-    var payment = payRes.data;
-    if (!['captured', 'authorized'].includes(payment.status) || payment.currency !== 'INR' || !payment.order_id) {
-      return res.status(402).json({ error: 'Payment not verified.' });
-    }
-
-    // The quiz answers come from the paid order, not from the browser,
-    // so one payment can only ever produce its own sketch.
-    var orderRes = await lib.razorpayGet('orders/' + encodeURIComponent(payment.order_id));
-    if (!orderRes.ok) {
-      return res.status(503).json({ error: 'Could not check the order right now.' });
-    }
-    // create-order.js sets the order's amount, so this also accepts orders made at an older price
-    if (Number(payment.amount) < Number(orderRes.data.amount)) {
-      return res.status(402).json({ error: 'Payment not verified.' });
-    }
-    var answers = orderRes.data.notes;
-    if (!answers || Array.isArray(answers) || !answers.userName) {
-      return res.status(402).json({ error: 'This payment has no Reveal quiz.' });
-    }
-
-    // A customer who comes back later gets the sketch again, but no second row in the sheets
-    var isReturn = Date.now() / 1000 - Number(payment.created_at) > SHEET_REMEMBERS_S;
+    var paid = await lib.loadPaidOrder(paymentId);
+    if (paid.error) return res.status(paid.status).json({ error: paid.error });
+    var answers = paid.answers;
+    // A customer who comes back later gets the sketch again, but no second row in the sheets and no second email
+    var isReturn = paid.isReturn;
 
     // Record the payment even if the sketch fails
     var leadSaved = isReturn ? null : lib.markLeadPaid(answers, paymentId, 8000);
@@ -62,11 +35,18 @@ module.exports = async function handler(req, res) {
       return res.status(503).json({ error: 'Sketch generation failed.' });
     }
 
+    // The email goes out on its own, so the customer never waits for it
+    var emailTo = !isReturn && mailer.isReady() ? mailer.cleanEmail(answers.email) : '';
+    if (emailTo) waitUntil(mailer.sendSketchEmail({ to: emailTo, answers: answers, lang: answers.lang, paymentId: paymentId, base64: base64, auto: true }));
+
     // Saving also tells the webhook that this payment is done
     if (!isReturn) await Promise.all([leadSaved, lib.saveSketchRow(answers, paymentId, base64, 8000)]);
 
     return res.status(200).json({
-      imageDataUrl: 'data:image/jpeg;base64,' + base64
+      imageDataUrl: 'data:image/jpeg;base64,' + base64,
+      // Lets this browser ask email-sketch.js to email exactly this picture
+      imageKey: sign('image|' + paymentId + '|' + crypto.createHash('sha256').update(base64).digest('hex')),
+      emailTo: emailTo
     });
   } catch (err) {
     console.error('generate-sketch error:', err);

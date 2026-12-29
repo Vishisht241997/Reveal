@@ -1,3 +1,5 @@
+var cleanEmail = require('./_lib/email.js').cleanEmail;
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -30,6 +32,7 @@ module.exports = async function handler(req, res) {
         goal: answers.goal || '',
         whatsappNumber: answers.whatsappNumber || '',
         extra: answers.extra || '',
+        email: cleanEmail(answers.email),
         paymentId: ''
       })
     });
