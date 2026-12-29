@@ -1,5 +1,8 @@
 var lib = require('./_lib/sketch.js');
 
+// The sheet's script skips a payment it has already saved, but it only remembers it for 6 hours
+var SHEET_REMEMBERS_S = 6 * 60 * 60;
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -44,8 +47,11 @@ module.exports = async function handler(req, res) {
       return res.status(402).json({ error: 'This payment has no Reveal quiz.' });
     }
 
+    // A customer who comes back later gets the sketch again, but no second row in the sheets
+    var isReturn = Date.now() / 1000 - Number(payment.created_at) > SHEET_REMEMBERS_S;
+
     // Record the payment even if the sketch fails
-    var leadSaved = lib.markLeadPaid(answers, paymentId, 8000);
+    var leadSaved = isReturn ? null : lib.markLeadPaid(answers, paymentId, 8000);
 
     var base64;
     try {
@@ -57,7 +63,7 @@ module.exports = async function handler(req, res) {
     }
 
     // Saving also tells the webhook that this payment is done
-    await Promise.all([leadSaved, lib.saveSketchRow(answers, paymentId, base64, 8000)]);
+    if (!isReturn) await Promise.all([leadSaved, lib.saveSketchRow(answers, paymentId, base64, 8000)]);
 
     return res.status(200).json({
       imageDataUrl: 'data:image/jpeg;base64,' + base64
