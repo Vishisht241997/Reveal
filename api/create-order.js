@@ -1,4 +1,5 @@
 var offer = require('./_lib/offer.js');
+var cleanEmail = require('./_lib/email.js').cleanEmail;
 var sign = require('./_lib/sign.js').sign;
 
 module.exports = async function handler(req, res) {
@@ -32,7 +33,10 @@ module.exports = async function handler(req, res) {
       goal: String(answers.goal || '').slice(0, 40),
       whatsappNumber: String(answers.whatsappNumber || '').slice(0, 30),
       // Birth time, birth place and the other newer answers. Razorpay allows 15 notes of 256 characters.
-      extra: String(answers.extra || '').slice(0, 250)
+      extra: String(answers.extra || '').slice(0, 250),
+      // Optional: where the sketch is also emailed, and the language of that email
+      email: cleanEmail(answers.email),
+      lang: answers.lang === 'hi' ? 'hi' : 'en'
     };
 
     var amount = offer.priceFor(body.offerToken) * 100;

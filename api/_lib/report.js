@@ -1,0 +1,45 @@
+// The report as the page shows it, for the email. It runs the page's own script from index.html,
+// so the report's texts and rules stay in one place.
+var fs = require('fs');
+var path = require('path');
+var vm = require('vm');
+
+var page = null;
+function loadPage() {
+  if (page) return page;
+  var html = fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8');
+  var code = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
+  var listen = function() {};
+  var context = vm.createContext({ window: { addEventListener: listen }, document: { addEventListener: listen } });
+  vm.runInContext(code, context, { timeout: 2000 });
+  page = context;
+  return page;
+}
+
+// The order keeps the newer answers in one text. The page's answersToSend() writes it.
+function readExtra(extra) {
+  var m = String(extra || '').match(/^Time: (.*?) \| Place: (.*) \| Manglik: (.*?) \| Status: (.*?) \| Wants to know: (.*)$/);
+  var out = {};
+  if (m) ['birthTime', 'birthPlace', 'manglik', 'status', 'wantToKnow'].forEach(function(k, i) { if (m[i + 1] !== '-') out[k] = m[i + 1]; });
+  return out;
+}
+
+// Returns { rows: [[label, value]], parts: [[heading, text]] }, all plain text
+function buildReport(notes, lang) {
+  var p = loadPage();
+  p.currentLang = lang === 'hi' ? 'hi' : 'en';
+  p.answers = Object.assign({}, notes, readExtra(notes.extra));
+  var t = p.i18n[p.currentLang], r = p.getMatchProfile();
+  return {
+    rows: p.chartList().concat([
+      [t.repLbl2, r.matchRashi], [t.repLbl3, r.gunaDisplay], [t.repLbl1, r.initial],
+      [t.repLbl4, r.luckyMonth], [t.repAstro1Lbl, r.grahaText], [t.repAstro2Lbl, r.remedyMeta]
+    ]),
+    parts: [
+      [r.question, r.answer], [t.repSec1, r.personalityStars + ' ' + r.personalityOpen],
+      [t.repSec2, r.meeting], [t.repSec3, r.advice]
+    ]
+  };
+}
+
+module.exports = { buildReport: buildReport };

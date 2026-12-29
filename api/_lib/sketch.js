@@ -71,6 +71,37 @@ async function razorpayGet(path) {
   return { ok: false, notFound: false };
 }
 
+// The sheet's script skips a payment it has already saved, but it only remembers it for 6 hours
+var SHEET_REMEMBERS_S = 6 * 60 * 60;
+
+// The quiz answers of a payment, or { status, error } if it was not paid.
+async function loadPaidOrder(paymentId) {
+  // No payment, no sketch
+  if (!/^pay_[A-Za-z0-9]+$/.test(paymentId)) return { status: 402, error: 'Payment required.' };
+
+  var payRes = await razorpayGet('payments/' + paymentId);
+  if (!payRes.ok) {
+    return payRes.notFound
+      ? { status: 402, error: 'Invalid payment ID.' }
+      : { status: 503, error: 'Could not check the payment right now.' };
+  }
+  var payment = payRes.data;
+  if (!['captured', 'authorized'].includes(payment.status) || payment.currency !== 'INR' || !payment.order_id) {
+    return { status: 402, error: 'Payment not verified.' };
+  }
+
+  // The quiz answers come from the paid order, not from the browser,
+  // so one payment can only ever produce its own sketch.
+  var orderRes = await razorpayGet('orders/' + encodeURIComponent(payment.order_id));
+  if (!orderRes.ok) return { status: 503, error: 'Could not check the order right now.' };
+  // create-order.js sets the order's amount, so this also accepts orders made at an older price
+  if (Number(payment.amount) < Number(orderRes.data.amount)) return { status: 402, error: 'Payment not verified.' };
+  var answers = orderRes.data.notes;
+  if (!answers || Array.isArray(answers) || !answers.userName) return { status: 402, error: 'This payment has no Reveal quiz.' };
+
+  return { answers: answers, isReturn: Date.now() / 1000 - Number(payment.created_at) > SHEET_REMEMBERS_S };
+}
+
 // One image from Replicate. err.permanent = trying again will not help.
 async function generateOnce(prompt, seed, deadline) {
   var headers = { Authorization: 'Bearer ' + process.env.REPLICATE_API_TOKEN };
@@ -181,6 +212,7 @@ function markLeadPaid(answers, paymentId, ms) {
     goal: answers.goal || '',
     whatsappNumber: answers.whatsappNumber || '',
     extra: answers.extra || '',
+    email: answers.email || '',
     paymentId: paymentId
   }, ms);
 }
@@ -188,6 +220,7 @@ function markLeadPaid(answers, paymentId, ms) {
 module.exports = {
   sleep: sleep,
   razorpayGet: razorpayGet,
+  loadPaidOrder: loadPaidOrder,
   generateSketch: generateSketch,
   saveSketchRow: saveSketchRow,
   markLeadPaid: markLeadPaid

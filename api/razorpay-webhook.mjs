@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { waitUntil } from '@vercel/functions';
 import lib from './_lib/sketch.js';
+import mailer from './_lib/email.js';
 
 // Time given to the customer's own page to finish first. A normal sketch takes 3-6 seconds.
 var FRONTEND_HEAD_START_MS = 20000;
@@ -45,7 +46,9 @@ async function processWebhookPayment(paymentId, rawNotes, payment) {
     firstDate: notes.firstDate || '',
     goal: notes.goal || '',
     whatsappNumber: notes.whatsappNumber || payment.contact || '',
-    extra: notes.extra || ''
+    extra: notes.extra || '',
+    email: notes.email || '',
+    lang: notes.lang || 'en'
   };
 
   var leadSaved = lib.markLeadPaid(answers, paymentId, 20000);
@@ -60,7 +63,10 @@ async function processWebhookPayment(paymentId, rawNotes, payment) {
   }
 
   if (base64) {
-    await lib.saveSketchRow(answers, paymentId, base64, 30000);
+    await Promise.all([
+      lib.saveSketchRow(answers, paymentId, base64, 30000),
+      mailer.sendSketchEmail({ to: answers.email, answers: answers, lang: answers.lang, paymentId: paymentId, base64: base64, auto: true })
+    ]);
   } else {
     // Last resort: a visible row, so this paid customer can be helped by hand
     await lib.saveSketchRow({

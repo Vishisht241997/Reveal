@@ -267,6 +267,10 @@
     .sheet .spin { margin: 0 auto 18px; }
     .sheet .btn { margin-top: 18px; }
     #download-btn { max-width: 320px; margin: 18px auto 0; }
+    #email-box { max-width: 320px; margin: 24px auto 0; text-align: center; }
+    #email-box label { display: block; margin-bottom: 8px; font-weight: 500; }
+    #email-form .btn-line { margin-top: 10px; }
+    .email-label { display: block; margin: 20px 0 8px; font-weight: 500; }
     #status-msg { margin-top: 16px; text-align: center; font-size: 15px; }
     .report { padding-top: 34px; }
     .report article { padding-top: 28px; }
@@ -580,6 +584,16 @@
       <p id="status-msg" class="hidden"></p>
       <button id="download-btn" type="button" class="btn hidden" onclick="downloadSketch()" data-t="downloadBtn"></button>
       <p id="download-hint" class="note center hidden" data-t="downloadHint"></p>
+      <div id="email-box" class="hidden">
+        <p id="email-sent" class="note"></p>
+        <button id="email-other" type="button" class="link" onclick="openEmailForm()" data-t="emailOther"></button>
+        <div id="email-form">
+          <label for="result-email" data-t="emailResultLbl"></label>
+          <input id="result-email" class="field" type="email" inputmode="email" autocomplete="email" maxlength="100" />
+          <button id="email-send" type="button" class="btn-line" onclick="emailSketch()"></button>
+        </div>
+        <p id="email-error" class="err hidden" role="alert"></p>
+      </div>
       <div class="report">
         <dl class="facts">
           <div id="report-chart" style="display: contents;"></div>
@@ -730,6 +744,17 @@
         phoneInputLbl: 'WhatsApp number',
         phonePh: '98765 43210',
         phoneHelper: 'Your number stays private. We never sell it or share it publicly.',
+        emailLbl: 'Email (optional)',
+        emailHelper: 'Add it to get your sketch and report by email too.',
+        emailCheck: 'This email looks incomplete. Please check it, or leave it empty.',
+        emailResultLbl: 'Get it by email too',
+        emailSend: 'Send to my email',
+        emailSending: 'Sending...',
+        emailAuto: function(to) { return 'We are also emailing this to ' + to + '. If you do not see it in a few minutes, check your spam folder.'; },
+        emailSent: function(to) { return 'Sent to ' + to + '. If you do not see it, check your spam folder.'; },
+        emailOther: 'Send to another email',
+        errEmail: 'Please enter a complete email address.',
+        errEmailSend: 'The email could not be sent. Your sketch is safe here, please download it.',
         errPhone: 'Please enter a valid number (10 digits for India).',
         loadingHeading: 'Preparing your reading',
         loadingSteps: ['Reading your birth date', 'Matching your Rashi', 'Getting your preview ready'],
@@ -846,7 +871,7 @@
         sketchRetryBtn: 'Try again',
         sketchHelp: function(id) { return 'If it still does not appear, WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
         legal: {
-          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. Your name, birth date, birth time, birth place, WhatsApp number, and quiz answers are used only to generate and deliver your Reveal sketch and report, and to see at which step an order stopped so that we can improve the site. We do not sell your personal information to third parties.</p>' },
+          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. Your name, birth date, birth time, birth place, WhatsApp number, email address (if you give one), and quiz answers are used only to generate and deliver your Reveal sketch and report, and to see at which step an order stopped so that we can improve the site. Your email address is optional. If you enter it, we send your sketch and report there. We do not sell your personal information to third parties.</p>' },
           terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal. All portraits and love reports on Reveal are digital art intended for entertainment purposes only and do not guarantee real-world matchmaking or predictions.</p>' },
           refund: { title: 'Refund & Cancellation Policy', body: '<p>Digital downloads are generally non-refundable once unlocked. If payment is deducted and technical issues prevent unlocking, a full refund is processed within 7 working days.</p>' },
           contact: { title: 'Contact Us', body: '<p>For any support, order help, or questions, reach out to us:<br/><br/><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>Email:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>Website:</strong> thereveal.store • India</p>' }
@@ -873,6 +898,17 @@
         phoneInputLbl: 'WhatsApp नंबर',
         phonePh: '98765 43210',
         phoneHelper: 'आपका नंबर प्राइवेट रहता है। हम इसे न बेचते हैं, न सार्वजनिक करते हैं।',
+        emailLbl: 'ईमेल (ज़रूरी नहीं)',
+        emailHelper: 'स्केच और रिपोर्ट ईमेल पर भी चाहिए तो यहाँ लिखें।',
+        emailCheck: 'यह ईमेल अधूरा लग रहा है। कृपया जाँच लें, या खाली छोड़ दें।',
+        emailResultLbl: 'ईमेल पर भी पाएँ',
+        emailSend: 'मेरे ईमेल पर भेजें',
+        emailSending: 'भेजा जा रहा है...',
+        emailAuto: function(to) { return 'हम इसे ' + to + ' पर भी भेज रहे हैं। कुछ मिनट में न दिखे तो स्पैम फ़ोल्डर देखें।'; },
+        emailSent: function(to) { return to + ' पर भेज दिया गया। न दिखे तो स्पैम फ़ोल्डर देखें।'; },
+        emailOther: 'दूसरे ईमेल पर भेजें',
+        errEmail: 'कृपया पूरा ईमेल पता डालें।',
+        errEmailSend: 'ईमेल नहीं जा सका। आपका स्केच यहाँ सुरक्षित है, कृपया डाउनलोड कर लें।',
         errPhone: 'कृपया सही नंबर डालें (भारत के लिए 10 अंक)।',
         loadingHeading: 'आपकी रीडिंग तैयार हो रही है',
         loadingSteps: ['जन्म तिथि देख रहे हैं', 'राशि का मिलान कर रहे हैं', 'प्रीव्यू तैयार कर रहे हैं'],
@@ -989,7 +1025,7 @@
         sketchRetryBtn: 'दोबारा कोशिश करें',
         sketchHelp: function(id) { return 'अगर स्केच फिर भी न आए, तो यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
         legal: {
-          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का पूरा सम्मान करते हैं। आपका नाम, जन्म तिथि, जन्म समय, जन्म स्थान, WhatsApp नंबर और क्विज़ के जवाब सिर्फ आपका Reveal स्केच और रिपोर्ट बनाने के लिए, और यह देखने के लिए उपयोग होते हैं कि ऑर्डर किस स्टेप पर रुका, ताकि हम साइट को बेहतर बना सकें। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।</p>' },
+          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का पूरा सम्मान करते हैं। आपका नाम, जन्म तिथि, जन्म समय, जन्म स्थान, WhatsApp नंबर, ईमेल (अगर आप दें) और क्विज़ के जवाब सिर्फ आपका Reveal स्केच और रिपोर्ट बनाने के लिए, और यह देखने के लिए उपयोग होते हैं कि ऑर्डर किस स्टेप पर रुका, ताकि हम साइट को बेहतर बना सकें। ईमेल देना ज़रूरी नहीं है। अगर आप देते हैं, तो हम आपका स्केच और रिपोर्ट उस पर भेजते हैं। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।</p>' },
           terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए। यहाँ दिखाए गए सभी पोर्ट्रेट और लव रिपोर्ट डिजिटल कला हैं और केवल मनोरंजन के लिए हैं।</p>' },
           refund: { title: 'रिफंड पॉलिसी', body: '<p>डिजिटल डाउनलोड अनलॉक होने के बाद सामान्यतः रिफंड योग्य नहीं होते। यदि पेमेंट कटने के बाद तकनीकी समस्या से स्केच न खुले, तो 7 कार्यदिवसों में पूरा रिफंड कर दिया जाएगा।</p>' },
           contact: { title: 'संपर्क करें', body: '<p>किसी भी सहायता या ऑर्डर से जुड़े सवाल के लिए संपर्क करें:<br/><br/><strong>फोन / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>ईमेल:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>वेबसाइट:</strong> thereveal.store • भारत</p>' }
@@ -1067,6 +1103,7 @@
       renderList('preview-faq', t.payFaqs);
       renderList('inside-list', t.inside);
       if (currentScreen === 'quiz-screen') renderQuestion();
+      showEmailBox();
       if (currentScreen === 'preview-screen' || currentScreen === 'result-screen') prepareReportAndPreview();
       updateSticky();
       showOffer();
@@ -1271,9 +1308,12 @@
         }).join('');
         container.innerHTML = '<div><div class="row-phone"><div class="code"><select id="country-code-select" class="field" aria-label="' + t.phoneCountryLbl + '" onchange="showCountryCode()">' + countryOpts + '</select><span id="country-code-text" aria-hidden="true"></span></div>' +
           '<input id="phone-input" class="field" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="' + t.phoneInputLbl + '" value="' + (answers.phoneLocal || '') + '" placeholder="' + t.phonePh + '" /></div>' +
-          errLine + '<p class="note">' + t.phoneHelper + '</p><button type="button" class="btn" onclick="submitPhoneQuestion()">' + t.finishBtn + '</button></div>';
+          errLine + '<p class="note">' + t.phoneHelper + '</p>' +
+          (emailReady ? '<label class="email-label" for="email-input">' + t.emailLbl + '</label><input id="email-input" class="field" type="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="name@gmail.com" /><p id="email-note" class="note" aria-live="polite">' + t.emailHelper + '</p>' : '') +
+          '<button type="button" class="btn" onclick="submitPhoneQuestion()">' + t.finishBtn + '</button></div>';
         showCountryCode();
         wireInput('phone-input', submitPhoneQuestion);
+        if (emailReady) wireEmail();
       } else {
         var withPictures = q.id === 'lookingFor';
         if (q.grid || withPictures) container.className = 'opts two';
@@ -1392,16 +1432,20 @@
       var q = questions.filter(function(x) { return x.id === 'rashi'; })[0];
       return (q.options.filter(function(o) { return o.value === key; })[0] || q.options[0]).label[currentLang];
     }
-    function chartRows() {
+    // Also used by api/_lib/report.js for the email
+    function chartList() {
       var t = i18n[currentLang], c = getChart(answers), rows = [];
-      if (!c) return '';
+      if (!c) return rows;
       rows.push([t.lblMoon, rashiLabel(answers.rashi || c.moon)]);
       // A nakshatra belongs to one Moon sign, so leave it out if they picked another sign
       if (c.nakshatra && (!answers.rashi || answers.rashi === c.moon)) rows.push([t.lblNakshatra, c.nakshatra[currentLang === 'hi' ? 1 : 0]]);
       if (c.lagna) rows.push([t.lblLagna, rashiLabel(c.lagna)]);
       var m = getMulank(answers.dob), planet = VEDIC_MULANK[m];
       rows.push([t.lblMulank, m + ', ' + (currentLang === 'hi' ? planet.planetHi : planet.planetEn)]);
-      return rows.map(function(r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
+      return rows;
+    }
+    function chartRows() {
+      return chartList().map(function(r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
     }
 
     // ---- The outline that fills in with every answer. The face stays blank until the real sketch. ----
@@ -1462,6 +1506,29 @@
       if (age < 18) { if (errEl) { errEl.textContent = i18n[currentLang].errDobUnder18; errEl.classList.remove('hidden'); } return; }
       answers.dob = y + '-' + pad2(Number(m)) + '-' + pad2(Number(d)); answers.rashiPick = false; nextStep();
     }
+    // ---- Optional email. A wrong or missing one never stops the quiz; the result page asks again. ----
+    var emailReady = false; // stays false until the server can send emails
+    function loadEmailReady() {
+      fetch('/api/email-sketch').then(function(r) { return r.json(); }).then(function(d) {
+        emailReady = d.ready === true;
+        showEmailBox();
+      }).catch(function() {});
+    }
+    function cleanEmail(value) {
+      var v = String(value || '').trim();
+      return /^[^\s@<>"',;:()\\]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(v) ? v : '';
+    }
+    function wireEmail() {
+      var inp = document.getElementById('email-input'), note = document.getElementById('email-note');
+      inp.value = answers.email || '';
+      inp.addEventListener('input', function() { answers.email = inp.value.trim(); note.className = 'note'; note.textContent = i18n[currentLang].emailHelper; });
+      inp.addEventListener('blur', function() {
+        if (!inp.value.trim() || cleanEmail(inp.value)) return;
+        note.className = 'err'; note.textContent = i18n[currentLang].emailCheck;
+      });
+      inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') submitPhoneQuestion(); });
+    }
+
     function submitPhoneQuestion() {
       var sel = document.getElementById('country-code-select'), inp = document.getElementById('phone-input'), errEl = document.getElementById('input-error');
       var code = sel ? sel.value : '+91', raw = inp ? inp.value.trim() : '', digits = raw.replace(/\D/g, '');
@@ -1484,6 +1551,8 @@
       var out = {};
       Object.keys(answers).forEach(function(k) { out[k] = answers[k]; });
       out.extra = 'Time: ' + (answers.birthTime || '-') + ' | Place: ' + (answers.birthPlace || '-') + ' | Manglik: ' + (answers.manglik || '-') + ' | Status: ' + (answers.status || '-') + ' | Wants to know: ' + (answers.wantToKnow || '-');
+      out.email = cleanEmail(answers.email);
+      out.lang = currentLang;
       return out;
     }
     function logQuizLead() { try { fetch('/api/save-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ answers: answersToSend() }) }).catch(function() {}); } catch (e) {} }
@@ -1613,6 +1682,7 @@
       var statusMsg = document.getElementById('status-msg');
       statusMsg.classList.toggle('hidden', state !== 'pending');
       if (state === 'pending') statusMsg.textContent = i18n[currentLang].sketchHelp(paidResponse.razorpay_payment_id || '');
+      showEmailBox();
     }
 
     var paidResponse = null;
@@ -1622,6 +1692,7 @@
       savePaid({ paymentId: rzpResponse.razorpay_payment_id, answers: answers });
       try { localStorage.removeItem('reveal_orders'); } catch (e) {}
       clearTimeout(watchTimer);
+      startEmailBox({});
       prepareReportAndPreview();
       showScreen('result-screen');
       retrySketch();
@@ -1649,6 +1720,7 @@
         .catch(function() { setSketchState('pending'); });
     }
 
+    // Also used by api/_lib/report.js for the email
     function getMatchProfile() {
       var rashiKey = answers.rashi && VEDIC_RASHI[answers.rashi] ? answers.rashi : 'Tula', rData = VEDIC_RASHI[rashiKey];
       var mulank = getMulank(answers.dob), bhagyank = getBhagyank(answers.dob);
@@ -1784,7 +1856,12 @@
           if (!res.ok || !res.data.imageDataUrl) throw new Error((res.data && res.data.error) ? res.data.error : 'Generation failed');
           clearTimeout(timer);
           var paid = readSaved('reveal_paid');
-          if (paid && paid.paymentId === paymentId) { paid.image = res.data.imageDataUrl; savePaid(paid); }
+          if (paid && paid.paymentId === paymentId) {
+            paid.image = res.data.imageDataUrl; paid.imageKey = res.data.imageKey;
+            if (res.data.emailTo) { paid.emailTo = res.data.emailTo; paid.emailAuto = true; }
+            savePaid(paid);
+          }
+          emailState = { to: (paid && paid.emailTo) || res.data.emailTo || '', auto: paid ? paid.emailAuto : true, imageKey: res.data.imageKey };
           showSketch(res.data.imageDataUrl);
         });
     }
@@ -1794,14 +1871,62 @@
       setSketchState('ready');
     }
 
+    // ---- "Get it by email too" under the sketch ----
+    var emailState = {}; // to: where it was sent, auto: it was sent by itself, open: the box is open again, sending, error
+    function showEmailBox() {
+      var t = i18n[currentLang], s = emailState, form = !s.to || !!s.open;
+      var sketchShown = !document.getElementById('result-image').classList.contains('hidden');
+      document.getElementById('email-box').classList.toggle('hidden', !emailReady || !sketchShown);
+      document.getElementById('email-sent').classList.toggle('hidden', form);
+      document.getElementById('email-other').classList.toggle('hidden', form);
+      document.getElementById('email-form').classList.toggle('hidden', !form);
+      document.getElementById('email-sent').textContent = s.to ? (s.auto ? t.emailAuto(s.to) : t.emailSent(s.to)) : '';
+      document.getElementById('email-send').textContent = s.sending ? t.emailSending : t.emailSend;
+      document.getElementById('email-send').disabled = !!s.sending;
+      document.getElementById('email-error').textContent = s.error ? t[s.error] : '';
+      document.getElementById('email-error').classList.toggle('hidden', !s.error);
+    }
+    function startEmailBox(state) {
+      emailState = state;
+      // What they typed in the quiz, even if it had a mistake to correct
+      document.getElementById('result-email').value = answers.email || '';
+    }
+    function openEmailForm() {
+      emailState.open = true;
+      showEmailBox();
+      document.getElementById('result-email').focus();
+    }
+    function emailSketch() {
+      var s = emailState, to = cleanEmail(document.getElementById('result-email').value), paymentId = paidResponse.razorpay_payment_id;
+      if (s.sending) return;
+      s.error = to ? '' : 'errEmail';
+      s.sending = !!to;
+      showEmailBox();
+      if (!to) return;
+      fetch('/api/email-sketch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ paymentId: paymentId, email: to, lang: currentLang, image: generatedImageUrl, imageKey: s.imageKey })
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          if (!d.ok) throw new Error('not sent');
+          s.to = to; s.auto = false; s.open = false;
+          var paid = readSaved('reveal_paid');
+          if (paid && paid.paymentId === paymentId) { paid.emailTo = to; paid.emailAuto = false; savePaid(paid); }
+        })
+        .catch(function() { s.error = 'errEmailSend'; })
+        .then(function() { s.sending = false; showEmailBox(); });
+    }
+
     // ---- A paid customer gets the sketch even if the page closed or reloaded. Only this browser holds the keys. ----
     var openPopup = null;
     var watchTimer = null;
     function readSaved(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
-    // reveal_paid: { paymentId, answers, image, left }. No image if the browser has no room for it; left: went on to a new quiz.
+    // reveal_paid: { paymentId, answers, image, imageKey, emailTo, emailAuto, left }. No image if the browser has no room for it; left: went on to a new quiz.
     function savePaid(paid) {
       try { localStorage.setItem('reveal_paid', JSON.stringify(paid)); } catch (e) {
-        if (paid.image) savePaid({ paymentId: paid.paymentId, answers: paid.answers, left: paid.left });
+        if (paid.image) savePaid({ paymentId: paid.paymentId, answers: paid.answers, emailTo: paid.emailTo, emailAuto: paid.emailAuto, left: paid.left });
       }
     }
     // reveal_orders: the last orders that were started here, each { id, key, answers, at }
@@ -1848,6 +1973,7 @@
       if (paid.left) { paid.left = false; savePaid(paid); }
       answers = paid.answers;
       paidResponse = { razorpay_payment_id: paid.paymentId };
+      startEmailBox({ to: paid.emailTo, auto: paid.emailAuto, imageKey: paid.imageKey });
       prepareReportAndPreview();
       showScreen('result-screen');
       if (paid.image) showSketch(paid.image); else retrySketch();
@@ -1880,6 +2006,7 @@
       document.getElementById('demo-outline').innerHTML = portrait({ lookingFor: 'Female', hairStyle: 'wavy' }, questions.length, false);
       startFaces();
       showMySketchButton();
+      loadEmailReady();
       restorePaid();
       window.addEventListener('scroll', updateSticky, { passive: true });
       window.addEventListener('resize', updateSticky);
