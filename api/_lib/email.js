@@ -21,6 +21,20 @@ var TEXT = {
 
 function isReady() { return !!process.env.EMAIL_SCRIPT_URL; }
 
+// Does the script really answer? A wrong address or a deployment that is not open to "Anyone" does not.
+var RECHECK_MS = 60 * 1000;
+var checkedAt = 0;
+var working = null;
+function checkScript() {
+  if (!isReady()) return Promise.resolve('no-url');
+  if (working && Date.now() - checkedAt < RECHECK_MS) return working;
+  checkedAt = Date.now();
+  working = fetch(process.env.EMAIL_SCRIPT_URL, { redirect: 'follow', signal: AbortSignal.timeout(15000) }).then(async function(r) {
+    return (await r.text()).indexOf('Reveal Email Sender Active') !== -1 ? 'ok' : 'wrong-answer';
+  }).catch(function() { return 'no-answer'; });
+  return working;
+}
+
 // One plain address, or '' if it is not one
 function cleanEmail(value) {
   var v = String(value || '').trim();
@@ -78,4 +92,4 @@ async function sendSketchEmail(opts) {
   }
 }
 
-module.exports = { isReady: isReady, cleanEmail: cleanEmail, sendSketchEmail: sendSketchEmail };
+module.exports = { isReady: isReady, checkScript: checkScript, cleanEmail: cleanEmail, sendSketchEmail: sendSketchEmail };

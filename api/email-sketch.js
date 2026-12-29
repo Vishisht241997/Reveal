@@ -7,7 +7,10 @@ var matches = require('./_lib/sign.js').matches;
 // POST: emails a paid sketch to the address typed on the result page.
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method === 'GET') return res.status(200).json({ ready: mailer.isReady() });
+  if (req.method === 'GET') {
+    var state = await mailer.checkScript();
+    return res.status(200).json({ ready: state === 'ok', state: state });
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   if (!mailer.isReady() || !process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) return res.status(503).json({ ok: false });
 
