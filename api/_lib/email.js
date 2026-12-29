@@ -1,5 +1,5 @@
 // Emails a paid sketch and its report. A small Google Apps Script, made in the account the emails
-// come from, does the sending. Its web app address is in EMAIL_SCRIPT_URL; without it the site asks for no email.
+// come from, does the sending and keeps a record in a sheet. Its web app address is in EMAIL_SCRIPT_URL; without it the site asks for no email.
 var report = require('./report.js');
 
 var TEXT = {
@@ -66,7 +66,8 @@ async function sendSketchEmail(opts) {
       headers: { 'Content-Type': 'application/json' },
       redirect: 'follow',
       signal: AbortSignal.timeout(40000),
-      body: JSON.stringify({ to: to, subject: mail.subject, html: mail.html, text: mail.text, imageBase64: opts.base64, paymentId: opts.paymentId, auto: !!opts.auto })
+      // The script also writes each email into a sheet, with the name and number
+      body: JSON.stringify({ to: to, userName: opts.answers.userName || '', whatsappNumber: opts.answers.whatsappNumber || '', subject: mail.subject, html: mail.html, text: mail.text, imageBase64: opts.base64, paymentId: opts.paymentId, auto: !!opts.auto })
     });
     var data = await r.json();
     if (!data.ok) throw new Error(data.error || 'not sent');
