@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Reveal: See the Face of Your Soulmate + 12-Month Love &amp; Career Report</title>
+  <title>Reveal Astro: See the Face of Your Soulmate + 12-Month Love &amp; Career Report</title>
   <meta name="description" content="Get a personal pencil sketch of your soulmate, your Kundali, a 12-month love calendar and career advice. For singles and married couples. 18+ only, for entertainment." />
   <link rel="canonical" href="https://www.thereveal.store/" />
   <!-- Link preview on WhatsApp, Instagram, Facebook. These apps keep old pictures, so give a changed picture a new file name -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Reveal" />
+  <meta property="og:site_name" content="Reveal Astro" />
   <meta property="og:url" content="https://www.thereveal.store/" />
   <meta property="og:title" content="See the face of your soulmate + your 12-month love &amp; career report" />
   <meta property="og:description" content="A pencil sketch, your Kundali, and your good months for love and career. For fun, 18+." />
@@ -19,8 +19,8 @@
   <meta property="og:image:alt" content="A zodiac wheel around a pencil sketch, on a night sky" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#fafaf8" />
-  <link rel="icon" type="image/png" href="/img/favicon.png" />
-  <link rel="apple-touch-icon" href="/img/touch-icon.png" />
+  <link rel="icon" type="image/png" href="/img/astro-favicon.png" />
+  <link rel="apple-touch-icon" href="/img/astro-touch.png" />
   <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
   <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
   <style>
@@ -93,8 +93,8 @@
 
     /* Header */
     .top { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; }
-    .brand { display: block; }
-    .brand img { display: block; width: auto; height: 60px; }
+    .brand { display: flex; align-items: center; gap: .24em; min-height: 60px; font-size: 26px; font-weight: 700; letter-spacing: -.03em; line-height: 1; white-space: nowrap; color: var(--ink); }
+    .brand b { font-weight: inherit; color: var(--blue); }
     .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--card); }
     .lang button { min-width: 46px; min-height: 34px; padding: 0 12px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--muted); }
     .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
@@ -469,7 +469,7 @@
 <body>
 
   <header class="wrap top">
-    <button type="button" class="brand" onclick="headerHome()"><img src="/img/logo.webp" width="378" height="264" alt="Reveal" /></button>
+    <button type="button" class="brand" onclick="headerHome()">Reveal <b>Astro</b></button>
     <div class="lang" role="group" aria-label="Language">
       <button id="lang-btn-en" type="button" onclick="setLanguage('en')">EN</button>
       <button id="lang-btn-hi" type="button" onclick="setLanguage('hi')" lang="hi">हिंदी</button>
@@ -894,7 +894,7 @@
 
   <footer id="site-footer">
     <div class="wrap">
-      <span class="brand"><img src="/img/logo.webp" width="378" height="264" loading="lazy" alt="Reveal" /></span>
+      <span class="brand">Reveal <b>Astro</b></span>
       <div class="foot-links">
         <button type="button" onclick="openLegal('contact')" data-t="footContact"></button>
         <button type="button" onclick="openLegal('refund')" data-t="footRefund"></button>
@@ -1217,7 +1217,7 @@
         footTerms: 'Terms',
         footRefund: 'Refund Policy',
         footContact: 'Contact Us',
-        footerCopy: '© 2026 Reveal (thereveal.store). All rights reserved.',
+        footerCopy: '© 2026 Reveal Astro (thereveal.store). All rights reserved.',
         sketchPending: 'Your payment is safe. The sketch is taking longer than usual.',
         sketchRetryBtn: 'Try again',
         sketchHelp: function(id) { return 'If it still does not appear, WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
@@ -1484,7 +1484,7 @@
         footTerms: 'नियम व शर्तें',
         footRefund: 'रिफंड पॉलिसी',
         footContact: 'संपर्क करें',
-        footerCopy: '© 2026 Reveal (thereveal.store). सर्वाधिकार सुरक्षित।',
+        footerCopy: '© 2026 Reveal Astro (thereveal.store). सर्वाधिकार सुरक्षित।',
         sketchPending: 'आपका पेमेंट सुरक्षित है। स्केच बनने में थोड़ा ज़्यादा समय लग रहा है।',
         sketchRetryBtn: 'दोबारा कोशिश करें',
         sketchHelp: function(id) { return 'अगर स्केच फिर भी न आए, तो यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
@@ -2740,9 +2740,9 @@
             key: data.keyId,
             amount: data.amount,
             currency: 'INR',
-            name: 'Reveal',
+            name: 'Reveal Astro',
             description: 'HD Soulmate Sketch + Vedic Report',
-            image: window.location.origin + '/img/logo-square.png',
+            image: window.location.origin + '/img/astro-square.png',
             order_id: data.orderId,
             prefill: {
               name: ordered.userName || '',
@@ -3353,9 +3353,9 @@
             key: data.keyId,
             amount: data.amount,
             currency: 'INR',
-            name: 'Reveal',
+            name: 'Reveal Astro',
             description: 'Your own sketch, with your soulmate',
-            image: window.location.origin + '/img/logo-square.png',
+            image: window.location.origin + '/img/astro-square.png',
             order_id: data.orderId,
             // The webhook leaves these payments alone
             notes: { kind: 'self' },
