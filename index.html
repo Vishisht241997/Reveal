@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Reveal: See the Face of Your Soulmate</title>
+  <title>Reveal: See the Face of Your Future Soulmate</title>
   <meta name="description" content="Answer a few quick questions and get a personal pencil sketch of your soulmate with a Vedic love report. 18+ only, for entertainment." />
   <link rel="canonical" href="https://www.thereveal.store/" />
   <!-- Link preview on WhatsApp, Instagram, Facebook. These apps keep old pictures, so give a changed picture a new file name -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Reveal" />
   <meta property="og:url" content="https://www.thereveal.store/" />
-  <meta property="og:title" content="See the Face of Your Soulmate" />
+  <meta property="og:title" content="See the Face of Your Future Soulmate" />
   <meta property="og:description" content="Answer a few questions, get a pencil sketch of your soulmate. For fun." />
-  <meta property="og:image" content="https://www.thereveal.store/img/share-2.jpg" />
+  <meta property="og:image" content="https://www.thereveal.store/img/share-3.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Pencil sketches of men and women" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#fafaf8" />
-  <link rel="icon" type="image/png" href="/img/logo-192.png" />
-  <link rel="apple-touch-icon" href="/img/logo-192.png" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link rel="apple-touch-icon" href="/img/touch-icon.png" />
   <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
   <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
   <style>
@@ -92,8 +92,9 @@
     .link:hover { color: var(--blue); }
 
     /* Header */
-    .top { display: flex; align-items: center; justify-content: space-between; min-height: 60px; }
-    .brand { font-size: 25px; font-weight: 700; letter-spacing: -0.04em; min-height: 44px; }
+    .top { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; }
+    .brand { display: block; }
+    .brand img { display: block; width: auto; height: 60px; }
     .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--card); }
     .lang button { min-width: 46px; min-height: 34px; padding: 0 12px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--muted); }
     .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
@@ -292,7 +293,7 @@
 
     @media (min-width: 860px) {
       h2 { font-size: 34px; }
-      .top { min-height: 76px; }
+      .top { padding-top: 12px; }
       .block { padding-top: 104px; }
       .hero { flex-direction: row; justify-content: space-between; gap: 48px; text-align: left; padding-top: 32px; }
       .hero-side { display: block; max-width: 480px; }
@@ -330,7 +331,7 @@
   <div id="offer-bar" class="hidden" role="timer"><span id="offer-text"></span> <b id="offer-left"></b></div>
 
   <header class="wrap top">
-    <button type="button" class="brand" onclick="headerHome()">Reveal</button>
+    <button type="button" class="brand" onclick="headerHome()"><img src="/img/logo.webp" width="378" height="264" alt="Reveal" /></button>
     <div class="lang" role="group" aria-label="Language">
       <button id="lang-btn-en" type="button" onclick="setLanguage('en')">EN</button>
       <button id="lang-btn-hi" type="button" onclick="setLanguage('hi')" lang="hi">हिंदी</button>
@@ -620,7 +621,7 @@
 
   <footer id="site-footer">
     <div class="wrap">
-      <span class="brand">Reveal</span>
+      <span class="brand"><img src="/img/logo.webp" width="378" height="264" loading="lazy" alt="Reveal" /></span>
       <div class="foot-links">
         <button type="button" onclick="openLegal('contact')" data-t="footContact"></button>
         <button type="button" onclick="openLegal('refund')" data-t="footRefund"></button>
@@ -1629,7 +1630,7 @@
             currency: 'INR',
             name: 'Reveal',
             description: 'HD Soulmate Sketch + Vedic Report',
-            image: window.location.origin + '/img/logo-192.png',
+            image: window.location.origin + '/img/logo-square.png',
             order_id: data.orderId,
             prefill: {
               name: answers.userName || '',
