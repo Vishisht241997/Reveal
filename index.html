@@ -2321,7 +2321,11 @@
       var live = document.getElementById('self-live'), c = document.createElement('canvas');
       if (!live.videoWidth) return; // not showing a picture yet
       c.width = live.videoWidth; c.height = live.videoHeight;
-      c.getContext('2d').drawImage(live, 0, 0);
+      // Kept as in a mirror, the way the customer just saw it
+      var g = c.getContext('2d');
+      g.translate(c.width, 0);
+      g.scale(-1, 1);
+      g.drawImage(live, 0, 0);
       stopCamera();
       c.toBlob(loadPhoto, 'image/jpeg', 0.95);
     }
