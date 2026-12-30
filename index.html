@@ -686,7 +686,7 @@
             <label for="self-zoom" data-t="selfZoom"></label>
             <input id="self-zoom" type="range" min="0" max="100" value="0" oninput="zoomPhoto(this.value)" />
           </div>
-          <p id="self-camera-error" class="err hidden" role="alert" data-t="selfNoCamera"></p>
+          <p id="self-camera-error" class="err hidden" role="alert"></p>
           <button id="self-snap" type="button" class="btn hidden" onclick="takePhoto()" data-t="selfSnap"></button>
           <button id="self-selfie" type="button" class="btn-line" onclick="openCamera()" data-t="selfCamera"></button>
           <button type="button" class="btn-line" onclick="stopCamera(); renderSelf(); document.getElementById('self-gallery').click()" data-t="selfGallery"></button>
@@ -997,7 +997,13 @@
         selfPickTitle: 'Add your photo', selfRedrawTitle: 'Redraw your sketch',
         selfTips: 'One clear photo of only you, face to the front, in good light. No sunglasses or mask.',
         selfFit: 'Move and zoom the photo so your face fills the outline.', selfZoom: 'Zoom',
-        selfCamera: 'Take a selfie', selfSnap: 'Take the photo', selfNoCamera: 'The camera did not open. Allow it in your browser and try again, or choose a photo from your gallery.', selfGallery: 'Choose from gallery',
+        selfCamera: 'Take a selfie', selfSnap: 'Take the photo',
+        selfNoCamera: {
+          blocked: 'Your browser is blocking the camera. Allow the camera for this site next to the web address, then try again. On a Mac, also check System Settings > Privacy & Security > Camera. Or choose a photo from your gallery.',
+          missing: 'No camera was found on this device. Please choose a photo from your gallery.',
+          other: 'The camera could not start. Another app may be using it. Close that app and try again, or choose a photo from your gallery.'
+        },
+        selfGallery: 'Choose from gallery',
         selfOkOwn: 'This is my own photo and I am 18 or older.',
         selfOkAi: 'I agree that Reveal\'s AI partner draws my sketch from this photo. The partner may keep the photo and use it to improve its AI.',
         selfSafe: 'We do not save your photo.',
@@ -1190,7 +1196,13 @@
         selfPickTitle: 'अपनी फोटो दें', selfRedrawTitle: 'अपना स्केच दोबारा बनवाएँ',
         selfTips: 'सिर्फ आपकी एक साफ फोटो, चेहरा सामने और रोशनी अच्छी हो। धूप का चश्मा या मास्क न हो।',
         selfFit: 'फोटो को खिसकाएँ और ज़ूम करें, ताकि चेहरा घेरे में भर जाए।', selfZoom: 'ज़ूम',
-        selfCamera: 'सेल्फी लें', selfSnap: 'फोटो खींचें', selfNoCamera: 'कैमरा नहीं खुला। ब्राउज़र में कैमरे की अनुमति देकर दोबारा कोशिश करें, या गैलरी से फोटो चुनें।', selfGallery: 'गैलरी से चुनें',
+        selfCamera: 'सेल्फी लें', selfSnap: 'फोटो खींचें',
+        selfNoCamera: {
+          blocked: 'आपका ब्राउज़र कैमरा रोक रहा है। वेब एड्रेस के पास इस साइट के लिए कैमरे की अनुमति दें और दोबारा कोशिश करें। Mac पर System Settings > Privacy & Security > Camera भी देखें। या गैलरी से फोटो चुनें।',
+          missing: 'इस डिवाइस पर कैमरा नहीं मिला। कृपया गैलरी से फोटो चुनें।',
+          other: 'कैमरा शुरू नहीं हुआ। शायद कोई दूसरा ऐप उसे इस्तेमाल कर रहा है। उसे बंद करके दोबारा कोशिश करें, या गैलरी से फोटो चुनें।'
+        },
+        selfGallery: 'गैलरी से चुनें',
         selfOkOwn: 'यह मेरी अपनी फोटो है और मेरी उम्र 18 वर्ष या उससे अधिक है।',
         selfOkAi: 'मैं सहमत हूँ कि Reveal का AI पार्टनर इस फोटो से मेरा स्केच बनाए। पार्टनर फोटो रख सकता है और अपने AI को बेहतर बनाने में इस्तेमाल कर सकता है।',
         selfSafe: 'हम आपकी फोटो सेव नहीं करते।',
@@ -2232,7 +2244,8 @@
       show('self-live', !!selfCam);
       show('self-snap', !!selfCam);
       show('self-selfie', !selfCam);
-      show('self-camera-error', selfNoCam);
+      show('self-camera-error', !!selfNoCam);
+      setText('self-camera-error', selfNoCam ? t.selfNoCamera[selfNoCam] : '');
       var go = document.getElementById('self-go');
       go.textContent = selfBusy ? t.payOpening : selfRedo ? t.selfRedrawGo : self.paymentId ? t.selfDraw : t.selfPay(selfPrice);
       go.disabled = !!selfBusy || !selfShot || !!selfCam || !document.getElementById('self-ok-own').checked || !document.getElementById('self-ok-ai').checked;
@@ -2273,10 +2286,11 @@
     function isPhone() {
       return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
     }
-    var selfCam = null, selfNoCam = false, camAsked = 0;
+    var selfCam = null, selfNoCam = '', camAsked = 0;
     function openCamera() {
-      selfNoCam = false;
-      if (isPhone()) { renderSelf(); document.getElementById('self-camera').click(); return; }
+      selfNoCam = '';
+      // Only by name, so that a Mac can never end up in a folder. An iPad that calls itself a Mac shows the camera on the page too.
+      if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) { renderSelf(); document.getElementById('self-camera').click(); return; }
       var asked = ++camAsked;
       Promise.resolve().then(function() {
         return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } } });
@@ -2288,11 +2302,16 @@
         live.srcObject = stream;
         live.play().catch(function() {});
         renderSelf();
-      }).catch(function() { if (asked === camAsked) { selfNoCam = true; renderSelf(); } });
+      }).catch(function(e) {
+        if (asked !== camAsked) return;
+        console.error('Camera:', e.name, e.message);
+        selfNoCam = e.name === 'NotAllowedError' ? 'blocked' : e.name === 'NotFoundError' ? 'missing' : 'other';
+        renderSelf();
+      });
     }
     function stopCamera() {
       camAsked++;
-      selfNoCam = false;
+      selfNoCam = '';
       if (!selfCam) return;
       selfCam.getTracks().forEach(function(track) { track.stop(); });
       selfCam = null;
