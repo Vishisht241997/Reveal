@@ -2,7 +2,7 @@
 // The photo only passes through: it is never logged, saved or put in a sheet. The finished sketch and frame are.
 var lib = require('./sketch.js');
 
-// Its maker may keep photos and train on them, so the page's consent text and the Privacy Policy say so. Change them together with this.
+// Its maker may keep photos and train on them, so the page's consent text and the Privacy Policy say that our "AI partner" may do so. Change them together with this.
 var MODEL = 'black-forest-labs/flux-kontext-pro';
 // How often one payment may start the first drawing and the free redraw. More than one, so that a failed or lost drawing can be repeated.
 var MAX_STARTS = { first: 4, redraw: 2 };
