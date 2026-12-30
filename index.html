@@ -199,6 +199,8 @@
     .places button:active { background: var(--blue-tint); }
     .places small { font-size: 14px; font-weight: 400; color: var(--muted); }
     @media (hover: hover) { .places button:hover { background: var(--blue-tint); } }
+    #place-ask { margin-top: 18px; }
+    #place-ask p { margin-bottom: 10px; font-weight: 500; }
     #place-input { scroll-margin-top: 12px; }
     .found { padding: 22px 18px 18px; border-radius: 18px; background: var(--blue-tint); text-align: center; }
     .found strong { display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
@@ -994,6 +996,8 @@
         errTime: 'Please select the hour and minute, or tap “I don’t know”.',
         errPlace: 'Please enter your birth city.',
         placeFree: 'Not in the list? Type the name and tap Continue.',
+        placeWhere: 'We could not find this place. Is it in India?', placeMany: 'More than one place has this name. Choose yours in the list, or tell us:',
+        placeIndia: 'In India', placeAbroad: 'Outside India',
         rashiFound: function(sure) { return sure ? 'Your Moon sign is' : 'Your Moon sign is most likely'; },
         rashiUse: 'Yes, use this',
         rashiOther: 'Mine is different',
@@ -1012,8 +1016,8 @@
         calTitle: 'Your love and marriage calendar',
         calLevels: { best: 'Best month', good: 'Good', steady: 'Steady', slow: 'Go slow' },
         calGuru: 'A good month for marriage talks at home.',
-        calBasis: function(full) { return full ? 'From your Lagna, 7th house and Dasha' : 'From your Moon sign and numbers'; },
-        calHow: function(full) { return (full ? 'Worked out from your Lagna, 7th house and Dasha, and where Jupiter, Venus and Mars stand.' : 'Worked out from your Moon sign and numbers, and where Venus and Jupiter stand.') + ' Each reason is what holds for the larger part of that month. For fun, not a promise.'; },
+        calBasis: function(full, dasha) { return full ? (dasha ? 'From your Lagna, 7th house and Dasha' : 'From your Lagna and 7th house') : 'From your Moon sign and numbers'; },
+        calHow: function(full, dasha) { return (full ? 'Worked out from your Lagna' + (dasha ? ', 7th house and Dasha' : ' and 7th house') + ', and where Jupiter, Venus and Mars stand.' : 'Worked out from your Moon sign and numbers, and where Venus and Jupiter stand.') + ' Each reason is what holds for the larger part of that month. For fun, not a promise.'; },
         calWhy: 'Why: ', calBut: 'But ',
         houses: ['1st house (yourself)', '2nd house (family)', '3rd house (talks and short trips)', '4th house (home)', '5th house (romance)', '6th house (arguments)', '7th house (marriage)', '8th house (deep feelings)', '9th house (travel and luck)', '10th house (work)', '11th house (friends and wishes)', '12th house (rest)'],
         why: {
@@ -1240,6 +1244,8 @@
         errTime: 'कृपया घंटा और मिनट चुनें, या “मुझे नहीं पता” दबाएं।',
         errPlace: 'कृपया अपने जन्म का शहर लिखें।',
         placeFree: 'सूची में नहीं है? नाम लिखें और आगे बढ़ें।',
+        placeWhere: 'यह जगह हमें नहीं मिली। क्या यह भारत में है?', placeMany: 'इस नाम की एक से ज़्यादा जगहें हैं। सूची में से अपनी चुनें, या बताएँ:',
+        placeIndia: 'भारत में', placeAbroad: 'भारत से बाहर',
         rashiFound: function(sure) { return sure ? 'आपकी चंद्र राशि है' : 'आपकी चंद्र राशि शायद यह है'; },
         rashiUse: 'हाँ, यही रखें',
         rashiOther: 'मेरी राशि दूसरी है',
@@ -1258,8 +1264,8 @@
         calTitle: 'प्यार और शादी का कैलेंडर',
         calLevels: { best: 'सबसे अच्छा', good: 'अच्छा', steady: 'सामान्य', slow: 'धीरे चलें' },
         calGuru: 'घर में शादी की बात करने के लिए अच्छा महीना।',
-        calBasis: function(full) { return full ? 'आपके लग्न, सातवें घर और दशा से' : 'आपकी चंद्र राशि और अंकों से'; },
-        calHow: function(full) { return (full ? 'यह आपके लग्न, सातवें घर और दशा से, और गुरु, शुक्र व मंगल की स्थिति देखकर बना है।' : 'यह आपकी चंद्र राशि और अंकों से, और शुक्र व गुरु की स्थिति देखकर बना है।') + ' हर वजह उस महीने के ज़्यादातर दिनों की है। मनोरंजन के लिए है, कोई वादा नहीं।'; },
+        calBasis: function(full, dasha) { return full ? (dasha ? 'आपके लग्न, सातवें घर और दशा से' : 'आपके लग्न और सातवें घर से') : 'आपकी चंद्र राशि और अंकों से'; },
+        calHow: function(full, dasha) { return (full ? 'यह आपके लग्न' + (dasha ? ', सातवें घर और दशा' : ' और सातवें घर') + ' से, और गुरु, शुक्र व मंगल की स्थिति देखकर बना है।' : 'यह आपकी चंद्र राशि और अंकों से, और शुक्र व गुरु की स्थिति देखकर बना है।') + ' हर वजह उस महीने के ज़्यादातर दिनों की है। मनोरंजन के लिए है, कोई वादा नहीं।'; },
         calWhy: 'वजह: ', calBut: 'लेकिन ',
         houses: ['पहले घर (स्वयं)', 'दूसरे घर (परिवार)', 'तीसरे घर (बातचीत और छोटी यात्रा)', 'चौथे घर (सुख और घर)', 'पाँचवें घर (प्रेम)', 'छठे घर (मतभेद)', 'सातवें घर (विवाह)', 'आठवें घर (गहरी भावनाएँ)', 'नौवें घर (यात्रा और भाग्य)', 'दसवें घर (काम)', 'ग्यारहवें घर (मित्र और इच्छाएँ)', 'बारहवें घर (विश्राम)'],
         why: {
@@ -1539,7 +1545,7 @@
       var box = document.getElementById('options-container');
       box.className = 'level-up';
       box.innerHTML = '<div class="sheet-mini" aria-hidden="true">' + portrait(answers, answeredCount(), true) + '</div><h2>' + t.levelDone(level) + '</h2><p>' + t.levelDoneText[level - 1] + '</p>' +
-        (level === 3 ? '<dl class="facts">' + chartRows() + '</dl>' + (/^\d/.test(answers.birthTime || '') ? '<p class="small">' + t.chartNote + '</p>' : '') : '') +
+        (level === 3 ? '<dl class="facts">' + rowsHtml(chartList()) + '</dl>' + (/^\d/.test(answers.birthTime || '') ? '<p class="small">' + t.chartNote + '</p>' : '') : '') +
         '<button type="button" class="btn" onclick="leaveLevelUp()">' + t.levelNext[level - 1] + '</button>';
       restartAnimation(body);
       window.scrollTo(0, 0);
@@ -1571,7 +1577,7 @@
 
       if (q.type === 'text') {
         var existingVal = (answers[q.id] || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-        container.innerHTML = '<div><input id="text-input" class="field" type="text" autocomplete="given-name" aria-labelledby="question-title" value="' + existingVal + '" placeholder="' + q.placeholder[currentLang] + '" />' + errLine + '<button type="button" class="btn" onclick="submitTextQuestion()">' + t.continueBtn + '</button></div>';
+        container.innerHTML = '<div><input id="text-input" class="field" type="text" autocomplete="given-name" maxlength="60" aria-labelledby="question-title" value="' + existingVal + '" placeholder="' + q.placeholder[currentLang] + '" />' + errLine + '<button type="button" class="btn" onclick="submitTextQuestion()">' + t.continueBtn + '</button></div>';
         wireInput('text-input', submitTextQuestion);
       } else if (q.type === 'dob3') {
         var sp = (answers.dob || '').split('-'), has = sp.length === 3;
@@ -1648,6 +1654,7 @@
     // Popular cities as chips until they type, then a list of matching places
     function renderPlaces() {
       var typed = document.getElementById('place-input').value.trim(), box = document.getElementById('place-list');
+      if (document.getElementById('place-ask')) document.getElementById('place-ask').remove();
       var list = typed ? searchCities(typed, 6) : CITIES.slice(0, 6).map(function(c) { return { city: c }; });
       box.className = typed ? (list.length ? 'places' : '') : 'chips';
       box.innerHTML = '';
@@ -1671,17 +1678,34 @@
       var view = window.visualViewport ? window.visualViewport.height : window.innerHeight;
       if (document.getElementById('place-list').getBoundingClientRect().bottom > view) document.getElementById('place-input').scrollIntoView({ block: 'start' });
     }
-    // Keeps the position too, so the Lagna also works after a reload, when the city list is not loaded
-    function choosePlace(name, city) {
+    // Keeps the position and time zone too, so the chart stays the same after a reload, when the city list is not loaded
+    function choosePlace(name, city, zone) {
       if (tapLocked) return;
       answers.birthPos = city ? [city.lat, city.lon] : null;
+      answers.birthZone = city ? city.zone || '' : zone || '';
       answer('birthPlace', name);
+    }
+    // A place we cannot find, or a name that several places have. Only the country matters then, for the time zone.
+    function askCountry(name) {
+      var t = i18n[currentLang], box = document.getElementById('place-list'), ask = document.getElementById('place-ask');
+      if (ask) ask.remove();
+      ask = document.createElement('div'); ask.id = 'place-ask';
+      var many = searchCities(name, 6).filter(function(m) { return plain(m.city.en) === plain(name) || plain(m.city.hi) === plain(name); }).length > 1;
+      var p = document.createElement('p'); p.textContent = many ? t.placeMany : t.placeWhere; ask.appendChild(p);
+      var row = document.createElement('div'); row.className = 'opts two'; ask.appendChild(row);
+      [[t.placeIndia, ''], [t.placeAbroad, '?']].forEach(function(o) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o[0];
+        b.onclick = function() { choosePlace(name, null, o[1]); };
+        row.appendChild(b);
+      });
+      box.parentNode.insertBefore(ask, box.nextSibling);
+      ask.scrollIntoView({ block: 'center' });
     }
     function showInputError(text) { var e = document.getElementById('input-error'); e.textContent = text; e.classList.remove('hidden'); }
     function submitPlace() {
       var v = document.getElementById('place-input').value.trim(), city = findCity(v);
       if (v.length < 2) { showInputError(i18n[currentLang].errPlace); return; }
-      choosePlace(city ? city.id : v, city);
+      if (city) choosePlace(city.id, city); else askCountry(v);
     }
     function submitTime() {
       var h = document.getElementById('time-hour').value, m = document.getElementById('time-minute').value;
@@ -1723,11 +1747,34 @@
       '13|Kerala|केरल,14|Lakshadweep|लक्षद्वीप,16|Maharashtra|महाराष्ट्र,17|Manipur|मणिपुर,18|Meghalaya|मेघालय,19|Karnataka|कर्नाटक,20|Nagaland|नागालैंड,21|Odisha|ओडिशा,22|Puducherry|पुदुचेरी,23|Punjab|पंजाब,24|Rajasthan|राजस्थान,' +
       '25|Tamil Nadu|तमिलनाडु,26|Tripura|त्रिपुरा,28|West Bengal|पश्चिम बंगाल,29|Sikkim|सिक्किम,30|Arunachal Pradesh|अरुणाचल प्रदेश,31|Mizoram|मिज़ोरम,33|Goa|गोवा,34|Bihar|बिहार,35|Madhya Pradesh|मध्य प्रदेश,36|Uttar Pradesh|उत्तर प्रदेश,' +
       '37|Chhattisgarh|छत्तीसगढ़,38|Jharkhand|झारखंड,39|Uttarakhand|उत्तराखंड,40|Telangana|तेलंगाना,41|Ladakh|लद्दाख,52|Dadra, Nagar Haveli, Daman and Diu|दादरा, नगर हवेली, दमन और दीव').split(/,(?=\d)/).forEach(function(x) { var p = x.split('|'); STATES[p[0]] = [p[1], p[2]]; });
+    // Cities outside India: name|Hindi name|latitude|longitude|time zone|country. An Indian village can have the same name (Dubai, Doha, Dhaka).
+    'NP|Nepal|नेपाल,BD|Bangladesh|बांग्लादेश,PK|Pakistan|पाकिस्तान,LK|Sri Lanka|श्रीलंका,BT|Bhutan|भूटान,MV|Maldives|मालदीव,MM|Myanmar|म्यांमार,AF|Afghanistan|अफ़ग़ानिस्तान,AE|UAE|यूएई,QA|Qatar|क़तर,OM|Oman|ओमान,KW|Kuwait|कुवैत,BH|Bahrain|बहरीन,SA|Saudi Arabia|सऊदी अरब,SG|Singapore|सिंगापुर,MY|Malaysia|मलेशिया,TH|Thailand|थाईलैंड,ID|Indonesia|इंडोनेशिया,HK|Hong Kong|हांगकांग,JP|Japan|जापान,GB|UK|यूके,IE|Ireland|आयरलैंड,FR|France|फ्रांस,DE|Germany|जर्मनी,NL|Netherlands|नीदरलैंड,IT|Italy|इटली,RU|Russia|रूस,US|USA|अमेरिका,CA|Canada|कनाडा,AU|Australia|ऑस्ट्रेलिया,NZ|New Zealand|न्यूज़ीलैंड,KE|Kenya|केन्या,ZA|South Africa|दक्षिण अफ़्रीका,MU|Mauritius|मॉरिशस,FJ|Fiji|फ़िजी'.split(',').forEach(function(x) { var p = x.split('|'); STATES[p[0]] = [p[1], p[2]]; });
+    ('Kathmandu|काठमांडू|27.72|85.32|Asia/Kathmandu|NP,Pokhara|पोखरा|28.21|83.99|Asia/Kathmandu|NP,Biratnagar|विराटनगर|26.45|87.27|Asia/Kathmandu|NP,Birgunj|वीरगंज|27.01|84.88|Asia/Kathmandu|NP' +
+      ',Dhaka|ढाका|23.81|90.41|Asia/Dhaka|BD,Chittagong|चटगाँव|22.36|91.78|Asia/Dhaka|BD,Sylhet|सिलहट|24.89|91.87|Asia/Dhaka|BD,Khulna|खुलना|22.82|89.55|Asia/Dhaka|BD' +
+      ',Karachi|कराची|24.86|67.01|Asia/Karachi|PK,Lahore|लाहौर|31.55|74.34|Asia/Karachi|PK,Islamabad|इस्लामाबाद|33.69|73.05|Asia/Karachi|PK,Rawalpindi|रावलपिंडी|33.60|73.04|Asia/Karachi|PK' +
+      ',Faisalabad|फ़ैसलाबाद|31.42|73.08|Asia/Karachi|PK,Hyderabad|हैदराबाद|25.39|68.37|Asia/Karachi|PK,Colombo|कोलंबो|6.93|79.86|Asia/Colombo|LK,Jaffna|जाफ़ना|9.66|80.02|Asia/Colombo|LK' +
+      ',Thimphu|थिम्फू|27.47|89.64|Asia/Thimphu|BT,Male|माले|4.18|73.51|Indian/Maldives|MV,Yangon|यांगून|16.84|96.17|Asia/Yangon|MM,Kabul|काबुल|34.56|69.21|Asia/Kabul|AF' +
+      ',Dubai|दुबई|25.20|55.27|Asia/Dubai|AE,Abu Dhabi|अबू धाबी|24.45|54.38|Asia/Dubai|AE,Sharjah|शारजाह|25.35|55.42|Asia/Dubai|AE,Doha|दोहा|25.29|51.53|Asia/Qatar|QA' +
+      ',Muscat|मस्कट|23.59|58.41|Asia/Muscat|OM,Kuwait City|कुवैत सिटी|29.38|47.99|Asia/Kuwait|KW,Manama|मनामा|26.23|50.59|Asia/Bahrain|BH,Riyadh|रियाद|24.71|46.68|Asia/Riyadh|SA' +
+      ',Jeddah|जेद्दा|21.49|39.19|Asia/Riyadh|SA,Dammam|दम्माम|26.43|50.10|Asia/Riyadh|SA,Singapore|सिंगापुर|1.35|103.82|Asia/Singapore|SG,Kuala Lumpur|कुआलालंपुर|3.14|101.69|Asia/Kuala_Lumpur|MY' +
+      ',Bangkok|बैंकॉक|13.76|100.50|Asia/Bangkok|TH,Jakarta|जकार्ता|-6.21|106.85|Asia/Jakarta|ID,Hong Kong|हांगकांग|22.32|114.17|Asia/Hong_Kong|HK,Tokyo|टोक्यो|35.68|139.69|Asia/Tokyo|JP' +
+      ',London|लंदन|51.51|-0.13|Europe/London|GB,Birmingham|बर्मिंघम|52.49|-1.89|Europe/London|GB,Leicester|लेस्टर|52.64|-1.14|Europe/London|GB,Manchester|मैनचेस्टर|53.48|-2.24|Europe/London|GB' +
+      ',Dublin|डबलिन|53.35|-6.26|Europe/Dublin|IE,Paris|पेरिस|48.86|2.35|Europe/Paris|FR,Berlin|बर्लिन|52.52|13.41|Europe/Berlin|DE,Frankfurt|फ्रैंकफर्ट|50.11|8.68|Europe/Berlin|DE' +
+      ',Amsterdam|एम्स्टर्डम|52.37|4.90|Europe/Amsterdam|NL,Rome|रोम|41.90|12.50|Europe/Rome|IT,Milan|मिलान|45.46|9.19|Europe/Rome|IT,Moscow|मॉस्को|55.76|37.62|Europe/Moscow|RU' +
+      ',New York|न्यूयॉर्क|40.71|-74.01|America/New_York|US,Edison|एडिसन|40.52|-74.41|America/New_York|US,Boston|बोस्टन|42.36|-71.06|America/New_York|US,Washington|वॉशिंगटन|38.91|-77.04|America/New_York|US' +
+      ',Atlanta|अटलांटा|33.75|-84.39|America/New_York|US,Chicago|शिकागो|41.88|-87.63|America/Chicago|US,Houston|ह्यूस्टन|29.76|-95.37|America/Chicago|US,Dallas|डलास|32.78|-96.80|America/Chicago|US' +
+      ',San Francisco|सैन फ्रांसिस्को|37.77|-122.42|America/Los_Angeles|US,San Jose|सैन होज़े|37.34|-121.89|America/Los_Angeles|US,Los Angeles|लॉस एंजिल्स|34.05|-118.24|America/Los_Angeles|US,Seattle|सिएटल|47.61|-122.33|America/Los_Angeles|US' +
+      ',Toronto|टोरंटो|43.65|-79.38|America/Toronto|CA,Brampton|ब्रैम्पटन|43.73|-79.76|America/Toronto|CA,Montreal|मॉन्ट्रियल|45.50|-73.57|America/Toronto|CA,Calgary|कैलगरी|51.05|-114.07|America/Edmonton|CA' +
+      ',Vancouver|वैंकूवर|49.28|-123.12|America/Vancouver|CA,Surrey|सरे|49.19|-122.85|America/Vancouver|CA,Sydney|सिडनी|-33.87|151.21|Australia/Sydney|AU,Melbourne|मेलबर्न|-37.81|144.96|Australia/Melbourne|AU' +
+      ',Brisbane|ब्रिस्बेन|-27.47|153.03|Australia/Brisbane|AU,Perth|पर्थ|-31.95|115.86|Australia/Perth|AU,Auckland|ऑकलैंड|-36.85|174.76|Pacific/Auckland|NZ,Nairobi|नैरोबी|-1.29|36.82|Africa/Nairobi|KE' +
+      ',Johannesburg|जोहान्सबर्ग|-26.20|28.05|Africa/Johannesburg|ZA,Durban|डरबन|-29.86|31.02|Africa/Johannesburg|ZA,Port Louis|पोर्ट लुई|-20.16|57.50|Indian/Mauritius|MU,Suva|सूवा|-18.14|178.44|Pacific/Fiji|FJ').split(',').forEach(function(x) {
+      var p = x.split('|'); CITIES.push({ en: p[0], hi: p[1], lat: Number(p[2]), lon: Number(p[3]), zone: p[4], state: p[5], id: p[0] + ', ' + STATES[p[5]][0] });
+    });
     var citiesReady = false, citiesAsked = false;
     // Each line: name|Hindi name|state|latitude|longitude|other names. Also used by api/_lib/report.js
     function addCities(text) {
       var first = {};
-      CITIES.forEach(function(c) { first[c.en] = c; });
+      CITIES.forEach(function(c) { if (!c.zone) first[c.en] = c; });
       text.split('\n').forEach(function(line) {
         if (!line || line.charAt(0) === '#') return;
         var p = line.split('|'), c = first[p[0]], other = p[5] ? p[5].split(';') : [];
@@ -1779,24 +1826,51 @@
       if (!same.length) same = CITIES.filter(function(c) { return (c.other || []).some(is); });
       return same.length === 1 || (same[0] && same[0].id === same[0].en) ? same[0] : null;
     }
+    // Hours ahead of London time at a local birth time. zone: empty for India, a time zone name, or a number that was worked out before
+    var zoneCache = {};
+    function zoneHours(zone, dob, hours) {
+      if (typeof zone === 'number') return zone;
+      // India put its clocks an hour forward during the war
+      if (!zone || zone === '?') return (dob >= '1941-10-01' && dob < '1942-05-15') || (dob >= '1942-09-01' && dob < '1945-10-15') ? 6.5 : 5.5;
+      var key = zone + dob + hours;
+      if (zoneCache[key] !== undefined) return zoneCache[key];
+      try {
+        var p = dob.split('-').map(Number), local = Date.UTC(p[0], p[1] - 1, p[2]) + Math.round(hours * 60) * 60000, off = 0;
+        var f = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' });
+        for (var i = 0; i < 2; i++) {
+          var at = {};
+          f.formatToParts(new Date(local - off * 3600000)).forEach(function(x) { at[x.type] = Number(x.value); });
+          off = (Date.UTC(at.year, at.month - 1, at.day, at.hour, at.minute) - (local - off * 3600000)) / 3600000;
+        }
+        return zoneCache[key] = off;
+      } catch (e) { return NaN; }
+    }
     function norm360(x) { return ((x % 360) + 360) % 360; }
     function sinDeg(x) { return Math.sin(x * Math.PI / 180); }
     function cosDeg(x) { return Math.cos(x * Math.PI / 180); }
-    // Birth times are read as Indian Standard Time
-    function julianDay(dob, hours) {
+    // zone: hours ahead of London time, Indian Standard Time if left out
+    function julianDay(dob, hours, zone) {
       var p = dob.split('-').map(Number);
-      return Date.UTC(p[0], p[1] - 1, p[2]) / 86400000 + 2440587.5 + (hours - 5.5) / 24;
+      return Date.UTC(p[0], p[1] - 1, p[2]) / 86400000 + 2440587.5 + (hours - (zone === undefined ? 5.5 : zone)) / 24;
     }
     function ayanamsa(jd) { return 23.853 + (jd - 2451545) / 365.25 * 0.013969; }
     function moonLongitude(jd) {
-      var T = (jd - 2451545) / 36525;
+      // The Moon's tables run on an even clock, which is now over a minute ahead of ours: seconds for 1930, 1950, 1970, 1990, 2010 and 2030
+      var y = Math.max(0, Math.min(4.999, (jd - 2425977) / 7305)), ahead = [24, 29, 40, 57, 66, 70], i = Math.floor(y);
+      var T = (jd + (ahead[i] + (ahead[i + 1] - ahead[i]) * (y - i)) / 86400 - 2451545) / 36525;
       var D = 297.8501921 + 445267.1114034 * T, M = 357.5291092 + 35999.0502909 * T, N = 134.9633964 + 477198.8675055 * T, F = 93.272095 + 483202.0175233 * T;
       var lon = 218.3164477 + 481267.88123421 * T;
       // Largest periodic terms (Meeus, Astronomical Algorithms, ch. 47): amplitude, then multiples of D, M, N, F
       [[6.288774, 0, 0, 1, 0], [1.274027, 2, 0, -1, 0], [0.658314, 2, 0, 0, 0], [0.213618, 0, 0, 2, 0], [-0.185116, 0, 1, 0, 0], [-0.114332, 0, 0, 0, 2],
         [0.058793, 2, 0, -2, 0], [0.057066, 2, -1, -1, 0], [0.053322, 2, 0, 1, 0], [0.045758, 2, -1, 0, 0], [-0.040923, 0, 1, -1, 0], [-0.03472, 1, 0, 0, 0],
-        [-0.030383, 0, 1, 1, 0], [0.015327, 2, 0, 0, -2], [-0.012528, 0, 0, 1, 2], [0.01098, 0, 0, 1, -2], [0.010675, 4, 0, -1, 0], [0.010034, 0, 0, 3, 0]
+        [-0.030383, 0, 1, 1, 0], [0.015327, 2, 0, 0, -2], [-0.012528, 0, 0, 1, 2], [0.01098, 0, 0, 1, -2], [0.010675, 4, 0, -1, 0], [0.010034, 0, 0, 3, 0],
+        [0.008548, 4, 0, -2, 0], [-0.007888, 2, 1, -1, 0], [-0.006766, 2, 1, 0, 0], [-0.005163, 1, 0, -1, 0], [0.004987, 1, 1, 0, 0], [0.004036, 2, -1, 1, 0],
+        [0.003994, 2, 0, 2, 0], [0.003861, 4, 0, 0, 0], [0.003665, 2, 0, -3, 0], [-0.002689, 0, 1, -2, 0], [-0.002602, 2, 0, -1, 2], [0.00239, 2, -1, -2, 0],
+        [-0.002348, 1, 0, 1, 0], [0.002236, 2, -2, 0, 0], [-0.00212, 0, 1, 2, 0], [-0.002069, 0, 2, 0, 0], [0.002048, 2, -2, -1, 0], [-0.001773, 2, 0, 1, -2],
+        [-0.001595, 2, 0, 0, 2], [0.001215, 4, -1, -1, 0], [-0.00111, 0, 0, 2, 2]
       ].forEach(function(k) { lon += k[0] * sinDeg(k[1] * D + k[2] * M + k[3] * N + k[4] * F); });
+      // Venus and the flattening of the Earth
+      lon += 0.003958 * sinDeg(119.75 + 131.849 * T) + 0.001962 * sinDeg(218.3164477 + 481267.88123421 * T - F);
       return norm360(lon - ayanamsa(jd));
     }
     function risingLongitude(jd, lat, lon) {
@@ -1806,14 +1880,22 @@
     }
     // moon: Rashi key. sure: false when the Moon changed sign that day and the time is unknown.
     // nakshatra and lagna are filled only when the answers allow it.
+    // jd: the moment of birth, or null. zone '?': born outside India in a place we do not know, so the hour is not certain either.
     function getChart(a) {
       if (!a.dob) return null;
-      var signOf = function(h) { return RASHI_KEYS[Math.floor(moonLongitude(julianDay(a.dob, h)) / 30)]; };
-      if (!/^\d\d:\d\d$/.test(a.birthTime || '')) return { moon: signOf(12), sure: signOf(0) === signOf(24), nakshatra: null, lagna: null };
-      var hm = a.birthTime.split(':'), hours = Number(hm[0]) + Number(hm[1]) / 60, jd = julianDay(a.dob, hours);
-      var city = a.birthPos ? { lat: a.birthPos[0], lon: a.birthPos[1] } : findCity(a.birthPlace);
+      var abroad = a.birthZone === '?', signAt = function(jd) { return RASHI_KEYS[Math.floor(moonLongitude(jd) / 30)]; };
+      var at = function(h) { return julianDay(a.dob, h, abroad ? 0 : zoneHours(a.birthZone, a.dob, h)); };
+      var known = /^\d\d:\d\d$/.test(a.birthTime || ''), hm = known ? a.birthTime.split(':') : [], hours = known ? Number(hm[0]) + Number(hm[1]) / 60 : 12;
+      if (!known || abroad) {
+        // The earliest and the latest moment it can have been
+        var from = at(known ? hours : 0) - (abroad ? 14 / 24 : 0), to = at(known ? hours : 24) + (abroad ? 12 / 24 : 0);
+        return { moon: signAt(at(hours)), sure: signAt(from) === signAt(to), nakshatra: null, lagna: null, jd: null };
+      }
+      var jd = at(hours);
+      // false: looked for when the quiz ended and not found, so that every later page says the same
+      var city = a.birthPos ? { lat: a.birthPos[0], lon: a.birthPos[1] } : a.birthPos === false ? null : findCity(a.birthPlace);
       return {
-        moon: signOf(hours), sure: true,
+        moon: signAt(jd), sure: true, jd: jd,
         nakshatra: NAKSHATRAS[Math.floor(moonLongitude(jd) / (360 / 27))].split('|'),
         lagna: city ? RASHI_KEYS[Math.floor(risingLongitude(jd, city.lat, city.lon) / 30)] : null
       };
@@ -1856,11 +1938,11 @@
     function getFullChart() {
       var c = getChart(answers);
       if (!c || !c.lagna || !answers.calFrom) return null;
-      var hm = answers.birthTime.split(':'), lagna = RASHI_KEYS.indexOf(c.lagna);
+      var lagna = RASHI_KEYS.indexOf(c.lagna);
       return {
         lagna: lagna, seventh: (lagna + 6) % 12, lord: SIGN_RULERS[(lagna + 6) % 12],
         // The Dasha counts from the Moon, so it is left out if they picked another Moon sign
-        birthJd: !answers.rashi || answers.rashi === c.moon ? julianDay(answers.dob, Number(hm[0]) + Number(hm[1]) / 60) : null
+        birthJd: !answers.rashi || answers.rashi === c.moon ? c.jd : null
       };
     }
     // Late in a month the calendar starts with the next one
@@ -1935,36 +2017,47 @@
       }).join(' ');
     }
     // Rows for the paid report, only with a full chart
-    function fullChartRows() {
-      var full = getFullChart(), t = texts(), rows = '';
+    function fullChartList() {
+      var full = getFullChart(), t = texts(), rows = [];
       if (!full) return rows;
-      var row = function(a, b) { rows += '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>'; };
-      row(t.lblSeventh, t.seventh(rashiLabel(RASHI_KEYS[full.seventh]), planetName(full.lord)));
+      rows.push([t.lblSeventh, t.seventh(rashiLabel(RASHI_KEYS[full.seventh]), planetName(full.lord))]);
       if (full.birthJd) {
         var from = answers.calFrom.split('-').map(Number), d = dashaAt(full.birthJd, monthJd(from[0], from[1] - 1, 1)), end = new Date((d.end - 2440587.5) * 86400000);
-        row(t.lblDasha, t.dashaNow(planetName(d.main), planetName(d.sub), monthName({ month: end.getUTCMonth(), year: end.getUTCFullYear() })));
+        rows.push([t.lblDasha, t.dashaNow(planetName(d.main), planetName(d.sub), monthName({ month: end.getUTCMonth(), year: end.getUTCFullYear() }))]);
       }
       return rows;
     }
+    // The calendar and the career part as plain text, for the page and for the email
+    function calendarTexts() {
+      var t = texts(), cal = getCalendar(), full = getFullChart(), dasha = !!(full && full.birthJd), names = currentLang === 'hi' ? MONTHS_HI : MONTHS_EN;
+      return {
+        title: t.calTitle, when: monthName(cal[0]) + (currentLang === 'hi' ? ' से ' : ' to ') + monthName(cal[11]),
+        basis: t.calBasis(!!full, dasha), how: t.calHow(!!full, dasha),
+        months: cal.map(function(c) {
+          var tip = c.level === 'best' ? t.calBest : c.tip === 'mars' ? t.calMars : c.tip === 'seventh' ? t.calSeventh : t.calVenus[c.tip - 1];
+          return { short: names[c.month], name: monthName(c), level: c.level, tag: t.calLevels[c.level], tip: tip, why: t.calWhy + whyText(c), guru: c.guru ? t.calGuru : '' };
+        }),
+        careerTitle: t.careerTitle,
+        career: t.careerMonths(cal.filter(function(c) { return c.career; }).map(function(c) { return names[c.month]; }).join(', ')) + ' ' + t.careerAdvice[getBhagyank(answers.dob) - 1]
+      };
+    }
     function monthName(c) { return (currentLang === 'hi' ? MONTHS_HI : MONTHS_EN)[c.month] + ' ' + c.year; }
-    function monthCard(c, open) {
-      var t = texts(), tip = c.level === 'best' ? t.calBest : c.tip === 'mars' ? t.calMars : c.tip === 'seventh' ? t.calSeventh : t.calVenus[c.tip - 1];
-      return '<div class="month' + (open ? ' open' : '') + '"><div class="month-top"><span>' + monthName(c) + '</span><span class="tag ' + c.level + '">' + t.calLevels[c.level] + '</span></div>' +
-        '<p>' + tip + '</p><p class="why">' + t.calWhy + whyText(c) + '</p>' + (c.guru ? '<p class="guru">' + t.calGuru + '</p>' : '') + '</div>';
+    function monthCard(m, open) {
+      return '<div class="month' + (open ? ' open' : '') + '"><div class="month-top"><span>' + m.name + '</span><span class="tag ' + m.level + '">' + m.tag + '</span></div>' +
+        '<p>' + m.tip + '</p><p class="why">' + m.why + '</p>' + (m.guru ? '<p class="guru">' + m.guru + '</p>' : '') + '</div>';
     }
     function renderCalendar() {
-      var t = texts(), cal = getCalendar(), rest = cal.slice(1), full = !!getFullChart(), names = currentLang === 'hi' ? MONTHS_HI : MONTHS_EN;
-      var set = function(id, html) { document.getElementById(id).innerHTML = html; }, many = function(level) { return rest.filter(function(c) { return c.level === level; }).length; };
-      var when = monthName(cal[0]) + (currentLang === 'hi' ? ' से ' : ' to ') + monthName(cal[11]);
-      set('peek-cal-when', when); set('report-cal-when', when);
-      set('peek-cal-basis', t.calBasis(full)); set('report-cal-how', t.calHow(full));
-      set('peek-cal-open', monthCard(cal[0], true));
-      set('peek-cal-locked', rest.map(function(c) {
-        return '<li>' + names[c.month] + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></li>';
+      var c = calendarTexts(), rest = c.months.slice(1);
+      var set = function(id, html) { document.getElementById(id).innerHTML = html; }, many = function(level) { return rest.filter(function(m) { return m.level === level; }).length; };
+      set('peek-cal-when', c.when); set('report-cal-when', c.when);
+      set('peek-cal-basis', c.basis); set('report-cal-how', c.how);
+      set('peek-cal-open', monthCard(c.months[0], true));
+      set('peek-cal-locked', rest.map(function(m) {
+        return '<li>' + m.short + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></li>';
       }).join(''));
-      set('peek-cal-count', t.calCount(many('best'), many('good')));
-      set('report-cal', cal.map(function(c) { return monthCard(c); }).join(''));
-      set('report-career', t.careerMonths(cal.filter(function(c) { return c.career; }).map(function(c) { return names[c.month]; }).join(', ')) + ' ' + t.careerAdvice[getBhagyank(answers.dob) - 1]);
+      set('peek-cal-count', texts().calCount(many('best'), many('good')));
+      set('report-cal', c.months.map(function(m) { return monthCard(m); }).join(''));
+      set('report-career', c.career);
     }
     function rashiLabel(key) {
       var q = questions.filter(function(x) { return x.id === 'rashi'; })[0];
@@ -1982,9 +2075,7 @@
       rows.push([t.lblMulank, m + ', ' + (currentLang === 'hi' ? planet.planetHi : planet.planetEn)]);
       return rows;
     }
-    function chartRows() {
-      return chartList().map(function(r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
-    }
+    function rowsHtml(rows) { return rows.map(function(r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join(''); }
 
     // ---- The outline that fills in with every answer. The face stays blank until the real sketch. ----
     var HAIR = {
@@ -2090,19 +2181,30 @@
       var out = {};
       Object.keys(answers).forEach(function(k) { out[k] = answers[k]; });
       out.extra = 'Time: ' + (answers.birthTime || '-') + ' | Place: ' + (answers.birthPlace || '-') + ' | Manglik: ' + (answers.manglik || '-') + ' | Status: ' + (answers.status || '-') + ' | Wants to know: ' + (answers.wantToKnow || '-');
+      // latitude,longitude,time zone|first month of the calendar. Read by api/_lib/report.js
+      out.chart = (answers.birthPos ? answers.birthPos.join(',') : ',') + ',' + (answers.birthZone === undefined ? '' : answers.birthZone) + '|' + (answers.calFrom || '');
       out.email = cleanEmail(answers.email);
       out.lang = currentLang;
       return out;
     }
     function logQuizLead() { try { fetch('/api/save-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ answers: answersToSend() }) }).catch(function() {}); } catch (e) {} }
+    // The report must read the same on every page, after a reload and in the email, so what it depends on is fixed when the quiz ends
+    function fixChart() {
+      answers.calFrom = calendarStart();
+      if (!answers.birthPos) {
+        var city = answers.birthZone ? null : findCity(answers.birthPlace);
+        answers.birthPos = city && !city.zone ? [city.lat, city.lon] : false;
+      }
+      var hm = /^\d/.test(answers.birthTime || '') ? answers.birthTime.split(':') : [12, 0];
+      if (answers.birthZone && answers.birthZone !== '?') { var z = zoneHours(answers.birthZone, answers.dob, Number(hm[0]) + Number(hm[1]) / 60); answers.birthZone = isNaN(z) ? '?' : z; }
+    }
     function startAnalysis() {
-      handlePaymentClick(); logQuizLead(); showScreen('loading-screen');
+      fixChart(); handlePaymentClick(); logQuizLead(); showScreen('loading-screen');
       var step = 0;
       (function tick() {
         if (currentScreen !== 'loading-screen') return;
         var steps = i18n[currentLang].loadingSteps;
         if (step < steps.length) { document.getElementById('loading-step').textContent = steps[step++]; setTimeout(tick, 600); return; }
-        answers.calFrom = calendarStart();
         prepareReportAndPreview(); showScreen('preview-screen'); count('page');
       })();
     }
@@ -2132,7 +2234,8 @@
     function startInlinePayment() {
       if (paymentInProgress) return;
       handlePaymentClick();
-      var t = i18n[currentLang];
+      // This payment belongs to these answers, even if the customer goes back to the home page while it opens
+      var t = i18n[currentLang], ordered = answers, toSend = answersToSend();
       var errMsg = document.getElementById('pay-error-msg');
       errMsg.classList.add('hidden');
       function showPayError(text) {
@@ -2156,7 +2259,7 @@
         return fetch('/api/create-order', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ answers: answersToSend() })
+          body: JSON.stringify({ answers: toSend })
         });
       })
         .then(function(r) { return r.json(); })
@@ -2169,8 +2272,8 @@
             throw new Error(t.priceChanged(price));
           }
 
-          rememberOrder(data);
-          var contactClean = (answers.whatsappNumber || '').replace(/[^+\d]/g, '');
+          rememberOrder(data, ordered);
+          var contactClean = (ordered.whatsappNumber || '').replace(/[^+\d]/g, '');
           var options = {
             key: data.keyId,
             amount: data.amount,
@@ -2180,12 +2283,13 @@
             image: window.location.origin + '/img/logo-square.png',
             order_id: data.orderId,
             prefill: {
-              name: answers.userName || '',
+              name: ordered.userName || '',
               contact: contactClean
             },
             theme: { color: '#1450c4' },
             handler: function(response) {
               openPopup = null;
+              answers = ordered;
               verifyAndUnlockOnSamePage(response);
             },
             modal: {
@@ -2246,24 +2350,25 @@
 
     function retrySketch() {
       setSketchState('loading');
+      var paid = paidResponse, failed = function() { if (paidResponse === paid) setSketchState('pending'); };
       // A payment found again has no signature; generate-sketch.js checks it with Razorpay either way
-      if (!paidResponse.razorpay_signature) {
-        fetchRealSketch(paidResponse.razorpay_payment_id).catch(function() { setSketchState('pending'); });
+      if (!paid.razorpay_signature) {
+        fetchRealSketch(paid.razorpay_payment_id).catch(failed);
         return;
       }
       fetch('/api/verify-payment', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(paidResponse)
+        body: JSON.stringify(paid)
       })
         .then(function(r) { return r.json(); })
         .then(function(res) {
           if (!res.verified) {
             throw new Error(res.error || 'Payment verification failed');
           }
-          return fetchRealSketch(paidResponse.razorpay_payment_id);
+          return fetchRealSketch(paid.razorpay_payment_id);
         })
-        .catch(function() { setSketchState('pending'); });
+        .catch(failed);
     }
 
     // Also used by api/_lib/report.js for the email
@@ -2394,8 +2499,8 @@
       var profile = getMatchProfile(), t = texts();
       document.getElementById('teaser-initial').textContent = profile.initial;
       document.getElementById('teaser-rashi').textContent = profile.shortMatchRashi;
-      document.getElementById('preview-chart').innerHTML = chartRows();
-      document.getElementById('report-chart').innerHTML = chartRows() + fullChartRows();
+      document.getElementById('preview-chart').innerHTML = rowsHtml(chartList());
+      document.getElementById('report-chart').innerHTML = rowsHtml(chartList().concat(fullChartList()));
       renderBlurred();
       document.getElementById('report-question').textContent = profile.question;
       document.getElementById('report-answer').textContent = profile.answer;
@@ -2451,6 +2556,8 @@
             if (res.data.emailTo) { paid.emailTo = res.data.emailTo; paid.emailAuto = true; }
             savePaid(paid);
           }
+          // A second quiz may have been paid while this sketch was on its way
+          if (!paidResponse || paidResponse.razorpay_payment_id !== paymentId) return;
           emailState = { to: (paid && paid.emailTo) || res.data.emailTo || '', auto: paid ? paid.emailAuto : true, imageKey: res.data.imageKey };
           showSketch(res.data.imageDataUrl);
         });
@@ -2955,9 +3062,9 @@
       }
     }
     // reveal_orders: the last orders that were started here, each { id, key, answers, at }
-    function rememberOrder(data) {
+    function rememberOrder(data, ordered) {
       var list = (readSaved('reveal_orders') || []).slice(0, 4);
-      list.unshift({ id: data.orderId, key: data.orderKey, answers: answers, at: Date.now() });
+      list.unshift({ id: data.orderId, key: data.orderKey, answers: ordered, at: Date.now() });
       try { localStorage.setItem('reveal_orders', JSON.stringify(list)); } catch (e) {}
     }
     // Unlocks the sketch if one of those orders was paid
