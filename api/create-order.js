@@ -6,7 +6,7 @@ var readExtra = require('./_lib/report.js').readExtra;
 
 // index.html shows this price, so change both together
 var PRICE_RUPEES = 21;
-// The customer's own sketch, offered after the soulmate sketch. index.html shows it as selfPrice.
+// Three questions and the customer's own sketch, offered after the report. index.html shows it as selfPrice.
 var SELF_PRICE_RUPEES = 49;
 
 module.exports = async function handler(req, res) {
@@ -57,6 +57,8 @@ module.exports = async function handler(req, res) {
       if (first.error) return res.status(first.status).json({ error: first.error });
       notes = {
         kind: 'self',
+        // How many questions come with it (ask.js). Older orders have none.
+        questions: '3',
         forPayment: String(body.paymentId),
         userName: String(first.answers.userName).slice(0, 100),
         whatsappNumber: String(first.answers.whatsappNumber || '').slice(0, 30),
