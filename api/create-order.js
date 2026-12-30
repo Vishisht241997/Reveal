@@ -1,6 +1,7 @@
 var cleanEmail = require('./_lib/email.js').cleanEmail;
 var sign = require('./_lib/sign.js').sign;
 var lib = require('./_lib/sketch.js');
+var self = require('./_lib/self.js');
 
 // index.html shows this price, so change both together
 var PRICE_RUPEES = 21;
@@ -48,6 +49,7 @@ module.exports = async function handler(req, res) {
 
     if (body.kind === 'self') {
       // Only for someone who already has a soulmate sketch. The photo is never part of the order.
+      if (!await self.canSell()) return res.status(503).json({ error: 'Not available right now.' });
       var first = await lib.loadPaidOrder(String(body.paymentId || ''));
       if (first.error) return res.status(first.status).json({ error: first.error });
       notes = {

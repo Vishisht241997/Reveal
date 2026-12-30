@@ -1,5 +1,5 @@
 // The customer's own sketch, drawn from their photo after a second payment.
-// The photo only passes through: it is never logged, saved or put in a sheet.
+// The photo only passes through: it is never logged, saved or put in a sheet. The finished sketch and frame are.
 var lib = require('./sketch.js');
 
 // Its maker may keep photos and train on them, so the page's consent text and the Privacy Policy say so. Change them together with this.
@@ -111,4 +111,40 @@ async function drawSelf(order, photo, redraw) {
   return { status: 503, reason: reason };
 }
 
-module.exports = { PROMPT: PROMPT, MODEL: MODEL, cleanPhoto: cleanPhoto, loadSelfOrder: loadSelfOrder, saveNotes: saveNotes, drawSelf: drawSelf, MAX_EMAILS: MAX_EMAILS };
+// Selling starts only once every sale can be recorded: the leads sheet needs the script version that knows about it.
+async function canSell() {
+  if (!process.env.SKETCH_LINK_SHEET_URL || !process.env.REPLICATE_API_TOKEN) return false;
+  return lib.leadsScriptKnows('self-v1');
+}
+
+async function twice(save) { return await save() || save(); }
+
+// Leads sheet: marks the second payment on the customer's own row, next to the first one. The script counts a payment once.
+async function recordPaid(notes, paymentId) {
+  if (!await twice(function() { return lib.leadsScriptKnows('self-v1'); })) {
+    console.error('Own sketch payment not in the leads sheet:', paymentId);
+    return false;
+  }
+  return twice(function() {
+    return lib.postToSheet('Leads (own sketch)', process.env.GOOGLE_SHEET_WEBHOOK_URL, {
+      selfPaid: true,
+      paymentId: paymentId,
+      forPayment: notes.forPayment || '',
+      userName: notes.userName || '',
+      whatsappNumber: notes.whatsappNumber || ''
+    }, 20000);
+  });
+}
+
+// Sketch links sheet: one row per picture. The script skips an id it has just saved, so each picture has its own.
+function savePicture(notes, paymentId, what, redrawn, base64) {
+  var label = what === 'frame' ? '₹49 dono ek frame mein' : '₹49 apna sketch';
+  return twice(function() {
+    return lib.saveSketchRow({
+      userName: (notes.userName || 'Customer') + ' (' + label + (redrawn ? ', dobara' : '') + ')',
+      whatsappNumber: notes.whatsappNumber
+    }, paymentId + '-' + what + (redrawn ? '-2' : ''), base64, 30000);
+  });
+}
+
+module.exports = { canSell: canSell, recordPaid: recordPaid, savePicture: savePicture, PROMPT: PROMPT, MODEL: MODEL, cleanPhoto: cleanPhoto, loadSelfOrder: loadSelfOrder, saveNotes: saveNotes, drawSelf: drawSelf, MAX_EMAILS: MAX_EMAILS };

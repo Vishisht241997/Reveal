@@ -226,7 +226,28 @@ function markLeadPaid(answers, paymentId, ms) {
   }, ms);
 }
 
+// Newer messages to the leads sheet would be saved as a lead by an older script, so first ask whether the script knows them.
+// Each version of the script names what it knows: counts-v1, self-v1.
+var RECHECK_MS = 5 * 60 * 1000;
+var checks = {};
+function leadsScriptKnows(mark) {
+  var url = process.env.GOOGLE_SHEET_WEBHOOK_URL, last = checks[mark];
+  if (!url) return Promise.resolve(false);
+  if (last && (last.knows || Date.now() - last.at < RECHECK_MS)) return last.answer;
+  var check = checks[mark] = { at: Date.now() };
+  check.answer = fetchWithTimeout(url, { redirect: 'follow' }, 8000).then(async function(r) {
+    check.knows = r.ok && (await r.text()).indexOf(mark) !== -1;
+    return check.knows;
+  }).catch(function() {
+    delete checks[mark]; // no answer says nothing about the version, so ask again next time
+    return false;
+  });
+  return check.answer;
+}
+
 module.exports = {
+  postToSheet: postToSheet,
+  leadsScriptKnows: leadsScriptKnows,
   sleep: sleep,
   fetchWithTimeout: fetchWithTimeout,
   runModel: runModel,

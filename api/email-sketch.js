@@ -26,7 +26,7 @@ module.exports = async function handler(req, res) {
       if (order.error) return res.status(order.status).json({ ok: false });
       // The browser puts the frame together, so it cannot be checked here. The limit keeps this from being misused.
       var frame = self.cleanPhoto(body.image), mails = Number(order.notes.emails || 0);
-      if (!frame || !(order.notes.firstId || order.notes.redrawId)) return res.status(400).json({ ok: false });
+      if (!frame) return res.status(400).json({ ok: false });
       if (mails >= self.MAX_EMAILS) return res.status(429).json({ ok: false });
       await self.saveNotes(order, { emails: String(mails + 1) });
       var ok = await mailer.sendSketchEmail({ to: to, answers: order.notes, lang: body.lang, paymentId: paymentId, base64: frame.replace(/^data:image\/jpeg;base64,/, ''), pair: true });
