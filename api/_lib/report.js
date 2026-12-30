@@ -36,7 +36,7 @@ function readChart(chart) {
   return out;
 }
 
-// Returns { hello, rows: [[label, value]], parts: [[heading, text]], calendar }, all plain text. In parts, null is the place of the calendar.
+// Returns { hello, rows: [[label, value]], parts: [[heading, text]], calendar, kundali }, all plain text. In parts, null is the place of the calendar.
 function buildReport(notes, lang) {
   var p = loadPage();
   p.currentLang = lang === 'hi' ? 'hi' : 'en';
@@ -51,7 +51,8 @@ function buildReport(notes, lang) {
       [r.question, r.answer], null, [calendar.careerTitle, calendar.career], [t.repSec1, r.personalityStars + ' ' + r.personalityOpen],
       [t.repSec2, r.meeting], [t.repSec3, r.advice]
     ],
-    calendar: calendar
+    calendar: calendar,
+    kundali: p.kundaliTexts()
   };
 }
 
