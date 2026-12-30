@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Reveal: See the Face of Your Future Soulmate</title>
-  <meta name="description" content="Answer a few quick questions and get a personal pencil sketch of your soulmate with a Vedic love report. 18+ only, for entertainment." />
+  <title>Reveal: See the Face of Your Soulmate</title>
+  <meta name="description" content="Get a personal pencil sketch of your soulmate, a Vedic love report, a 12-month love calendar and career advice. For singles and married couples. 18+ only, for entertainment." />
   <link rel="canonical" href="https://www.thereveal.store/" />
   <!-- Link preview on WhatsApp, Instagram, Facebook. These apps keep old pictures, so give a changed picture a new file name -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Reveal" />
   <meta property="og:url" content="https://www.thereveal.store/" />
-  <meta property="og:title" content="See the Face of Your Future Soulmate" />
-  <meta property="og:description" content="Answer a few questions, get a pencil sketch of your soulmate. For fun." />
+  <meta property="og:title" content="See the Face of Your Soulmate" />
+  <meta property="og:description" content="Your soulmate sketch, a 12-month love calendar and career advice. For fun." />
   <meta property="og:image" content="https://www.thereveal.store/img/share-3.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
@@ -369,6 +369,8 @@
       .features { max-width: none; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 44px; }
       .features > div { display: flex; flex-direction: column; }
       .features .demo { flex: 1; }
+      .features .wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 48px; margin-top: 12px; }
+      .features .wide > * { flex: 1; margin-top: 0; }
       .people { max-width: none; grid-template-columns: 1fr 1fr; }
       .steps { max-width: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 40px; }
       .steps li { display: block; border-top: 1px solid var(--line); }
@@ -434,7 +436,7 @@
         </div>
       </div>
 
-      <div class="based"><span data-t="basedOn"></span><b data-t="based1"></b><b data-t="based2"></b><b data-t="based3"></b><b data-t="based4"></b></div>
+      <div class="based"><span data-t="basedOn"></span><b data-t="based1"></b><b data-t="based2"></b><b data-t="based3"></b><b data-t="based4"></b><b data-t="based5"></b></div>
 
       <div class="block">
         <h2 data-t="featHeading"></h2>
@@ -475,6 +477,21 @@
                 <div><dt data-t="repLbl3"></dt><dd>83%</dd></div>
                 <div><dt data-t="teaser1"></dt><dd>J / K</dd></div>
                 <div><dt data-t="repLbl4"></dt><dd data-t="exMonth"></dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="wide">
+            <div>
+              <h3 data-t="feat4Title"></h3>
+              <p data-t="feat4Desc"></p>
+            </div>
+            <div class="demo">
+              <p class="demo-top"><b data-t="feat4Card"></b><span data-t="example"></span></p>
+              <dl class="facts">
+                <div><dt data-t="exCal1"></dt><dd><span class="tag good" id="ex-good"></span></dd></div>
+                <div><dt data-t="exMonth"></dt><dd><span class="tag best" id="ex-best"></span></dd></div>
+                <div><dt data-t="exCal3"></dt><dd><span class="tag steady" id="ex-steady"></span></dd></div>
+                <div><dt data-t="exCareer"></dt><dd data-t="exCareerMonths"></dd></div>
               </dl>
             </div>
           </div>
@@ -877,7 +894,7 @@
 
     var i18n = {
       en: {
-        heroTitle: 'See the face of your future soulmate',
+        heroTitle: 'See the face of your soulmate',
         heroCta: 'See my soulmate',
         heroMeta: '18+ only, for entertainment. By continuing you agree to our',
         galHeading: 'Sample sketches',
@@ -933,6 +950,7 @@
         faqHeading: 'Frequently asked questions',
         faqs: [
           { q: 'How is my sketch made?', a: 'It is made from your answers and the look you choose. It is digital art for entertainment, not a photo of a real person or a prediction.' },
+          { q: 'I am married. Is it for me?', a: 'Yes. Choose “Married” in the quiz. Your questions, calendar and advice are then written for the two of you.' },
           { q: 'What if I do not know my birth time?', a: 'That is fine. Tap “I don’t know” and we will use your birth date. With the time and place we can also show your Nakshatra and Lagna.' },
           { q: 'Do I need to log in?', a: 'No. There is no account and no password. Just answer and see your match.' },
           { q: 'How long does it take?', a: 'About two minutes. Most answers are a single tap.' },
@@ -944,12 +962,12 @@
           { q: 'What if my sketch does not open?', a: 'Your payment stays safe. Open this site again on the same phone and your sketch will load. If it still does not open, message us on WhatsApp at +91 92191 61117 and we will help or refund you.' },
           { q: 'How is my sketch made?', a: 'It is made from your answers and the look you choose. It is digital art for entertainment, not a photo of a real person or a prediction.' }
         ],
-        heroCaption: 'Your soulmate sketch',
-        heroSubtitle: 'Drawn from your birth details and your answers.',
-        basedOn: 'Based on', based1: 'Rashi', based2: 'Nakshatra', based3: 'Lagna', based4: 'Mulank',
+        heroCaption: 'Sketch, love calendar and career',
+        heroSubtitle: 'Your next 12 months, from your birth details. Single or married.',
+        basedOn: 'Based on', based1: 'Rashi', based2: 'Nakshatra', based3: 'Lagna', based4: 'Mulank', based5: 'Dasha',
         example: 'Example',
         featHeading: 'A love reading made for you',
-        featSub: 'Your sketch, your birth details and your match, read together.',
+        featSub: 'Your sketch, your match and your next 12 months, in one report.',
         feat1Title: 'Your soulmate sketch',
         feat1Desc: 'Choose the age, look and hair you are drawn to. Your answers turn into a pencil portrait you can keep.',
         feat1Card: 'From answers to portrait',
@@ -961,6 +979,9 @@
         feat3Title: 'Compatibility and match',
         feat3Desc: 'See which Rashi suits you best, your Reveal Match Score, and the first letter of their name.',
         feat3Card: 'Your match', exMatch: 'Makar (Capricorn)', exMonth: 'July',
+        feat4Title: '12-month love calendar and career',
+        feat4Desc: 'See which months are good for love, marriage talks or time together, with the reason for each one. You also get your good months for work.',
+        feat4Card: 'Your next 12 months', exCal1: 'April', exCal3: 'August', exCareer: 'Good months for work', exCareerMonths: 'Feb, Mar, Jul, Oct',
         vibeHeading: 'Who are you drawn to?',
         vibeSub: 'Sample sketches for the four looks you can choose from.',
         vibeBtn: 'Start with my answers',
@@ -975,13 +996,16 @@
           { q: 'Lagna, your rising sign', a: 'The sign that was rising in the east when you were born. It needs your birth time and city.' },
           { q: 'Mulank and Bhagyank', a: 'Your two birth numbers and the planet behind each one.' },
           { q: 'Where and when you may meet', a: 'The month and the kind of place to look out for.' },
+          { q: '12-month love calendar', a: 'A line for each month: when to meet, when to talk about marriage and when to go slow, with the reason.' },
+          { q: 'Career: good months and advice', a: 'Good months for new work or interviews, and advice from your Bhagyank.' },
+          { q: 'If you are married', a: 'Your calendar is for the two of you. In place of the match and the first letter, you read about your partner’s nature and your time together.' },
           { q: 'Lucky day and colour', a: 'Small details to carry with you, based on your Rashi.' }
         ],
         stepsHeading: 'How Reveal works',
         step1Title: 'Build their look', step1Desc: 'Pick the age, vibe and hair. The outline starts to appear as you answer.',
         step2Title: 'Share your heart', step2Desc: 'A few quick taps about love and what you are looking for.',
         step3Title: 'Unlock your stars', step3Desc: 'Add your birth date, time and place to find your Rashi and Nakshatra.',
-        step4Title: 'Meet your match', step4Desc: 'See the Rashi that suits you best and the first letter of their name.',
+        step4Title: 'Meet your match', step4Desc: 'Open your sketch, your love report and your 12-month calendar.',
         startHeading: 'Start your reading',
         startItem1: 'Four short levels, about two minutes', startItem2: 'No account and no password', startItem3: 'In English and Hindi',
         startBtn: 'Begin level 1',
@@ -1125,7 +1149,7 @@
         }
       },
       hi: {
-        heroTitle: 'देखिए अपने फ्यूचर सोलमेट का चेहरा',
+        heroTitle: 'देखिए अपने सोलमेट का चेहरा',
         heroCta: 'मेरा सोलमेट देखें',
         heroMeta: 'केवल 18+, मनोरंजन के लिए। आगे बढ़कर आप इनसे सहमत होते हैं:',
         galHeading: 'सैंपल स्केच',
@@ -1181,6 +1205,7 @@
         faqHeading: 'अक्सर पूछे जाने वाले सवाल',
         faqs: [
           { q: 'मेरा स्केच कैसे बनता है?', a: 'यह आपके जवाबों और आपके चुने हुए लुक से बनता है। यह मनोरंजन के लिए डिजिटल कला है, किसी असली व्यक्ति की फोटो या भविष्यवाणी नहीं।' },
+          { q: 'मैं शादीशुदा हूँ। क्या यह मेरे लिए है?', a: 'जी हाँ। क्विज़ में “शादीशुदा” चुनें। फिर सवाल, कैलेंडर और सलाह आप दोनों के हिसाब से होंगे।' },
           { q: 'अगर जन्म का समय न पता हो?', a: 'कोई बात नहीं। “मुझे नहीं पता” दबाएं, हम जन्म तिथि से काम चला लेंगे। समय और जगह हो तो आपका नक्षत्र और लग्न भी दिखा सकते हैं।' },
           { q: 'क्या लॉगिन करना होगा?', a: 'नहीं। न अकाउंट, न पासवर्ड। बस जवाब दें और अपना मैच देखें।' },
           { q: 'कितना समय लगता है?', a: 'करीब दो मिनट। ज़्यादातर जवाब बस एक टैप में हो जाते हैं।' },
@@ -1192,12 +1217,12 @@
           { q: 'अगर स्केच न खुले तो?', a: 'आपका पेमेंट सुरक्षित रहता है। इसी फ़ोन पर यह साइट दोबारा खोलें, आपका स्केच आ जाएगा। फिर भी न खुले तो WhatsApp +91 92191 61117 पर मैसेज करें, हम मदद या रिफंड करेंगे।' },
           { q: 'मेरा स्केच कैसे बनता है?', a: 'यह आपके जवाबों और आपके चुने हुए लुक से बनता है। यह मनोरंजन के लिए डिजिटल कला है, किसी असली व्यक्ति की फोटो या भविष्यवाणी नहीं।' }
         ],
-        heroCaption: 'आपके सोलमेट का स्केच',
-        heroSubtitle: 'आपके जन्म विवरण और जवाबों से बनाया गया।',
-        basedOn: 'आधार', based1: 'राशि', based2: 'नक्षत्र', based3: 'लग्न', based4: 'मूलांक',
+        heroCaption: 'स्केच, लव कैलेंडर और करियर',
+        heroSubtitle: 'जन्म विवरण से आपके अगले 12 महीने। सिंगल और शादीशुदा, दोनों के लिए।',
+        basedOn: 'आधार', based1: 'राशि', based2: 'नक्षत्र', based3: 'लग्न', based4: 'मूलांक', based5: 'दशा',
         example: 'उदाहरण',
         featHeading: 'सिर्फ आपके लिए बनी लव रीडिंग',
-        featSub: 'आपका स्केच, जन्म विवरण और मैच, सब एक साथ।',
+        featSub: 'आपका स्केच, मैच और अगले 12 महीने, एक ही रिपोर्ट में।',
         feat1Title: 'आपके सोलमेट का स्केच',
         feat1Desc: 'उम्र, लुक और बाल चुनें। आपके जवाब एक पेंसिल पोर्ट्रेट बन जाते हैं, जिसे आप अपने पास रख सकते हैं।',
         feat1Card: 'जवाबों से पोर्ट्रेट तक',
@@ -1209,6 +1234,9 @@
         feat3Title: 'मिलान और मैच',
         feat3Desc: 'जानें कौन सी राशि आपके लिए सबसे अच्छी है, आपका Reveal Match Score कितना है और उनके नाम का पहला अक्षर क्या हो सकता है।',
         feat3Card: 'आपका मैच', exMatch: 'मकर', exMonth: 'जुलाई',
+        feat4Title: '12 महीने का लव कैलेंडर और करियर',
+        feat4Desc: 'देखें कौन से महीने प्यार, शादी की बात या साथ समय बिताने के लिए अच्छे हैं, और हर महीने की वजह क्या है। काम के लिए अच्छे महीने भी जानें।',
+        feat4Card: 'आपके अगले 12 महीने', exCal1: 'अप्रैल', exCal3: 'अगस्त', exCareer: 'काम के लिए अच्छे महीने', exCareerMonths: 'फ़रवरी, मार्च, जुलाई, अक्टूबर',
         vibeHeading: 'आपको कैसा साथी पसंद है?',
         vibeSub: 'चार लुक जिनमें से आप चुन सकते हैं, और उनके सैंपल स्केच।',
         vibeBtn: 'मेरे जवाबों से शुरू करें',
@@ -1223,13 +1251,16 @@
           { q: 'लग्न', a: 'आपके जन्म के समय पूर्व में उदय हो रही राशि। इसके लिए जन्म का समय और शहर चाहिए।' },
           { q: 'मूलांक और भाग्यांक', a: 'आपके दो जन्म अंक और उनके ग्रह।' },
           { q: 'कहाँ और कब मिल सकते हैं', a: 'वह महीना और वैसी जगह, जिन पर ध्यान देना है।' },
+          { q: '12 महीने का लव कैलेंडर', a: 'हर महीने की एक बात: कब मिलें, कब शादी की बात करें और कब धीरे चलें, वजह के साथ।' },
+          { q: 'करियर: अच्छे महीने और सलाह', a: 'नए काम या इंटरव्यू के लिए अच्छे महीने, और आपके भाग्यांक से सलाह।' },
+          { q: 'अगर आप शादीशुदा हैं', a: 'कैलेंडर आप दोनों के लिए बनता है। मैच और नाम के पहले अक्षर की जगह आपको साथी का स्वभाव और आप दोनों के समय के बारे में पढ़ने को मिलता है।' },
           { q: 'शुभ दिन और रंग', a: 'आपकी राशि के अनुसार छोटी-छोटी काम की बातें।' }
         ],
         stepsHeading: 'Reveal कैसे काम करता है',
         step1Title: 'उनका लुक बनाएं', step1Desc: 'उम्र, अंदाज़ और बाल चुनें। जवाब देते ही आउटलाइन बनने लगती है।',
         step2Title: 'दिल की बात बताएं', step2Desc: 'प्यार और आपकी पसंद के बारे में कुछ आसान टैप।',
         step3Title: 'अपने सितारे खोलें', step3Desc: 'जन्म की तारीख, समय और जगह डालें, और राशि व नक्षत्र जानें।',
-        step4Title: 'अपने मैच से मिलें', step4Desc: 'देखें कौन सी राशि आपके लिए सबसे अच्छी है और उनके नाम का पहला अक्षर।',
+        step4Title: 'अपने मैच से मिलें', step4Desc: 'अपना स्केच, लव रिपोर्ट और 12 महीने का कैलेंडर देखें।',
         startHeading: 'अपनी रीडिंग शुरू करें',
         startItem1: 'चार छोटे लेवल, करीब दो मिनट', startItem2: 'न अकाउंट, न पासवर्ड', startItem3: 'हिंदी और अंग्रेज़ी में',
         startBtn: 'लेवल 1 शुरू करें',
@@ -1441,6 +1472,7 @@
       renderList('landing-faq', t.faqs);
       renderList('preview-faq', t.payFaqs);
       renderList('inside-list', t.inside);
+      ['good', 'best', 'steady'].forEach(function(level) { document.getElementById('ex-' + level).textContent = t.calLevels[level]; });
       if (currentScreen === 'quiz-screen') renderQuestion();
       showEmailBox();
       renderSelf();
