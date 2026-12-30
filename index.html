@@ -313,7 +313,6 @@
     .btn:disabled { background: #c9ccd2; color: #4b505a; cursor: default; }
     #self-frame { width: 100%; aspect-ratio: 1; margin: 20px 0 18px; border: 1px solid var(--line); border-radius: 14px; background: #faf3e5; }
     #self-done .btn-line { margin-top: 10px; }
-    #self-share-note a { font-weight: 600; color: var(--blue); }
     #self-email-box { margin: 24px 0 0; text-align: center; }
     #self-email-box label { display: block; margin-bottom: 8px; font-weight: 500; }
     .redo { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; }
@@ -712,7 +711,7 @@
         <img id="self-frame" alt="" />
         <button type="button" class="btn" onclick="downloadFrame()" data-t="selfDownload"></button>
         <button id="self-share" type="button" class="btn-line" onclick="shareFrame()" data-t="selfShare"></button>
-        <p id="self-share-note" class="note center hidden" role="status"><span></span> <a href="https://api.whatsapp.com/send?text=https%3A%2F%2Fwww.thereveal.store" target="_blank" rel="noopener" data-t="selfOpenWa"></a></p>
+        <p id="self-share-note" class="note center hidden" role="status" data-t="selfShareHold"></p>
         <div id="self-email-box">
           <label for="self-email" data-t="selfEmailLbl"></label>
           <input id="self-email" class="field" type="email" inputmode="email" autocomplete="email" maxlength="100" />
@@ -1013,12 +1012,8 @@
         selfNote: 'Not a good likeness? You get one free redraw.', selfPaidNote: 'Already paid. There is no extra charge.',
         selfDrawing: 'Drawing your sketch', selfDrawingText: 'This usually takes less than a minute. Please keep this page open.',
         selfDone: function(name) { return name + ', here you are together'; },
-        selfDownload: 'Download picture', selfShare: 'Share on WhatsApp', selfOpenWa: 'Open WhatsApp',
-        selfShareNotes: {
-          copied: 'The picture is copied. In WhatsApp, open a chat and paste it with Ctrl+V (Cmd+V on a Mac).',
-          saved: 'The picture is downloaded. In WhatsApp, open a chat and attach it from your downloads.',
-          hold: 'Press and hold the picture above to save it, then send it in WhatsApp.'
-        },
+        selfDownload: 'Download picture', selfShare: 'Share on WhatsApp',
+        selfShareHold: 'Press and hold the picture above to save it, then send it in WhatsApp.',
         selfEmailLbl: 'Get this picture by email too',
         selfRedoTitle: 'Does it not look like you?', selfRedoText: 'You have one free redraw. Try a brighter, front-facing photo.', selfRedoBtn: 'Redraw my sketch',
         selfErr: {
@@ -1212,12 +1207,8 @@
         selfNote: 'चेहरा ठीक से न मिले, तो एक बार मुफ़्त में दोबारा बनेगा।', selfPaidNote: 'पेमेंट हो चुका है। और कोई चार्ज नहीं लगेगा।',
         selfDrawing: 'आपका स्केच बन रहा है', selfDrawingText: 'इसमें आमतौर पर एक मिनट से कम लगता है। कृपया यह पेज खुला रखें।',
         selfDone: function(name) { return name + ', यह रहे आप दोनों साथ'; },
-        selfDownload: 'तस्वीर डाउनलोड करें', selfShare: 'WhatsApp पर शेयर करें', selfOpenWa: 'WhatsApp खोलें',
-        selfShareNotes: {
-          copied: 'तस्वीर कॉपी हो गई है। WhatsApp में चैट खोलें और Ctrl+V (Mac पर Cmd+V) से पेस्ट करें।',
-          saved: 'तस्वीर डाउनलोड हो गई है। WhatsApp में चैट खोलें और डाउनलोड से तस्वीर जोड़ें।',
-          hold: 'ऊपर वाली तस्वीर को दबाकर रखें और सेव करें, फिर WhatsApp में भेजें।'
-        },
+        selfDownload: 'तस्वीर डाउनलोड करें', selfShare: 'WhatsApp पर शेयर करें',
+        selfShareHold: 'ऊपर वाली तस्वीर को दबाकर रखें और सेव करें, फिर WhatsApp में भेजें।',
         selfEmailLbl: 'यह तस्वीर ईमेल पर भी पाएँ',
         selfRedoTitle: 'चेहरा आपसे नहीं मिल रहा?', selfRedoText: 'एक बार मुफ़्त में दोबारा बनवा सकते हैं। ज़्यादा रोशनी वाली, सामने से ली गई फोटो दें।', selfRedoBtn: 'मेरा स्केच दोबारा बनाएँ',
         selfErr: {
@@ -2257,8 +2248,8 @@
       // The finished frame
       setText('self-done-title', t.selfDone(answers.userName || ''));
       show('self-redo', !self.redrawn);
-      show('self-share-note', !!selfShareNote);
-      document.querySelector('#self-share-note span').textContent = selfShareNote ? t.selfShareNotes[selfShareNote] : '';
+      show('self-share', isPhone());
+      show('self-share-note', selfHold);
       show('self-email-box', emailReady);
       setText('self-email-send', selfMail.sending ? t.emailSending : t.emailSend);
       document.getElementById('self-email-send').disabled = !!selfMail.sending;
@@ -2269,7 +2260,7 @@
 
     function openSelf() {
       var self = getSelf();
-      selfRedo = false; selfError = ''; selfMail = {}; selfShareNote = '';
+      selfRedo = false; selfError = ''; selfMail = {}; selfHold = false;
       if (!document.getElementById('self-email').value) document.getElementById('self-email').value = cleanEmail(answers.email) || emailState.to || '';
       showScreen('self-screen');
       renderSelf();
@@ -2584,27 +2575,16 @@
     function canShareFrame() {
       try { return !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.jpg', { type: 'image/jpeg' })] }); } catch (e) { return false; }
     }
-    // Phones hand the picture to WhatsApp themselves. A web page on a computer cannot, so there it is copied and WhatsApp opened for pasting.
-    var selfShareNote = '';
+    // Only phones can hand a picture to WhatsApp. On a computer just the link would arrive, so the button is not shown there.
+    var selfHold = false; // this phone cannot share pictures from a page either
     function shareFrame() {
       if (!selfFrame.url) return;
-      var tell = function(note) { selfShareNote = note; renderSelf(); };
-      if (isPhone()) {
-        if (!canShareFrame()) { tell('hold'); return; }
-        navigator.share({ files: [frameFile()] }).catch(function(e) { if (e.name !== 'AbortError') tell('hold'); });
-        return;
-      }
-      // Clipboards take PNG only
-      var png = loadImage(selfFrame.url).then(function(img) {
-        var c = document.createElement('canvas');
-        c.width = img.naturalWidth; c.height = img.naturalHeight;
-        c.getContext('2d').drawImage(img, 0, 0);
-        return new Promise(function(resolve) { c.toBlob(resolve, 'image/png'); });
-      });
-      Promise.resolve().then(function() { return navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]); })
-        .then(function() { tell('copied'); }, function() { downloadFrame(); tell('saved'); })
-        // If the browser stops this window, the link under the button is still there
-        .then(function() { window.open(document.querySelector('#self-share-note a').href, '_blank', 'noopener'); });
+      var hold = function() { selfHold = true; renderSelf(); };
+      if (!canShareFrame()) { hold(); return; }
+      var share = { files: [frameFile()] };
+      // An iPhone drops the picture when a text comes with it (WebKit bug 251500). The site's name is on the picture anyway.
+      if (/Android/i.test(navigator.userAgent)) share.text = 'https://www.thereveal.store';
+      navigator.share(share).catch(function(e) { if (e.name !== 'AbortError') hold(); });
     }
     function downloadFrame() {
       if (!selfFrame.url) return;
