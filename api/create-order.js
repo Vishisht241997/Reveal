@@ -2,7 +2,6 @@ var cleanEmail = require('./_lib/email.js').cleanEmail;
 var sign = require('./_lib/sign.js').sign;
 var lib = require('./_lib/sketch.js');
 var self = require('./_lib/self.js');
-var readExtra = require('./_lib/report.js').readExtra;
 
 // index.html shows this price, so change both together
 var PRICE_RUPEES = 21;
@@ -41,7 +40,7 @@ module.exports = async function handler(req, res) {
       whatsappNumber: String(answers.whatsappNumber || '').slice(0, 30),
       // Birth time, birth place and the other newer answers. Razorpay allows 15 notes of 256 characters.
       extra: String(answers.extra || '').slice(0, 250),
-      // Position and time zone of the birth place, and the first month of the calendar
+      // Position and time zone of the birth place
       chart: String(answers.chart || '').slice(0, 60),
       // Optional: where the sketch is also emailed, and the language of that email
       email: cleanEmail(answers.email),
@@ -62,7 +61,6 @@ module.exports = async function handler(req, res) {
         whatsappNumber: String(first.answers.whatsappNumber || '').slice(0, 30),
         lang: answers.lang === 'hi' ? 'hi' : 'en'
       };
-      if (readExtra(first.answers.extra).status === 'Married') notes.married = 'yes';
       amount = SELF_PRICE_RUPEES * 100;
     }
 

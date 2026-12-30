@@ -10,7 +10,6 @@ var TEXT = {
     help: 'Need help? WhatsApp us on +91 92191 61117. Your payment ID:',
     why: 'You got this email because this address was entered on thereveal.store. For entertainment only.',
     pairSubject: function(n) { return n + ', here you are together'; },
-    pairMarried: 'Here you are with your soulmate, in one frame. The picture is also attached, so you can save it.',
     pairIntro: 'Here you are with your future soulmate, in one frame. The picture is also attached, so you can save it.'
   },
   hi: {
@@ -20,7 +19,6 @@ var TEXT = {
     help: 'मदद चाहिए? WhatsApp करें: +91 92191 61117। आपकी पेमेंट ID:',
     why: 'यह ईमेल इसलिए आया क्योंकि यह पता thereveal.store पर डाला गया था। केवल मनोरंजन के लिए।',
     pairSubject: function(n) { return n + ', यह रही आप दोनों की तस्वीर'; },
-    pairMarried: 'यह रहे आप और आपके सोलमेट, एक ही फ्रेम में। तस्वीर साथ में अटैच भी है, ताकि आप उसे सेव कर सकें।',
     pairIntro: 'यह रहे आप और आपके फ्यूचर सोलमेट, एक ही फ्रेम में। तस्वीर साथ में अटैच भी है, ताकि आप उसे सेव कर सकें।'
   }
 };
@@ -51,17 +49,6 @@ function esc(s) {
   return String(s).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
 }
 
-function calendarHtml(c) {
-  var tag = { best: '#1450c4;color:#ffffff', good: '#eef3fd;color:#0f3f9e' };
-  return '<h2 style="margin:26px 0 6px;font-size:18px">' + esc(c.title) + '</h2><p style="margin:0 0 12px;font-size:14px;color:#5c616b">' + esc(c.when) + '</p>' + c.months.map(function(m) {
-    return '<div style="padding:12px 0;border-top:1px solid #e4e4df"><b>' + esc(m.name) + '</b> <span style="padding:2px 9px;border-radius:12px;font-size:13px;font-weight:600;background:' + (tag[m.level] || '#eeeeeb;color:#5c616b') + '">' + esc(m.tag) + '</span>' +
-      '<p style="margin:6px 0 0">' + esc(m.tip) + '</p><p style="margin:4px 0 0;font-size:14px;color:#5c616b">' + esc(m.why) + '</p>' + (m.guru ? '<p style="margin:4px 0 0;font-size:14px;color:#1c6b45">' + esc(m.guru) + '</p>' : '') + '</div>';
-  }).join('') + '<p style="margin:0;padding-top:12px;border-top:1px solid #e4e4df;font-size:14px;color:#5c616b">' + esc(c.how) + '</p>';
-}
-function calendarText(c) {
-  return [c.title, c.when].concat(c.months.map(function(m) { return '\n' + m.name + ' (' + m.tag + ')\n' + m.tip + '\n' + m.why + (m.guru ? '\n' + m.guru : ''); }), ['\n' + c.how]).join('\n');
-}
-
 // pair: the frame with the customer and the soulmate, which comes without the report
 function compose(answers, lang, paymentId, pair) {
   var t = TEXT[lang], name = String(answers.userName || '').replace(/\s+/g, ' ').trim();
@@ -73,9 +60,9 @@ function compose(answers, lang, paymentId, pair) {
     return '<tr><td style="padding:9px 12px 9px 0;border-top:1px solid #e4e4df;color:#5c616b;vertical-align:top">' + esc(r[0]) + '</td><td style="padding:9px 0;border-top:1px solid #e4e4df;font-weight:600">' + esc(r[1]) + '</td></tr>';
   }).join('');
   var parts = rep.parts.map(function(p) {
-    return p === null ? calendarHtml(rep.calendar) : '<h2 style="margin:26px 0 6px;font-size:18px">' + esc(p[0]) + '</h2><p style="margin:0">' + esc(p[1]) + '</p>';
+    return '<h2 style="margin:26px 0 6px;font-size:18px">' + esc(p[0]) + '</h2><p style="margin:0">' + esc(p[1]) + '</p>';
   }).join('');
-  var hello = pair ? t.pairSubject(name) : rep.hello || t.hello(name), intro = pair ? (answers.married ? t.pairMarried : t.pairIntro) : t.intro;
+  var hello = pair ? t.pairSubject(name) : t.hello(name), intro = pair ? t.pairIntro : t.intro;
   return {
     subject: pair ? hello : t.subject(name),
     html: '<div style="max-width:520px;margin:0 auto;padding:20px;font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#16181d">' +
@@ -83,7 +70,7 @@ function compose(answers, lang, paymentId, pair) {
       '<img src="cid:sketch" alt="" width="320" style="display:block;width:100%;max-width:320px;margin:0 auto 24px;border-radius:12px">' +
       '<table style="width:100%;border-collapse:collapse;font-size:15px">' + rows + '</table>' + parts +
       '<p style="margin:30px 0 0;padding-top:16px;border-top:1px solid #e4e4df;font-size:13px;color:#5c616b">' + t.help + ' ' + esc(paymentId) + '<br><br>' + t.why + '</p></div>',
-    text: [hello, intro].concat(rep.rows.map(function(r) { return r[0] + ': ' + r[1]; }), rep.parts.map(function(p) { return p === null ? calendarText(rep.calendar) : p[0] + '\n' + p[1]; }), [t.help + ' ' + paymentId, t.why]).join('\n\n')
+    text: [hello, intro].concat(rep.rows.map(function(r) { return r[0] + ': ' + r[1]; }), rep.parts.map(function(p) { return p[0] + '\n' + p[1]; }), [t.help + ' ' + paymentId, t.why]).join('\n\n')
   };
 }
 
@@ -111,4 +98,4 @@ async function sendSketchEmail(opts) {
   }
 }
 
-module.exports = { compose: compose, isReady: isReady, checkScript: checkScript, cleanEmail: cleanEmail, sendSketchEmail: sendSketchEmail };
+module.exports = { isReady: isReady, checkScript: checkScript, cleanEmail: cleanEmail, sendSketchEmail: sendSketchEmail };
