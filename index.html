@@ -220,13 +220,16 @@
     .field { width: 100%; min-height: 56px; padding: 0 16px; border: 1px solid #c9cbc8; border-radius: 14px; background: var(--card); font-size: 17px; }
     .field:focus { outline: 2px solid var(--blue); outline-offset: -1px; border-color: transparent; }
     .field::placeholder { color: #8a8e96; }
-    select.field { appearance: none; -webkit-appearance: none; padding: 0 30px 0 14px; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235c616b' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center; }
+    select.field { appearance: none; -webkit-appearance: none; padding: 0 30px 0 14px; }
+    select.field, .code .field { background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235c616b' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center; }
     .row3 { display: grid; grid-template-columns: 1fr 1.25fr 1.2fr; gap: 8px; }
-    .row-phone { display: grid; grid-template-columns: 112px 1fr; gap: 8px; }
+    .row-phone { display: grid; grid-template-columns: 132px 1fr; gap: 8px; }
     .code { position: relative; }
-    .code span { position: absolute; left: 15px; top: 0; line-height: 56px; font-size: 17px; pointer-events: none; }
-    .code select { color: transparent; }
+    /* The list lies unseen over the box, so autofill cannot paint its own text there */
+    .code select { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
     .code select option { color: var(--ink); }
+    .code .field { display: flex; align-items: center; padding: 0 30px 0 14px; white-space: nowrap; }
+    .code select:focus + .field { outline: 2px solid var(--blue); outline-offset: -1px; border-color: transparent; }
     .note { margin-top: 10px; font-size: 14px; color: var(--muted); }
     .err { margin-top: 10px; font-size: 14px; font-weight: 500; color: var(--red); }
     .ok { margin-top: 10px; font-size: 14px; font-weight: 500; color: var(--green); }
@@ -290,12 +293,13 @@
     .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; text-align: center; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
     .duo .art { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 4; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #f6f0e4; }
     .duo .you { border: 1.5px dashed #9c917e; color: #6d6657; padding: 10px; }
-    .duo img, #self-photo { width: 100%; height: 100%; object-fit: cover; }
+    .duo img, #self-photo, #self-live { width: 100%; height: 100%; object-fit: cover; }
     #self-back { min-height: 44px; padding-right: 16px; font-size: 14px; font-weight: 500; color: var(--muted); }
     #self-pick h2 + p { margin-top: 8px; color: var(--muted); }
     .pick { margin-top: 20px; padding: 22px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); text-align: center; }
     .pick-view { position: relative; width: 210px; aspect-ratio: 3 / 4; margin: 0 auto 16px; border-radius: 12px; overflow: hidden; }
     #self-photo { touch-action: none; cursor: grab; }
+    #self-live { display: block; transform: scaleX(-1); background: #17191e; }
     #self-guide { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 0 1px #000); }
     #self-fit { margin-bottom: 18px; }
     #self-fit label { position: absolute; clip-path: inset(50%); }
@@ -309,6 +313,7 @@
     .btn:disabled { background: #c9ccd2; color: #4b505a; cursor: default; }
     #self-frame { width: 100%; aspect-ratio: 1; margin: 20px 0 18px; border: 1px solid var(--line); border-radius: 14px; background: #faf3e5; }
     #self-done .btn-line { margin-top: 10px; }
+    #self-share-note a { font-weight: 600; color: var(--blue); }
     #self-email-box { margin: 24px 0 0; text-align: center; }
     #self-email-box label { display: block; margin-bottom: 8px; font-weight: 500; }
     .redo { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; }
@@ -673,6 +678,7 @@
           <div class="pick-view">
             <svg id="self-outline" viewBox="0 0 120 150" fill="none" stroke="#5c616b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="60" cy="58" rx="36" ry="46" stroke-dasharray="5 6"/><path d="M8 146c4-24 22-30 38-34M112 146c-4-24-22-30-38-34"/></svg>
             <canvas id="self-photo" class="hidden" width="896" height="1195"></canvas>
+            <video id="self-live" class="hidden" playsinline muted></video>
             <svg id="self-guide" class="hidden" viewBox="0 0 90 120" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="3 3" aria-hidden="true"><ellipse cx="45" cy="52" rx="27" ry="37"/></svg>
           </div>
           <div id="self-fit" class="hidden">
@@ -680,8 +686,10 @@
             <label for="self-zoom" data-t="selfZoom"></label>
             <input id="self-zoom" type="range" min="0" max="100" value="0" oninput="zoomPhoto(this.value)" />
           </div>
-          <button type="button" class="btn-line" onclick="document.getElementById('self-camera').click()" data-t="selfCamera"></button>
-          <button type="button" class="btn-line" onclick="document.getElementById('self-gallery').click()" data-t="selfGallery"></button>
+          <p id="self-camera-error" class="err hidden" role="alert" data-t="selfNoCamera"></p>
+          <button id="self-snap" type="button" class="btn hidden" onclick="takePhoto()" data-t="selfSnap"></button>
+          <button id="self-selfie" type="button" class="btn-line" onclick="openCamera()" data-t="selfCamera"></button>
+          <button type="button" class="btn-line" onclick="stopCamera(); renderSelf(); document.getElementById('self-gallery').click()" data-t="selfGallery"></button>
           <input id="self-camera" type="file" accept="image/*" capture="user" hidden onchange="pickPhoto(this)" />
           <input id="self-gallery" type="file" accept="image/*" hidden onchange="pickPhoto(this)" />
         </div>
@@ -704,6 +712,7 @@
         <img id="self-frame" alt="" />
         <button type="button" class="btn" onclick="downloadFrame()" data-t="selfDownload"></button>
         <button id="self-share" type="button" class="btn-line" onclick="shareFrame()" data-t="selfShare"></button>
+        <p id="self-share-note" class="note center hidden" role="status"><span></span> <a href="https://api.whatsapp.com/send?text=https%3A%2F%2Fwww.thereveal.store" target="_blank" rel="noopener" data-t="selfOpenWa"></a></p>
         <div id="self-email-box">
           <label for="self-email" data-t="selfEmailLbl"></label>
           <input id="self-email" class="field" type="email" inputmode="email" autocomplete="email" maxlength="100" />
@@ -988,7 +997,7 @@
         selfPickTitle: 'Add your photo', selfRedrawTitle: 'Redraw your sketch',
         selfTips: 'One clear photo of only you, face to the front, in good light. No sunglasses or mask.',
         selfFit: 'Move and zoom the photo so your face fills the outline.', selfZoom: 'Zoom',
-        selfCamera: 'Take a selfie', selfGallery: 'Choose from gallery',
+        selfCamera: 'Take a selfie', selfSnap: 'Take the photo', selfNoCamera: 'The camera did not open. Allow it in your browser and try again, or choose a photo from your gallery.', selfGallery: 'Choose from gallery',
         selfOkOwn: 'This is my own photo and I am 18 or older.',
         selfOkAi: 'I agree that Reveal sends this photo to an AI company to draw my sketch. That company may keep it and use it to improve its AI. Reveal keeps the finished sketch in its records.',
         selfSafe: 'We do not save your photo.',
@@ -998,7 +1007,12 @@
         selfNote: 'Not a good likeness? You get one free redraw.', selfPaidNote: 'Already paid. There is no extra charge.',
         selfDrawing: 'Drawing your sketch', selfDrawingText: 'This usually takes less than a minute. Please keep this page open.',
         selfDone: function(name) { return name + ', here you are together'; },
-        selfDownload: 'Download picture', selfShare: 'Share on WhatsApp',
+        selfDownload: 'Download picture', selfShare: 'Share on WhatsApp', selfOpenWa: 'Open WhatsApp',
+        selfShareNotes: {
+          copied: 'The picture is copied. In WhatsApp, open a chat and paste it with Ctrl+V (Cmd+V on a Mac).',
+          saved: 'The picture is downloaded. In WhatsApp, open a chat and attach it from your downloads.',
+          hold: 'Press and hold the picture above to save it, then send it in WhatsApp.'
+        },
         selfEmailLbl: 'Get this picture by email too',
         selfRedoTitle: 'Does it not look like you?', selfRedoText: 'You have one free redraw. Try a brighter, front-facing photo.', selfRedoBtn: 'Redraw my sketch',
         selfErr: {
@@ -1176,7 +1190,7 @@
         selfPickTitle: 'अपनी फोटो दें', selfRedrawTitle: 'अपना स्केच दोबारा बनवाएँ',
         selfTips: 'सिर्फ आपकी एक साफ फोटो, चेहरा सामने और रोशनी अच्छी हो। धूप का चश्मा या मास्क न हो।',
         selfFit: 'फोटो को खिसकाएँ और ज़ूम करें, ताकि चेहरा घेरे में भर जाए।', selfZoom: 'ज़ूम',
-        selfCamera: 'सेल्फी लें', selfGallery: 'गैलरी से चुनें',
+        selfCamera: 'सेल्फी लें', selfSnap: 'फोटो खींचें', selfNoCamera: 'कैमरा नहीं खुला। ब्राउज़र में कैमरे की अनुमति देकर दोबारा कोशिश करें, या गैलरी से फोटो चुनें।', selfGallery: 'गैलरी से चुनें',
         selfOkOwn: 'यह मेरी अपनी फोटो है और मेरी उम्र 18 वर्ष या उससे अधिक है।',
         selfOkAi: 'मैं सहमत हूँ कि Reveal मेरा स्केच बनाने के लिए यह फोटो एक AI कंपनी को भेजे। वह कंपनी इसे रख सकती है और अपने AI को बेहतर बनाने में इस्तेमाल कर सकती है। Reveal तैयार स्केच अपने रिकॉर्ड में रखता है।',
         selfSafe: 'हम आपकी फोटो सेव नहीं करते।',
@@ -1186,7 +1200,12 @@
         selfNote: 'चेहरा ठीक से न मिले, तो एक बार मुफ़्त में दोबारा बनेगा।', selfPaidNote: 'पेमेंट हो चुका है। और कोई चार्ज नहीं लगेगा।',
         selfDrawing: 'आपका स्केच बन रहा है', selfDrawingText: 'इसमें आमतौर पर एक मिनट से कम लगता है। कृपया यह पेज खुला रखें।',
         selfDone: function(name) { return name + ', यह रहे आप दोनों साथ'; },
-        selfDownload: 'तस्वीर डाउनलोड करें', selfShare: 'WhatsApp पर शेयर करें',
+        selfDownload: 'तस्वीर डाउनलोड करें', selfShare: 'WhatsApp पर शेयर करें', selfOpenWa: 'WhatsApp खोलें',
+        selfShareNotes: {
+          copied: 'तस्वीर कॉपी हो गई है। WhatsApp में चैट खोलें और Ctrl+V (Mac पर Cmd+V) से पेस्ट करें।',
+          saved: 'तस्वीर डाउनलोड हो गई है। WhatsApp में चैट खोलें और डाउनलोड से तस्वीर जोड़ें।',
+          hold: 'ऊपर वाली तस्वीर को दबाकर रखें और सेव करें, फिर WhatsApp में भेजें।'
+        },
         selfEmailLbl: 'यह तस्वीर ईमेल पर भी पाएँ',
         selfRedoTitle: 'चेहरा आपसे नहीं मिल रहा?', selfRedoText: 'एक बार मुफ़्त में दोबारा बनवा सकते हैं। ज़्यादा रोशनी वाली, सामने से ली गई फोटो दें।', selfRedoBtn: 'मेरा स्केच दोबारा बनाएँ',
         selfErr: {
@@ -1325,6 +1344,7 @@
 
     function showMySketchButton() { document.getElementById('my-sketch-btn').classList.toggle('hidden', !readSaved('reveal_paid')); }
     function showScreen(id) {
+      if (id !== 'self-screen') stopCamera();
       screens.forEach(function(s) { document.getElementById(s).classList.add('hidden'); });
       document.getElementById(id).classList.remove('hidden');
       currentScreen = id;
@@ -1447,7 +1467,7 @@
           var item = c.split('|');
           return '<option value="' + item[1] + '"' + (selCode === item[1] ? ' selected' : '') + '>' + item[0] + '</option>';
         }).join('');
-        container.innerHTML = '<div><div class="row-phone"><div class="code"><select id="country-code-select" class="field" aria-label="' + t.phoneCountryLbl + '" onchange="showCountryCode()">' + countryOpts + '</select><span id="country-code-text" aria-hidden="true"></span></div>' +
+        container.innerHTML = '<div><div class="row-phone"><div class="code"><select id="country-code-select" autocomplete="tel-country-code" aria-label="' + t.phoneCountryLbl + '" onchange="showCountryCode()">' + countryOpts + '</select><span id="country-code-text" class="field" aria-hidden="true"></span></div>' +
           '<input id="phone-input" class="field" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="' + t.phoneInputLbl + '" value="' + (answers.phoneLocal || '') + '" placeholder="' + t.phonePh + '" /></div>' +
           errLine + '<p class="note">' + t.phoneHelper + '</p>' +
           (emailReady ? '<label class="email-label" for="email-input">' + t.emailLbl + '</label><input id="email-input" class="field" type="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="name@gmail.com" /><p id="email-note" class="note" aria-live="polite">' + t.emailHelper + '</p>' : '') +
@@ -1527,7 +1547,10 @@
       return '<select id="' + id + '" class="field" aria-label="' + label + '" onchange="onDobDropdownChange()"><option value="">' + label + '</option>' +
         items.map(function(it) { return '<option value="' + it[0] + '"' + (it[0] === selected ? ' selected' : '') + '>' + it[1] + '</option>'; }).join('') + '</select>';
     }
-    function showCountryCode() { document.getElementById('country-code-text').textContent = document.getElementById('country-code-select').value; }
+    function showCountryCode() {
+      var sel = document.getElementById('country-code-select');
+      document.getElementById('country-code-text').textContent = sel.options[sel.selectedIndex].text.split(' ')[0] + ' ' + sel.value; // flag and code
+    }
     function wireInput(id, submit) {
       var inp = document.getElementById(id);
       inp.addEventListener('input', function() { document.getElementById('input-error').classList.add('hidden'); });
@@ -1754,6 +1777,7 @@
     function submitPhoneQuestion() {
       var sel = document.getElementById('country-code-select'), inp = document.getElementById('phone-input'), errEl = document.getElementById('input-error');
       var code = sel ? sel.value : '+91', raw = inp ? inp.value.trim() : '', digits = raw.replace(/\D/g, '');
+      if (code === '+91') digits = digits.replace(/^(0|91)(?=\d{10}$)/, ''); // autofill may add the code again
       var valid = code === '+91' ? digits.length === 10 : (digits.length >= 6 && digits.length <= 15);
       if (!valid) { if (errEl) { errEl.textContent = i18n[currentLang].errPhone; errEl.classList.remove('hidden'); } if (inp) inp.focus(); return; }
       answers.countryCode = code; answers.phoneLocal = digits; answers.whatsappNumber = code + ' ' + digits; nextStep();
@@ -2201,11 +2225,17 @@
       show('self-done', done);
       // Choosing the photo
       setText('self-pick-title', selfRedo ? t.selfRedrawTitle : t.selfPickTitle);
-      show('self-outline', !selfShot);
-      ['self-photo', 'self-guide', 'self-fit'].forEach(function(id) { show(id, !!selfShot); });
+      show('self-outline', !selfShot && !selfCam);
+      show('self-photo', !!selfShot && !selfCam);
+      show('self-fit', !!selfShot && !selfCam);
+      show('self-guide', !!selfShot || !!selfCam);
+      show('self-live', !!selfCam);
+      show('self-snap', !!selfCam);
+      show('self-selfie', !selfCam);
+      show('self-camera-error', selfNoCam);
       var go = document.getElementById('self-go');
       go.textContent = selfBusy ? t.payOpening : selfRedo ? t.selfRedrawGo : self.paymentId ? t.selfDraw : t.selfPay(selfPrice);
-      go.disabled = !!selfBusy || !selfShot || !document.getElementById('self-ok-own').checked || !document.getElementById('self-ok-ai').checked;
+      go.disabled = !!selfBusy || !selfShot || !!selfCam || !document.getElementById('self-ok-own').checked || !document.getElementById('self-ok-ai').checked;
       setText('self-go-note', self.paymentId ? t.selfPaidNote : t.selfNote);
       var id = self.paymentId || '';
       setText('self-error', selfError === 'busy' ? t.selfErrBusy(id) : selfError === 'used' ? t.selfErrUsed(id) : t.selfErr[selfError] || selfError);
@@ -2214,7 +2244,8 @@
       // The finished frame
       setText('self-done-title', t.selfDone(answers.userName || ''));
       show('self-redo', !self.redrawn);
-      show('self-share', canShareFrame());
+      show('self-share-note', !!selfShareNote);
+      document.querySelector('#self-share-note span').textContent = selfShareNote ? t.selfShareNotes[selfShareNote] : '';
       show('self-email-box', emailReady);
       setText('self-email-send', selfMail.sending ? t.emailSending : t.emailSend);
       document.getElementById('self-email-send').disabled = !!selfMail.sending;
@@ -2225,7 +2256,7 @@
 
     function openSelf() {
       var self = getSelf();
-      selfRedo = false; selfError = ''; selfMail = {};
+      selfRedo = false; selfError = ''; selfMail = {}; selfShareNote = '';
       if (!document.getElementById('self-email').value) document.getElementById('self-email').value = cleanEmail(answers.email) || emailState.to || '';
       showScreen('self-screen');
       renderSelf();
@@ -2238,10 +2269,50 @@
       renderSelf();
     }
 
+    // Phones have their own camera app behind the file button. Computers ignore that and open a folder, so there the camera is shown on the page.
+    function isPhone() {
+      return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    }
+    var selfCam = null, selfNoCam = false, camAsked = 0;
+    function openCamera() {
+      selfNoCam = false;
+      if (isPhone()) { renderSelf(); document.getElementById('self-camera').click(); return; }
+      var asked = ++camAsked;
+      Promise.resolve().then(function() {
+        return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } } });
+      }).then(function(stream) {
+        // Another choice was made while the browser asked for permission
+        if (asked !== camAsked || currentScreen !== 'self-screen') { stream.getTracks().forEach(function(track) { track.stop(); }); return; }
+        selfCam = stream;
+        var live = document.getElementById('self-live');
+        live.srcObject = stream;
+        live.play().catch(function() {});
+        renderSelf();
+      }).catch(function() { if (asked === camAsked) { selfNoCam = true; renderSelf(); } });
+    }
+    function stopCamera() {
+      camAsked++;
+      selfNoCam = false;
+      if (!selfCam) return;
+      selfCam.getTracks().forEach(function(track) { track.stop(); });
+      selfCam = null;
+      document.getElementById('self-live').srcObject = null;
+    }
+    function takePhoto() {
+      var live = document.getElementById('self-live'), c = document.createElement('canvas');
+      if (!live.videoWidth) return; // not showing a picture yet
+      c.width = live.videoWidth; c.height = live.videoHeight;
+      c.getContext('2d').drawImage(live, 0, 0);
+      stopCamera();
+      c.toBlob(loadPhoto, 'image/jpeg', 0.95);
+    }
+
     function pickPhoto(input) {
       var file = input.files && input.files[0];
       input.value = '';
-      if (!file) return;
+      if (file) { stopCamera(); loadPhoto(file); }
+    }
+    function loadPhoto(file) {
       var url = URL.createObjectURL(file), img = new Image();
       var finish = function(shot, error) {
         URL.revokeObjectURL(url);
@@ -2487,11 +2558,31 @@
       for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
       return new File([bytes], 'Reveal-Together.jpg', { type: 'image/jpeg' });
     }
-    // Phones can hand a picture to WhatsApp; most computers cannot, so the button stays away there
     function canShareFrame() {
       try { return !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.jpg', { type: 'image/jpeg' })] }); } catch (e) { return false; }
     }
-    function shareFrame() { if (selfFrame.url) navigator.share({ files: [frameFile()] }).catch(function() {}); }
+    // Phones hand the picture to WhatsApp themselves. A web page on a computer cannot, so there it is copied and WhatsApp opened for pasting.
+    var selfShareNote = '';
+    function shareFrame() {
+      if (!selfFrame.url) return;
+      var tell = function(note) { selfShareNote = note; renderSelf(); };
+      if (isPhone()) {
+        if (!canShareFrame()) { tell('hold'); return; }
+        navigator.share({ files: [frameFile()] }).catch(function(e) { if (e.name !== 'AbortError') tell('hold'); });
+        return;
+      }
+      // Clipboards take PNG only
+      var png = loadImage(selfFrame.url).then(function(img) {
+        var c = document.createElement('canvas');
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        c.getContext('2d').drawImage(img, 0, 0);
+        return new Promise(function(resolve) { c.toBlob(resolve, 'image/png'); });
+      });
+      Promise.resolve().then(function() { return navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]); })
+        .then(function() { tell('copied'); }, function() { downloadFrame(); tell('saved'); })
+        // If the browser stops this window, the link under the button is still there
+        .then(function() { window.open(document.querySelector('#self-share-note a').href, '_blank', 'noopener'); });
+    }
     function downloadFrame() {
       if (!selfFrame.url) return;
       var link = document.createElement('a');
