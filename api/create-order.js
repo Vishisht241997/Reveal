@@ -1,6 +1,8 @@
-var offer = require('./_lib/offer.js');
 var cleanEmail = require('./_lib/email.js').cleanEmail;
 var sign = require('./_lib/sign.js').sign;
+
+// index.html shows this price, so change both together
+var PRICE_RUPEES = 21;
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -39,7 +41,7 @@ module.exports = async function handler(req, res) {
       lang: answers.lang === 'hi' ? 'hi' : 'en'
     };
 
-    var amount = offer.priceFor(body.offerToken) * 100;
+    var amount = PRICE_RUPEES * 100;
 
     var auth = Buffer.from(keyId + ':' + keySecret).toString('base64');
     var orderRes = await fetch('https://api.razorpay.com/v1/orders', {
