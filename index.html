@@ -122,8 +122,47 @@
     .strip::-webkit-scrollbar { display: none; }
     .strip img { width: 170px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); background: #f6efe2; flex: none; scroll-snap-align: center; }
 
-    .based { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 20px; padding-top: 34px; color: #7b808a; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
-    .based span { font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+    .chip { position: absolute; display: grid; padding: 7px 13px 8px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; box-shadow: 0 6px 18px rgba(23, 25, 30, .08); text-align: left; font-size: 14px; line-height: 1.3; }
+    .chip i { font-style: normal; font-size: 12px; color: var(--muted); }
+    .chip b { font-weight: 600; }
+    .chip-a { left: -7%; bottom: 14%; }
+    .chip-b { right: -9%; top: 16%; }
+
+    .gets { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 18px; margin-top: 44px; }
+    .gets svg { width: 28px; height: 28px; margin-bottom: 10px; fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .gets b { display: block; font-weight: 600; letter-spacing: -0.01em; }
+    .gets span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+
+    /* The birth chart, on a night sky */
+    .sky { margin: 0 calc(var(--gutter) * -1); padding: 52px var(--gutter) 48px; color: #f3efe4; background: #141b3c; }
+    .sky-head { max-width: 480px; margin: 0 auto; text-align: center; }
+    .sky-head p { max-width: 36ch; margin: 10px auto 0; color: #b9bfd6; }
+    .sky-chart { width: min(100%, 320px); margin: 30px auto 0; }
+    .sky-chart p { margin-top: 10px; text-align: center; font-size: 13px; color: #b9bfd6; }
+    .sky dl { max-width: 480px; margin: 26px auto 0; }
+    .sky dl > div { padding: 16px 0; border-top: 1px solid #303a66; }
+    .sky dl > div:first-child { border-top: 0; }
+    .sky dt { font-weight: 600; font-size: 18px; }
+    .sky .on dt { color: #f4bf55; }
+    .sky dd { color: #b9bfd6; }
+    .sky dt + dd { color: #f3efe4; }
+    .kundali { width: 100%; height: auto; }
+    .k-line { fill: none; stroke: currentColor; stroke-width: 1.2; }
+    .k-seventh { fill: var(--blue-tint); }
+    .kundali text { text-anchor: middle; dominant-baseline: central; fill: currentColor; }
+    .k-planet { font-size: 15px; font-weight: 600; }
+    .k-sign { font-size: 11px; opacity: .65; }
+    .sky .k-line { stroke: #d9b877; }
+    .sky .k-seventh { fill: #f4bf55; fill-opacity: .2; }
+    #report-kundali { width: min(100%, 320px); margin: 16px auto 14px; }
+
+    .year { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .year li { padding: 7px 4px 8px; border-radius: 9px; background: #f0f0ed; color: var(--muted); text-align: center; font-weight: 600; line-height: 1.3; }
+    .year span { display: block; font-size: 11px; font-weight: 500; }
+    .year .good { background: var(--blue-tint); color: var(--blue-dark); }
+    .year .best { background: var(--blue); color: #fff; }
+    .year-work { margin-top: 12px; color: var(--muted); }
+    .year-work b { color: var(--ink); font-weight: 500; }
 
     .features { display: grid; gap: 44px; max-width: 480px; margin: 34px auto 0; }
     .features h3 + p { margin-top: 6px; color: var(--muted); }
@@ -250,6 +289,10 @@
     .p-art .btn { max-width: 340px; margin: 16px auto 0; }
     .pay-head > div { flex: none; text-align: right; }
     .p-art .ticks { width: fit-content; margin: 14px auto 0; font-size: 15px; }
+    .offer { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: center; }
+    .offer .paper { width: 100%; max-width: 230px; }
+    .offer .ticks { width: auto; margin: 8px 0 0; line-height: 1.35; }
+    .offer .ticks li { padding: 5px 0 5px 24px; color: var(--ink); }
     .preview { display: grid; gap: 26px; padding-top: 14px; }
     .preview h2 { font-size: 30px; }
     .paper { position: relative; width: min(56vw, 230px); aspect-ratio: 3 / 4; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #f6f0e4; border: 1px solid var(--line); }
@@ -369,8 +412,16 @@
       .features { max-width: none; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 44px; }
       .features > div { display: flex; flex-direction: column; }
       .features .demo { flex: 1; }
-      .features .wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 48px; margin-top: 12px; }
-      .features .wide > * { flex: 1; margin-top: 0; }
+      .gets { grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 64px; }
+      .chip { font-size: 16px; padding: 10px 18px 11px; }
+      .chip i { font-size: 13px; }
+      .chip-a { left: -4%; }
+      .chip-b { right: -3%; }
+      .sky { display: grid; grid-template-columns: 1fr 380px; column-gap: 72px; margin: 0; padding: 56px 60px; border-radius: 28px; }
+      .sky-head { margin: 0; text-align: left; align-self: end; }
+      .sky-head p { margin-left: 0; }
+      .sky-chart { grid-column: 2; grid-row: 1 / 3; width: 100%; margin: 0; align-self: center; }
+      .sky dl { width: 100%; margin: 18px 0 0; }
       .people { max-width: none; grid-template-columns: 1fr 1fr; }
       .steps { max-width: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 40px; }
       .steps li { display: block; border-top: 1px solid var(--line); }
@@ -433,10 +484,35 @@
           </g>
           </svg>
           <div class="face" id="face"><img class="on" src="/img/sketch-8.webp" alt="" /></div>
+          <span class="chip chip-a"><i data-t="based1"></i><b data-t="exMoonShort"></b></span>
+          <span class="chip chip-b"><i data-t="chipMonth"></i><b data-t="exMonth"></b></span>
         </div>
       </div>
 
-      <div class="based"><span data-t="basedOn"></span><b data-t="based1"></b><b data-t="based2"></b><b data-t="based3"></b><b data-t="based4"></b><b data-t="based5"></b></div>
+      <ul class="gets">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M4.5 20.5c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8"/></svg><b data-t="get1"></b><span data-t="get1Sub"></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5h17v17h-17zM3.5 3.5l17 17M20.5 3.5l-17 17M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/></svg><b data-t="get2"></b><span data-t="get2Sub"></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8"/><path d="M12 17.6c-1.800-1.200-2.6-2-2.6-3a1.300 1.300 0 0 1 2.6-.5 1.300 1.300 0 0 1 2.6.5c0 1-.8 1.800-2.6 3z"/></svg><b data-t="get3"></b><span data-t="get3Sub"></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8h17v12h-17zM9 8V5h6v3M3.5 13h17"/></svg><b data-t="get4"></b><span data-t="get4Sub"></span></li>
+      </ul>
+
+      <div class="block">
+        <div class="sky">
+          <div class="sky-head">
+            <h2 data-t="skyHeading"></h2>
+            <p data-t="skySub"></p>
+          </div>
+          <div class="sky-chart">
+            <div id="sample-kundali"></div>
+            <p><span data-t="example"></span></p>
+          </div>
+          <dl>
+            <div><dt data-t="sky1"></dt><dd data-t="sky1Ex"></dd><dd data-t="sky1Text"></dd></div>
+            <div class="on"><dt data-t="sky2"></dt><dd data-t="sky2Ex"></dd><dd data-t="sky2Text"></dd></div>
+            <div><dt data-t="sky3"></dt><dd data-t="sky3Ex"></dd><dd data-t="sky3Text"></dd></div>
+          </dl>
+        </div>
+      </div>
 
       <div class="block">
         <h2 data-t="featHeading"></h2>
@@ -455,44 +531,25 @@
             </div>
           </div>
           <div>
-            <h3 data-t="feat2Title"></h3>
-            <p data-t="feat2Desc"></p>
-            <div class="demo">
-              <p class="demo-top"><b data-t="feat2Card"></b><span data-t="example"></span></p>
-              <dl class="facts">
-                <div><dt data-t="lblMoon"></dt><dd data-t="exMoon"></dd></div>
-                <div><dt data-t="lblNakshatra"></dt><dd data-t="exNakshatra"></dd></div>
-                <div><dt data-t="lblLagna"></dt><dd data-t="exLagna"></dd></div>
-                <div><dt data-t="lblMulank"></dt><dd data-t="exMulank"></dd></div>
-              </dl>
-            </div>
-          </div>
-          <div>
             <h3 data-t="feat3Title"></h3>
             <p data-t="feat3Desc"></p>
             <div class="demo">
               <p class="demo-top"><b data-t="feat3Card"></b><span data-t="example"></span></p>
               <dl class="facts">
                 <div><dt data-t="teaser2"></dt><dd data-t="exMatch"></dd></div>
-                <div><dt data-t="repLbl3"></dt><dd>83%</dd></div>
+                <div><dt data-t="repLbl3"></dt><dd>88%</dd></div>
                 <div><dt data-t="teaser1"></dt><dd>J / K</dd></div>
                 <div><dt data-t="repLbl4"></dt><dd data-t="exMonth"></dd></div>
               </dl>
             </div>
           </div>
-          <div class="wide">
-            <div>
-              <h3 data-t="feat4Title"></h3>
-              <p data-t="feat4Desc"></p>
-            </div>
+          <div>
+            <h3 data-t="feat4Title"></h3>
+            <p data-t="feat4Desc"></p>
             <div class="demo">
               <p class="demo-top"><b data-t="feat4Card"></b><span data-t="example"></span></p>
-              <dl class="facts">
-                <div><dt data-t="exCal1"></dt><dd><span class="tag good" id="ex-good"></span></dd></div>
-                <div><dt data-t="exMonth"></dt><dd><span class="tag best" id="ex-best"></span></dd></div>
-                <div><dt data-t="exCal3"></dt><dd><span class="tag steady" id="ex-steady"></span></dd></div>
-                <div><dt data-t="exCareer"></dt><dd data-t="exCareerMonths"></dd></div>
-              </dl>
+              <ul class="year" id="sample-year"></ul>
+              <p class="year-work"><span data-t="exCareer"></span> <b data-t="exCareerMonths"></b></p>
             </div>
           </div>
         </div>
@@ -599,7 +656,19 @@
           <p class="muted" style="margin-top: 10px;" data-t="previewSubtext"></p>
         </div>
         <div class="p-art">
-          <div class="paper" id="preview-portrait" aria-hidden="true">
+          <div class="offer">
+            <div class="paper" id="preview-portrait" aria-hidden="true">
+            </div>
+            <div>
+              <h3 id="offer-title"></h3>
+              <ul class="ticks">
+                <li data-t="offer1"></li>
+                <li data-t="offer2"></li>
+                <li data-t="offer3"></li>
+                <li data-t="offer4"></li>
+                <li data-t="offer5"></li>
+              </ul>
+            </div>
           </div>
           <button id="photo-pay-btn" type="button" class="btn" onclick="startInlinePayment()"></button>
           <p id="pay-error-msg" class="err center hidden" role="alert"></p>
@@ -623,6 +692,7 @@
           <p class="peek-note" data-t="peekLocked"></p>
           <ul>
             <li id="peek-question"></li>
+            <li data-t="kundaliTitle"></li>
             <li data-t="repSec2"></li>
             <li data-t="peekScore"></li>
             <li data-t="peekCareer"></li>
@@ -636,6 +706,7 @@
           </div>
           <ul class="ticks">
             <li data-t="payItem1"></li>
+            <li data-t="payItemKundali"></li>
             <li data-t="payItem2"></li>
             <li data-t="payItemCal"></li>
             <li data-t="payItem3"></li>
@@ -707,6 +778,13 @@
           <div><dt data-t="repAstro1Lbl"></dt><dd id="report-graha"></dd></div>
           <div><dt data-t="repAstro2Lbl"></dt><dd id="report-remedy-meta"></dd></div>
         </dl>
+        <article>
+          <h3 data-t="kundaliTitle"></h3>
+          <div id="report-kundali"></div>
+          <p class="small muted" id="report-kundali-key"></p>
+          <p id="report-kundali-seventh"></p>
+          <p class="small muted" id="report-kundali-how"></p>
+        </article>
         <article><h3 id="report-question"></h3><p id="report-answer"></p></article>
         <article class="cal">
           <h3 data-t="calTitle"></h3>
@@ -929,19 +1007,22 @@
         loadingHeading: 'Preparing your reading',
         loadingSteps: ['Reading your birth date', 'Matching your Rashi', 'Getting your preview ready'],
         previewHeading: function(name) { return name + ', your match is here'; },
-        previewSubtext: 'Your sketch is drawn after you pay and opens right here, usually in under a minute.',
+        previewSubtext: 'Your sketch and full astrology report open right here after you pay, usually in under a minute.',
         priceChanged: function(price) { return 'The price is now ₹' + price + '. Tap again to pay.'; },
         trustPay: 'Secure payment by Razorpay. UPI works.',
         trustRefund: 'Full refund if you do not get your sketch.',
         trustOnce: function(price) { return '₹' + price + ' only once. No other charge.'; },
-        photoPayBtn: function(price) { return 'Unlock my sketch for ₹' + price; },
+        photoPayBtn: function(price) { return 'Get sketch + full report for ₹' + price; },
         peekLocked: 'Opens with your full report',
         peekScore: 'Reveal Match Score and best month',
+        offerTitle: function(price) { return 'All this for ₹' + price; },
+        offer1: 'Soulmate sketch', offer2: 'Your Kundali', offer3: '12-month love calendar', offer4: 'Career: good months', offer5: 'Match score and first letter',
         payTitle: 'Your sketch and full report',
         payItem1: 'Pencil sketch you can download',
         payItem2: 'Personality, and where and when you may meet',
+        payItemKundali: 'Your Kundali with all nine planets',
         payItem3: 'One-time payment, no subscription',
-        stickyPayBtn: function(price) { return 'Pay ₹' + price + ' and see my sketch'; },
+        stickyPayBtn: function(price) { return 'Get sketch + full report for ₹' + price; },
         payOpening: 'Opening secure payment...',
         payUnavailable: 'The payment window could not load. Please check your internet and tap again.',
         payError: 'Payment was cancelled or could not complete. Please try again.',
@@ -962,26 +1043,28 @@
           { q: 'What if my sketch does not open?', a: 'Your payment stays safe. Open this site again on the same phone and your sketch will load. If it still does not open, message us on WhatsApp at +91 92191 61117 and we will help or refund you.' },
           { q: 'How is my sketch made?', a: 'It is made from your answers and the look you choose. It is digital art for entertainment, not a photo of a real person or a prediction.' }
         ],
-        heroCaption: 'Sketch, love calendar and career',
-        heroSubtitle: 'Your next 12 months, from your birth details. Single or married.',
-        basedOn: 'Based on', based1: 'Rashi', based2: 'Nakshatra', based3: 'Lagna', based4: 'Mulank', based5: 'Dasha',
+        heroCaption: 'With your Kundali love report',
+        heroSubtitle: 'Your marriage house, 12-month love calendar and career. Single or married.',
+        based1: 'Rashi', exMoonShort: 'Cancer', chipMonth: 'Best month',
+        get1: 'Soulmate sketch', get1Sub: 'Drawn from your answers', get2: 'Your Kundali', get2Sub: 'Lagna, 7th house, Dasha',
+        get3: 'Love calendar', get3Sub: '12 months, with reasons', get4: 'Career', get4Sub: 'Good months and advice',
+        skyHeading: 'Your Kundali, read for love', skySub: 'We draw your birth chart and read the parts that speak about love and marriage.',
+        sky1: 'Lagna', sky1Ex: 'Tula (Libra)', sky1Text: 'The sign that was rising when you were born. Your chart starts here.',
+        sky2: '7th house', sky2Ex: 'Mesh (Aries), ruled by Mars', sky2Text: 'The house of marriage. Your partner’s nature is read from here.',
+        sky3: 'Dasha', sky3Ex: 'Venus – Sun', sky3Text: 'The planet period you are in now. It shapes your months.',
         example: 'Example',
         featHeading: 'A love reading made for you',
         featSub: 'Your sketch, your match and your next 12 months, in one report.',
         feat1Title: 'Your soulmate sketch',
         feat1Desc: 'Choose the age, look and hair you are drawn to. Your answers turn into a pencil portrait you can keep.',
         feat1Card: 'From answers to portrait',
-        feat2Title: 'Your birth details, explained',
-        feat2Desc: 'Your date, time and place of birth show where the Moon was when you were born. Your whole reading starts from there.',
-        feat2Card: 'Your birth reading',
         lblMoon: 'Moon sign (Rashi)', lblNakshatra: 'Nakshatra', lblLagna: 'Lagna (rising sign)', lblMulank: 'Mulank',
-        exMoon: 'Kark (Cancer)', exNakshatra: 'Pushya', exLagna: 'Tula (Libra)', exMulank: '6, Shukra (Venus)',
         feat3Title: 'Compatibility and match',
         feat3Desc: 'See which Rashi suits you best, your Reveal Match Score, and the first letter of their name.',
-        feat3Card: 'Your match', exMatch: 'Makar (Capricorn)', exMonth: 'July',
+        feat3Card: 'Your match', exMatch: 'Makar (Capricorn)', exMonth: 'October',
         feat4Title: '12-month love calendar and career',
         feat4Desc: 'See which months are good for love, marriage talks or time together, with the reason for each one. You also get your good months for work.',
-        feat4Card: 'Your next 12 months', exCal1: 'April', exCal3: 'August', exCareer: 'Good months for work', exCareerMonths: 'Feb, Mar, Jul, Oct',
+        feat4Card: 'Your next 12 months', exCareer: 'Good months for work', exCareerMonths: 'Jan, May, Jun, Oct',
         vibeHeading: 'Who are you drawn to?',
         vibeSub: 'Sample sketches for the four looks you can choose from.',
         vibeBtn: 'Start with my answers',
@@ -996,6 +1079,7 @@
           { q: 'Lagna, your rising sign', a: 'The sign that was rising in the east when you were born. It needs your birth time and city.' },
           { q: 'Mulank and Bhagyank', a: 'Your two birth numbers and the planet behind each one.' },
           { q: 'Where and when you may meet', a: 'The month and the kind of place to look out for.' },
+          { q: 'Your Kundali', a: 'Your birth chart with all nine planets, and a note on your 7th house, the house of marriage.' },
           { q: '12-month love calendar', a: 'A line for each month: when to meet, when to talk about marriage and when to go slow, with the reason.' },
           { q: 'Career: good months and advice', a: 'Good months for new work or interviews, and advice from your Bhagyank.' },
           { q: 'If you are married', a: 'Your calendar is for the two of you. In place of the match and the first letter, you read about your partner’s nature and your time together.' },
@@ -1037,6 +1121,12 @@
         repLbl4: 'Lucky month',
         repAstro1Lbl: 'Planet and element',
         repAstro2Lbl: 'Numbers, day and colour',
+        kundaliTitle: 'Your Kundali',
+        planetShort: { 1: 'Su', 2: 'Mo', 3: 'Ju', 4: 'Ra', 5: 'Me', 6: 'Ve', 7: 'Ke', 8: 'Sa', 9: 'Ma' },
+        planetPlain: { 1: 'Sun', 2: 'Moon', 3: 'Jupiter', 4: 'Rahu', 5: 'Mercury', 6: 'Venus', 7: 'Ketu', 8: 'Saturn', 9: 'Mars' },
+        kundaliIn: function(planets, sign) { return 'Your 7th house (marriage) is in ' + sign + '. Here you have: ' + planets + '.'; },
+        kundaliEmpty: function(ruler, sign) { return 'Your 7th house (marriage) is in ' + sign + '. No planet sits here, so its ruler, ' + ruler + ', speaks for it.'; },
+        kundaliHow: function(fromMoon) { return (fromMoon ? 'Drawn from your Moon sign, as we do not have your exact birth time or place.' : 'Drawn from your Lagna.') + ' The numbers are the signs, from 1 for Mesh to 12 for Meen. The coloured house is the 7th.'; },
         calTitle: 'Your love and marriage calendar',
         calLevels: { best: 'Best month', good: 'Good', steady: 'Steady', slow: 'Go slow' },
         calGuru: 'A good month for marriage talks at home.',
@@ -1078,6 +1168,7 @@
           repSec1: 'Your partner’s nature',
           repSec2: 'Time for the two of you',
           peekScore: 'Your best month together',
+          offer3: '12-month calendar for two', offer5: 'Your partner’s nature',
           payItem2: 'Your partner’s nature, and time for the two of you',
           payItemCal: '12-month calendar for the two of you, and career advice',
           calTitle: 'Your calendar as a couple',
@@ -1184,19 +1275,22 @@
         loadingHeading: 'आपकी रीडिंग तैयार हो रही है',
         loadingSteps: ['जन्म तिथि देख रहे हैं', 'राशि का मिलान कर रहे हैं', 'प्रीव्यू तैयार कर रहे हैं'],
         previewHeading: function(name) { return name + ', आपका मैच मिल गया'; },
-        previewSubtext: 'पेमेंट के बाद आपका स्केच बनकर यहीं खुलेगा, आम तौर पर एक मिनट के अंदर।',
+        previewSubtext: 'पेमेंट के बाद आपका स्केच और पूरी ज्योतिष रिपोर्ट यहीं खुलेगी, आम तौर पर एक मिनट के अंदर।',
         priceChanged: function(price) { return 'अब कीमत ₹' + price + ' है। पेमेंट के लिए फिर से दबाएँ।'; },
         trustPay: 'Razorpay से सुरक्षित पेमेंट, UPI चलेगा।',
         trustRefund: 'स्केच न मिले तो पूरा पैसा वापस।',
         trustOnce: function(price) { return '₹' + price + ' सिर्फ एक बार। और कोई चार्ज नहीं।'; },
-        photoPayBtn: function(price) { return '₹' + price + ' में मेरा स्केच खोलें'; },
+        photoPayBtn: function(price) { return '₹' + price + ' में स्केच + पूरी रिपोर्ट पाएँ'; },
         peekLocked: 'पूरी रिपोर्ट के साथ खुलेगा',
         peekScore: 'Reveal Match Score और सबसे अच्छा महीना',
+        offerTitle: function(price) { return '₹' + price + ' में यह सब'; },
+        offer1: 'सोलमेट का स्केच', offer2: 'आपकी कुंडली', offer3: '12 महीने का लव कैलेंडर', offer4: 'करियर के अच्छे महीने', offer5: 'मैच स्कोर और नाम का अक्षर',
         payTitle: 'आपका स्केच और पूरी रिपोर्ट',
         payItem1: 'पेंसिल स्केच, जिसे आप डाउनलोड कर सकते हैं',
         payItem2: 'स्वभाव, और आप कहाँ व कब मिल सकते हैं',
+        payItemKundali: 'नौ ग्रहों के साथ आपकी कुंडली',
         payItem3: 'एक बार का पेमेंट, कोई सब्सक्रिप्शन नहीं',
-        stickyPayBtn: function(price) { return '₹' + price + ' पे करें और स्केच देखें'; },
+        stickyPayBtn: function(price) { return '₹' + price + ' में स्केच + पूरी रिपोर्ट पाएँ'; },
         payOpening: 'सुरक्षित पेमेंट खुल रहा है...',
         payUnavailable: 'पेमेंट विंडो नहीं खुल पाई। कृपया इंटरनेट देखें और फिर से दबाएँ।',
         payError: 'पेमेंट पूरा नहीं हुआ या कैंसिल हो गया। कृपया दोबारा कोशिश करें।',
@@ -1217,26 +1311,28 @@
           { q: 'अगर स्केच न खुले तो?', a: 'आपका पेमेंट सुरक्षित रहता है। इसी फ़ोन पर यह साइट दोबारा खोलें, आपका स्केच आ जाएगा। फिर भी न खुले तो WhatsApp +91 92191 61117 पर मैसेज करें, हम मदद या रिफंड करेंगे।' },
           { q: 'मेरा स्केच कैसे बनता है?', a: 'यह आपके जवाबों और आपके चुने हुए लुक से बनता है। यह मनोरंजन के लिए डिजिटल कला है, किसी असली व्यक्ति की फोटो या भविष्यवाणी नहीं।' }
         ],
-        heroCaption: 'स्केच, लव कैलेंडर और करियर',
-        heroSubtitle: 'जन्म विवरण से आपके अगले 12 महीने। सिंगल और शादीशुदा, दोनों के लिए।',
-        basedOn: 'आधार', based1: 'राशि', based2: 'नक्षत्र', based3: 'लग्न', based4: 'मूलांक', based5: 'दशा',
+        heroCaption: 'साथ में आपकी कुंडली की लव रिपोर्ट',
+        heroSubtitle: 'विवाह का घर, 12 महीने का लव कैलेंडर और करियर। सिंगल हों या शादीशुदा।',
+        based1: 'राशि', exMoonShort: 'कर्क', chipMonth: 'सबसे अच्छा महीना',
+        get1: 'सोलमेट का स्केच', get1Sub: 'आपके जवाबों से बना', get2: 'आपकी कुंडली', get2Sub: 'लग्न, सातवाँ घर, दशा',
+        get3: 'लव कैलेंडर', get3Sub: '12 महीने, वजह के साथ', get4: 'करियर', get4Sub: 'अच्छे महीने और सलाह',
+        skyHeading: 'आपकी कुंडली, प्यार के लिए', skySub: 'हम आपकी जन्म कुंडली बनाते हैं और उसमें प्यार और शादी की बातें पढ़ते हैं।',
+        sky1: 'लग्न', sky1Ex: 'तुला', sky1Text: 'आपके जन्म के समय उदय हो रही राशि। कुंडली यहीं से शुरू होती है।',
+        sky2: 'सातवाँ घर', sky2Ex: 'मेष, स्वामी मंगल', sky2Text: 'विवाह का घर। साथी का स्वभाव यहीं से पढ़ा जाता है।',
+        sky3: 'दशा', sky3Ex: 'शुक्र – सूर्य', sky3Text: 'अभी आप पर किस ग्रह का समय है। इसका असर हर महीने पर पड़ता है।',
         example: 'उदाहरण',
         featHeading: 'सिर्फ आपके लिए बनी लव रीडिंग',
         featSub: 'आपका स्केच, मैच और अगले 12 महीने, एक ही रिपोर्ट में।',
         feat1Title: 'आपके सोलमेट का स्केच',
         feat1Desc: 'उम्र, लुक और बाल चुनें। आपके जवाब एक पेंसिल पोर्ट्रेट बन जाते हैं, जिसे आप अपने पास रख सकते हैं।',
         feat1Card: 'जवाबों से पोर्ट्रेट तक',
-        feat2Title: 'आपके जन्म विवरण का मतलब',
-        feat2Desc: 'जन्म की तारीख, समय और जगह से पता चलता है कि उस पल चंद्रमा कहाँ था। आपकी पूरी रीडिंग वहीं से शुरू होती है।',
-        feat2Card: 'आपकी जन्म रीडिंग',
         lblMoon: 'चंद्र राशि', lblNakshatra: 'नक्षत्र', lblLagna: 'लग्न', lblMulank: 'मूलांक',
-        exMoon: 'कर्क', exNakshatra: 'पुष्य', exLagna: 'तुला', exMulank: '6, शुक्र',
         feat3Title: 'मिलान और मैच',
         feat3Desc: 'जानें कौन सी राशि आपके लिए सबसे अच्छी है, आपका Reveal Match Score कितना है और उनके नाम का पहला अक्षर क्या हो सकता है।',
-        feat3Card: 'आपका मैच', exMatch: 'मकर', exMonth: 'जुलाई',
+        feat3Card: 'आपका मैच', exMatch: 'मकर', exMonth: 'अक्टूबर',
         feat4Title: '12 महीने का लव कैलेंडर और करियर',
         feat4Desc: 'देखें कौन से महीने प्यार, शादी की बात या साथ समय बिताने के लिए अच्छे हैं, और हर महीने की वजह क्या है। काम के लिए अच्छे महीने भी जानें।',
-        feat4Card: 'आपके अगले 12 महीने', exCal1: 'अप्रैल', exCal3: 'अगस्त', exCareer: 'काम के लिए अच्छे महीने', exCareerMonths: 'फ़रवरी, मार्च, जुलाई, अक्टूबर',
+        feat4Card: 'आपके अगले 12 महीने', exCareer: 'काम के लिए अच्छे महीने', exCareerMonths: 'जनवरी, मई, जून, अक्टूबर',
         vibeHeading: 'आपको कैसा साथी पसंद है?',
         vibeSub: 'चार लुक जिनमें से आप चुन सकते हैं, और उनके सैंपल स्केच।',
         vibeBtn: 'मेरे जवाबों से शुरू करें',
@@ -1251,6 +1347,7 @@
           { q: 'लग्न', a: 'आपके जन्म के समय पूर्व में उदय हो रही राशि। इसके लिए जन्म का समय और शहर चाहिए।' },
           { q: 'मूलांक और भाग्यांक', a: 'आपके दो जन्म अंक और उनके ग्रह।' },
           { q: 'कहाँ और कब मिल सकते हैं', a: 'वह महीना और वैसी जगह, जिन पर ध्यान देना है।' },
+          { q: 'आपकी कुंडली', a: 'नौ ग्रहों के साथ आपकी जन्म कुंडली, और सातवें घर यानी विवाह के घर की बात।' },
           { q: '12 महीने का लव कैलेंडर', a: 'हर महीने की एक बात: कब मिलें, कब शादी की बात करें और कब धीरे चलें, वजह के साथ।' },
           { q: 'करियर: अच्छे महीने और सलाह', a: 'नए काम या इंटरव्यू के लिए अच्छे महीने, और आपके भाग्यांक से सलाह।' },
           { q: 'अगर आप शादीशुदा हैं', a: 'कैलेंडर आप दोनों के लिए बनता है। मैच और नाम के पहले अक्षर की जगह आपको साथी का स्वभाव और आप दोनों के समय के बारे में पढ़ने को मिलता है।' },
@@ -1292,6 +1389,12 @@
         repLbl4: 'शुभ महीना',
         repAstro1Lbl: 'ग्रह और तत्व',
         repAstro2Lbl: 'अंक, दिन और रंग',
+        kundaliTitle: 'आपकी कुंडली',
+        planetShort: { 1: 'सू', 2: 'चं', 3: 'गु', 4: 'रा', 5: 'बु', 6: 'शु', 7: 'के', 8: 'श', 9: 'मं' },
+        planetPlain: { 1: 'सूर्य', 2: 'चंद्र', 3: 'गुरु', 4: 'राहु', 5: 'बुध', 6: 'शुक्र', 7: 'केतु', 8: 'शनि', 9: 'मंगल' },
+        kundaliIn: function(planets, sign) { return 'आपके सातवें घर (विवाह) में ' + sign + ' राशि है। यहाँ ये ग्रह हैं: ' + planets + '।'; },
+        kundaliEmpty: function(ruler, sign) { return 'आपके सातवें घर (विवाह) में ' + sign + ' राशि है। यहाँ कोई ग्रह नहीं है, इसलिए इसका स्वामी ' + ruler + ' इसके बारे में बताता है।'; },
+        kundaliHow: function(fromMoon) { return (fromMoon ? 'यह चंद्र राशि से बनी है, क्योंकि जन्म का सही समय या जगह हमारे पास नहीं है।' : 'यह आपके लग्न से बनी है।') + ' अंक राशियों के हैं, 1 मेष से 12 मीन तक। रंगीन घर सातवाँ घर है।'; },
         calTitle: 'प्यार और शादी का कैलेंडर',
         calLevels: { best: 'सबसे अच्छा', good: 'अच्छा', steady: 'सामान्य', slow: 'धीरे चलें' },
         calGuru: 'घर में शादी की बात करने के लिए अच्छा महीना।',
@@ -1331,6 +1434,7 @@
           repSec1: 'आपके साथी का स्वभाव',
           repSec2: 'आप दोनों का समय',
           peekScore: 'साथ के लिए आपका सबसे अच्छा महीना',
+          offer3: 'आप दोनों का 12 महीने का कैलेंडर', offer5: 'साथी का स्वभाव',
           payItem2: 'साथी का स्वभाव, और आप दोनों का समय',
           payItemCal: 'आप दोनों का 12 महीने का कैलेंडर, और करियर की सलाह',
           calTitle: 'आप दोनों का कैलेंडर',
@@ -1463,6 +1567,14 @@
         return '<details' + (id === 'inside-list' && i === 0 ? ' open' : '') + '><summary>' + item.q + '</summary><p>' + item.a + '</p></details>';
       }).join('');
     }
+    // The examples on the home page all belong to one made-up birth: 24 August 1995, 11:15, Delhi, with the calendar of 2027
+    var SAMPLE_KUNDALI = { first: 6, signs: { 1: 4, 2: 3, 3: 7, 4: 6, 5: 4, 6: 4, 7: 0, 8: 10, 9: 5 } };
+    var SAMPLE_YEAR = ['good', 'steady', 'steady', 'good', 'good', 'slow', 'good', 'good', 'steady', 'best', 'good', 'steady'];
+    function renderSample() {
+      var t = i18n[currentLang];
+      document.getElementById('sample-kundali').innerHTML = kundaliSvg(SAMPLE_KUNDALI);
+      document.getElementById('sample-year').innerHTML = SAMPLE_YEAR.map(function(level, m) { return '<li class="' + level + '">' + (currentLang === 'hi' ? MONTHS_HI : MONTHS_EN)[m] + '<span>' + t.calLevels[level] + '</span></li>'; }).join('');
+    }
     function applyLanguage() {
       var t = i18n[currentLang];
       document.documentElement.lang = currentLang;
@@ -1472,7 +1584,7 @@
       renderList('landing-faq', t.faqs);
       renderList('preview-faq', t.payFaqs);
       renderList('inside-list', t.inside);
-      ['good', 'best', 'steady'].forEach(function(level) { document.getElementById('ex-' + level).textContent = t.calLevels[level]; });
+     renderSample();
       if (currentScreen === 'quiz-screen') renderQuestion();
       showEmailBox();
       renderSelf();
@@ -1483,20 +1595,19 @@
 
     // The bottom button shows only while the page's own main button is off screen
     function updateSticky() {
-      var mainBtn = currentScreen === 'landing-screen' ? 'hero-cta' : '';
+      var mainBtn = { 'landing-screen': 'hero-cta', 'preview-screen': 'photo-pay-btn' }[currentScreen];
       var wrap = document.getElementById('sticky-cta-wrap');
-      // On the payment page it always stays
-      if (currentScreen === 'preview-screen') { wrap.classList.remove('hidden'); return; }
       if (!mainBtn) { wrap.classList.add('hidden'); return; }
       var r = document.getElementById(mainBtn).getBoundingClientRect();
       wrap.classList.toggle('hidden', r.top < window.innerHeight - 20 && r.bottom > 0);
-      document.getElementById('sticky-cta-btn').textContent = i18n[currentLang].heroCta;
+      if (currentScreen === 'landing-screen') document.getElementById('sticky-cta-btn').textContent = i18n[currentLang].heroCta;
     }
     // The server decides the price; this only shows it. Keep it equal to PRICE_RUPEES in api/create-order.js.
     var price = 21;
     var selfPrice = 49; // the customer's own sketch, SELF_PRICE_RUPEES in the same file
     function showPrice() {
       document.getElementById('price-now').textContent = '₹' + price;
+      document.getElementById('offer-title').textContent = i18n[currentLang].offerTitle(price);
       document.getElementById('trust-once').textContent = i18n[currentLang].trustOnce(price);
       if (!paymentInProgress) setPayButtons();
     }
@@ -1937,7 +2048,9 @@
       earth: [1.00000261, 0.01671123, -0.00001531, 100.46457166, 102.93768193, 0, 0.00000562, -0.00004392, -0.01294668, 35999.37244981, 0.32327364, 0],
       venus: [0.72333566, 0.00677672, 3.39467605, 181.9790995, 131.60246718, 76.67984255, 0.0000039, -0.00004107, -0.0007889, 58517.81538729, 0.00268329, -0.27769418],
       mars: [1.52371034, 0.0933941, 1.84969142, -4.55343205, -23.94362959, 49.55953891, 0.00001847, 0.00007882, -0.00813131, 19140.30268499, 0.44441088, -0.29257343],
-      jupiter: [5.202887, 0.04838624, 1.30439695, 34.39644051, 14.72847983, 100.47390909, -0.00011607, -0.00013253, -0.00183714, 3034.74612775, 0.21252668, 0.20469106]
+      jupiter: [5.202887, 0.04838624, 1.30439695, 34.39644051, 14.72847983, 100.47390909, -0.00011607, -0.00013253, -0.00183714, 3034.74612775, 0.21252668, 0.20469106],
+      mercury: [0.38709927, 0.20563593, 7.00497902, 252.2503235, 77.45779628, 48.33076593, 0.00000037, 0.00001906, -0.00594749, 149472.67411175, 0.16047689, -0.12534081],
+      saturn: [9.53667594, 0.05386179, 2.48599187, 49.95424423, 92.59887831, 113.66242448, -0.0012506, -0.00050991, 0.00193609, 1222.49362201, -0.41897216, -0.28867794]
     };
     function orbitPosition(name, jd) {
       var T = (jd - 2451545) / 36525, k = [0, 1, 2, 3, 4, 5].map(function(i) { return ORBITS[name][i] + ORBITS[name][i + 6] * T; });
@@ -1947,7 +2060,7 @@
       var u = x * cosDeg(w) - y * sinDeg(w), v = x * sinDeg(w) + y * cosDeg(w);
       return [u * cosDeg(k[5]) - v * cosDeg(k[2]) * sinDeg(k[5]), u * sinDeg(k[5]) + v * cosDeg(k[2]) * cosDeg(k[5])];
     }
-    // The sign (0 to 11) that 'sun', 'venus', 'mars' or 'jupiter' stands in, seen from the Earth
+    // The sign (0 to 11) that 'sun' or one of the planets in ORBITS stands in, seen from the Earth
     function planetSign(name, jd) {
       var e = orbitPosition('earth', jd), p = name === 'sun' ? [0, 0] : orbitPosition(name, jd);
       // These orbits are measured from the year 2000, so the ayanamsa of 2000 fits
@@ -1976,6 +2089,41 @@
         // The Dasha counts from the Moon, so it is left out if they picked another Moon sign
         birthJd: !answers.rashi || answers.rashi === c.moon ? c.jd : null
       };
+    }
+    // The nine planets of the birth chart: { first: the sign in the 1st house, signs: { planet number: sign } }.
+    // Without the birth time or place the chart starts from the Moon sign, which is also a usual way to draw it.
+    function getKundali() {
+      var c = getChart(answers);
+      if (!c) return null;
+      var jd = c.jd || julianDay(answers.dob, 12), moon = RASHI_KEYS.indexOf(answers.rashi || c.moon);
+      var rahu = Math.floor(norm360(125.04452 - 1934.136261 * (jd - 2451545) / 36525 - ayanamsa(jd)) / 30), signs = { 2: moon, 4: rahu, 7: (rahu + 6) % 12 };
+      [[1, 'sun'], [9, 'mars'], [5, 'mercury'], [3, 'jupiter'], [6, 'venus'], [8, 'saturn']].forEach(function(p) { signs[p[0]] = planetSign(p[1], jd); });
+      return { first: c.lagna ? RASHI_KEYS.indexOf(c.lagna) : moon, fromMoon: !c.lagna, signs: signs };
+    }
+    var PLANET_ORDER = [1, 2, 9, 5, 3, 6, 8, 4, 7];
+    function inHouse(k, house) { return PLANET_ORDER.filter(function(p) { return (k.signs[p] - k.first + 12) % 12 + 1 === house; }); }
+    // North Indian style: the houses stay in place and the signs move. The 7th house, marriage, is coloured.
+    function kundaliSvg(k) {
+      var t = i18n[currentLang], out = '';
+      // For each house: where the planets go, where the sign's number goes, planets in one row
+      [[150, 72, 150, 130, 3], [75, 24, 75, 62, 3], [22, 75, 58, 75, 1], [72, 150, 128, 150, 2], [22, 225, 58, 225, 1], [75, 276, 75, 238, 3],
+        [150, 230, 150, 170, 3], [225, 276, 225, 238, 3], [278, 225, 242, 225, 1], [228, 150, 172, 150, 2], [278, 75, 242, 75, 1], [225, 24, 225, 62, 3]].forEach(function(h, i) {
+        var list = inHouse(k, i + 1).map(function(p) { return t.planetShort[p]; }), rows = [];
+        while (list.length) rows.push(list.splice(0, h[4]).join(' '));
+        out += '<text class="k-sign" x="' + h[2] + '" y="' + h[3] + '">' + ((k.first + i) % 12 + 1) + '</text>';
+        rows.forEach(function(row, n) { out += '<text class="k-planet" x="' + h[0] + '" y="' + (h[1] + (n - (rows.length - 1) / 2) * 18) + '">' + row + '</text>'; });
+      });
+      return '<svg class="kundali" viewBox="-2 -2 304 304" role="img" aria-label="' + t.kundaliTitle + '"><path class="k-seventh" d="M150 150L225 225L150 300L75 225Z"/>' +
+        '<path class="k-line" d="M0 0H300V300H0ZM0 0L300 300M300 0L0 300M150 0L300 150L150 300L0 150Z"/>' + out + '</svg>';
+    }
+    function renderKundali() {
+      var k = getKundali(), t = texts();
+      if (!k) return;
+      var seventh = inHouse(k, 7), sign = (k.first + 6) % 12;
+      document.getElementById('report-kundali').innerHTML = kundaliSvg(k);
+      document.getElementById('report-kundali-key').textContent = PLANET_ORDER.map(function(p) { return t.planetShort[p] + ' ' + t.planetPlain[p]; }).join(', ');
+      document.getElementById('report-kundali-seventh').textContent = seventh.length ? t.kundaliIn(seventh.map(planetName).join(', '), rashiLabel(RASHI_KEYS[sign])) : t.kundaliEmpty(planetName(SIGN_RULERS[sign]), rashiLabel(RASHI_KEYS[sign]));
+      document.getElementById('report-kundali-how').textContent = t.kundaliHow(k.fromMoon);
     }
     // Late in a month the calendar starts with the next one
     function calendarStart() {
@@ -2526,6 +2674,7 @@
 
     function prepareReportAndPreview() {
       renderCalendar();
+      renderKundali();
       handlePaymentClick();
       fillTexts();
       document.querySelectorAll('.unmarried').forEach(function(el) { el.classList.toggle('hidden', isMarried()); });
