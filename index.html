@@ -294,8 +294,13 @@
     #self-back { min-height: 44px; padding-right: 16px; font-size: 14px; font-weight: 500; color: var(--muted); }
     #self-pick h2 + p { margin-top: 8px; color: var(--muted); }
     .pick { margin-top: 20px; padding: 22px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); text-align: center; }
-    .pick-view { width: 150px; aspect-ratio: 3 / 4; margin: 0 auto 16px; border-radius: 12px; overflow: hidden; }
-    .pick-view svg { width: 120px; height: 150px; margin: 22px auto 0; }
+    .pick-view { position: relative; width: 210px; aspect-ratio: 3 / 4; margin: 0 auto 16px; border-radius: 12px; overflow: hidden; }
+    #self-photo { touch-action: none; cursor: grab; }
+    #self-guide { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 0 1px #000); }
+    #self-fit { margin-bottom: 18px; }
+    #self-fit label { position: absolute; clip-path: inset(50%); }
+    #self-zoom { width: 210px; height: 36px; accent-color: var(--blue); }
+    #self-outline { width: 120px; height: 150px; margin: 65px auto 0; }
     .pick .btn-line { margin-top: 10px; }
     .oks { margin-top: 22px; }
     .oks label { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; cursor: pointer; }
@@ -667,7 +672,13 @@
         <div class="pick">
           <div class="pick-view">
             <svg id="self-outline" viewBox="0 0 120 150" fill="none" stroke="#5c616b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="60" cy="58" rx="36" ry="46" stroke-dasharray="5 6"/><path d="M8 146c4-24 22-30 38-34M112 146c-4-24-22-30-38-34"/></svg>
-            <img id="self-photo" class="hidden" alt="" />
+            <canvas id="self-photo" class="hidden" width="896" height="1195"></canvas>
+            <svg id="self-guide" class="hidden" viewBox="0 0 90 120" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="3 3" aria-hidden="true"><ellipse cx="45" cy="52" rx="27" ry="37"/></svg>
+          </div>
+          <div id="self-fit" class="hidden">
+            <p class="note" data-t="selfFit"></p>
+            <label for="self-zoom" data-t="selfZoom"></label>
+            <input id="self-zoom" type="range" min="0" max="100" value="0" oninput="zoomPhoto(this.value)" />
           </div>
           <button type="button" class="btn-line" onclick="document.getElementById('self-camera').click()" data-t="selfCamera"></button>
           <button type="button" class="btn-line" onclick="document.getElementById('self-gallery').click()" data-t="selfGallery"></button>
@@ -976,11 +987,12 @@
         selfPaidTitle: 'Your sketch is paid for', selfPaidText: 'Add your photo and we will draw it.', selfPaidBtn: 'Continue with my sketch',
         selfPickTitle: 'Add your photo', selfRedrawTitle: 'Redraw your sketch',
         selfTips: 'One clear photo of only you, face to the front, in good light. No sunglasses or mask.',
+        selfFit: 'Move and zoom the photo so your face fills the outline.', selfZoom: 'Zoom',
         selfCamera: 'Take a selfie', selfGallery: 'Choose from gallery',
         selfOkOwn: 'This is my own photo and I am 18 or older.',
-        selfOkAi: 'I agree that Reveal sends this photo to AI companies to draw my sketch.',
+        selfOkAi: 'I agree that Reveal sends this photo to an AI company to draw my sketch. That company may keep it and use it to improve its AI.',
         selfSafe: 'We do not save your photo.',
-        selfSafeText: 'It stays on your phone until you pay. Then it goes to the AI companies that draw your sketch. They may keep it for some time under their own rules.',
+        selfSafeText: 'It stays on your phone until you pay. Then we send it only to have your sketch drawn.',
         selfPay: function(price) { return 'Pay ₹' + price + ' and draw me'; },
         selfDraw: 'Draw my sketch', selfRedrawGo: 'Redraw for free',
         selfNote: 'Not a good likeness? You get one free redraw.', selfPaidNote: 'Already paid. There is no extra charge.',
@@ -999,7 +1011,7 @@
         selfErrUsed: function(id) { return 'This sketch cannot be drawn again. Please WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
         selfErrEmail: 'The email could not be sent. Please download the picture.',
         legal: {
-          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. Your name, birth date, birth time, birth place, WhatsApp number, email address (if you give one), and quiz answers are used only to generate and deliver your Reveal sketch and report, and to see at which step an order stopped so that we can improve the site. Your email address is optional. If you enter it, we send your sketch and report there. We do not sell your personal information to third parties.</p><p><b>Your photo, only if you order your own sketch.</b> The photo stays on your phone until you pay. We then send it to an AI image service (Replicate), which runs an AI model made by Pruna AI, to draw your sketch. We do not save the photo and do not add it to our records. Replicate says it deletes the photo and the sketch within about an hour. Pruna AI has its own rules and may keep the photo longer. The finished sketch is kept on your phone, and we email it only if you ask. Please use only your own photo, and only if you are 18 or older.</p>' },
+          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. Your name, birth date, birth time, birth place, WhatsApp number, email address (if you give one), and quiz answers are used only to generate and deliver your Reveal sketch and report, and to see at which step an order stopped so that we can improve the site. Your email address is optional. If you enter it, we send your sketch and report there. We do not sell your personal information to third parties.</p><p><b>Your photo, only if you order your own sketch.</b> The photo stays on your phone until you pay. We then send it to an AI image service (Replicate), which runs an AI model made by Black Forest Labs, to draw your sketch. We do not save the photo and do not add it to our records. Replicate says it deletes the photo and the sketch within about an hour. Black Forest Labs has its own rules. It may keep the photo longer and use it to train and improve its AI. The finished sketch is kept on your phone, and we email it only if you ask. Please use only your own photo, and only if you are 18 or older.</p>' },
           terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal. All portraits and love reports on Reveal are digital art intended for entertainment purposes only and do not guarantee real-world matchmaking or predictions.</p><p>City list from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>' },
           refund: { title: 'Refund & Cancellation Policy', body: '<p>Digital downloads are generally non-refundable once unlocked. If payment is deducted and technical issues prevent unlocking, a full refund is processed within 7 working days.</p>' },
           contact: { title: 'Contact Us', body: '<p>For any support, order help, or questions, reach out to us:<br/><br/><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>Email:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>Website:</strong> thereveal.store • India</p>' }
@@ -1163,11 +1175,12 @@
         selfPaidTitle: 'आपके स्केच का पेमेंट हो चुका है', selfPaidText: 'अपनी फोटो दें, हम स्केच बना देंगे।', selfPaidBtn: 'मेरा स्केच बनाएँ',
         selfPickTitle: 'अपनी फोटो दें', selfRedrawTitle: 'अपना स्केच दोबारा बनवाएँ',
         selfTips: 'सिर्फ आपकी एक साफ फोटो, चेहरा सामने और रोशनी अच्छी हो। धूप का चश्मा या मास्क न हो।',
+        selfFit: 'फोटो को खिसकाएँ और ज़ूम करें, ताकि चेहरा घेरे में भर जाए।', selfZoom: 'ज़ूम',
         selfCamera: 'सेल्फी लें', selfGallery: 'गैलरी से चुनें',
         selfOkOwn: 'यह मेरी अपनी फोटो है और मेरी उम्र 18 वर्ष या उससे अधिक है।',
-        selfOkAi: 'मैं सहमत हूँ कि Reveal मेरा स्केच बनाने के लिए यह फोटो AI कंपनियों को भेजे।',
+        selfOkAi: 'मैं सहमत हूँ कि Reveal मेरा स्केच बनाने के लिए यह फोटो एक AI कंपनी को भेजे। वह कंपनी इसे रख सकती है और अपने AI को बेहतर बनाने में इस्तेमाल कर सकती है।',
         selfSafe: 'हम आपकी फोटो सेव नहीं करते।',
-        selfSafeText: 'पेमेंट होने तक यह आपके फोन में ही रहती है। फिर यह स्केच बनाने वाली AI कंपनियों के पास जाती है। वे अपने नियमों के हिसाब से इसे कुछ समय तक रख सकती हैं।',
+        selfSafeText: 'पेमेंट होने तक यह आपके फोन में ही रहती है। फिर हम इसे सिर्फ आपका स्केच बनवाने के लिए भेजते हैं।',
         selfPay: function(price) { return '₹' + price + ' देकर मेरा स्केच बनाएँ'; },
         selfDraw: 'मेरा स्केच बनाएँ', selfRedrawGo: 'मुफ़्त में दोबारा बनाएँ',
         selfNote: 'चेहरा ठीक से न मिले, तो एक बार मुफ़्त में दोबारा बनेगा।', selfPaidNote: 'पेमेंट हो चुका है। और कोई चार्ज नहीं लगेगा।',
@@ -1186,7 +1199,7 @@
         selfErrUsed: function(id) { return 'यह स्केच अब दोबारा नहीं बन सकता। कृपया यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
         selfErrEmail: 'ईमेल नहीं भेजा जा सका। कृपया तस्वीर डाउनलोड कर लें।',
         legal: {
-          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का पूरा सम्मान करते हैं। आपका नाम, जन्म तिथि, जन्म समय, जन्म स्थान, WhatsApp नंबर, ईमेल (अगर आप दें) और क्विज़ के जवाब सिर्फ आपका Reveal स्केच और रिपोर्ट बनाने के लिए, और यह देखने के लिए उपयोग होते हैं कि ऑर्डर किस स्टेप पर रुका, ताकि हम साइट को बेहतर बना सकें। ईमेल देना ज़रूरी नहीं है। अगर आप देते हैं, तो हम आपका स्केच और रिपोर्ट उस पर भेजते हैं। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।</p><p><b>आपकी फोटो, सिर्फ तब जब आप अपना स्केच बनवाएँ।</b> पेमेंट होने तक फोटो आपके फोन में ही रहती है। उसके बाद हम उसे स्केच बनाने के लिए एक AI इमेज सर्विस (Replicate) को भेजते हैं, जो Pruna AI का बनाया AI मॉडल चलाती है। हम फोटो सेव नहीं करते और अपने रिकॉर्ड में नहीं जोड़ते। Replicate के अनुसार वह फोटो और स्केच को लगभग एक घंटे में डिलीट कर देता है। Pruna AI के अपने नियम हैं और वह फोटो को ज़्यादा समय तक रख सकती है। तैयार स्केच आपके फोन में रहता है, और ईमेल सिर्फ आपके कहने पर भेजा जाता है। कृपया सिर्फ अपनी फोटो दें, और तभी जब आपकी उम्र 18 वर्ष या उससे अधिक हो।</p>' },
+          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का पूरा सम्मान करते हैं। आपका नाम, जन्म तिथि, जन्म समय, जन्म स्थान, WhatsApp नंबर, ईमेल (अगर आप दें) और क्विज़ के जवाब सिर्फ आपका Reveal स्केच और रिपोर्ट बनाने के लिए, और यह देखने के लिए उपयोग होते हैं कि ऑर्डर किस स्टेप पर रुका, ताकि हम साइट को बेहतर बना सकें। ईमेल देना ज़रूरी नहीं है। अगर आप देते हैं, तो हम आपका स्केच और रिपोर्ट उस पर भेजते हैं। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।</p><p><b>आपकी फोटो, सिर्फ तब जब आप अपना स्केच बनवाएँ।</b> पेमेंट होने तक फोटो आपके फोन में ही रहती है। उसके बाद हम उसे स्केच बनाने के लिए एक AI इमेज सर्विस (Replicate) को भेजते हैं, जो Black Forest Labs का बनाया AI मॉडल चलाती है। हम फोटो सेव नहीं करते और अपने रिकॉर्ड में नहीं जोड़ते। Replicate के अनुसार वह फोटो और स्केच को लगभग एक घंटे में डिलीट कर देता है। Black Forest Labs के अपने नियम हैं। वह फोटो को ज़्यादा समय तक रख सकती है और अपने AI को ट्रेन करने और बेहतर बनाने में इस्तेमाल कर सकती है। तैयार स्केच आपके फोन में रहता है, और ईमेल सिर्फ आपके कहने पर भेजा जाता है। कृपया सिर्फ अपनी फोटो दें, और तभी जब आपकी उम्र 18 वर्ष या उससे अधिक हो।</p>' },
           terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए। यहाँ दिखाए गए सभी पोर्ट्रेट और लव रिपोर्ट डिजिटल कला हैं और केवल मनोरंजन के लिए हैं।</p><p>शहरों की सूची: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>' },
           refund: { title: 'रिफंड पॉलिसी', body: '<p>डिजिटल डाउनलोड अनलॉक होने के बाद सामान्यतः रिफंड योग्य नहीं होते। यदि पेमेंट कटने के बाद तकनीकी समस्या से स्केच न खुले, तो 7 कार्यदिवसों में पूरा रिफंड कर दिया जाएगा।</p>' },
           contact: { title: 'संपर्क करें', body: '<p>किसी भी सहायता या ऑर्डर से जुड़े सवाल के लिए संपर्क करें:<br/><br/><strong>फोन / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>ईमेल:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>वेबसाइट:</strong> thereveal.store • भारत</p>' }
@@ -2135,7 +2148,7 @@
     }
 
     // ---- The customer's own sketch, sold on the result page and shown in one frame with the soulmate ----
-    var selfPhoto = '';    // only in this page's memory, never saved
+    var selfShot = null;   // the chosen photo and how it is cropped: { img, zoom, x, y }. Only in this page's memory, never saved
     var selfBusy = false;  // paying or drawing
     var selfRedo = false;  // choosing a photo for the free redraw
     var selfError = '';
@@ -2182,12 +2195,11 @@
       show('self-done', done);
       // Choosing the photo
       setText('self-pick-title', selfRedo ? t.selfRedrawTitle : t.selfPickTitle);
-      show('self-outline', !selfPhoto);
-      show('self-photo', !!selfPhoto);
-      if (selfPhoto) document.getElementById('self-photo').src = selfPhoto;
+      show('self-outline', !selfShot);
+      ['self-photo', 'self-guide', 'self-fit'].forEach(function(id) { show(id, !!selfShot); });
       var go = document.getElementById('self-go');
       go.textContent = selfBusy ? t.payOpening : selfRedo ? t.selfRedrawGo : self.paymentId ? t.selfDraw : t.selfPay(selfPrice);
-      go.disabled = !!selfBusy || !selfPhoto || !document.getElementById('self-ok-own').checked || !document.getElementById('self-ok-ai').checked;
+      go.disabled = !!selfBusy || !selfShot || !document.getElementById('self-ok-own').checked || !document.getElementById('self-ok-ai').checked;
       setText('self-go-note', self.paymentId ? t.selfPaidNote : t.selfNote);
       var id = self.paymentId || '';
       setText('self-error', selfError === 'busy' ? t.selfErrBusy(id) : selfError === 'used' ? t.selfErrUsed(id) : t.selfErr[selfError] || selfError);
@@ -2212,7 +2224,7 @@
       showScreen('self-screen');
       renderSelf();
       // Paid, but the sketch never arrived: it may have been drawn a moment ago
-      if (self.paymentId && !self.sketch && !selfPhoto) drawSelf();
+      if (self.paymentId && !self.sketch && !selfShot) drawSelf();
     }
     function redoSelf() {
       selfRedo = true; selfError = '';
@@ -2220,30 +2232,56 @@
       renderSelf();
     }
 
-    // Cuts the photo to the sketch's shape and makes it small. Drawing it again also drops the place and time hidden in the file.
     function pickPhoto(input) {
       var file = input.files && input.files[0];
       input.value = '';
       if (!file) return;
       var url = URL.createObjectURL(file), img = new Image();
-      var finish = function(photo, error) {
+      var finish = function(shot, error) {
         URL.revokeObjectURL(url);
-        selfPhoto = photo; selfError = error;
+        selfShot = shot; selfError = error;
+        document.getElementById('self-zoom').value = 0;
+        if (shot) cropPhoto();
         renderSelf();
       };
-      img.onerror = function() { finish('', 'open'); };
+      img.onerror = function() { finish(null, 'open'); };
       img.onload = function() {
-        var w = Math.min(img.naturalWidth, img.naturalHeight * 3 / 4), h = w * 4 / 3;
-        if (w < 240) return finish('', 'small');
-        var c = document.createElement('canvas');
-        c.width = Math.round(Math.min(w, 896)); c.height = Math.round(c.width * 4 / 3);
-        var g = c.getContext('2d');
-        g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
         // A tall photo has the face above its middle
-        g.drawImage(img, (img.naturalWidth - w) / 2, (img.naturalHeight - h) * 0.35, w, h, 0, 0, c.width, c.height);
-        finish(c.toDataURL('image/jpeg', 0.85), '');
+        if (Math.min(img.naturalWidth, img.naturalHeight * 3 / 4) < 240) finish(null, 'small');
+        else finish({ img: img, zoom: 1, x: 0.5, y: 0.42 }, '');
       };
       img.src = url;
+    }
+    // Draws the chosen part in the sketch's shape. This small copy is all that is sent, without the place and time hidden in the file.
+    function cropPhoto() {
+      var s = selfShot, img = s.img, c = document.getElementById('self-photo');
+      var w = Math.min(img.naturalWidth, img.naturalHeight * 3 / 4) / s.zoom, h = w * 4 / 3;
+      var halfW = w / 2 / img.naturalWidth, halfH = h / 2 / img.naturalHeight;
+      s.x = Math.min(1 - halfW, Math.max(halfW, s.x));
+      s.y = Math.min(1 - halfH, Math.max(halfH, s.y));
+      s.w = w;
+      c.getContext('2d').drawImage(img, (s.x - halfW) * img.naturalWidth, (s.y - halfH) * img.naturalHeight, w, h, 0, 0, c.width, c.height);
+    }
+    function zoomPhoto(value) {
+      if (!selfShot) return;
+      var img = selfShot.img;
+      // As close as the photo stays clear enough, at most 6 times
+      var most = Math.min(6, Math.min(img.naturalWidth, img.naturalHeight * 3 / 4) / 240);
+      selfShot.zoom = Math.pow(most, value / 100);
+      cropPhoto();
+    }
+    function wirePhoto() {
+      var c = document.getElementById('self-photo'), last = null;
+      c.addEventListener('pointerdown', function(e) { last = e; c.setPointerCapture(e.pointerId); });
+      c.addEventListener('pointermove', function(e) {
+        if (!last || !selfShot || e.pointerId !== last.pointerId) return;
+        var scale = selfShot.w / c.clientWidth;
+        selfShot.x -= (e.clientX - last.clientX) * scale / selfShot.img.naturalWidth;
+        selfShot.y -= (e.clientY - last.clientY) * scale / selfShot.img.naturalHeight;
+        last = e;
+        cropPhoto();
+      });
+      ['pointerup', 'pointercancel'].forEach(function(n) { c.addEventListener(n, function() { last = null; }); });
     }
 
     function goSelf() {
@@ -2324,7 +2362,7 @@
 
     function drawSelf() {
       if (selfBusy === 'drawing') return;
-      var self = getSelf(), hadPhoto = !!selfPhoto, stop = new AbortController();
+      var self = getSelf(), photo = selfShot ? document.getElementById('self-photo').toDataURL('image/jpeg', 0.85) : '', stop = new AbortController();
       var timer = setTimeout(function() { stop.abort(); }, 90000);
       selfBusy = 'drawing'; selfError = '';
       window.scrollTo(0, 0);
@@ -2333,21 +2371,21 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: stop.signal,
-        body: JSON.stringify({ paymentId: self.paymentId, photo: selfPhoto, redraw: selfRedo })
+        body: JSON.stringify({ paymentId: self.paymentId, photo: photo, redraw: selfRedo })
       })
         .then(function(r) { return r.json(); })
         .then(function(d) {
           if (!d.imageDataUrl) { selfError = d.reason || 'busy'; return; }
           saveSelf({ sketch: d.imageDataUrl, redrawn: !!d.redrawn });
-          selfRedo = false; selfPhoto = ''; selfMail = {};
+          selfRedo = false; selfShot = null; selfMail = {};
         })
         .catch(function() { selfError = 'busy'; })
         .then(function() {
           clearTimeout(timer);
           selfBusy = false;
           // Nothing was lost: the photo was simply not chosen yet
-          if (selfError === 'busy' && !hadPhoto) selfError = 'photo';
-          if (selfError === 'refused') selfPhoto = '';
+          if (selfError === 'busy' && !photo) selfError = 'photo';
+          if (selfError === 'refused') selfShot = null;
           renderSelf();
         });
     }
@@ -2544,6 +2582,7 @@
       startFaces();
       showMySketchButton();
       loadEmailReady();
+      wirePhoto();
       restorePaid();
       window.addEventListener('scroll', updateSticky, { passive: true });
       window.addEventListener('resize', updateSticky);

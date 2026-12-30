@@ -2,17 +2,17 @@
 // The photo only passes through: it is never logged, saved or put in a sheet.
 var lib = require('./sketch.js');
 
-// Its maker says it does not train on photos. Check a new model's terms before changing this, and name its maker in the Privacy Policy.
-var MODEL = 'prunaai/p-image-edit';
+// Its maker may keep photos and train on them, so the page's consent text and the Privacy Policy say so. Change them together with this.
+var MODEL = 'black-forest-labs/flux-kontext-pro';
 // How often one payment may start the first drawing and the free redraw. More than one, so that a failed or lost drawing can be repeated.
 var MAX_STARTS = { first: 4, redraw: 2 };
 var MAX_EMAILS = 5;
 var BUDGET_MS = 45000;
 
 var PROMPT = 'Redraw this exact person as a hand-drawn graphite and charcoal pencil sketch portrait on warm cream paper. ' +
-  'Keep the same face shape, eyes, nose, lips, hairstyle, facial hair, glasses and expression so the person is clearly recognisable. ' +
-  'Soft pencil shading, fine cross-hatching, centered head and shoulders, plain background, no text. ' +
-  'Flattering and youthful: keep the same young age, smooth clear skin, no wrinkles, no lines under the eyes or around the mouth, soft light pencil shading on the face, gentle calm expression.';
+  'Keep the same face shape, eyes, nose, lips, hairstyle, beard, glasses, forehead mark and expression so the person is clearly recognisable. ' +
+  'Realistic soft pencil shading, fine cross-hatching, centered head and shoulders, plain empty paper background, monochrome, no text. ' +
+  'Flattering: keep the same age and do not make the person look older, smooth clear skin, no added wrinkles or lines.';
 
 // The page sends a small JPEG that it drew itself. Returns it as a data URL, or '' if it is anything else.
 function cleanPhoto(value) {
@@ -88,7 +88,7 @@ async function drawSelf(order, photo, redraw) {
     await saveNotes(order, started);
     var id = '';
     try {
-      var base64 = await lib.runModel(MODEL, { prompt: PROMPT, images: [photo] }, deadline, function(newId) { id = newId; });
+      var base64 = await lib.runModel(MODEL, { prompt: PROMPT, input_image: photo, aspect_ratio: 'match_input_image', output_format: 'jpg' }, deadline, function(newId) { id = newId; });
       var done = {};
       done[kind + 'Id'] = String(id);
       await saveNotes(order, done);
@@ -111,4 +111,4 @@ async function drawSelf(order, photo, redraw) {
   return { status: 503, reason: reason };
 }
 
-module.exports = { cleanPhoto: cleanPhoto, loadSelfOrder: loadSelfOrder, saveNotes: saveNotes, drawSelf: drawSelf, MAX_EMAILS: MAX_EMAILS };
+module.exports = { PROMPT: PROMPT, MODEL: MODEL, cleanPhoto: cleanPhoto, loadSelfOrder: loadSelfOrder, saveNotes: saveNotes, drawSelf: drawSelf, MAX_EMAILS: MAX_EMAILS };
