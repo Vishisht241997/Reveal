@@ -97,31 +97,22 @@ async function loadPaidOrder(paymentId) {
   // create-order.js sets the order's amount, so this also accepts orders made at an older price
   if (Number(payment.amount) < Number(orderRes.data.amount)) return { status: 402, error: 'Payment not verified.' };
   var answers = orderRes.data.notes;
-  if (!answers || Array.isArray(answers) || !answers.userName) return { status: 402, error: 'This payment has no Reveal quiz.' };
+  // A "kind" marks the payment for the customer's own sketch (self.js). It buys no soulmate sketch.
+  if (!answers || Array.isArray(answers) || !answers.userName || answers.kind) return { status: 402, error: 'This payment has no Reveal quiz.' };
 
   return { answers: answers, isReturn: Date.now() / 1000 - Number(payment.created_at) > SHEET_REMEMBERS_S };
 }
 
-// One image from Replicate. err.permanent = trying again will not help.
-async function generateOnce(prompt, seed, deadline) {
+// One image from a Replicate model, as base64. err.permanent = trying again will not help.
+// onId, if given, is told the prediction's id, so that a lost answer can be fetched again.
+async function runModel(model, input, deadline, onId) {
   var headers = { Authorization: 'Bearer ' + process.env.REPLICATE_API_TOKEN };
   var left = function() { return Math.max(1000, deadline - Date.now()); };
 
-  var res = await fetchWithTimeout('https://api.replicate.com/v1/models/black-forest-labs/flux-schnell/predictions', {
+  var res = await fetchWithTimeout('https://api.replicate.com/v1/models/' + model + '/predictions', {
     method: 'POST',
     headers: Object.assign({ 'Content-Type': 'application/json', 'Prefer': 'wait=15' }, headers),
-    body: JSON.stringify({
-      input: {
-        prompt: prompt,
-        seed: seed,
-        go_fast: true,
-        num_outputs: 1,
-        aspect_ratio: '3:4',
-        output_format: 'jpg',
-        output_quality: 85,
-        num_inference_steps: 4
-      }
-    })
+    body: JSON.stringify({ input: input })
   }, Math.min(20000, left()));
 
   if (!res.ok) {
@@ -131,6 +122,7 @@ async function generateOnce(prompt, seed, deadline) {
   }
 
   var prediction = await res.json();
+  if (onId) await onId(prediction.id);
   while ((prediction.status === 'starting' || prediction.status === 'processing') && prediction.urls && prediction.urls.get && Date.now() < deadline) {
     await sleep(1500);
     var poll = await fetchWithTimeout(prediction.urls.get, { headers: headers }, Math.min(8000, left()));
@@ -138,11 +130,28 @@ async function generateOnce(prompt, seed, deadline) {
   }
 
   var imageUrl = Array.isArray(prediction.output) ? prediction.output[0] : prediction.output;
-  if (!imageUrl) throw new Error('Replicate prediction ' + prediction.status);
+  if (!imageUrl) {
+    var failed = new Error('Replicate prediction ' + prediction.status);
+    failed.refused = prediction.status === 'failed';
+    throw failed;
+  }
 
   var img = await fetchWithTimeout(imageUrl, {}, Math.min(10000, left()));
   if (!img.ok) throw new Error('Image download HTTP ' + img.status);
   return Buffer.from(await img.arrayBuffer()).toString('base64');
+}
+
+function generateOnce(prompt, seed, deadline) {
+  return runModel('black-forest-labs/flux-schnell', {
+    prompt: prompt,
+    seed: seed,
+    go_fast: true,
+    num_outputs: 1,
+    aspect_ratio: '3:4',
+    output_format: 'jpg',
+    output_quality: 85,
+    num_inference_steps: 4
+  }, deadline);
 }
 
 // Returns the sketch as base64, trying up to 3 times. Throws if every try fails.
@@ -217,8 +226,31 @@ function markLeadPaid(answers, paymentId, ms) {
   }, ms);
 }
 
+// Newer messages to the leads sheet would be saved as a lead by an older script, so first ask whether the script knows them.
+// Each version of the script names what it knows: counts-v1, self-v1.
+var RECHECK_MS = 5 * 60 * 1000;
+var checks = {};
+function leadsScriptKnows(mark) {
+  var url = process.env.GOOGLE_SHEET_WEBHOOK_URL, last = checks[mark];
+  if (!url) return Promise.resolve(false);
+  if (last && (last.knows || Date.now() - last.at < RECHECK_MS)) return last.answer;
+  var check = checks[mark] = { at: Date.now() };
+  check.answer = fetchWithTimeout(url, { redirect: 'follow' }, 8000).then(async function(r) {
+    check.knows = r.ok && (await r.text()).indexOf(mark) !== -1;
+    return check.knows;
+  }).catch(function() {
+    delete checks[mark]; // no answer says nothing about the version, so ask again next time
+    return false;
+  });
+  return check.answer;
+}
+
 module.exports = {
+  postToSheet: postToSheet,
+  leadsScriptKnows: leadsScriptKnows,
   sleep: sleep,
+  fetchWithTimeout: fetchWithTimeout,
+  runModel: runModel,
   razorpayGet: razorpayGet,
   loadPaidOrder: loadPaidOrder,
   generateSketch: generateSketch,

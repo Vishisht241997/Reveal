@@ -2,13 +2,22 @@ import crypto from 'node:crypto';
 import { waitUntil } from '@vercel/functions';
 import lib from './_lib/sketch.js';
 import mailer from './_lib/email.js';
+import self from './_lib/self.js';
 
 // Time given to the customer's own page to finish first. A normal sketch takes 3-6 seconds.
 var FRONTEND_HEAD_START_MS = 20000;
 
+// The customer's own sketch needs their photo, so only their page can make it. Here the payment is only recorded.
+async function recordSelfPayment(paymentId, payment) {
+  var order = await self.loadSelfOrder(paymentId);
+  await self.recordPaid(order.notes || { whatsappNumber: payment.contact }, paymentId);
+}
+
 // Backup for when the customer's page did not deliver: they closed it, or the sketch failed there.
 async function processWebhookPayment(paymentId, rawNotes, payment) {
   var LINK_SHEET_URL = process.env.SKETCH_LINK_SHEET_URL;
+
+  if (rawNotes && rawNotes.kind === 'self') return recordSelfPayment(paymentId, payment);
 
   await lib.sleep(FRONTEND_HEAD_START_MS);
 
@@ -33,6 +42,7 @@ async function processWebhookPayment(paymentId, rawNotes, payment) {
       notes = Object.assign({}, orderRes.data.notes, notes);
     }
   }
+  if (notes.kind === 'self') return recordSelfPayment(paymentId, payment);
 
   var answers = {
     userName: notes.userName || 'Customer',

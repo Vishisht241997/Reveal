@@ -281,6 +281,39 @@
     .report article { padding-top: 28px; }
     .report article p { margin-top: 8px; color: #3a3e46; }
 
+    /* The customer's own sketch */
+    .pair { margin-top: 34px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+    .pair h3 { font-size: 22px; line-height: 1.25; }
+    .pair h3 + p { margin-top: 8px; color: var(--muted); }
+    .pair .note, #self-screen .note { text-align: center; }
+    .pair .btn { margin-top: 18px; }
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; text-align: center; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+    .duo .art { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 4; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #f6f0e4; }
+    .duo .you { border: 1.5px dashed #9c917e; color: #6d6657; padding: 10px; }
+    .duo img, #self-photo { width: 100%; height: 100%; object-fit: cover; }
+    #self-back { min-height: 44px; padding-right: 16px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    #self-pick h2 + p { margin-top: 8px; color: var(--muted); }
+    .pick { margin-top: 20px; padding: 22px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); text-align: center; }
+    .pick-view { position: relative; width: 210px; aspect-ratio: 3 / 4; margin: 0 auto 16px; border-radius: 12px; overflow: hidden; }
+    #self-photo { touch-action: none; cursor: grab; }
+    #self-guide { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 0 1px #000); }
+    #self-fit { margin-bottom: 18px; }
+    #self-fit label { position: absolute; clip-path: inset(50%); }
+    #self-zoom { width: 210px; height: 36px; accent-color: var(--blue); }
+    #self-outline { width: 120px; height: 150px; margin: 65px auto 0; }
+    .pick .btn-line { margin-top: 10px; }
+    .oks { margin-top: 22px; }
+    .oks label { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; cursor: pointer; }
+    .oks input { width: 22px; height: 22px; margin: 0; accent-color: var(--blue); }
+    .safe { margin: 4px 0 20px; padding: 14px 16px; border-radius: 14px; background: var(--blue-tint); font-size: 14px; }
+    .btn:disabled { background: #c9ccd2; color: #4b505a; cursor: default; }
+    #self-frame { width: 100%; aspect-ratio: 1; margin: 20px 0 18px; border: 1px solid var(--line); border-radius: 14px; background: #faf3e5; }
+    #self-done .btn-line { margin-top: 10px; }
+    #self-email-box { margin: 24px 0 0; text-align: center; }
+    #self-email-box label { display: block; margin-bottom: 8px; font-weight: 500; }
+    .redo { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; }
+    .redo p { margin-top: 4px; font-size: 14px; color: var(--muted); }
+
     /* Sticky button, footer, popup */
     #sticky-cta-wrap { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px var(--gutter); padding-bottom: calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
     #sticky-cta-wrap .btn { max-width: 440px; margin: 0 auto; }
@@ -602,6 +635,16 @@
         </div>
         <p id="email-error" class="err hidden" role="alert"></p>
       </div>
+      <div id="self-offer" class="pair hidden">
+        <h3 id="self-offer-title"></h3>
+        <p id="self-offer-text"></p>
+        <div class="duo" id="self-offer-duo">
+          <div><div class="art you" data-t="selfYour"></div><span id="self-offer-name"></span></div>
+          <div><div class="art"><img id="self-offer-img" alt="" /></div><span data-t="selfMate"></span></div>
+        </div>
+        <button id="self-offer-btn" type="button" class="btn" onclick="openSelf()"></button>
+        <p id="self-offer-note" class="note" data-t="selfKeep"></p>
+      </div>
       <div class="report">
         <dl class="facts">
           <div id="report-chart" style="display: contents;"></div>
@@ -618,6 +661,61 @@
         <article><h3 data-t="repSec3"></h3><p id="report-advice"></p></article>
       </div>
       <button type="button" class="btn-line" style="margin-top: 36px;" onclick="newQuiz()" data-t="restartBtn"></button>
+    </section>
+
+    <!-- 6. THE CUSTOMER'S OWN SKETCH, next to the soulmate -->
+    <section id="self-screen" class="narrow hidden">
+      <button id="self-back" type="button" onclick="showScreen('result-screen')" data-t="back"></button>
+      <div id="self-pick">
+        <h2 id="self-pick-title"></h2>
+        <p data-t="selfTips"></p>
+        <div class="pick">
+          <div class="pick-view">
+            <svg id="self-outline" viewBox="0 0 120 150" fill="none" stroke="#5c616b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="60" cy="58" rx="36" ry="46" stroke-dasharray="5 6"/><path d="M8 146c4-24 22-30 38-34M112 146c-4-24-22-30-38-34"/></svg>
+            <canvas id="self-photo" class="hidden" width="896" height="1195"></canvas>
+            <svg id="self-guide" class="hidden" viewBox="0 0 90 120" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="3 3" aria-hidden="true"><ellipse cx="45" cy="52" rx="27" ry="37"/></svg>
+          </div>
+          <div id="self-fit" class="hidden">
+            <p class="note" data-t="selfFit"></p>
+            <label for="self-zoom" data-t="selfZoom"></label>
+            <input id="self-zoom" type="range" min="0" max="100" value="0" oninput="zoomPhoto(this.value)" />
+          </div>
+          <button type="button" class="btn-line" onclick="document.getElementById('self-camera').click()" data-t="selfCamera"></button>
+          <button type="button" class="btn-line" onclick="document.getElementById('self-gallery').click()" data-t="selfGallery"></button>
+          <input id="self-camera" type="file" accept="image/*" capture="user" hidden onchange="pickPhoto(this)" />
+          <input id="self-gallery" type="file" accept="image/*" hidden onchange="pickPhoto(this)" />
+        </div>
+        <div class="oks">
+          <label><input id="self-ok-own" type="checkbox" onchange="renderSelf()" /><span data-t="selfOkOwn"></span></label>
+          <label><input id="self-ok-ai" type="checkbox" onchange="renderSelf()" /><span data-t="selfOkAi"></span></label>
+        </div>
+        <p class="safe"><b data-t="selfSafe"></b> <span data-t="selfSafeText"></span> <button type="button" class="link" onclick="openLegal('privacy')" data-t="footPrivacy"></button></p>
+        <button id="self-go" type="button" class="btn" onclick="goSelf()"></button>
+        <p id="self-error" class="err center hidden" role="alert"></p>
+        <p id="self-go-note" class="note"></p>
+      </div>
+      <div id="self-wait" class="loading hidden">
+        <div class="spin"></div>
+        <h2 data-t="selfDrawing"></h2>
+        <p data-t="selfDrawingText"></p>
+      </div>
+      <div id="self-done" class="hidden">
+        <h2 id="self-done-title" class="center"></h2>
+        <img id="self-frame" alt="" />
+        <button type="button" class="btn" onclick="downloadFrame()" data-t="selfDownload"></button>
+        <button id="self-share" type="button" class="btn-line" onclick="shareFrame()" data-t="selfShare"></button>
+        <div id="self-email-box">
+          <label for="self-email" data-t="selfEmailLbl"></label>
+          <input id="self-email" class="field" type="email" inputmode="email" autocomplete="email" maxlength="100" />
+          <button id="self-email-send" type="button" class="btn-line" onclick="emailFrame()"></button>
+          <p id="self-email-msg" class="note hidden" role="status"></p>
+        </div>
+        <div id="self-redo" class="redo">
+          <b data-t="selfRedoTitle"></b>
+          <p data-t="selfRedoText"></p>
+          <button type="button" class="btn-line" onclick="redoSelf()" data-t="selfRedoBtn"></button>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -880,8 +978,40 @@
         sketchPending: 'Your payment is safe. The sketch is taking longer than usual.',
         sketchRetryBtn: 'Try again',
         sketchHelp: function(id) { return 'If it still does not appear, WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
+        selfTitle: function(male) { return 'Want to see yourself next to ' + (male ? 'him' : 'her') + '?'; },
+        selfText: 'Add your photo. We draw you in the same pencil style and put you both in one frame.',
+        selfYour: 'Your sketch', selfMate: 'Future soulmate',
+        selfBuy: function(price) { return 'Add my sketch for ₹' + price; },
+        selfKeep: 'Your soulmate sketch and report stay yours either way.',
+        selfReadyTitle: 'Your picture together', selfReadyText: 'It is saved on this phone.', selfReadyBtn: 'Open our picture',
+        selfPaidTitle: 'Your sketch is paid for', selfPaidText: 'Add your photo and we will draw it.', selfPaidBtn: 'Continue with my sketch',
+        selfPickTitle: 'Add your photo', selfRedrawTitle: 'Redraw your sketch',
+        selfTips: 'One clear photo of only you, face to the front, in good light. No sunglasses or mask.',
+        selfFit: 'Move and zoom the photo so your face fills the outline.', selfZoom: 'Zoom',
+        selfCamera: 'Take a selfie', selfGallery: 'Choose from gallery',
+        selfOkOwn: 'This is my own photo and I am 18 or older.',
+        selfOkAi: 'I agree that Reveal sends this photo to an AI company to draw my sketch. That company may keep it and use it to improve its AI. Reveal keeps the finished sketch in its records.',
+        selfSafe: 'We do not save your photo.',
+        selfSafeText: 'It stays on your phone until you pay. Then we send it only to have your sketch drawn. We keep the finished sketch, not the photo.',
+        selfPay: function(price) { return 'Pay ₹' + price + ' and draw me'; },
+        selfDraw: 'Draw my sketch', selfRedrawGo: 'Redraw for free',
+        selfNote: 'Not a good likeness? You get one free redraw.', selfPaidNote: 'Already paid. There is no extra charge.',
+        selfDrawing: 'Drawing your sketch', selfDrawingText: 'This usually takes less than a minute. Please keep this page open.',
+        selfDone: function(name) { return name + ', here you are together'; },
+        selfDownload: 'Download picture', selfShare: 'Share on WhatsApp',
+        selfEmailLbl: 'Get this picture by email too',
+        selfRedoTitle: 'Does it not look like you?', selfRedoText: 'You have one free redraw. Try a brighter, front-facing photo.', selfRedoBtn: 'Redraw my sketch',
+        selfErr: {
+          open: 'This photo could not be opened. Please choose another one.',
+          small: 'This photo is too small. Please choose a clearer one.',
+          photo: 'Your payment is safe. Please add your photo to get your sketch.',
+          refused: 'The sketch could not be made from this photo. Please try another one.'
+        },
+        selfErrBusy: function(id) { return 'Your payment is safe, but the sketch could not be drawn right now. Please tap again. If it still does not work, WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
+        selfErrUsed: function(id) { return 'This sketch cannot be drawn again. Please WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
+        selfErrEmail: 'The email could not be sent. Please download the picture.',
         legal: {
-          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. Your name, birth date, birth time, birth place, WhatsApp number, email address (if you give one), and quiz answers are used only to generate and deliver your Reveal sketch and report, and to see at which step an order stopped so that we can improve the site. Your email address is optional. If you enter it, we send your sketch and report there. We do not sell your personal information to third parties.</p>' },
+          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. Your name, birth date, birth time, birth place, WhatsApp number, email address (if you give one), and quiz answers are used only to generate and deliver your Reveal sketch and report, and to see at which step an order stopped so that we can improve the site. Your email address is optional. If you enter it, we send your sketch and report there. We do not sell your personal information to third parties.</p><p><b>Your photo, only if you order your own sketch.</b> The photo stays on your phone until you pay. We then send it to an AI image service (Replicate), which runs an AI model made by Black Forest Labs, to draw your sketch. We do not save the photo and do not add it to our records. Replicate says it deletes the photo and the sketch within about an hour. Black Forest Labs has its own rules. It may keep the photo longer and use it to train and improve its AI. We save the finished sketch, and the frame with both sketches, in our records (Google Drive and Google Sheets) with your name, WhatsApp number and payment ID. A copy also stays on your phone. We email it only if you ask. Please use only your own photo, and only if you are 18 or older.</p>' },
           terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal. All portraits and love reports on Reveal are digital art intended for entertainment purposes only and do not guarantee real-world matchmaking or predictions.</p><p>City list from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>' },
           refund: { title: 'Refund & Cancellation Policy', body: '<p>Digital downloads are generally non-refundable once unlocked. If payment is deducted and technical issues prevent unlocking, a full refund is processed within 7 working days.</p>' },
           contact: { title: 'Contact Us', body: '<p>For any support, order help, or questions, reach out to us:<br/><br/><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>Email:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>Website:</strong> thereveal.store • India</p>' }
@@ -1036,8 +1166,40 @@
         sketchPending: 'आपका पेमेंट सुरक्षित है। स्केच बनने में थोड़ा ज़्यादा समय लग रहा है।',
         sketchRetryBtn: 'दोबारा कोशिश करें',
         sketchHelp: function(id) { return 'अगर स्केच फिर भी न आए, तो यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
+        selfTitle: function() { return 'खुद को उनके साथ देखना चाहेंगे?'; },
+        selfText: 'अपनी फोटो दें। हम उसी पेंसिल स्टाइल में आपका स्केच बनाकर आप दोनों को एक फ्रेम में लगा देंगे।',
+        selfYour: 'आपका स्केच', selfMate: 'फ्यूचर सोलमेट',
+        selfBuy: function(price) { return '₹' + price + ' में मेरा स्केच जोड़ें'; },
+        selfKeep: 'आपका सोलमेट स्केच और रिपोर्ट हर हाल में आपके ही रहेंगे।',
+        selfReadyTitle: 'आप दोनों की तस्वीर', selfReadyText: 'यह इसी फोन में सेव है।', selfReadyBtn: 'हमारी तस्वीर खोलें',
+        selfPaidTitle: 'आपके स्केच का पेमेंट हो चुका है', selfPaidText: 'अपनी फोटो दें, हम स्केच बना देंगे।', selfPaidBtn: 'मेरा स्केच बनाएँ',
+        selfPickTitle: 'अपनी फोटो दें', selfRedrawTitle: 'अपना स्केच दोबारा बनवाएँ',
+        selfTips: 'सिर्फ आपकी एक साफ फोटो, चेहरा सामने और रोशनी अच्छी हो। धूप का चश्मा या मास्क न हो।',
+        selfFit: 'फोटो को खिसकाएँ और ज़ूम करें, ताकि चेहरा घेरे में भर जाए।', selfZoom: 'ज़ूम',
+        selfCamera: 'सेल्फी लें', selfGallery: 'गैलरी से चुनें',
+        selfOkOwn: 'यह मेरी अपनी फोटो है और मेरी उम्र 18 वर्ष या उससे अधिक है।',
+        selfOkAi: 'मैं सहमत हूँ कि Reveal मेरा स्केच बनाने के लिए यह फोटो एक AI कंपनी को भेजे। वह कंपनी इसे रख सकती है और अपने AI को बेहतर बनाने में इस्तेमाल कर सकती है। Reveal तैयार स्केच अपने रिकॉर्ड में रखता है।',
+        selfSafe: 'हम आपकी फोटो सेव नहीं करते।',
+        selfSafeText: 'पेमेंट होने तक यह आपके फोन में ही रहती है। फिर हम इसे सिर्फ आपका स्केच बनवाने के लिए भेजते हैं। हम तैयार स्केच रखते हैं, फोटो नहीं।',
+        selfPay: function(price) { return '₹' + price + ' देकर मेरा स्केच बनाएँ'; },
+        selfDraw: 'मेरा स्केच बनाएँ', selfRedrawGo: 'मुफ़्त में दोबारा बनाएँ',
+        selfNote: 'चेहरा ठीक से न मिले, तो एक बार मुफ़्त में दोबारा बनेगा।', selfPaidNote: 'पेमेंट हो चुका है। और कोई चार्ज नहीं लगेगा।',
+        selfDrawing: 'आपका स्केच बन रहा है', selfDrawingText: 'इसमें आमतौर पर एक मिनट से कम लगता है। कृपया यह पेज खुला रखें।',
+        selfDone: function(name) { return name + ', यह रहे आप दोनों साथ'; },
+        selfDownload: 'तस्वीर डाउनलोड करें', selfShare: 'WhatsApp पर शेयर करें',
+        selfEmailLbl: 'यह तस्वीर ईमेल पर भी पाएँ',
+        selfRedoTitle: 'चेहरा आपसे नहीं मिल रहा?', selfRedoText: 'एक बार मुफ़्त में दोबारा बनवा सकते हैं। ज़्यादा रोशनी वाली, सामने से ली गई फोटो दें।', selfRedoBtn: 'मेरा स्केच दोबारा बनाएँ',
+        selfErr: {
+          open: 'यह फोटो नहीं खुली। कृपया दूसरी फोटो चुनें।',
+          small: 'यह फोटो बहुत छोटी है। कृपया ज़्यादा साफ फोटो चुनें।',
+          photo: 'आपका पेमेंट सुरक्षित है। स्केच के लिए कृपया अपनी फोटो दें।',
+          refused: 'इस फोटो से स्केच नहीं बन पाया। कृपया दूसरी फोटो चुनें।'
+        },
+        selfErrBusy: function(id) { return 'आपका पेमेंट सुरक्षित है, पर स्केच अभी नहीं बन पाया। कृपया दोबारा दबाएँ। फिर भी न बने, तो यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
+        selfErrUsed: function(id) { return 'यह स्केच अब दोबारा नहीं बन सकता। कृपया यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
+        selfErrEmail: 'ईमेल नहीं भेजा जा सका। कृपया तस्वीर डाउनलोड कर लें।',
         legal: {
-          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का पूरा सम्मान करते हैं। आपका नाम, जन्म तिथि, जन्म समय, जन्म स्थान, WhatsApp नंबर, ईमेल (अगर आप दें) और क्विज़ के जवाब सिर्फ आपका Reveal स्केच और रिपोर्ट बनाने के लिए, और यह देखने के लिए उपयोग होते हैं कि ऑर्डर किस स्टेप पर रुका, ताकि हम साइट को बेहतर बना सकें। ईमेल देना ज़रूरी नहीं है। अगर आप देते हैं, तो हम आपका स्केच और रिपोर्ट उस पर भेजते हैं। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।</p>' },
+          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का पूरा सम्मान करते हैं। आपका नाम, जन्म तिथि, जन्म समय, जन्म स्थान, WhatsApp नंबर, ईमेल (अगर आप दें) और क्विज़ के जवाब सिर्फ आपका Reveal स्केच और रिपोर्ट बनाने के लिए, और यह देखने के लिए उपयोग होते हैं कि ऑर्डर किस स्टेप पर रुका, ताकि हम साइट को बेहतर बना सकें। ईमेल देना ज़रूरी नहीं है। अगर आप देते हैं, तो हम आपका स्केच और रिपोर्ट उस पर भेजते हैं। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।</p><p><b>आपकी फोटो, सिर्फ तब जब आप अपना स्केच बनवाएँ।</b> पेमेंट होने तक फोटो आपके फोन में ही रहती है। उसके बाद हम उसे स्केच बनाने के लिए एक AI इमेज सर्विस (Replicate) को भेजते हैं, जो Black Forest Labs का बनाया AI मॉडल चलाती है। हम फोटो सेव नहीं करते और अपने रिकॉर्ड में नहीं जोड़ते। Replicate के अनुसार वह फोटो और स्केच को लगभग एक घंटे में डिलीट कर देता है। Black Forest Labs के अपने नियम हैं। वह फोटो को ज़्यादा समय तक रख सकती है और अपने AI को ट्रेन करने और बेहतर बनाने में इस्तेमाल कर सकती है। तैयार स्केच और दोनों स्केच वाला फ्रेम हम आपके नाम, WhatsApp नंबर और पेमेंट ID के साथ अपने रिकॉर्ड (Google Drive और Google Sheets) में सेव करते हैं। एक कॉपी आपके फोन में भी रहती है। ईमेल सिर्फ आपके कहने पर भेजा जाता है। कृपया सिर्फ अपनी फोटो दें, और तभी जब आपकी उम्र 18 वर्ष या उससे अधिक हो।</p>' },
           terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए। यहाँ दिखाए गए सभी पोर्ट्रेट और लव रिपोर्ट डिजिटल कला हैं और केवल मनोरंजन के लिए हैं।</p><p>शहरों की सूची: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>' },
           refund: { title: 'रिफंड पॉलिसी', body: '<p>डिजिटल डाउनलोड अनलॉक होने के बाद सामान्यतः रिफंड योग्य नहीं होते। यदि पेमेंट कटने के बाद तकनीकी समस्या से स्केच न खुले, तो 7 कार्यदिवसों में पूरा रिफंड कर दिया जाएगा।</p>' },
           contact: { title: 'संपर्क करें', body: '<p>किसी भी सहायता या ऑर्डर से जुड़े सवाल के लिए संपर्क करें:<br/><br/><strong>फोन / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>ईमेल:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>वेबसाइट:</strong> thereveal.store • भारत</p>' }
@@ -1065,7 +1227,7 @@
       { level: 4, id: 'whatsappNumber', type: 'phone', title: { en: 'Your WhatsApp number?', hi: 'आपका WhatsApp नंबर?' }, subtitle: { en: 'Last step. We use it to deliver your sketch and help with your order.', hi: 'आखिरी कदम। स्केच पहुँचाने और ऑर्डर में मदद के लिए।' } }
     ];
 
-    var screens = ['landing-screen', 'quiz-screen', 'loading-screen', 'preview-screen', 'result-screen'];
+    var screens = ['landing-screen', 'quiz-screen', 'loading-screen', 'preview-screen', 'result-screen', 'self-screen'];
     function pad2(n) { return n < 10 ? '0' + n : String(n); }
     function calculateAgeFromParts(y, m, d) {
       var year = Number(y), month = Number(m), day = Number(d);
@@ -1116,6 +1278,7 @@
       renderList('inside-list', t.inside);
       if (currentScreen === 'quiz-screen') renderQuestion();
       showEmailBox();
+      renderSelf();
       if (currentScreen === 'preview-screen' || currentScreen === 'result-screen') prepareReportAndPreview();
       updateSticky();
       showPrice();
@@ -1134,6 +1297,7 @@
     }
     // The server decides the price; this only shows it. Keep it equal to PRICE_RUPEES in api/create-order.js.
     var price = 21;
+    var selfPrice = 49; // the customer's own sketch, SELF_PRICE_RUPEES in the same file
     function showPrice() {
       document.getElementById('price-now').textContent = '₹' + price;
       document.getElementById('trust-once').textContent = i18n[currentLang].trustOnce(price);
@@ -1143,6 +1307,7 @@
       if (document.hidden) return;
       // Back from the UPI app. The popup normally reports the payment itself, so give it time first.
       if (openPopup) { clearTimeout(watchTimer); watchTimer = setTimeout(function() { findPayment(); }, 12000); }
+      if (selfPopup) { clearTimeout(watchTimer); watchTimer = setTimeout(findSelfPayment, 12000); }
     });
     function setPayButtons(text) {
       var t = i18n[currentLang];
@@ -1175,7 +1340,7 @@
       showScreen('landing-screen');
     }
     // The logo must not throw away a sketch that was just paid for
-    function headerHome() { if (currentScreen !== 'result-screen') goHome(); }
+    function headerHome() { if (currentScreen === 'self-screen') { if (!selfBusy) showScreen('result-screen'); } else if (currentScreen !== 'result-screen') goHome(); }
     function startQuiz() { counted = {}; currentStep = 0; levelUpShown = 0; answers = {}; generatedImageUrl = ''; showScreen('quiz-screen'); renderQuestion(); }
     function onDobDropdownChange() {
       var d = document.getElementById('dob-day') ? document.getElementById('dob-day').value : '';
@@ -1745,6 +1910,7 @@
       statusMsg.classList.toggle('hidden', state !== 'pending');
       if (state === 'pending') statusMsg.textContent = i18n[currentLang].sketchHelp(paidResponse.razorpay_payment_id || '');
       showEmailBox();
+      renderSelf();
     }
 
     var paidResponse = null;
@@ -1981,6 +2147,374 @@
         .then(function() { s.sending = false; showEmailBox(); });
     }
 
+    // ---- The customer's own sketch, sold on the result page and shown in one frame with the soulmate ----
+    var selfShot = null;   // the chosen photo and how it is cropped: { img, zoom, x, y }. Only in this page's memory, never saved
+    var selfBusy = false;  // paying or drawing
+    var selfRedo = false;  // choosing a photo for the free redraw
+    var selfError = '';
+    var selfPopup = null;
+    var selfFrame = { key: '', url: '' };
+    var selfMail = {};     // sending, to, error
+    var selfLost = null;   // what the browser had no room for
+
+    var selfReady = null;  // on sale? Asked once, when there is a soulmate sketch to go with it
+
+    // reveal_self: { forPayment, orders: [{ id, key }], paymentId, sketch, redrawn, framed: the frame is in our records (1 first, 2 redrawn) }. It belongs to one soulmate sketch.
+    function readSelf() {
+      var forPayment = paidResponse && paidResponse.razorpay_payment_id, saved = readSaved('reveal_self');
+      return saved && saved.forPayment === forPayment ? saved : { forPayment: forPayment, orders: [] };
+    }
+    function saveSelf(changes) {
+      var self = Object.assign({}, getSelf(), changes);
+      selfLost = self;
+      try { localStorage.setItem('reveal_self', JSON.stringify(self)); selfLost = null; } catch (e) {
+        // No room for the picture: at least remember the payment
+        try { localStorage.setItem('reveal_self', JSON.stringify(Object.assign({}, self, { sketch: '' }))); } catch (e2) {}
+      }
+    }
+    function getSelf() { var self = readSelf(); return selfLost && selfLost.forPayment === self.forPayment ? selfLost : self; }
+
+    function show(id, on) { document.getElementById(id).classList.toggle('hidden', !on); }
+    function setText(id, text) { document.getElementById(id).textContent = text; }
+    function renderSelf() {
+      if (!paidResponse) return;
+      var t = i18n[currentLang], self = getSelf(), male = answers.lookingFor === 'Male';
+      // The offer under the soulmate sketch
+      if (generatedImageUrl && selfReady === null) {
+        selfReady = false;
+        fetch('/api/self-sketch').then(function(r) { return r.json(); }).then(function(d) { selfReady = d.ready === true; renderSelf(); }).catch(function() {});
+      }
+      show('self-offer', !!generatedImageUrl && (selfReady || !!self.paymentId));
+      setText('self-offer-title', self.sketch ? t.selfReadyTitle : self.paymentId ? t.selfPaidTitle : t.selfTitle(male));
+      setText('self-offer-text', self.sketch ? t.selfReadyText : self.paymentId ? t.selfPaidText : t.selfText);
+      setText('self-offer-btn', self.sketch ? t.selfReadyBtn : self.paymentId ? t.selfPaidBtn : t.selfBuy(selfPrice));
+      setText('self-offer-name', answers.userName || '');
+      show('self-offer-duo', !self.sketch);
+      show('self-offer-note', !self.paymentId);
+      if (generatedImageUrl) document.getElementById('self-offer-img').src = generatedImageUrl;
+
+      if (currentScreen !== 'self-screen') return;
+      var drawing = selfBusy === 'drawing', done = !!self.sketch && !selfRedo && !drawing;
+      show('self-back', !drawing);
+      show('self-wait', drawing);
+      show('self-pick', !drawing && !done);
+      show('self-done', done);
+      // Choosing the photo
+      setText('self-pick-title', selfRedo ? t.selfRedrawTitle : t.selfPickTitle);
+      show('self-outline', !selfShot);
+      ['self-photo', 'self-guide', 'self-fit'].forEach(function(id) { show(id, !!selfShot); });
+      var go = document.getElementById('self-go');
+      go.textContent = selfBusy ? t.payOpening : selfRedo ? t.selfRedrawGo : self.paymentId ? t.selfDraw : t.selfPay(selfPrice);
+      go.disabled = !!selfBusy || !selfShot || !document.getElementById('self-ok-own').checked || !document.getElementById('self-ok-ai').checked;
+      setText('self-go-note', self.paymentId ? t.selfPaidNote : t.selfNote);
+      var id = self.paymentId || '';
+      setText('self-error', selfError === 'busy' ? t.selfErrBusy(id) : selfError === 'used' ? t.selfErrUsed(id) : t.selfErr[selfError] || selfError);
+      show('self-error', !!selfError);
+      if (!done) return;
+      // The finished frame
+      setText('self-done-title', t.selfDone(answers.userName || ''));
+      show('self-redo', !self.redrawn);
+      show('self-share', canShareFrame());
+      show('self-email-box', emailReady);
+      setText('self-email-send', selfMail.sending ? t.emailSending : t.emailSend);
+      document.getElementById('self-email-send').disabled = !!selfMail.sending;
+      setText('self-email-msg', selfMail.error ? t[selfMail.error] : selfMail.to ? t.emailSent(selfMail.to) : '');
+      document.getElementById('self-email-msg').className = selfMail.error ? 'err' : selfMail.to ? 'note' : 'hidden';
+      showFrame(self.sketch);
+    }
+
+    function openSelf() {
+      var self = getSelf();
+      selfRedo = false; selfError = ''; selfMail = {};
+      if (!document.getElementById('self-email').value) document.getElementById('self-email').value = cleanEmail(answers.email) || emailState.to || '';
+      showScreen('self-screen');
+      renderSelf();
+      // Paid, but the sketch never arrived: it may have been drawn a moment ago
+      if (self.paymentId && !self.sketch && !selfShot) drawSelf();
+    }
+    function redoSelf() {
+      selfRedo = true; selfError = '';
+      window.scrollTo(0, 0);
+      renderSelf();
+    }
+
+    function pickPhoto(input) {
+      var file = input.files && input.files[0];
+      input.value = '';
+      if (!file) return;
+      var url = URL.createObjectURL(file), img = new Image();
+      var finish = function(shot, error) {
+        URL.revokeObjectURL(url);
+        selfShot = shot; selfError = error;
+        document.getElementById('self-zoom').value = 0;
+        if (shot) cropPhoto();
+        renderSelf();
+      };
+      img.onerror = function() { finish(null, 'open'); };
+      img.onload = function() {
+        // A tall photo has the face above its middle
+        if (Math.min(img.naturalWidth, img.naturalHeight * 3 / 4) < 240) finish(null, 'small');
+        else finish({ img: img, zoom: 1, x: 0.5, y: 0.42 }, '');
+      };
+      img.src = url;
+    }
+    // Draws the chosen part in the sketch's shape. This small copy is all that is sent, without the place and time hidden in the file.
+    function cropPhoto() {
+      var s = selfShot, img = s.img, c = document.getElementById('self-photo');
+      var w = Math.min(img.naturalWidth, img.naturalHeight * 3 / 4) / s.zoom, h = w * 4 / 3;
+      var halfW = w / 2 / img.naturalWidth, halfH = h / 2 / img.naturalHeight;
+      s.x = Math.min(1 - halfW, Math.max(halfW, s.x));
+      s.y = Math.min(1 - halfH, Math.max(halfH, s.y));
+      s.w = w;
+      c.getContext('2d').drawImage(img, (s.x - halfW) * img.naturalWidth, (s.y - halfH) * img.naturalHeight, w, h, 0, 0, c.width, c.height);
+    }
+    function zoomPhoto(value) {
+      if (!selfShot) return;
+      var img = selfShot.img;
+      // As close as the photo stays clear enough, at most 6 times
+      var most = Math.min(6, Math.min(img.naturalWidth, img.naturalHeight * 3 / 4) / 240);
+      selfShot.zoom = Math.pow(most, value / 100);
+      cropPhoto();
+    }
+    function wirePhoto() {
+      var c = document.getElementById('self-photo'), last = null;
+      c.addEventListener('pointerdown', function(e) { last = e; c.setPointerCapture(e.pointerId); });
+      c.addEventListener('pointermove', function(e) {
+        if (!last || !selfShot || e.pointerId !== last.pointerId) return;
+        var scale = selfShot.w / c.clientWidth;
+        selfShot.x -= (e.clientX - last.clientX) * scale / selfShot.img.naturalWidth;
+        selfShot.y -= (e.clientY - last.clientY) * scale / selfShot.img.naturalHeight;
+        last = e;
+        cropPhoto();
+      });
+      ['pointerup', 'pointercancel'].forEach(function(n) { c.addEventListener(n, function() { last = null; }); });
+    }
+
+    function goSelf() {
+      if (selfBusy) return;
+      selfError = '';
+      if (getSelf().paymentId) drawSelf(); else paySelf();
+    }
+    function paySelf() {
+      var t = i18n[currentLang], forPayment = paidResponse.razorpay_payment_id;
+      selfBusy = 'paying';
+      renderSelf();
+      var stop = function(error) { selfBusy = false; selfError = error || ''; renderSelf(); };
+      // An earlier try may have been paid after all
+      findSelfPayment().then(function() {
+        if (getSelf().paymentId) return;
+        return loadCheckout().then(function() {
+          return fetch('/api/create-order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ kind: 'self', paymentId: forPayment, answers: { lang: currentLang } })
+          });
+        }).then(function(r) { return r.json(); }).then(function(data) {
+          if (!data.orderId || !data.keyId) throw new Error(t.payError);
+          if (data.amount !== selfPrice * 100) { selfPrice = data.amount / 100; throw new Error(t.priceChanged(selfPrice)); }
+          saveSelf({ orders: [{ id: data.orderId, key: data.orderKey }].concat(getSelf().orders).slice(0, 5) });
+          var rzp = new Razorpay({
+            key: data.keyId,
+            amount: data.amount,
+            currency: 'INR',
+            name: 'Reveal',
+            description: 'Your own sketch, with your soulmate',
+            image: window.location.origin + '/img/logo-square.png',
+            order_id: data.orderId,
+            // The webhook leaves these payments alone
+            notes: { kind: 'self' },
+            prefill: { name: answers.userName || '', contact: (answers.whatsappNumber || '').replace(/[^+\d]/g, '') },
+            theme: { color: '#1450c4' },
+            handler: function(response) { selfPaid(response.razorpay_payment_id); },
+            modal: { ondismiss: function() {
+              if (!selfPopup) return; // the payment was found and closed it
+              selfPopup = null;
+              stop();
+              watchForSelfPayment();
+            } }
+          });
+          rzp.on('payment.failed', function(resp) { selfError = (resp && resp.error && resp.error.description) || t.payError; renderSelf(); });
+          rzp.open();
+          selfPopup = rzp;
+        });
+      }).catch(function(err) { stop(err instanceof TypeError ? t.payUnavailable : err.message); });
+    }
+    function selfPaid(paymentId) {
+      if (getSelf().paymentId) return;
+      var popup = selfPopup;
+      selfPopup = null;
+      clearTimeout(watchTimer);
+      saveSelf({ paymentId: paymentId, orders: [] });
+      selfBusy = false; selfError = '';
+      if (popup) { try { popup.close(); } catch (e) {} }
+      if (currentScreen === 'self-screen') drawSelf(); else renderSelf();
+    }
+    // Was one of the started orders paid while this page was away?
+    function findSelfPayment() {
+      var self = getSelf();
+      if (self.paymentId || !self.orders.length) return Promise.resolve();
+      return fetch('/api/find-payment', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orders: self.orders }) })
+        .then(function(r) { return r.json(); })
+        .then(function(d) { if (d.paid && getSelf().forPayment === self.forPayment) selfPaid(d.paid.paymentId); })
+        .catch(function() {});
+    }
+    function watchForSelfPayment() {
+      var waits = [2000, 6000, 12000, 25000];
+      clearTimeout(watchTimer);
+      (function next() {
+        if (waits.length) watchTimer = setTimeout(function() { findSelfPayment().then(function() { if (!getSelf().paymentId) next(); }); }, waits.shift());
+      })();
+    }
+
+    function drawSelf() {
+      if (selfBusy === 'drawing') return;
+      var self = getSelf(), photo = selfShot ? document.getElementById('self-photo').toDataURL('image/jpeg', 0.85) : '', stop = new AbortController();
+      var timer = setTimeout(function() { stop.abort(); }, 90000);
+      selfBusy = 'drawing'; selfError = '';
+      window.scrollTo(0, 0);
+      renderSelf();
+      fetch('/api/self-sketch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: stop.signal,
+        body: JSON.stringify({ paymentId: self.paymentId, photo: photo, redraw: selfRedo })
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          if (!d.imageDataUrl) { selfError = d.reason || 'busy'; return; }
+          saveSelf({ sketch: d.imageDataUrl, redrawn: !!d.redrawn });
+          selfRedo = false; selfShot = null; selfMail = {};
+        })
+        .catch(function() { selfError = 'busy'; })
+        .then(function() {
+          clearTimeout(timer);
+          selfBusy = false;
+          // Nothing was lost: the photo was simply not chosen yet
+          if (selfError === 'busy' && !photo) selfError = 'photo';
+          if (selfError === 'refused') selfShot = null;
+          renderSelf();
+        });
+    }
+
+    // ---- The frame: both sketches on one sheet of paper, put together in the browser ----
+    function loadImage(url) {
+      return new Promise(function(resolve, reject) {
+        var img = new Image();
+        img.onload = function() { resolve(img); };
+        img.onerror = function() { reject(new Error('image')); };
+        img.src = url;
+      });
+    }
+    // Lays the pencil lines of one sketch on the paper. Each sketch has its own paper colour, so that is taken out first.
+    function layInk(g, img, x, y, w) {
+      var h = Math.round(w * 4 / 3), c = document.createElement('canvas'), i, row, col;
+      c.width = w; c.height = h;
+      var cg = c.getContext('2d', { willReadFrequently: true });
+      var s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      cg.drawImage(img, (w - img.naturalWidth * s) / 2, 0, img.naturalWidth * s, img.naturalHeight * s);
+      var data = cg.getImageData(0, 0, w, h), d = data.data, paper = [];
+      // The paper of each row is about as light as its lightest pixels
+      for (row = 0; row < h; row++) {
+        var seen = new Uint16Array(256), left = w * 0.06;
+        for (i = row * w * 4; i < (row + 1) * w * 4; i += 4) seen[Math.round((d[i] + d[i + 1] + d[i + 2]) / 3)]++;
+        for (var v = 255; v > 150 && (left -= seen[v]) > 0;) v--;
+        paper.push(v);
+      }
+      for (row = 0; row < h; row++) {
+        var sum = 0, n = 0;
+        for (i = Math.max(0, row - 30); i <= Math.min(h - 1, row + 30); i++) { sum += paper[i]; n++; }
+        for (col = 0; col < w; col++) {
+          i = (row * w + col) * 4;
+          var ink = 1 - Math.min(1, (d[i] + d[i + 1] + d[i + 2]) / 3 / (sum / n) * 1.04);
+          if (ink < 0.08) ink = Math.max(0, ink * 2 - 0.08);
+          var fade = Math.min(1, col / 80, (w - 1 - col) / 80, row / 24, (h - 1 - row) / 150);
+          d[i] = 30; d[i + 1] = 29; d[i + 2] = 27; d[i + 3] = Math.round(255 * Math.min(1, ink * 1.15) * fade);
+        }
+      }
+      cg.putImageData(data, 0, 0);
+      g.drawImage(c, x, y);
+    }
+    function makeFrame(sketch, mate, name, mateName) {
+      var font = '"Instrument Sans", "Noto Sans Devanagari", sans-serif';
+      var fonts = document.fonts ? document.fonts.load('600 46px ' + font, name + mateName).catch(function() {}) : null;
+      return Promise.all([loadImage(sketch), loadImage(mate), fonts]).then(function(all) {
+        var c = document.createElement('canvas'), g = c.getContext('2d');
+        c.width = c.height = 1200;
+        g.fillStyle = '#faf3e5'; g.fillRect(0, 0, 1200, 1200);
+        layInk(g, all[0], 44, 130, 580);
+        layInk(g, all[1], 576, 130, 580);
+        g.strokeStyle = '#b9ae99'; g.lineWidth = 2; g.strokeRect(35, 35, 1130, 1130);
+        g.textAlign = 'center'; g.fillStyle = '#2b2925';
+        [[name, 334], [mateName, 866]].forEach(function(n) {
+          var size = 46;
+          do { g.font = '600 ' + size + 'px ' + font; size -= 2; } while (size > 20 && g.measureText(n[0]).width > 490);
+          g.fillText(n[0], n[1], 1000, 500);
+        });
+        g.font = '400 26px ' + font; g.fillStyle = '#6d6657';
+        g.fillText('thereveal.store', 600, 1115);
+        return c.toDataURL('image/jpeg', 0.9);
+      });
+    }
+    function showFrame(sketch) {
+      var name = String(answers.userName || '').trim(), mateName = i18n[currentLang].selfMate;
+      var key = [currentLang, name, sketch.length, sketch.slice(-60), generatedImageUrl.slice(-60)].join('|');
+      if (selfFrame.key === key) return;
+      selfFrame = { key: key, url: '' };
+      makeFrame(sketch, generatedImageUrl, name, mateName).then(function(url) {
+        if (selfFrame.key === key) recordFrame(url);
+        return url;
+      }, function() { return sketch; }).then(function(url) {
+        if (selfFrame.key !== key) return;
+        selfFrame.url = url;
+        document.getElementById('self-frame').src = url;
+      });
+    }
+    // Puts the frame in our records, once for each sketch. The customer never waits for it or sees it fail.
+    function recordFrame(url) {
+      var self = getSelf(), version = self.redrawn ? 2 : 1;
+      if (self.framed === version) return;
+      fetch('/api/self-sketch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ paymentId: self.paymentId, frame: url, redrawn: version === 2 })
+      }).then(function(r) { return r.json(); }).then(function(d) {
+        if (d.ok && getSelf().paymentId === self.paymentId) saveSelf({ framed: version });
+      }).catch(function() {});
+    }
+
+    function frameFile() {
+      var raw = atob(selfFrame.url.split(',')[1]), bytes = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+      return new File([bytes], 'Reveal-Together.jpg', { type: 'image/jpeg' });
+    }
+    // Phones can hand a picture to WhatsApp; most computers cannot, so the button stays away there
+    function canShareFrame() {
+      try { return !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.jpg', { type: 'image/jpeg' })] }); } catch (e) { return false; }
+    }
+    function shareFrame() { if (selfFrame.url) navigator.share({ files: [frameFile()] }).catch(function() {}); }
+    function downloadFrame() {
+      if (!selfFrame.url) return;
+      var link = document.createElement('a');
+      link.download = 'Reveal-Together.jpg'; link.href = selfFrame.url;
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    }
+    function emailFrame() {
+      var to = cleanEmail(document.getElementById('self-email').value);
+      if (selfMail.sending || !selfFrame.url) return;
+      selfMail = to ? { sending: true } : { error: 'errEmail' };
+      renderSelf();
+      if (!to) return;
+      fetch('/api/email-sketch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pair: true, paymentId: getSelf().paymentId, email: to, lang: currentLang, image: selfFrame.url })
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(d) { selfMail = d.ok ? { to: to } : { error: 'selfErrEmail' }; })
+        .catch(function() { selfMail = { error: 'selfErrEmail' }; })
+        .then(renderSelf);
+    }
+
     // ---- A paid customer gets the sketch even if the page closed or reloaded. Only this browser holds the keys. ----
     var openPopup = null;
     var watchTimer = null;
@@ -2038,6 +2572,7 @@
       prepareReportAndPreview();
       showScreen('result-screen');
       if (paid.image) showSketch(paid.image); else retrySketch();
+      findSelfPayment();
     }
     // The old sketch stays behind the "Open my sketch" button on the home page
     function newQuiz() {
@@ -2068,6 +2603,7 @@
       startFaces();
       showMySketchButton();
       loadEmailReady();
+      wirePhoto();
       restorePaid();
       window.addEventListener('scroll', updateSticky, { passive: true });
       window.addEventListener('resize', updateSticky);
