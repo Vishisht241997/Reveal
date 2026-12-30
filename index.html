@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Reveal: See the Face of Your Soulmate</title>
-  <meta name="description" content="Get a personal pencil sketch of your soulmate, a Vedic love report, a 12-month love calendar and career advice. For singles and married couples. 18+ only, for entertainment." />
+  <title>Reveal: See the Face of Your Soulmate + 12-Month Love Report</title>
+  <meta name="description" content="Get a personal pencil sketch of your soulmate, your Kundali, a 12-month love calendar and career advice. For singles and married couples. 18+ only, for entertainment." />
   <link rel="canonical" href="https://www.thereveal.store/" />
   <!-- Link preview on WhatsApp, Instagram, Facebook. These apps keep old pictures, so give a changed picture a new file name -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Reveal" />
   <meta property="og:url" content="https://www.thereveal.store/" />
-  <meta property="og:title" content="See the Face of Your Soulmate" />
-  <meta property="og:description" content="Your soulmate sketch, a 12-month love calendar and career advice. For fun." />
-  <meta property="og:image" content="https://www.thereveal.store/img/share-3.jpg" />
+  <meta property="og:title" content="See the face of your soulmate + your 12-month love report" />
+  <meta property="og:description" content="A pencil sketch, your Kundali, and your good months for love and career. For fun, 18+." />
+  <meta property="og:image" content="https://www.thereveal.store/img/share-4.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Pencil sketches of men and women" />
+  <meta property="og:image:alt" content="A zodiac wheel around a pencil sketch, on a night sky" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#fafaf8" />
   <link rel="icon" type="image/png" href="/img/favicon.png" />
@@ -107,8 +107,9 @@
     .hero-side { display: contents; }
     .wheel { position: relative; width: min(72vw, 38vh, 320px); min-width: 210px; aspect-ratio: 1; margin: 20px 0 18px; order: 1; }
     .hero-text { order: 2; width: 100%; max-width: 420px; }
-    .hero-text h2 { font-size: 20px; }
-    .hero-text h2 + p { max-width: 30ch; margin: 6px auto 18px; color: var(--muted); }
+    .hero h1 span, .hero h1 small { display: block; }
+    .hero h1 small { margin-top: 8px; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: var(--blue); }
+    .hero-text > p:first-child { max-width: 34ch; margin: 0 auto 18px; color: var(--muted); }
     .hero .terms { margin-top: 10px; font-size: 13px; color: var(--muted); }
     .wheel svg { width: 100%; height: 100%; overflow: visible; animation: turn 160s linear infinite; }
     .w-line { fill: none; stroke: #9b9fa8; stroke-width: .9; }
@@ -403,8 +404,8 @@
       .hero { flex-direction: row; justify-content: space-between; gap: 48px; text-align: left; padding-top: 32px; }
       .hero-side { display: block; max-width: 480px; }
       .hero h1 { font-size: 60px; margin-bottom: 20px; }
-      .hero-text h2 { font-size: 22px; }
-      .hero-text h2 + p { margin: 8px 0 26px; font-size: 18px; }
+      .hero h1 small { margin-top: 14px; font-size: 30px; }
+      .hero-text > p:first-child { margin: 0 0 26px; font-size: 18px; }
       .hero-text .btn { width: auto; padding: 12px 44px; display: inline-flex; }
       .wheel { width: min(44vw, 64vh, 500px); margin: 0; }
       .strip { justify-content: center; flex-wrap: wrap; }
@@ -457,9 +458,8 @@
     <section id="landing-screen" class="wrap">
       <div class="hero">
         <div class="hero-side">
-          <h1 data-t="heroTitle"></h1>
+          <h1><span data-t="heroTitle"></span> <small data-t="heroTitle2"></small></h1>
           <div class="hero-text">
-            <h2 data-t="heroCaption"></h2>
             <p data-t="heroSubtitle"></p>
             <button id="hero-cta" type="button" class="btn" onclick="startQuiz()" data-t="heroCta"></button>
             <button id="my-sketch-btn" type="button" class="btn-line hidden" style="margin-top: 10px;" onclick="openPaid()" data-t="mySketch"></button>
@@ -972,7 +972,7 @@
 
     var i18n = {
       en: {
-        heroTitle: 'See the face of your soulmate',
+        heroTitle: 'See the face of your soulmate', heroTitle2: '+ your 12-month love report',
         heroCta: 'See my soulmate',
         heroMeta: '18+ only, for entertainment. By continuing you agree to our',
         galHeading: 'Sample sketches',
@@ -1043,8 +1043,7 @@
           { q: 'What if my sketch does not open?', a: 'Your payment stays safe. Open this site again on the same phone and your sketch will load. If it still does not open, message us on WhatsApp at +91 92191 61117 and we will help or refund you.' },
           { q: 'How is my sketch made?', a: 'It is made from your answers and the look you choose. It is digital art for entertainment, not a photo of a real person or a prediction.' }
         ],
-        heroCaption: 'With your Kundali love report',
-        heroSubtitle: 'Your marriage house, 12-month love calendar and career. Single or married.',
+        heroSubtitle: 'From your Kundali: your good months for love and career. Single or married.',
         based1: 'Rashi', exMoonShort: 'Cancer', chipMonth: 'Best month',
         get1: 'Soulmate sketch', get1Sub: 'Drawn from your answers', get2: 'Your Kundali', get2Sub: 'Lagna, 7th house, Dasha',
         get3: 'Love calendar', get3Sub: '12 months, with reasons', get4: 'Career', get4Sub: 'Good months and advice',
@@ -1126,7 +1125,9 @@
         planetPlain: { 1: 'Sun', 2: 'Moon', 3: 'Jupiter', 4: 'Rahu', 5: 'Mercury', 6: 'Venus', 7: 'Ketu', 8: 'Saturn', 9: 'Mars' },
         kundaliIn: function(planets, sign) { return 'Your 7th house (marriage) is in ' + sign + '. Here you have: ' + planets + '.'; },
         kundaliEmpty: function(ruler, sign) { return 'Your 7th house (marriage) is in ' + sign + '. No planet sits here, so its ruler, ' + ruler + ', speaks for it.'; },
-        kundaliHow: function(fromMoon) { return (fromMoon ? 'Drawn from your Moon sign, as we do not have your exact birth time or place.' : 'Drawn from your Lagna.') + ' The numbers are the signs, from 1 for Mesh to 12 for Meen. The coloured house is the 7th.'; },
+        kundaliHow: function(fromMoon) { return (fromMoon ? 'Drawn from your Moon sign, as we do not have your exact birth time or place.' : 'Drawn from your Lagna.'); },
+        kundaliKey: 'The numbers are the signs, from 1 for Mesh to 12 for Meen. The coloured house is the 7th.',
+        houseNumber: function(n) { return 'house ' + n; },
         calTitle: 'Your love and marriage calendar',
         calLevels: { best: 'Best month', good: 'Good', steady: 'Steady', slow: 'Go slow' },
         calGuru: 'A good month for marriage talks at home.',
@@ -1240,7 +1241,7 @@
         }
       },
       hi: {
-        heroTitle: 'देखिए अपने सोलमेट का चेहरा',
+        heroTitle: 'देखिए अपने सोलमेट का चेहरा', heroTitle2: '+ 12 महीने की लव रिपोर्ट',
         heroCta: 'मेरा सोलमेट देखें',
         heroMeta: 'केवल 18+, मनोरंजन के लिए। आगे बढ़कर आप इनसे सहमत होते हैं:',
         galHeading: 'सैंपल स्केच',
@@ -1311,8 +1312,7 @@
           { q: 'अगर स्केच न खुले तो?', a: 'आपका पेमेंट सुरक्षित रहता है। इसी फ़ोन पर यह साइट दोबारा खोलें, आपका स्केच आ जाएगा। फिर भी न खुले तो WhatsApp +91 92191 61117 पर मैसेज करें, हम मदद या रिफंड करेंगे।' },
           { q: 'मेरा स्केच कैसे बनता है?', a: 'यह आपके जवाबों और आपके चुने हुए लुक से बनता है। यह मनोरंजन के लिए डिजिटल कला है, किसी असली व्यक्ति की फोटो या भविष्यवाणी नहीं।' }
         ],
-        heroCaption: 'साथ में आपकी कुंडली की लव रिपोर्ट',
-        heroSubtitle: 'विवाह का घर, 12 महीने का लव कैलेंडर और करियर। सिंगल हों या शादीशुदा।',
+        heroSubtitle: 'आपकी कुंडली से: प्यार और करियर के अच्छे महीने। सिंगल हों या शादीशुदा।',
         based1: 'राशि', exMoonShort: 'कर्क', chipMonth: 'सबसे अच्छा महीना',
         get1: 'सोलमेट का स्केच', get1Sub: 'आपके जवाबों से बना', get2: 'आपकी कुंडली', get2Sub: 'लग्न, सातवाँ घर, दशा',
         get3: 'लव कैलेंडर', get3Sub: '12 महीने, वजह के साथ', get4: 'करियर', get4Sub: 'अच्छे महीने और सलाह',
@@ -1394,7 +1394,9 @@
         planetPlain: { 1: 'सूर्य', 2: 'चंद्र', 3: 'गुरु', 4: 'राहु', 5: 'बुध', 6: 'शुक्र', 7: 'केतु', 8: 'शनि', 9: 'मंगल' },
         kundaliIn: function(planets, sign) { return 'आपके सातवें घर (विवाह) में ' + sign + ' राशि है। यहाँ ये ग्रह हैं: ' + planets + '।'; },
         kundaliEmpty: function(ruler, sign) { return 'आपके सातवें घर (विवाह) में ' + sign + ' राशि है। यहाँ कोई ग्रह नहीं है, इसलिए इसका स्वामी ' + ruler + ' इसके बारे में बताता है।'; },
-        kundaliHow: function(fromMoon) { return (fromMoon ? 'यह चंद्र राशि से बनी है, क्योंकि जन्म का सही समय या जगह हमारे पास नहीं है।' : 'यह आपके लग्न से बनी है।') + ' अंक राशियों के हैं, 1 मेष से 12 मीन तक। रंगीन घर सातवाँ घर है।'; },
+        kundaliHow: function(fromMoon) { return (fromMoon ? 'यह चंद्र राशि से बनी है, क्योंकि जन्म का सही समय या जगह हमारे पास नहीं है।' : 'यह आपके लग्न से बनी है।'); },
+        kundaliKey: 'अंक राशियों के हैं, 1 मेष से 12 मीन तक। रंगीन घर सातवाँ घर है।',
+        houseNumber: function(n) { return 'घर ' + n; },
         calTitle: 'प्यार और शादी का कैलेंडर',
         calLevels: { best: 'सबसे अच्छा', good: 'अच्छा', steady: 'सामान्य', slow: 'धीरे चलें' },
         calGuru: 'घर में शादी की बात करने के लिए अच्छा महीना।',
@@ -2116,14 +2118,25 @@
       return '<svg class="kundali" viewBox="-2 -2 304 304" role="img" aria-label="' + t.kundaliTitle + '"><path class="k-seventh" d="M150 150L225 225L150 300L75 225Z"/>' +
         '<path class="k-line" d="M0 0H300V300H0ZM0 0L300 300M300 0L0 300M150 0L300 150L150 300L0 150Z"/>' + out + '</svg>';
     }
-    function renderKundali() {
+    // The birth chart in words. Also used by api/_lib/report.js for the email, where the drawing cannot be shown.
+    function kundaliTexts() {
       var k = getKundali(), t = texts();
+      if (!k) return null;
+      var seventh = inHouse(k, 7), sign = (k.first + 6) % 12, label = rashiLabel(RASHI_KEYS[sign]);
+      return {
+        title: t.kundaliTitle,
+        rows: PLANET_ORDER.map(function(p) { return [planetName(p), rashiLabel(RASHI_KEYS[k.signs[p]]) + ', ' + t.houseNumber((k.signs[p] - k.first + 12) % 12 + 1)]; }),
+        seventh: seventh.length ? t.kundaliIn(seventh.map(planetName).join(', '), label) : t.kundaliEmpty(planetName(SIGN_RULERS[sign]), label),
+        how: t.kundaliHow(k.fromMoon)
+      };
+    }
+    function renderKundali() {
+      var k = getKundali(), t = texts(), words = kundaliTexts();
       if (!k) return;
-      var seventh = inHouse(k, 7), sign = (k.first + 6) % 12;
       document.getElementById('report-kundali').innerHTML = kundaliSvg(k);
       document.getElementById('report-kundali-key').textContent = PLANET_ORDER.map(function(p) { return t.planetShort[p] + ' ' + t.planetPlain[p]; }).join(', ');
-      document.getElementById('report-kundali-seventh').textContent = seventh.length ? t.kundaliIn(seventh.map(planetName).join(', '), rashiLabel(RASHI_KEYS[sign])) : t.kundaliEmpty(planetName(SIGN_RULERS[sign]), rashiLabel(RASHI_KEYS[sign]));
-      document.getElementById('report-kundali-how').textContent = t.kundaliHow(k.fromMoon);
+      document.getElementById('report-kundali-seventh').textContent = words.seventh;
+      document.getElementById('report-kundali-how').textContent = words.how + ' ' + t.kundaliKey;
     }
     // Late in a month the calendar starts with the next one
     function calendarStart() {

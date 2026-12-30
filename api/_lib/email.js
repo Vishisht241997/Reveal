@@ -69,9 +69,11 @@ function compose(answers, lang, paymentId, pair) {
   // The sketch is worth sending even without the report
   if (!pair) try { rep = report.buildReport(answers, lang); } catch (e) { console.error('Email report error:', e.message); }
 
-  var rows = rep.rows.map(function(r) {
+  var table = function(list) { return '<table style="width:100%;border-collapse:collapse;font-size:15px">' + list.map(function(r) {
     return '<tr><td style="padding:9px 12px 9px 0;border-top:1px solid #e4e4df;color:#5c616b;vertical-align:top">' + esc(r[0]) + '</td><td style="padding:9px 0;border-top:1px solid #e4e4df;font-weight:600">' + esc(r[1]) + '</td></tr>';
-  }).join('');
+  }).join('') + '</table>'; };
+  var k = rep.kundali, kundali = k ? '<h2 style="margin:26px 0 10px;font-size:18px">' + esc(k.title) + '</h2>' + table(k.rows) +
+    '<p style="margin:0;padding-top:12px;border-top:1px solid #e4e4df">' + esc(k.seventh) + '</p><p style="margin:4px 0 0;font-size:14px;color:#5c616b">' + esc(k.how) + '</p>' : '';
   var parts = rep.parts.map(function(p) {
     return p === null ? calendarHtml(rep.calendar) : '<h2 style="margin:26px 0 6px;font-size:18px">' + esc(p[0]) + '</h2><p style="margin:0">' + esc(p[1]) + '</p>';
   }).join('');
@@ -81,9 +83,9 @@ function compose(answers, lang, paymentId, pair) {
     html: '<div style="max-width:520px;margin:0 auto;padding:20px;font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#16181d">' +
       '<h1 style="margin:0 0 8px;font-size:25px;line-height:1.25">' + esc(hello) + '</h1><p style="margin:0 0 20px">' + intro + '</p>' +
       '<img src="cid:sketch" alt="" width="320" style="display:block;width:100%;max-width:320px;margin:0 auto 24px;border-radius:12px">' +
-      '<table style="width:100%;border-collapse:collapse;font-size:15px">' + rows + '</table>' + parts +
+      table(rep.rows) + kundali + parts +
       '<p style="margin:30px 0 0;padding-top:16px;border-top:1px solid #e4e4df;font-size:13px;color:#5c616b">' + t.help + ' ' + esc(paymentId) + '<br><br>' + t.why + '</p></div>',
-    text: [hello, intro].concat(rep.rows.map(function(r) { return r[0] + ': ' + r[1]; }), rep.parts.map(function(p) { return p === null ? calendarText(rep.calendar) : p[0] + '\n' + p[1]; }), [t.help + ' ' + paymentId, t.why]).join('\n\n')
+    text: [hello, intro].concat(rep.rows.map(function(r) { return r[0] + ': ' + r[1]; }), k ? [k.title + '\n' + k.rows.map(function(r) { return r[0] + ': ' + r[1]; }).join('\n') + '\n' + k.seventh + '\n' + k.how] : [], rep.parts.map(function(p) { return p === null ? calendarText(rep.calendar) : p[0] + '\n' + p[1]; }), [t.help + ' ' + paymentId, t.why]).join('\n\n')
   };
 }
 
