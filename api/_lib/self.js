@@ -2,12 +2,9 @@
 // The photo only passes through: it is never logged, saved or put in a sheet.
 var lib = require('./sketch.js');
 
-// The first drawing uses the cheaper model, the one free redraw uses the one with the better likeness
-var MODELS = {
-  first: { id: 'prunaai/p-image-edit', input: function(photo, prompt) { return { prompt: prompt, images: [photo] }; } },
-  redraw: { id: 'black-forest-labs/flux-kontext-pro', input: function(photo, prompt) { return { prompt: prompt, input_image: photo, aspect_ratio: 'match_input_image', output_format: 'jpg' }; } }
-};
-// How often one payment may start each model. More than one, so that a failed or lost drawing can be repeated.
+// Its maker says it does not train on photos. Check a new model's terms before changing this, and name its maker in the Privacy Policy.
+var MODEL = 'prunaai/p-image-edit';
+// How often one payment may start the first drawing and the free redraw. More than one, so that a failed or lost drawing can be repeated.
 var MAX_STARTS = { first: 4, redraw: 2 };
 var MAX_EMAILS = 5;
 var BUDGET_MS = 45000;
@@ -78,7 +75,7 @@ async function drawSelf(order, photo, redraw) {
   if (kept) return { base64: kept, redrawn: !!n.redrawId };
   if (!photo) return { status: 409, reason: 'photo' };
 
-  var deadline = Date.now() + BUDGET_MS, model = MODELS[kind], reason = 'busy';
+  var deadline = Date.now() + BUDGET_MS, reason = 'busy';
   for (var i = 0; i < 2; i++) {
     var used = Number(n[kind + 'Starts'] || 0);
     if (used >= MAX_STARTS[kind]) return { status: 403, reason: i ? reason : 'used' };
@@ -91,7 +88,7 @@ async function drawSelf(order, photo, redraw) {
     await saveNotes(order, started);
     var id = '';
     try {
-      var base64 = await lib.runModel(model.id, model.input(photo, PROMPT), deadline, function(newId) { id = newId; });
+      var base64 = await lib.runModel(MODEL, { prompt: PROMPT, images: [photo] }, deadline, function(newId) { id = newId; });
       var done = {};
       done[kind + 'Id'] = String(id);
       await saveNotes(order, done);
