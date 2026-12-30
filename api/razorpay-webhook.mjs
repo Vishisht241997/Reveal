@@ -10,6 +10,9 @@ var FRONTEND_HEAD_START_MS = 20000;
 async function processWebhookPayment(paymentId, rawNotes, payment) {
   var LINK_SHEET_URL = process.env.SKETCH_LINK_SHEET_URL;
 
+  // The customer's own sketch needs their photo, so only their page can make it
+  if (rawNotes && rawNotes.kind === 'self') return;
+
   await lib.sleep(FRONTEND_HEAD_START_MS);
 
   // The new sheet answers claimed:false once a sketch for this payment has been saved
@@ -33,6 +36,7 @@ async function processWebhookPayment(paymentId, rawNotes, payment) {
       notes = Object.assign({}, orderRes.data.notes, notes);
     }
   }
+  if (notes.kind === 'self') return;
 
   var answers = {
     userName: notes.userName || 'Customer',

@@ -1,8 +1,11 @@
 var cleanEmail = require('./_lib/email.js').cleanEmail;
 var sign = require('./_lib/sign.js').sign;
+var lib = require('./_lib/sketch.js');
 
 // index.html shows this price, so change both together
 var PRICE_RUPEES = 21;
+// The customer's own sketch, offered after the soulmate sketch. index.html shows it as selfPrice.
+var SELF_PRICE_RUPEES = 49;
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -42,6 +45,20 @@ module.exports = async function handler(req, res) {
     };
 
     var amount = PRICE_RUPEES * 100;
+
+    if (body.kind === 'self') {
+      // Only for someone who already has a soulmate sketch. The photo is never part of the order.
+      var first = await lib.loadPaidOrder(String(body.paymentId || ''));
+      if (first.error) return res.status(first.status).json({ error: first.error });
+      notes = {
+        kind: 'self',
+        forPayment: String(body.paymentId),
+        userName: String(first.answers.userName).slice(0, 100),
+        whatsappNumber: String(first.answers.whatsappNumber || '').slice(0, 30),
+        lang: answers.lang === 'hi' ? 'hi' : 'en'
+      };
+      amount = SELF_PRICE_RUPEES * 100;
+    }
 
     var auth = Buffer.from(keyId + ':' + keySecret).toString('base64');
     var orderRes = await fetch('https://api.razorpay.com/v1/orders', {

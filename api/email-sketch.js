@@ -2,9 +2,10 @@ var crypto = require('crypto');
 var lib = require('./_lib/sketch.js');
 var mailer = require('./_lib/email.js');
 var matches = require('./_lib/sign.js').matches;
+var self = require('./_lib/self.js');
 
 // GET: can the site send emails? The page shows its email boxes only then.
-// POST: emails a paid sketch to the address typed on the result page.
+// POST: emails a paid sketch to the address typed on the result page, or with pair: true the frame with both sketches.
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'GET') {
@@ -19,6 +20,18 @@ module.exports = async function handler(req, res) {
     var paymentId = String(body.paymentId || '');
     var to = mailer.cleanEmail(body.email);
     if (!to) return res.status(400).json({ ok: false });
+
+    if (body.pair === true) {
+      var order = await self.loadSelfOrder(paymentId);
+      if (order.error) return res.status(order.status).json({ ok: false });
+      // The browser puts the frame together, so it cannot be checked here. The limit keeps this from being misused.
+      var frame = self.cleanPhoto(body.image), mails = Number(order.notes.emails || 0);
+      if (!frame || !(order.notes.firstId || order.notes.redrawId)) return res.status(400).json({ ok: false });
+      if (mails >= self.MAX_EMAILS) return res.status(429).json({ ok: false });
+      await self.saveNotes(order, { emails: String(mails + 1) });
+      var ok = await mailer.sendSketchEmail({ to: to, answers: order.notes, lang: body.lang, paymentId: paymentId, base64: frame.replace(/^data:image\/jpeg;base64,/, ''), pair: true });
+      return res.status(ok ? 200 : 502).json({ ok: ok });
+    }
 
     var paid = await lib.loadPaidOrder(paymentId);
     if (paid.error) return res.status(paid.status).json({ ok: false });

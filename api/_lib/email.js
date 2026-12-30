@@ -8,14 +8,18 @@ var TEXT = {
     hello: function(n) { return n + ', meet your soulmate'; },
     intro: 'Here is your sketch, with your report below it. The sketch is also attached, so you can save it.',
     help: 'Need help? WhatsApp us on +91 92191 61117. Your payment ID:',
-    why: 'You got this email because this address was entered on thereveal.store. For entertainment only.'
+    why: 'You got this email because this address was entered on thereveal.store. For entertainment only.',
+    pairSubject: function(n) { return n + ', here you are together'; },
+    pairIntro: 'Here you are with your future soulmate, in one frame. The picture is also attached, so you can save it.'
   },
   hi: {
     subject: function(n) { return n + ', आपका सोलमेट स्केच आ गया है'; },
     hello: function(n) { return n + ', मिलिए अपने सोलमेट से'; },
     intro: 'यह रहा आपका स्केच, और उसके नीचे आपकी रिपोर्ट। स्केच साथ में अटैच भी है, ताकि आप उसे सेव कर सकें।',
     help: 'मदद चाहिए? WhatsApp करें: +91 92191 61117। आपकी पेमेंट ID:',
-    why: 'यह ईमेल इसलिए आया क्योंकि यह पता thereveal.store पर डाला गया था। केवल मनोरंजन के लिए।'
+    why: 'यह ईमेल इसलिए आया क्योंकि यह पता thereveal.store पर डाला गया था। केवल मनोरंजन के लिए।',
+    pairSubject: function(n) { return n + ', यह रही आप दोनों की तस्वीर'; },
+    pairIntro: 'यह रहे आप और आपके फ्यूचर सोलमेट, एक ही फ्रेम में। तस्वीर साथ में अटैच भी है, ताकि आप उसे सेव कर सकें।'
   }
 };
 
@@ -45,11 +49,12 @@ function esc(s) {
   return String(s).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
 }
 
-function compose(answers, lang, paymentId) {
+// pair: the frame with the customer and the soulmate, which comes without the report
+function compose(answers, lang, paymentId, pair) {
   var t = TEXT[lang], name = String(answers.userName || '').replace(/\s+/g, ' ').trim();
   var rep = { rows: [], parts: [] };
   // The sketch is worth sending even without the report
-  try { rep = report.buildReport(answers, lang); } catch (e) { console.error('Email report error:', e.message); }
+  if (!pair) try { rep = report.buildReport(answers, lang); } catch (e) { console.error('Email report error:', e.message); }
 
   var rows = rep.rows.map(function(r) {
     return '<tr><td style="padding:9px 12px 9px 0;border-top:1px solid #e4e4df;color:#5c616b;vertical-align:top">' + esc(r[0]) + '</td><td style="padding:9px 0;border-top:1px solid #e4e4df;font-weight:600">' + esc(r[1]) + '</td></tr>';
@@ -57,14 +62,15 @@ function compose(answers, lang, paymentId) {
   var parts = rep.parts.map(function(p) {
     return '<h2 style="margin:26px 0 6px;font-size:18px">' + esc(p[0]) + '</h2><p style="margin:0">' + esc(p[1]) + '</p>';
   }).join('');
+  var hello = pair ? t.pairSubject(name) : t.hello(name), intro = pair ? t.pairIntro : t.intro;
   return {
-    subject: t.subject(name),
+    subject: pair ? hello : t.subject(name),
     html: '<div style="max-width:520px;margin:0 auto;padding:20px;font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#16181d">' +
-      '<h1 style="margin:0 0 8px;font-size:25px;line-height:1.25">' + esc(t.hello(name)) + '</h1><p style="margin:0 0 20px">' + t.intro + '</p>' +
+      '<h1 style="margin:0 0 8px;font-size:25px;line-height:1.25">' + esc(hello) + '</h1><p style="margin:0 0 20px">' + intro + '</p>' +
       '<img src="cid:sketch" alt="" width="320" style="display:block;width:100%;max-width:320px;margin:0 auto 24px;border-radius:12px">' +
       '<table style="width:100%;border-collapse:collapse;font-size:15px">' + rows + '</table>' + parts +
       '<p style="margin:30px 0 0;padding-top:16px;border-top:1px solid #e4e4df;font-size:13px;color:#5c616b">' + t.help + ' ' + esc(paymentId) + '<br><br>' + t.why + '</p></div>',
-    text: [t.hello(name), t.intro].concat(rep.rows.map(function(r) { return r[0] + ': ' + r[1]; }), rep.parts.map(function(p) { return p[0] + '\n' + p[1]; }), [t.help + ' ' + paymentId, t.why]).join('\n\n')
+    text: [hello, intro].concat(rep.rows.map(function(r) { return r[0] + ': ' + r[1]; }), rep.parts.map(function(p) { return p[0] + '\n' + p[1]; }), [t.help + ' ' + paymentId, t.why]).join('\n\n')
   };
 }
 
@@ -74,7 +80,7 @@ async function sendSketchEmail(opts) {
   var to = cleanEmail(opts.to);
   if (!to || !isReady()) return false;
   try {
-    var mail = compose(opts.answers, opts.lang === 'hi' ? 'hi' : 'en', opts.paymentId);
+    var mail = compose(opts.answers, opts.lang === 'hi' ? 'hi' : 'en', opts.paymentId, opts.pair);
     var r = await fetch(process.env.EMAIL_SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
