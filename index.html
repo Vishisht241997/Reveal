@@ -538,7 +538,7 @@
               <dl class="facts">
                 <div><dt data-t="teaser2"></dt><dd data-t="exMatch"></dd></div>
                 <div><dt data-t="repLbl3"></dt><dd>88%</dd></div>
-                <div><dt data-t="teaser1"></dt><dd>J / K</dd></div>
+                <div><dt data-t="teaser1"></dt><dd>C / L</dd></div>
                 <div><dt data-t="repLbl4"></dt><dd data-t="exMonth"></dd></div>
               </dl>
             </div>
@@ -793,6 +793,7 @@
           <p class="when" id="report-cal-how"></p>
         </article>
         <article><h3 data-t="careerTitle"></h3><p id="report-career"></p></article>
+        <article id="report-dasha-box" class="hidden"><h3 id="report-dasha-title"></h3><p id="report-dasha"></p></article>
         <article><h3 data-t="repSec1"></h3><p id="report-personality"></p></article>
         <article><h3 data-t="repSec2"></h3><p id="report-meeting"></p></article>
         <article><h3 data-t="repSec3"></h3><p id="report-advice"></p></article>
@@ -1060,7 +1061,7 @@
         lblMoon: 'Moon sign (Rashi)', lblNakshatra: 'Nakshatra', lblLagna: 'Lagna (rising sign)', lblMulank: 'Mulank',
         feat3Title: 'Compatibility and match',
         feat3Desc: 'See which Rashi suits you best, your Reveal Match Score, and the first letter of their name.',
-        feat3Card: 'Your match', exMatch: 'Makar (Capricorn)', exMonth: 'October',
+        feat3Card: 'Your match', exMatch: 'Mesh (Aries)', exMonth: 'October',
         feat4Title: '12-month love calendar and career',
         feat4Desc: 'See which months are good for love, marriage talks or time together, with the reason for each one. You also get your good months for work.',
         feat4Card: 'Your next 12 months', exCareer: 'Good months for work', exCareerMonths: 'Jan, May, Jun, Oct',
@@ -1329,7 +1330,7 @@
         lblMoon: 'चंद्र राशि', lblNakshatra: 'नक्षत्र', lblLagna: 'लग्न', lblMulank: 'मूलांक',
         feat3Title: 'मिलान और मैच',
         feat3Desc: 'जानें कौन सी राशि आपके लिए सबसे अच्छी है, आपका Reveal Match Score कितना है और उनके नाम का पहला अक्षर क्या हो सकता है।',
-        feat3Card: 'आपका मैच', exMatch: 'मकर', exMonth: 'अक्टूबर',
+        feat3Card: 'आपका मैच', exMatch: 'मेष', exMonth: 'अक्टूबर',
         feat4Title: '12 महीने का लव कैलेंडर और करियर',
         feat4Desc: 'देखें कौन से महीने प्यार, शादी की बात या साथ समय बिताने के लिए अच्छे हैं, और हर महीने की वजह क्या है। काम के लिए अच्छे महीने भी जानें।',
         feat4Card: 'आपके अगले 12 महीने', exCareer: 'काम के लिए अच्छे महीने', exCareerMonths: 'जनवरी, मई, जून, अक्टूबर',
@@ -1571,7 +1572,7 @@
     }
     // The examples on the home page all belong to one made-up birth: 24 August 1995, 11:15, Delhi, with the calendar of 2027
     var SAMPLE_KUNDALI = { first: 6, signs: { 1: 4, 2: 3, 3: 7, 4: 6, 5: 4, 6: 4, 7: 0, 8: 10, 9: 5 } };
-    var SAMPLE_YEAR = ['good', 'steady', 'steady', 'good', 'good', 'slow', 'good', 'good', 'steady', 'best', 'good', 'steady'];
+    var SAMPLE_YEAR = ['good', 'slow', 'slow', 'steady', 'steady', 'good', 'steady', 'steady', 'steady', 'best', 'good', 'slow'];
     function renderSample() {
       var t = i18n[currentLang];
       document.getElementById('sample-kundali').innerHTML = kundaliSvg(SAMPLE_KUNDALI);
@@ -2062,23 +2063,26 @@
       var u = x * cosDeg(w) - y * sinDeg(w), v = x * sinDeg(w) + y * cosDeg(w);
       return [u * cosDeg(k[5]) - v * cosDeg(k[2]) * sinDeg(k[5]), u * sinDeg(k[5]) + v * cosDeg(k[2]) * cosDeg(k[5])];
     }
-    // The sign (0 to 11) that 'sun' or one of the planets in ORBITS stands in, seen from the Earth
-    function planetSign(name, jd) {
+    // Where 'sun' or one of the planets in ORBITS stands, seen from the Earth: 0 to 360 from the start of Mesh
+    function planetLongitude(name, jd) {
       var e = orbitPosition('earth', jd), p = name === 'sun' ? [0, 0] : orbitPosition(name, jd);
       // These orbits are measured from the year 2000, so the ayanamsa of 2000 fits
-      return Math.floor(norm360(Math.atan2(p[1] - e[1], p[0] - e[0]) * 180 / Math.PI - ayanamsa(2451545)) / 30);
+      return norm360(Math.atan2(p[1] - e[1], p[0] - e[0]) * 180 / Math.PI - ayanamsa(2451545));
     }
+    function planetSign(name, jd) { return Math.floor(planetLongitude(name, jd) / 30); }
     // Planets are numbered as in VEDIC_MULANK. The rulers of the twelve signs, and the Vimshottari Dasha order with its years.
     var SIGN_RULERS = [9, 6, 5, 2, 1, 5, 6, 9, 3, 8, 8, 3];
     var DASHA = [[7, 7], [6, 20], [1, 6], [2, 10], [9, 7], [4, 18], [3, 16], [8, 19], [5, 17]];
     function planetName(n) { return currentLang === 'hi' ? VEDIC_MULANK[n].planetHi : VEDIC_MULANK[n].planetEn; }
-    // The main and sub-period at a moment: { main, sub, end: when the sub-period ends }
+    // The main, sub- and sub-sub-period at a moment: { main, sub, third, end: when the sub-period ends, mainEnd }
     function dashaAt(birthJd, jd) {
       var star = moonLongitude(birthJd) / (360 / 27), i = Math.floor(star) % 9, left = (star % 1) * DASHA[i][1] + (jd - birthJd) / 365.25;
       while (left >= DASHA[i][1]) { left -= DASHA[i][1]; i = (i + 1) % 9; }
-      var k = i, part = DASHA[i][1] * DASHA[k][1] / 120;
+      var mainEnd = jd + (DASHA[i][1] - left) * 365.25, k = i, part = DASHA[i][1] * DASHA[k][1] / 120;
       while (left >= part) { left -= part; k = (k + 1) % 9; part = DASHA[i][1] * DASHA[k][1] / 120; }
-      return { main: DASHA[i][0], sub: DASHA[k][0], end: jd + (part - left) * 365.25 };
+      var end = jd + (part - left) * 365.25, n = k;
+      while (left >= part * DASHA[n][1] / 120) { left -= part * DASHA[n][1] / 120; n = (n + 1) % 9; }
+      return { main: DASHA[i][0], sub: DASHA[k][0], third: DASHA[n][0], end: end, mainEnd: mainEnd };
     }
     // What the calendar needs from the birth time and place, or null when they are not known.
     // Reports paid before the calendar existed have no calFrom and keep the lucky month they were sold with.
@@ -2138,6 +2142,236 @@
       document.getElementById('report-kundali-seventh').textContent = words.seventh;
       document.getElementById('report-kundali-how').textContent = words.how + ' ' + t.kundaliKey;
     }
+    // ---- The reading by the older texts, used when answers.rules is 2. Reports sold before it have no rules and keep reading the way they did. ----
+    // Where the rules come from:
+    // Transits counted from the Moon: Brihat Samhita, chapter on Gochara. Rulers of the 7th and 10th house in each house: Brihat Parashara Hora Shastra, chapter 24.
+    // Work from the Navamsa of the 10th ruler: Phaladeepika, chapter 5. Matching signs: the Bhakoot and Graha Maitri parts of Ashtakoot.
+    // Jupiter with Saturn on the 7th house, and Dasha rulers tied to it, are the usual later rules for the time of marriage. The wording and the points are our own.
+    var READING = {
+      en: {
+        calBasis: function(full, dasha) { return full ? 'From your 7th house, Moon sign' + (dasha ? ' and Dasha' : '') : 'From your Moon sign'; },
+        calHow: function(full, dasha) { return (full ? 'We look at Jupiter, Saturn and Mars on your 7th house, Venus and Jupiter from your Moon sign' + (dasha ? ', and your Dasha.' : '.') : 'We look at Venus, Jupiter and Mars from your Moon sign. With an exact birth time and place, the 7th house is read too.') + ' The rules follow old texts such as Brihat Samhita and Brihat Parashara Hora Shastra; the advice is in our own words. Each reason is what holds for the larger part of that month. For fun, not a promise.'; },
+        when: function(month, full) { return (full ? 'Your 7th house and the planets point to ' : 'Your Moon sign and the planets point to ') + month + ' as the most favourable month. Keep some room for new people around then.'; },
+        why: {
+          both: function() { return 'Saturn looks at it too, and many astrologers wait for both before a marriage.'; },
+          dashaIn: function(p) { return 'Your Dasha is in the ' + p + ' sub-period, and ' + p + ' sits in your 7th house.'; },
+          third: function(p) { return 'The short Dasha period of this month is ' + p + ', which speaks for love and marriage in your chart.'; },
+          venusMoon: function(h) { return 'Venus (love) is in the ' + h + ', counted from your Moon sign.'; },
+          marsLooks: function(h) { return 'Mars looks at your 7th house (marriage) from the ' + h + ', which can bring arguments.'; },
+          marsMoon: function(h) { return 'Mars is in the ' + h + ' from your Moon sign, which can bring arguments.'; }
+        },
+        tenth: function(sign, lord) { return 'Your 10th house (work) is in ' + sign + ', ruled by ' + lord + '.'; },
+        tenthIn: function(planets) { return 'Here you have: ' + planets + '.'; },
+        lordIn: function(lord, house) { return lord + ' sits in your ' + house + '.'; },
+        lord10: [
+          'You become known for your own work, and it grows year by year.', 'Good for income and respect. Your family’s support helps your work.', 'Your courage and your words carry you. Sales, writing and media suit you.',
+          'Property, vehicles and work close to home suit you. You like steady comfort.', 'You pick up many subjects. Teaching, advice and creative work suit you.', 'You work under pressure and competition. Keep some savings, and stay out of office quarrels.',
+          'You do well with a partner and with clients. Speaking honestly brings you work.', 'Work can change or pause. Keep one skill sharp and some money aside.', 'Luck and a good teacher or senior help you rise.',
+          'One of the best places for it. You can handle many kinds of work well.', 'Good for gains. Your friends and contacts bring you work.', 'Work far from home may suit you. Watch your expenses, and read papers before you sign.'
+        ],
+        work: { 1: 'government, medicine, metals and posts of authority', 2: 'farming, clothes, travel, and anything to do with water', 3: 'teaching, law, religion and advice', 5: 'writing, accounts, trade and astrology', 6: 'music, art, beauty, jewellery and clothes', 8: 'building, wood, farming and work that needs long effort', 9: 'land, metals, cooking, the forces and engineering' },
+        navamsa: function(planet, fields) { return 'Its Navamsa belongs to ' + planet + ', which stands for ' + fields + '.'; },
+        careerMonths: function(list, top) { return 'Good months for new work, interviews or asking for more: ' + list + '. The Sun is then well placed from your Moon sign.' + (top ? ' ' + top + ' looks the strongest of them.' : ''); },
+        dashaWork: function(p, end) { return 'You are in the sub-period of ' + p + ' until ' + end + ', and it is tied to your house of work. A good stretch to ask for more or start something.'; },
+        score: function(pct) { return 'Your Reveal Match Score is ' + pct + '%. It is our own score, from how your 7th house, its ruler, Venus and Jupiter are placed. Talking openly is what can make this one last.'; },
+        dashaTitle: 'Your Dasha now',
+        dasha: function(main, end, house, focus, sub, subEnd) { return 'You are in the main period of ' + main + ' until ' + end + '. In your chart ' + main + ' sits in the ' + house + ', so these years put weight on ' + focus + '. Within it, the sub-period of ' + sub + ' runs until ' + subEnd + '.'; },
+        focus: ['yourself, your health and new beginnings', 'money, family and how you speak', 'courage, brothers and sisters, and your own efforts', 'home, your mother and peace of mind', 'romance, study and children', 'daily work, health and settling old disputes', 'marriage and partnership', 'deep changes, and letting go of the old', 'luck, travel, and teachers', 'work and your name', 'income, friends and wishes coming true', 'rest, expenses and far-off places'],
+        seventhMoon: function(sign, lord) { return 'Counted from your Moon sign, your 7th house (marriage) is in ' + sign + ', ruled by ' + lord + '.'; },
+        sign7: ['direct and full of energy', 'calm and fond of comfort', 'talkative and quick', 'caring and close to family', 'proud and generous', 'modest and practical', 'polite and fair', 'private and loyal', 'cheerful and frank', 'serious and hardworking', 'independent and full of ideas', 'kind and imaginative'],
+        nature: function(sign) { return 'This sign stands for a partner who is ' + sign + '.'; },
+        planetIn7: function(planet, trait) { return planet + ' here adds someone who is ' + trait + '.'; },
+        lord7: [
+          'The bond matters a great deal to who you are, and the partner may feel familiar from the first day.', 'Money and family grow through the partner. Decide things together, and do not put big talks off.', 'Talking is what builds this bond, and it asks for some effort from you both.',
+          'The partner has a mind of their own, and home is where you feel closest.', 'A cheerful bond, with romance and learning close to its heart.', 'Small quarrels need care here. Patience and a calm word go a long way.',
+          'One of the best places for it. Old texts speak of happiness through marriage.', 'This bond asks for time and trust. Do not rush it, and speak openly about worries.', 'Luck and travel come with the partner, and you may be quite taken with them.',
+          'The partner is independent, and work has a big place in your life together.', 'Gains and a wider circle of friends come through the partner.', 'Expenses or distance may need care. A shared budget and time alone together help.'
+        ],
+        love: function(what) { return 'You told us that ' + what + ' matters most to you in love, so look for that first.'; },
+        loveMarried: 'See how much of this you already find in your husband or wife.',
+        loveWords: { 'Deep Talks': 'deep conversation', 'Loyal Support': 'loyal support', 'Quality Time': 'time together', 'Playful Bond': 'laughter and play' },
+        meet: function(month, lord, house, place) { return 'Your 7th house ruler, ' + lord + ', is in the ' + house + '. It points to meeting ' + place + '. ' + month + ' looks the most favourable for it.'; },
+        places: ['close to where you live, or through someone you already know', 'through your family, or at a family function', 'through a neighbour, a brother or sister, messages or a short trip', 'near your home, or through your mother’s side', 'at a class, a college, a show or a celebration', 'at your workplace, or while helping someone', 'through a proper introduction, or through business', 'when you least expect it, or at a relative’s wedding', 'on a journey, at a place of prayer, or during studies', 'at work, or through a senior', 'through friends, or in a group you belong to', 'far from home, or in another city or country'],
+        manglikLbl: 'Manglik (from your Lagna)',
+        manglik: { yes: function(h) { return 'Yes, Mars is in house ' + h; }, mild: function(h) { return 'Mild, Mars is in house ' + h; }, no: function(h) { return 'No, Mars is in house ' + h; }, second: function() { return 'Mars is in house 2, which only some astrologers count'; } },
+        manglikAdvice: {
+          yes: ' By your Lagna you are Manglik. It is common and nothing to fear. Many families prefer a Manglik partner, so show both Kundalis to an astrologer before marriage.',
+          mild: ' By your Lagna you are Manglik, but the sign Mars is in, or Jupiter’s place, is usually said to soften it. Show both Kundalis to an astrologer before marriage.',
+          differs: ' You told us you are Manglik. Counted from the Lagna, your Mars is not in one of the usual houses. Some count from the Moon or Venus too, so ask an astrologer before marriage.'
+        }
+      },
+      hi: {
+        calBasis: function(full, dasha) { return full ? 'आपके सातवें घर' + (dasha ? ', चंद्र राशि और दशा से' : ' और चंद्र राशि से') : 'आपकी चंद्र राशि से'; },
+        calHow: function(full, dasha) { return (full ? 'इसमें सातवें घर पर गुरु, शनि और मंगल का असर, चंद्र राशि से शुक्र और गुरु की जगह' + (dasha ? ', और आपकी दशा देखी गई है।' : ' देखी गई है।') : 'इसमें चंद्र राशि से शुक्र, गुरु और मंगल की जगह देखी गई है। जन्म का सही समय और जगह हो तो सातवाँ घर भी देखा जाता है।') + ' नियम बृहत् संहिता और बृहत् पाराशर होरा शास्त्र जैसे पुराने ग्रंथों से हैं, सलाह हमारे अपने शब्दों में है। हर वजह उस महीने के ज़्यादातर दिनों के लिए है। यह मनोरंजन के लिए है, वादा नहीं।'; },
+        when: function(month, full) { return (full ? 'आपके सातवें घर और ग्रहों की चाल में ' : 'आपकी चंद्र राशि और ग्रहों की चाल में ') + month + ' सबसे अनुकूल महीना दिखता है। उस समय नए लोगों से मिलने के मौके खुले रखें।'; },
+        why: {
+          both: function() { return 'शनि भी इसे देख रहा है, और कई ज्योतिषी शादी के लिए दोनों का साथ देखते हैं।'; },
+          dashaIn: function(p) { return 'आपकी ' + p + ' की अंतर्दशा चल रही है, और ' + p + ' आपके सातवें घर में बैठा है।'; },
+          third: function(p) { return 'इस महीने की छोटी दशा (प्रत्यंतर) ' + p + ' की है, जो आपकी कुंडली में प्यार और शादी से जुड़ा है।'; },
+          venusMoon: function(h) { return 'शुक्र (प्रेम) चंद्र राशि से ' + h + ' में है।'; },
+          marsLooks: function(h) { return 'मंगल ' + h + ' से आपके सातवें घर (विवाह) को देख रहा है, इससे बहस हो सकती है।'; },
+          marsMoon: function(h) { return 'मंगल चंद्र राशि से ' + h + ' में है, इससे बहस हो सकती है।'; }
+        },
+        tenth: function(sign, lord) { return 'आपके दसवें घर (काम) में ' + sign + ' राशि है, जिसका स्वामी ' + lord + ' है।'; },
+        tenthIn: function(planets) { return 'यहाँ ये ग्रह हैं: ' + planets + '।'; },
+        lordIn: function(lord, house) { return lord + ' आपके ' + house + ' में है।'; },
+        lord10: [
+          'आपकी पहचान अपने काम से बनती है, और काम साल दर साल बढ़ता है।', 'कमाई और सम्मान के लिए अच्छा। परिवार का साथ काम में मदद करता है।', 'हिम्मत और बोलने की कला आपको आगे ले जाती है। सेल्स, लेखन और मीडिया आपको सूट करते हैं।',
+          'ज़मीन, गाड़ी और घर के पास का काम आपको सूट करता है। आपको स्थिरता पसंद है।', 'आप कई विषय जल्दी सीखते हैं। पढ़ाना, सलाह देना और क्रिएटिव काम आपको सूट करते हैं।', 'काम में दबाव और मुकाबला रहता है। थोड़ी बचत रखें, और ऑफिस के झगड़ों से दूर रहें।',
+          'साझेदारी और ग्राहकों के साथ आप अच्छा करते हैं। साफ़ बात करने से काम मिलता है।', 'काम बदल सकता है या बीच में रुक सकता है। एक हुनर पक्का रखें और कुछ पैसे अलग रखें।', 'किस्मत और किसी अच्छे गुरु या सीनियर का साथ आपको आगे बढ़ाता है।',
+          'इसके लिए सबसे अच्छी जगहों में से एक। आप कई तरह के काम अच्छे से संभाल सकते हैं।', 'लाभ के लिए अच्छा। दोस्त और जान-पहचान से काम मिलता है।', 'घर से दूर का काम आपको सूट कर सकता है। खर्च पर ध्यान दें, और साइन करने से पहले कागज़ पढ़ें।'
+        ],
+        work: { 1: 'सरकारी काम, दवा, धातु और अधिकार वाले पद', 2: 'खेती, कपड़े, यात्रा और पानी से जुड़े काम', 3: 'पढ़ाना, कानून, धर्म और सलाह के काम', 5: 'लेखन, हिसाब-किताब, व्यापार और ज्योतिष', 6: 'संगीत, कला, ब्यूटी, गहने और कपड़े', 8: 'निर्माण, लकड़ी, खेती और लंबी मेहनत वाले काम', 9: 'ज़मीन, धातु, खाना बनाना, सेना-पुलिस और इंजीनियरिंग' },
+        navamsa: function(planet, fields) { return 'इसका नवांश ' + planet + ' का है, जिससे ये काम जुड़ते हैं: ' + fields + '।'; },
+        careerMonths: function(list, top) { return 'नया काम, इंटरव्यू या बढ़ोतरी की बात के लिए अच्छे महीने: ' + list + '। तब सूर्य आपकी चंद्र राशि से अच्छी जगह पर होता है।' + (top ? ' इनमें ' + top + ' सबसे मज़बूत दिखता है।' : ''); },
+        dashaWork: function(p, end) { return 'आपकी ' + p + ' की अंतर्दशा ' + end + ' तक है, जो आपके काम के घर से जुड़ी है। बढ़ोतरी माँगने या कुछ नया शुरू करने के लिए यह अच्छा समय है।'; },
+        score: function(pct) { return 'आपका Reveal Match Score ' + pct + '% है। यह हमारा अपना स्कोर है, जो आपके सातवें घर, उसके स्वामी, शुक्र और गुरु की जगह से निकला है। खुलकर बात करने की आदत इस रिश्ते को लंबा चला सकती है।'; },
+        dashaTitle: 'आपकी अभी की दशा',
+        dasha: function(main, end, house, focus, sub, subEnd) { return 'आपकी ' + main + ' की महादशा ' + end + ' तक है। आपकी कुंडली में ' + main + ' ' + house + ' में है, इसलिए इन सालों में इन बातों पर ज़ोर रहता है: ' + focus + '। इसके अंदर ' + sub + ' की अंतर्दशा ' + subEnd + ' तक है।'; },
+        focus: ['आप खुद, सेहत और नई शुरुआत', 'पैसा, परिवार और आपकी बोली', 'हिम्मत, भाई-बहन और अपनी मेहनत', 'घर, माँ और मन का सुकून', 'प्रेम, पढ़ाई और बच्चे', 'रोज़ का काम, सेहत और पुराने विवाद सुलझाना', 'शादी और साझेदारी', 'गहरे बदलाव और पुरानी बातें छोड़ना', 'भाग्य, यात्रा और गुरु', 'काम और नाम', 'कमाई, दोस्त और इच्छाएँ पूरी होना', 'आराम, खर्च और दूर की जगहें'],
+        seventhMoon: function(sign, lord) { return 'चंद्र राशि से गिनें तो आपके सातवें घर (विवाह) में ' + sign + ' राशि है, जिसका स्वामी ' + lord + ' है।'; },
+        sign7: ['सीधी बात और जोश', 'शांति और आराम की पसंद', 'बातूनीपन और तेज़ दिमाग', 'देखभाल और परिवार से लगाव', 'स्वाभिमान और बड़ा दिल', 'सादगी और समझदारी', 'विनम्रता और बराबरी की सोच', 'गहराई और वफ़ादारी', 'खुशमिज़ाजी और साफ़ दिल', 'गंभीरता और मेहनत', 'आज़ाद सोच और नए विचार', 'दया और कल्पना'],
+        nature: function(sign) { return 'यह राशि साथी में ये गुण बताती है: ' + sign + '।'; },
+        planetIn7: function(planet, trait) { return 'यहाँ ' + planet + ' होने से साथी का स्वभाव ' + trait + ' हो सकता है।'; },
+        lord7: [
+          'यह रिश्ता आपकी पहचान का बड़ा हिस्सा है, और साथी पहले दिन से अपना सा लग सकता है।', 'साथी के साथ पैसा और परिवार बढ़ता है। फ़ैसले साथ में लें, और बड़ी बातें टालें नहीं।', 'बातचीत ही इस रिश्ते को बनाती है, और इसमें दोनों की कोशिश चाहिए।',
+          'साथी की अपनी सोच होती है, और घर पर आप दोनों सबसे करीब महसूस करते हैं।', 'खुशमिज़ाज रिश्ता, जिसमें प्रेम और सीखने की खास जगह है।', 'यहाँ छोटी बहसों का ध्यान रखना होता है। धैर्य और नरम बोली बहुत काम आती है।',
+          'इसके लिए सबसे अच्छी जगहों में से एक। पुराने ग्रंथ इसमें शादी से सुख बताते हैं।', 'यह रिश्ता समय और भरोसा माँगता है। जल्दबाज़ी न करें, और चिंता खुलकर बताएँ।', 'साथी के साथ भाग्य और यात्रा जुड़ती है, और आपका मन उनमें खूब लगता है।',
+          'साथी आत्मनिर्भर होता है, और आप दोनों के जीवन में काम की बड़ी जगह रहती है।', 'साथी के ज़रिए लाभ होता है और दोस्तों का दायरा बढ़ता है।', 'खर्च या दूरी का ध्यान रखना पड़ सकता है। साझा बजट और साथ का समय मदद करता है।'
+        ],
+        love: function(what) { return 'आपने बताया कि प्यार में आपके लिए सबसे ज़रूरी ' + what + ' है, इसलिए पहले वही देखें।'; },
+        loveMarried: 'देखें कि इनमें से कितनी बातें आपके जीवनसाथी में हैं।',
+        loveWords: { 'Deep Talks': 'दिल की गहरी बातें करना', 'Loyal Support': 'सच्चा साथ', 'Quality Time': 'साथ बिताया समय', 'Playful Bond': 'हँसी-मज़ाक और अपनापन' },
+        meet: function(month, lord, house, place) { return 'आपके सातवें घर का स्वामी ' + lord + ' ' + house + ' में है। इससे मुलाकात का इशारा यहाँ मिलता है: ' + place + '। इसके लिए ' + month + ' सबसे अनुकूल दिखता है।'; },
+        places: ['आपके घर के आसपास, या किसी जान-पहचान वाले के ज़रिए', 'परिवार के ज़रिए, या परिवार के किसी फ़ंक्शन में', 'पड़ोसी, भाई-बहन, मैसेज या किसी छोटी यात्रा के ज़रिए', 'घर के पास, या माँ की तरफ़ के रिश्तेदारों के ज़रिए', 'किसी क्लास, कॉलेज, शो या जश्न में', 'काम की जगह पर, या किसी की मदद करते हुए', 'किसी के मिलवाने से, या बिज़नेस के ज़रिए', 'जब आप सोच भी न रहे हों, या किसी रिश्तेदार की शादी में', 'किसी यात्रा में, पूजा की जगह पर, या पढ़ाई के दौरान', 'काम पर, या किसी सीनियर के ज़रिए', 'दोस्तों के ज़रिए, या अपने किसी ग्रुप में', 'घर से दूर, किसी दूसरे शहर या देश में'],
+        manglikLbl: 'मांगलिक (लग्न से)',
+        manglik: { yes: function(h) { return 'हाँ, मंगल घर ' + h + ' में है'; }, mild: function(h) { return 'हल्का, मंगल घर ' + h + ' में है'; }, no: function(h) { return 'नहीं, मंगल घर ' + h + ' में है'; }, second: function() { return 'मंगल घर 2 में है, जिसे कुछ ही ज्योतिषी गिनते हैं'; } },
+        manglikAdvice: {
+          yes: ' लग्न से आप मांगलिक हैं। यह आम बात है, डरने की ज़रूरत नहीं। कई परिवार मांगलिक साथी को प्राथमिकता देते हैं, इसलिए शादी से पहले दोनों कुंडलियाँ किसी ज्योतिषी को दिखा लें।',
+          mild: ' लग्न से आप मांगलिक हैं, पर मंगल की राशि या गुरु की जगह से इसका असर हल्का माना जाता है। शादी से पहले दोनों कुंडलियाँ किसी ज्योतिषी को दिखा लें।',
+          differs: ' आपने बताया कि आप मांगलिक हैं। लग्न से गिनें तो आपका मंगल उन घरों में नहीं है जो आम तौर पर गिने जाते हैं। कुछ लोग चंद्र या शुक्र से भी गिनते हैं, इसलिए शादी से पहले किसी ज्योतिषी से पूछ लें।'
+        }
+      }
+    };
+    // First letters of names, by the syllables of the Nakshatra quarters in each sign, Mesh to Meen
+    var SIGN_LETTERS = ['C / L|L / A', 'V / U|V / O', 'K / G|K / H', 'H / D|D / H', 'M / T|M / D', 'P / T|P / S', 'R / T|R / S', 'N / Y|N / T', 'B / D|Y / B', 'J / K|G / J', 'S / G|G / D', 'D / C|D / J'];
+    // Friends and enemies of each planet, as Graha Maitri counts them. The rest are neutral.
+    var FRIENDS = { 1: [2, 9, 3], 2: [1, 5], 9: [1, 2, 3], 5: [1, 6], 3: [1, 2, 9], 6: [5, 8], 8: [5, 6] };
+    var ENEMIES = { 1: [6, 8], 2: [], 9: [5], 5: [2], 3: [5, 6], 6: [1, 2], 8: [1, 2, 9] };
+    function byOldTexts() { return answers.rules === 2; }
+    function reading() { return READING[currentLang]; }
+    // Graha Maitri: 5 points when the rulers of both signs are friends, down to 0
+    function friendPoints(a, b) {
+      if (a === b) return 5;
+      var one = function(x, y) { return FRIENDS[x].indexOf(y) >= 0 ? 2 : ENEMIES[x].indexOf(y) >= 0 ? 0 : 1; }, x = one(a, b), y = one(b, a);
+      return { '22': 5, '21': 4, '12': 4, '11': 3, '20': 1, '02': 1, '10': 0.5, '01': 0.5, '00': 0 }[x + '' + y];
+    }
+    // Bhakoot leaves out 2/12, 5/9 and 6/8. Of the other signs, the two whose rulers get on best. Their own sign is named only when few others do.
+    function matchSigns(moon) {
+      return [7, 11, 3, 10, 4].map(function(h, i) { var s = (moon + h - 1) % 12; return { sign: s, points: friendPoints(SIGN_RULERS[moon], SIGN_RULERS[s]) - i / 100 }; }).concat({ sign: moon, points: 2 })
+        .sort(function(a, b) { return b.points - a.points; }).slice(0, 2).map(function(m) { return m.sign; });
+    }
+    function dateOf(jd) { var x = new Date((jd - 2440587.5) * 86400000); return monthName({ month: x.getUTCMonth(), year: x.getUTCFullYear() }); }
+    function houseIn(k, planet) { return (k.signs[planet] - k.first + 12) % 12 + 1; }
+    // What the birth chart says about marriage: the 7th house, who sits there and where its ruler is
+    function partnerReading() {
+      var k = getKundali(), w = reading(), t = i18n[currentLang], sign = (k.first + 6) % 12, lord = SIGN_RULERS[sign], h = houseIn(k, lord), hi = currentLang === 'hi';
+      // Rahu and Ketu speak only when no other planet sits there
+      var list = inHouse(k, 7), main = list.filter(function(p) { return p !== 4 && p !== 7; });
+      if (main.length) list = main;
+      var trait = function(p) { return hi ? VEDIC_MULANK[p].traitHi : VEDIC_MULANK[p].traitEn; }, label = rashiLabel(RASHI_KEYS[sign]);
+      return {
+        trait: trait(list.length ? list[0] : lord),
+        stars: k.fromMoon ? w.seventhMoon(label, planetName(lord)) : '',
+        open: [w.nature(w.sign7[sign])].concat(list.slice(0, 2).map(function(p) { return w.planetIn7(planetName(p), trait(p)); }), w.lordIn(planetName(lord), t.houses[h - 1]), w.lord7[h - 1]).join(' '),
+        meeting: function(month) { return w.meet(month, planetName(lord), t.houses[h - 1], w.places[h - 1]); }
+      };
+    }
+    // Own sign or the sign of exaltation, for the Sun to Saturn
+    function strongSign(p, sign) { return SIGN_RULERS[sign] === p || { 1: 0, 2: 1, 9: 9, 5: 5, 3: 3, 6: 11, 8: 6 }[p] === sign; }
+    // Reveal's own score, 60 to 98: how well the 7th house, its ruler, Venus and Jupiter are placed at birth
+    function chartScore() {
+      var k = getKundali(), lord = SIGN_RULERS[(k.first + 6) % 12], h = houseIn(k, lord), sum = 72;
+      sum += [6, 8, 12].indexOf(h) >= 0 ? -5 : h === 2 || h === 3 ? 2 : 7;
+      sum += strongSign(lord, k.signs[lord]) ? 5 : 0;
+      sum += strongSign(6, k.signs[6]) ? 5 : k.signs[6] === 5 ? -3 : 1;
+      sum += [1, 3, 7, 11].indexOf(houseIn(k, 3)) >= 0 ? 6 : 0;
+      inHouse(k, 7).forEach(function(p) { sum += [2, 3, 5, 6].indexOf(p) >= 0 ? 3 : -2; });
+      sum += Math.round(friendPoints(lord, SIGN_RULERS[k.first]) / 2);
+      return Math.max(60, Math.min(98, sum));
+    }
+    // Mars in house 1, 4, 7, 8 or 12 from the Lagna. In its own or exalted sign, or with Jupiter on it, it is called mild. Null without a Lagna.
+    function manglikNow() {
+      var k = getKundali();
+      if (!k || k.fromMoon) return null;
+      var h = houseIn(k, 9), mars = k.signs[9], fromJupiter = (mars - k.signs[3] + 12) % 12;
+      return { house: h, kind: [1, 4, 7, 8, 12].indexOf(h) < 0 ? (h === 2 ? 'second' : 'no') : [0, 7, 9].indexOf(mars) >= 0 || [0, 4, 6, 8].indexOf(fromJupiter) >= 0 ? 'mild' : 'yes' };
+    }
+    // The ruler of the Navamsa a planet stands in, or 0 when the birth time leaves it open
+    function navamsaRuler(planet) {
+      var c = getChart(answers), part = function(lon) { return Math.floor(lon / (10 / 3)) % 12; }, at;
+      if (planet === 2) return c.jd && (!answers.rashi || answers.rashi === c.moon) ? SIGN_RULERS[part(moonLongitude(c.jd))] : 0;
+      var name = { 1: 'sun', 9: 'mars', 5: 'mercury', 3: 'jupiter', 6: 'venus', 8: 'saturn' }[planet], noon = julianDay(answers.dob, 12);
+      at = (c.jd ? [c.jd] : [noon - 0.5, noon + 0.5]).map(function(jd) { return part(planetLongitude(name, jd)); });
+      return at[0] === at[at.length - 1] ? SIGN_RULERS[at[0]] : 0;
+    }
+    function careerReading(cal, names) {
+      var k = getKundali(), w = reading(), t = i18n[currentLang], sign = (k.first + 9) % 12, lord = SIGN_RULERS[sign], h = houseIn(k, lord), list = inHouse(k, 10), nav = navamsaRuler(lord);
+      var good = cal.filter(function(c) { return c.career; }), top = good.reduce(function(a, b) { return b.work > a.work ? b : a; }, good[0]);
+      var full = getFullChart(), d = full && full.birthJd ? dashaAt(full.birthJd, monthJd(cal[0].year, cal[0].month, 1)) : null, tied = d && (d.sub === lord || list.indexOf(d.sub) >= 0);
+      // Named only when it stands out
+      var alone = good.filter(function(c) { return c.work === top.work; }).length === 1;
+      return [w.tenth(rashiLabel(RASHI_KEYS[sign]), planetName(lord))].concat(list.length ? w.tenthIn(list.map(planetName).join(', ')) : [], w.lordIn(planetName(lord), t.houses[h - 1]), w.lord10[h - 1],
+        nav ? w.navamsa(planetName(nav), w.work[nav]) : [], tied ? w.dashaWork(planetName(d.sub), dateOf(d.end)) : [], w.careerMonths(good.map(function(c) { return names[c.month]; }).join(', '), alone ? names[top.month] : '')).join(' ');
+    }
+    // { title, text } about the planet period they are in, or null without the birth time and place
+    function dashaReading() {
+      var full = getFullChart(), k = getKundali(), w = reading();
+      if (!byOldTexts() || !full || !full.birthJd) return null;
+      var from = answers.calFrom.split('-').map(Number), d = dashaAt(full.birthJd, monthJd(from[0], from[1] - 1, 1)), h = houseIn(k, d.main);
+      return { title: w.dashaTitle, text: w.dasha(planetName(d.main), dateOf(d.mainEnd), i18n[currentLang].houses[h - 1], w.focus[h - 1], planetName(d.sub), dateOf(d.end)) };
+    }
+    // One month by the older texts. Venus, Jupiter and the Sun count from the Moon; the 7th house from the Lagna, when it is known.
+    function scoreMonth(c, moon, full, inSeventh) {
+      var sign = function(p) { return monthSign(p, c.year, c.month); }, from = function(start, s) { return (s - start + 12) % 12 + 1; };
+      var venus = sign('venus'), jupiter = sign('jupiter'), saturn = sign('saturn'), mars = sign('mars'), sum = 0, good = [], bad = [];
+      var v = from(moon, venus), j = from(moon, jupiter), jupGood = [2, 5, 7, 9, 11].indexOf(j) >= 0;
+      if (full) {
+        // Every planet sees the 7th sign from itself; Jupiter also the 5th and 9th, Mars the 4th and 8th, Saturn the 3rd and 10th
+        var jh = from(full.lagna, jupiter), sh = from(full.lagna, saturn), mh = from(full.lagna, mars), vh = from(full.lagna, venus);
+        if (jh === 7) good.push(['jupIn']); else if ([1, 3, 11].indexOf(jh) >= 0) good.push(['jupSees', jh]);
+        c.guru = good.length > 0;
+        if (c.guru) { sum += 2.5; if ([1, 5, 7, 10].indexOf(sh) >= 0) { sum += 1; good.push(['both']); } }
+        if (full.birthJd) {
+          var d = dashaAt(full.birthJd, monthJd(c.year, c.month, 15)), speaks = function(p) { return p === 6 || p === full.lord || inSeventh.indexOf(p) >= 0; };
+          if (speaks(d.sub)) { sum += 1; c.dasha = d.sub === full.lord ? ['dashaLord', d.sub] : d.sub === 6 ? ['dashaVenus'] : ['dashaIn', d.sub]; }
+          if (speaks(d.third)) { sum += 1; good.push(['third', d.third]); }
+        }
+        if (vh === 7 || vh === 1) { sum += 1.5; if (vh === 7) good.push(['venus', 7]); }
+        if (mh === 7) { sum -= 3; bad.push(['marsIn']); } else if ([1, 4, 12].indexOf(mh) >= 0) { sum -= mh === 1 ? 2 : 1.5; bad.push(['marsLooks', mh]); }
+      } else {
+        c.guru = jupGood;
+        var mm = from(moon, mars);
+        if (mm === 7 || mm === 12) { sum -= 1.5; bad.push(['marsMoon', mm]); }
+      }
+      if (jupGood) { sum += 1; if (!full || !c.guru) good.push(['jupMoon', j]); }
+      var points = [2, 1.5, 1, 1, 2, -2, -2, 0.5, 1.5, -2, 2, 0][v - 1];
+      sum += points;
+      if (points < 0) bad.unshift(['venusMoon', v]); else good.push(['venusMoon', v]);
+      // Two reasons are enough to read; Jupiter and the Dasha come first
+      good = good.slice(0, 2);
+      // The sub-period is the same for many months, so it is told only where little else speaks for the month
+      if (c.dasha && good.length < 2) good.unshift(c.dasha);
+      c.level = sum <= -1.5 ? 'slow' : sum >= 2.5 && !bad.length ? 'good' : 'steady';
+      c.score = sum - (bad.length ? 10 : 0);
+      c.tip = c.level === 'slow' && points >= 0 ? 'mars' : full && vh === 7 && !bad.length ? 'seventh' : v;
+      c.guru = c.guru && !bad.length;
+      c.why = good.concat(bad);
+      c.but = good.length && bad.length ? good.length : 0;
+      // For work: the Sun in 3, 6, 10 or 11 opens the month; Jupiter, Saturn and Mars in their good places add to it
+      c.work = [10, 11].indexOf(from(moon, sign('sun'))) >= 0 ? 1.5 : 1;
+      c.work += (jupGood ? 1 : 0) + ([3, 6, 11].indexOf(from(moon, saturn)) >= 0 ? 1 : 0) + ([3, 6, 10, 11].indexOf(from(moon, mars)) >= 0 ? 1 : 0);
+    }
     // Late in a month the calendar starts with the next one
     function calendarStart() {
       var now = new Date();
@@ -2156,13 +2390,15 @@
       var from = (answers.calFrom || calendarStart()).split('-').map(Number), key = VEDIC_RASHI[answers.rashi] ? answers.rashi : 'Tula', r = VEDIC_RASHI[key];
       var full = getFullChart(), moon = RASHI_KEYS.indexOf(key), mulank = getMulank(answers.dob), bhagyank = getBhagyank(answers.dob);
       var lucky = r.monthsEn[(mulank + bhagyank) % r.monthsEn.length], out = [];
+      var inSeventh = byOldTexts() && full ? inHouse(getKundali(), 7) : [];
       for (var i = 0; i < 12; i++) {
         var m = (from[1] - 1 + i) % 12, y = from[0] + Math.floor((from[1] - 1 + i) / 12);
         var venus = monthSign('venus', y, m), jupiter = monthSign('jupiter', y, m);
         var fromMoon = function(sign) { return (sign - moon + 12) % 12 + 1; };
         var c = { month: m, year: y, why: [], career: [3, 6, 10, 11].indexOf(fromMoon(monthSign('sun', y, m))) >= 0 };
         var rashiMonth = r.monthsEn.filter(function(name) { return name.slice(0, 3) === MONTHS_EN[m]; })[0];
-        if (full) scoreFull(c, full, venus, jupiter, rashiMonth); else {
+        if (byOldTexts()) scoreMonth(c, moon, full, inSeventh);
+        else if (full) scoreFull(c, full, venus, jupiter, rashiMonth); else {
           var v = fromMoon(venus), j = fromMoon(jupiter);
           c.tip = v;
           c.level = [6, 7, 10].indexOf(v) >= 0 ? 'slow' : [1, 5, 9, 11].indexOf(v) >= 0 ? 'good' : 'steady';
@@ -2175,7 +2411,7 @@
         }
         out.push(c);
       }
-      if (full) out.reduce(function(a, b) { return b.score > a.score ? b : a; }).level = 'best';
+      if (full || byOldTexts()) out.reduce(function(a, b) { return b.score > a.score ? b : a; }).level = 'best';
       return out;
     }
     // One month from the Lagna: Jupiter and Mars on the 7th house, the house Venus is in, and the Dasha
@@ -2203,10 +2439,10 @@
       c.but = good.length && bad.length ? good.length : 0;
     }
     function whyText(c) {
-      var t = texts(), rashi = VEDIC_RASHI[answers.rashi] ? answers.rashi : 'Tula';
+      var t = texts(), rashi = VEDIC_RASHI[answers.rashi] ? answers.rashi : 'Tula', why = byOldTexts() ? Object.assign({}, t.why, reading().why) : t.why;
       return c.why.map(function(w, i) {
-        var arg = w[0] === 'dashaLord' ? planetName(w[1]) : w[1] ? t.houses[w[1] - 1] : rashiLabel(rashi);
-        return (c.but && i === c.but ? t.calBut : '') + t.why[w[0]](arg, getMulank(answers.dob), getBhagyank(answers.dob));
+        var arg = ['dashaLord', 'dashaIn', 'third'].indexOf(w[0]) >= 0 ? planetName(w[1]) : w[1] ? t.houses[w[1] - 1] : rashiLabel(rashi);
+        return (c.but && i === c.but ? t.calBut : '') + why[w[0]](arg, getMulank(answers.dob), getBhagyank(answers.dob));
       }).join(' ');
     }
     // Rows for the paid report, only with a full chart
@@ -2218,20 +2454,23 @@
         var from = answers.calFrom.split('-').map(Number), d = dashaAt(full.birthJd, monthJd(from[0], from[1] - 1, 1)), end = new Date((d.end - 2440587.5) * 86400000);
         rows.push([t.lblDasha, t.dashaNow(planetName(d.main), planetName(d.sub), monthName({ month: end.getUTCMonth(), year: end.getUTCFullYear() }))]);
       }
+      var mars = byOldTexts() && !isMarried() && manglikNow();
+      if (mars) rows.push([reading().manglikLbl, reading().manglik[mars.kind](mars.house)]);
       return rows;
     }
     // The calendar and the career part as plain text, for the page and for the email
     function calendarTexts() {
-      var t = texts(), cal = getCalendar(), full = getFullChart(), dasha = !!(full && full.birthJd), names = currentLang === 'hi' ? MONTHS_HI : MONTHS_EN;
+      var t = texts(), cal = getCalendar(), full = getFullChart(), dasha = !!(full && full.birthJd), names = currentLang === 'hi' ? MONTHS_HI : MONTHS_EN, w = byOldTexts() ? reading() : t;
       return {
         title: t.calTitle, when: monthName(cal[0]) + (currentLang === 'hi' ? ' से ' : ' to ') + monthName(cal[11]),
-        basis: t.calBasis(!!full, dasha), how: t.calHow(!!full, dasha),
+        basis: w.calBasis(!!full, dasha), how: w.calHow(!!full, dasha),
         months: cal.map(function(c) {
           var tip = c.level === 'best' ? t.calBest : c.tip === 'mars' ? t.calMars : c.tip === 'seventh' ? t.calSeventh : t.calVenus[c.tip - 1];
           return { short: names[c.month], name: monthName(c), level: c.level, tag: t.calLevels[c.level], tip: tip, why: t.calWhy + whyText(c), guru: c.guru ? t.calGuru : '' };
         }),
         careerTitle: t.careerTitle,
-        career: t.careerMonths(cal.filter(function(c) { return c.career; }).map(function(c) { return names[c.month]; }).join(', ')) + ' ' + t.careerAdvice[getBhagyank(answers.dob) - 1]
+        dasha: dashaReading(),
+        career: byOldTexts() ? careerReading(cal, names) : t.careerMonths(cal.filter(function(c) { return c.career; }).map(function(c) { return names[c.month]; }).join(', ')) + ' ' + t.careerAdvice[getBhagyank(answers.dob) - 1]
       };
     }
     function monthName(c) { return (currentLang === 'hi' ? MONTHS_HI : MONTHS_EN)[c.month] + ' ' + c.year; }
@@ -2251,6 +2490,8 @@
       set('peek-cal-count', texts().calCount(many('best'), many('good')));
       set('report-cal', c.months.map(function(m) { return monthCard(m); }).join(''));
       set('report-career', c.career);
+      show('report-dasha-box', !!c.dasha);
+      setText('report-dasha-title', c.dasha ? c.dasha.title : ''); setText('report-dasha', c.dasha ? c.dasha.text : '');
     }
     function rashiLabel(key) {
       var q = questions.filter(function(x) { return x.id === 'rashi'; })[0];
@@ -2374,8 +2615,8 @@
       var out = {};
       Object.keys(answers).forEach(function(k) { out[k] = answers[k]; });
       out.extra = 'Time: ' + (answers.birthTime || '-') + ' | Place: ' + (answers.birthPlace || '-') + ' | Manglik: ' + (answers.manglik || '-') + ' | Status: ' + (answers.status || '-') + ' | Wants to know: ' + (answers.wantToKnow || '-');
-      // latitude,longitude,time zone|first month of the calendar. Read by api/_lib/report.js
-      out.chart = (answers.birthPos ? answers.birthPos.join(',') : ',') + ',' + (answers.birthZone === undefined ? '' : answers.birthZone) + '|' + (answers.calFrom || '');
+      // latitude,longitude,time zone|first month of the calendar|which rules the report reads by. Read by api/_lib/report.js
+      out.chart = (answers.birthPos ? answers.birthPos.join(',') : ',') + ',' + (answers.birthZone === undefined ? '' : answers.birthZone) + '|' + (answers.calFrom || '') + (answers.rules ? '|' + answers.rules : '');
       out.email = cleanEmail(answers.email);
       out.lang = currentLang;
       return out;
@@ -2384,6 +2625,7 @@
     // The report must read the same on every page, after a reload and in the email, so what it depends on is fixed when the quiz ends
     function fixChart() {
       answers.calFrom = calendarStart();
+      answers.rules = 2;
       if (!answers.birthPos) {
         var city = answers.birthZone ? null : findCity(answers.birthPlace);
         answers.birthPos = city && !city.zone ? [city.lat, city.lon] : false;
@@ -2570,13 +2812,21 @@
       var mulank = getMulank(answers.dob), bhagyank = getBhagyank(answers.dob);
       var mData = VEDIC_MULANK[mulank] || VEDIC_MULANK[6], bData = VEDIC_MULANK[bhagyank] || VEDIC_MULANK[7];
       var inputHash = hashString(getInputKey()), initial = rData.initials[inputHash % rData.initials.length];
-      var matchRashiList = currentLang === 'hi' ? rData.matchesHi : rData.matchesEn, primaryMatch = matchRashiList[0], secondaryMatch = matchRashiList[1];
+      var matchRashiList = currentLang === 'hi' ? rData.matchesHi : rData.matchesEn, partner = null;
+      if (byOldTexts()) {
+        var signs = matchSigns(RASHI_KEYS.indexOf(rashiKey)), letters = SIGN_LETTERS[signs[0]].split('|');
+        partner = partnerReading();
+        matchRashiList = signs.map(function(s) { return rashiLabel(RASHI_KEYS[s]); });
+        initial = letters[inputHash % letters.length];
+      }
+      var primaryMatch = matchRashiList[0], secondaryMatch = matchRashiList[1];
       var luckyMonth = currentLang === 'hi' ? rData.monthsHi[(mulank + bhagyank) % rData.monthsHi.length] : rData.monthsEn[(mulank + bhagyank) % rData.monthsEn.length];
       var full = getFullChart();
       // With a full chart the lucky month is the calendar's best month, so the two never disagree
-      if (full) { var top = getCalendar().filter(function(c) { return c.level === 'best'; })[0].month; luckyMonth = currentLang === 'hi' ? MONTHS_HI[top] : MONTHS_LONG[top]; }
+      if (full || partner) { var top = getCalendar().filter(function(c) { return c.level === 'best'; })[0].month; luckyMonth = currentLang === 'hi' ? MONTHS_HI[top] : MONTHS_LONG[top]; }
       // Reveal's own score, not a Guna Milan of two Kundalis
       var matchPct = Math.round(Math.min(34.5, rData.baseGuna + ((mulank + bhagyank) % 5) * 0.5) / 36 * 100);
+      if (partner) matchPct = chartScore();
       var vibeHi = { 'Warm & Kind': 'शांत और प्यारा', 'Sharp & Mysterious': 'गंभीर और आकर्षक', 'Traditional & Graceful': 'शालीन और पारंपरिक', 'Modern & Creative': 'मॉडर्न और रचनात्मक' };
       var loveHi = { 'Deep Talks': 'दिल की गहरी बातों', 'Loyal Support': 'सच्चे साथ और भरोसे', 'Quality Time': 'साथ बिताए समय', 'Playful Bond': 'हंसी-मज़ाक और अपनेपन' };
       var goalHi = { 'Marriage-Minded': 'गंभीर और जीवनभर के साथ', 'Soul Connection': 'गहरे आत्मिक जुड़ाव', 'Destiny Driven': 'किस्मत के सुंदर संयोग' };
@@ -2598,7 +2848,7 @@
       var chart = getChart(answers), star = chart && chart.nakshatra && chart.moon === rashiKey ? chart.nakshatra[currentLang === 'hi' ? 1 : 0] : '';
       var hiLang = currentLang === 'hi', wantQ = questions.filter(function(q) { return q.id === 'wantToKnow'; })[0];
       var picked = wantQ.options.filter(function(o) { return o.value === answers.wantToKnow; })[0] || wantQ.options[0];
-      var trait = hiLang ? mData.traitHi : mData.traitEn;
+      var trait = partner ? partner.trait : hiLang ? mData.traitHi : mData.traitEn;
       var replies = hiLang ? {
         When: (full ? 'आपके लग्न और ग्रहों की चाल में ' : 'आपकी राशि और अंकों में ') + luckyMonth + ' सबसे अनुकूल महीना दिखता है। उस समय नए लोगों से मिलने के मौके खुले रखें।',
         Where: meetingHi[answers.firstDate] || meetingHi['Chai & Rain'],
@@ -2610,6 +2860,7 @@
         Recognise: 'They are likely to be ' + trait + '. The name may start with ' + initial + ', and talking to them should feel easy from the first day.',
         Last: 'Your Reveal Match Score is ' + matchPct + '%, worked out from your Rashi and numbers. Talking openly is what can make this one last.'
       };
+      if (partner) { replies.When = reading().when(luckyMonth, !!full); replies.Where = partner.meeting(luckyMonth); replies.Last = reading().score(matchPct); }
       var statusLine = (hiLang ? {
         'Single': ' आप सिंगल हैं, इसलिए जल्दबाज़ी की ज़रूरत नहीं है।', 'Talking': ' जिनसे बात चल रही है, उनमें ये बातें दिखती हैं या नहीं, ध्यान दें।',
         'In a relationship': ' आप रिश्ते में हैं, तो देखें कि इनमें से कौन सी बातें आपके साथी में पहले से हैं।', 'Healing': ' पहले खुद को समय दें, सही रिश्ता इंतज़ार कर सकता है।'
@@ -2619,9 +2870,19 @@
       })[answers.status] || '';
       var manglikLine = answers.manglik === 'Yes' ? (hiLang ? ' आप मांगलिक हैं, इसलिए कई परिवार मांगलिक साथी को प्राथमिकता देते हैं। शादी से पहले पूरी कुंडली किसी ज्योतिषी को दिखा लें।' : ' As you are Manglik, many families prefer a Manglik partner. Show the full Kundali to an astrologer before marriage.') : '';
 
+      if (partner) {
+        var mars = manglikNow(), kind = !mars ? '' : mars.kind === 'yes' || mars.kind === 'mild' ? mars.kind : answers.manglik === 'Yes' ? 'differs' : 'none';
+        if (kind) manglikLine = reading().manglikAdvice[kind] || '';
+      }
+
       var seventh = !full ? '' : hiLang ? 'आपका लग्न ' + rashiLabel(RASHI_KEYS[full.lagna]) + ' है, इसलिए आपका सातवाँ घर (विवाह) ' + rashiLabel(RASHI_KEYS[full.seventh]) + ' में है, जिसका स्वामी ' + planetName(full.lord) + ' है।'
         : 'Your Lagna is ' + rashiLabel(RASHI_KEYS[full.lagna]) + ', so your 7th house (marriage) falls in ' + rashiLabel(RASHI_KEYS[full.seventh]) + ', ruled by ' + planetName(full.lord) + '.';
       var married = isMarried() ? marriedReport(name, luckyMonth, trait, mulank, bhagyank, mData, bData, rData, vibeHi, loveHi) : null;
+
+      var older = !partner ? null : Object.assign({
+        personalityStars: seventh || partner.stars,
+        personalityOpen: partner.open + ' ' + (isMarried() ? reading().loveMarried : reading().loveWords[answers.loveLanguage] ? reading().love(reading().loveWords[answers.loveLanguage]) : '')
+      }, isMarried() ? null : { meeting: partner.meeting(luckyMonth) });
 
       if (currentLang === 'hi') {
         return Object.assign({
@@ -2635,7 +2896,7 @@
           personalityOpen: 'आपके सोलमेट (' + genderText + ', उम्र ' + (answers.ageVibe || '25-30') + ') का स्वभाव ' + mData.traitHi + ' होगा, और उनका अंदाज़ ' + (vibeHi[answers.auraVibe] || 'आकर्षक') + ' होगा। वे दिखावे से ज़्यादा ' + (loveHi[answers.loveLanguage] || 'सच्चे प्यार') + ' को महत्व देंगे।',
           meeting: meetingHi[answers.firstDate] || meetingHi['Chai & Rain'],
           advice: name + ', आपका भाग्यांक ' + bhagyank + ' (' + bData.planetHi + ') "' + (goalHi[answers.goal] || 'सच्चे जुड़ाव') + '" को बल देता है। ' + rData.dayHi + ' के दिन ' + rData.colorHi + ' रंग का उपयोग शुभ रहेगा। धैर्य रखें — जब सही समय आएगा तो यह बंधन खुद ही सरल और स्थिर महसूस होगा।' + statusLine + manglikLine
-        }, seventh ? { personalityStars: seventh } : null, married);
+        }, seventh ? { personalityStars: seventh } : null, married, older);
       }
       return Object.assign({
         question: optionLabel(wantQ, picked), answer: replies[picked.value],
@@ -2648,7 +2909,7 @@
         personalityOpen: 'Your destined partner (' + genderText + ', age ' + (answers.ageVibe || '25-30') + ') is naturally ' + mData.traitEn + ', carrying a ' + (answers.auraVibe || 'warm') + ' aura. They value ' + (answers.loveLanguage || 'loyalty') + ' above superficial gestures.',
         meeting: meetingEn[answers.firstDate] || meetingEn['Chai & Rain'],
         advice: name + ', your Bhagyank ' + bhagyank + ' (' + bData.planetEn + ') supports "' + (answers.goal || 'genuine connection') + '". Wearing or keeping ' + rData.colorEn + ' on ' + rData.dayEn + 's enhances your Venusian harmony. Trust divine timing — the right bond will feel peaceful and grounded.' + statusLine + manglikLine
-      }, seventh ? { personalityStars: seventh } : null, married);
+      }, seventh ? { personalityStars: seventh } : null, married, older);
     }
     // The parts of the report that read differently for married people
     function marriedReport(name, month, trait, mulank, bhagyank, mData, bData, rData, vibeHi, loveHi) {
