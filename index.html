@@ -74,7 +74,7 @@
 
     .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
     .narrow { width: 100%; max-width: 480px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
-    main { flex: 1; }
+    main { flex: 1; overflow-x: clip; }
     .block { padding-top: 72px; }
     .block > h2 { text-align: center; }
     .block > h2 + p { text-align: center; margin: 10px auto 0; max-width: 34ch; }
@@ -111,7 +111,20 @@
     .hero h1 small { margin-top: 8px; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: var(--blue); }
     .hero-text > p:first-child { max-width: 34ch; margin: 0 auto 18px; color: var(--muted); }
     .hero .terms { margin-top: 10px; font-size: 13px; color: var(--muted); }
-    .wheel svg { width: 100%; height: 100%; overflow: visible; animation: turn 160s linear infinite; }
+    .ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: turn 160s linear infinite; }
+    .orb { position: absolute; inset: 0 45.5%; pointer-events: none; animation: orbit var(--t) linear infinite; transform: rotate(var(--a)); will-change: transform; }
+    .orb svg { position: absolute; left: 0; top: var(--r); width: 100%; height: 9%; margin-top: -50%; overflow: visible; animation: arrive .7s calc(.5s + var(--n) * .12s) cubic-bezier(.2, 1.4, .4, 1) backwards; }
+    /* The lit sign, which goes with the sign named on the card */
+    #sign-light { fill: #f4bf55; fill-opacity: .38; transform-origin: 180px 180px; transition: transform 1.1s cubic-bezier(.6, 0, .2, 1); }
+    .ring .w-line { stroke-dasharray: 1; animation: draw 1.6s ease-out backwards; }
+    .w-glyph { animation: show .9s .7s backwards; }
+    .spark { position: absolute; width: var(--w, 7%); overflow: visible; fill: #e5a52c; animation: twinkle 4s var(--d) ease-in-out infinite; }
+    .still, .still * { animation-play-state: paused !important; }
+    @keyframes orbit { from { transform: rotate(var(--a)); } to { transform: rotate(calc(var(--a) + 360deg)); } }
+    @keyframes arrive { from { opacity: 0; transform: scale(0); } }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes show { from { opacity: 0; } }
+    @keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
     .w-line { fill: none; stroke: #9b9fa8; stroke-width: .9; }
     .w-glyph { fill: var(--ink); }
     @keyframes turn { to { transform: rotate(360deg); } }
@@ -126,6 +139,9 @@
     .chip { position: absolute; display: grid; padding: 7px 13px 8px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; box-shadow: 0 6px 18px rgba(23, 25, 30, .08); text-align: left; font-size: 14px; line-height: 1.3; }
     .chip i { font-style: normal; font-size: 12px; color: var(--muted); }
     .chip b { font-weight: 600; }
+    .chip { animation: arrive .5s 1.3s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+    .chip-b { animation-delay: 1.5s; }
+    .chip b { display: block; transition: opacity .25s; }
     .chip-a { left: -7%; bottom: 14%; }
     .chip-b { right: -9%; top: 16%; }
 
@@ -133,6 +149,28 @@
     .gets svg { width: 28px; height: 28px; margin: 0 auto 10px; fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
     .gets b { display: block; font-weight: 600; letter-spacing: -0.01em; }
     .gets span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+
+    .sky-stars { display: none; }
+    .night .top, .night .hero { position: relative; background: #141b3c; box-shadow: 0 0 0 100vmax #141b3c; clip-path: inset(0 -100vmax); }
+    .night .hero { isolation: isolate; padding-bottom: 34px; color: #fff; }
+    .night .brand img { filter: invert(1) hue-rotate(180deg); }
+    .night .lang { background: #1d2650; border-color: #37427a; }
+    .night .lang button { color: #b9bfd6; }
+    .night .lang button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+    .night .hero h1 small { color: #f4bf55; }
+    .night .hero-text > p:first-child, .night .hero .terms { color: #b9bfd6; }
+    .night .w-line { stroke: #d9b877; }
+    .night .w-glyph { fill: #f6dfa8; }
+    .night .face { background: #fbf3e2; box-shadow: 0 0 60px rgba(244, 191, 85, .28); }
+    .night .chip { color: var(--ink); border: 0; }
+    .night .hero .btn { background: #f4bf55; color: #17191e; }
+    .night .sky-stars { display: block; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); }
+    .sky-stars i { position: absolute; inset: 0; animation: glow 5s ease-in-out infinite alternate; }
+    .sky-stars i:first-child { background: radial-gradient(circle at 31% 39%, #f6e7c4 0, #f6e7c4 .8px, transparent 2px), radial-gradient(circle at 62% 20%, #f6e7c4 0, #f6e7c4 .8px, transparent 1.6px), radial-gradient(circle at 3% 52%, #f6e7c4 0, #f6e7c4 1.4px, transparent 2px), radial-gradient(circle at 98% 8%, #f6e7c4 0, #f6e7c4 .8px, transparent 2px), radial-gradient(circle at 36% 23%, #f6e7c4 0, #f6e7c4 .8px, transparent 2px), radial-gradient(circle at 28% 4%, #f6e7c4 0, #f6e7c4 1.4px, transparent 2px), radial-gradient(circle at 35% 25%, #f6e7c4 0, #f6e7c4 .8px, transparent 2px), radial-gradient(circle at 38% 81%, #f6e7c4 0, #f6e7c4 1.4px, transparent 2px), radial-gradient(circle at 12% 78%, #f6e7c4 0, #f6e7c4 1px, transparent 2px), radial-gradient(circle at 65% 32%, #f6e7c4 0, #f6e7c4 .8px, transparent 1.6px), radial-gradient(circle at 61% 36%, #f6e7c4 0, #f6e7c4 .8px, transparent 2px), radial-gradient(circle at 1% 38%, #f6e7c4 0, #f6e7c4 1.4px, transparent 2px), radial-gradient(circle at 98% 66%, #f6e7c4 0, #f6e7c4 .8px, transparent 2px), radial-gradient(circle at 55% 77%, #f6e7c4 0, #f6e7c4 1px, transparent 2px), radial-gradient(circle at 58% 21%, #f6e7c4 0, #f6e7c4 .8px, transparent 2px), radial-gradient(circle at 34% 6%, #f6e7c4 0, #f6e7c4 .8px, transparent 1.6px), radial-gradient(circle at 60% 81%, #f6e7c4 0, #f6e7c4 1px, transparent 2px), radial-gradient(circle at 90% 44%, #f6e7c4 0, #f6e7c4 .8px, transparent 1.6px), radial-gradient(circle at 9% 53%, #f6e7c4 0, #f6e7c4 .8px, transparent 2px), radial-gradient(circle at 36% 24%, #f6e7c4 0, #f6e7c4 1px, transparent 2px), radial-gradient(circle at 96% 76%, #f6e7c4 0, #f6e7c4 1px, transparent 1.6px), radial-gradient(circle at 42% 13%, #f6e7c4 0, #f6e7c4 .8px, transparent 1.6px), radial-gradient(circle at 36% 75%, #f6e7c4 0, #f6e7c4 1.4px, transparent 1.6px), radial-gradient(circle at 16% 43%, #f6e7c4 0, #f6e7c4 .8px, transparent 2px), radial-gradient(circle at 59% 4%, #f6e7c4 0, #f6e7c4 .8px, transparent 2px), radial-gradient(circle at 90% 11%, #f6e7c4 0, #f6e7c4 1px, transparent 2px); }
+    .sky-stars i + i { background: radial-gradient(circle at 3% 42%, #cfd6f5 0, #cfd6f5 1px, transparent 2px), radial-gradient(circle at 20% 84%, #cfd6f5 0, #cfd6f5 1px, transparent 1.6px), radial-gradient(circle at 38% 80%, #cfd6f5 0, #cfd6f5 .8px, transparent 2px), radial-gradient(circle at 38% 18%, #cfd6f5 0, #cfd6f5 1px, transparent 2px), radial-gradient(circle at 77% 21%, #cfd6f5 0, #cfd6f5 1px, transparent 1.6px), radial-gradient(circle at 47% 6%, #cfd6f5 0, #cfd6f5 1px, transparent 1.6px), radial-gradient(circle at 47% 47%, #cfd6f5 0, #cfd6f5 1px, transparent 1.6px), radial-gradient(circle at 57% 27%, #cfd6f5 0, #cfd6f5 1px, transparent 1.6px), radial-gradient(circle at 15% 8%, #cfd6f5 0, #cfd6f5 .8px, transparent 1.6px), radial-gradient(circle at 95% 22%, #cfd6f5 0, #cfd6f5 1.4px, transparent 1.6px), radial-gradient(circle at 78% 6%, #cfd6f5 0, #cfd6f5 1.4px, transparent 2px), radial-gradient(circle at 75% 32%, #cfd6f5 0, #cfd6f5 1px, transparent 1.6px), radial-gradient(circle at 16% 68%, #cfd6f5 0, #cfd6f5 1px, transparent 2px), radial-gradient(circle at 84% 26%, #cfd6f5 0, #cfd6f5 1px, transparent 1.6px), radial-gradient(circle at 31% 57%, #cfd6f5 0, #cfd6f5 1px, transparent 2px), radial-gradient(circle at 5% 29%, #cfd6f5 0, #cfd6f5 1px, transparent 2px), radial-gradient(circle at 32% 83%, #cfd6f5 0, #cfd6f5 1px, transparent 1.6px), radial-gradient(circle at 64% 25%, #cfd6f5 0, #cfd6f5 .8px, transparent 1.6px), radial-gradient(circle at 33% 33%, #cfd6f5 0, #cfd6f5 .8px, transparent 1.6px), radial-gradient(circle at 99% 30%, #cfd6f5 0, #cfd6f5 1px, transparent 2px), radial-gradient(circle at 19% 42%, #cfd6f5 0, #cfd6f5 .8px, transparent 2px), radial-gradient(circle at 73% 15%, #cfd6f5 0, #cfd6f5 1.4px, transparent 2px), radial-gradient(circle at 84% 84%, #cfd6f5 0, #cfd6f5 1.4px, transparent 1.6px), radial-gradient(circle at 64% 50%, #cfd6f5 0, #cfd6f5 .8px, transparent 2px), radial-gradient(circle at 27% 74%, #cfd6f5 0, #cfd6f5 .8px, transparent 2px), radial-gradient(circle at 38% 85%, #cfd6f5 0, #cfd6f5 1px, transparent 2px); animation-delay: -5s; }
+    .sky-stars b { position: absolute; left: 62%; top: 4%; width: 110px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff, transparent); opacity: 0; animation: shoot 9s 2.5s ease-in infinite; }
+    @keyframes glow { from { opacity: .15; } to { opacity: .8; } }
+    @keyframes shoot { 0% { opacity: 0; transform: rotate(-28deg) translateX(120px); } 2% { opacity: 1; } 9% { opacity: 0; transform: rotate(-28deg) translateX(-420px); } 100% { opacity: 0; transform: rotate(-28deg) translateX(-420px); } }
 
     /* The birth chart, on a night sky */
     .sky { margin: 0 calc(var(--gutter) * -1); padding: 52px var(--gutter) 48px; color: #f3efe4; background: #141b3c; }
@@ -155,6 +193,12 @@
     .k-sign { font-size: 11px; opacity: .65; }
     .sky .k-line { stroke: #d9b877; }
     .sky .k-seventh { fill: #f4bf55; fill-opacity: .2; }
+    /* The example chart draws itself when it comes into view */
+    .wait .k-line, .wait text, .wait .k-seventh { opacity: 0; }
+    .go .k-line { stroke-dasharray: 1; animation: draw 2s ease-in-out backwards; }
+    .go .k-sign, .go .k-seventh { animation: show .8s 1.4s backwards; }
+    .go .k-planet { transform-box: fill-box; transform-origin: center; animation: land .6s calc(1.7s + var(--n) * .16s) cubic-bezier(.2, 1.3, .4, 1) backwards; }
+    @keyframes land { from { opacity: 0; transform: translateY(-14px) scale(1.7); } }
     #report-kundali { width: min(100%, 320px); margin: 16px auto 14px; }
 
     .year { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -436,7 +480,8 @@
       footer p { max-width: 70ch; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .wheel svg { animation: none; }
+      .ring, .ring *, .sky-stars *, .orb, .orb svg, .spark, .chip, .go * { animation: none !important; transition: none !important; }
+      .spark { opacity: .8; }
       .face img, .btn { transition: none; }
       .q-in { animation: none; }
       .portrait .draw path { animation: none; stroke-dashoffset: 0; }
@@ -444,6 +489,7 @@
   </style>
 </head>
 <body>
+  <script>if (/[?&]look=night/.test(location.search)) document.body.className = 'night';</script>
 
   <header class="wrap top">
     <button type="button" class="brand" onclick="headerHome()"><img src="/img/logo.webp" width="378" height="264" alt="Reveal" /></button>
@@ -457,6 +503,7 @@
     <!-- 1. LANDING -->
     <section id="landing-screen" class="wrap">
       <div class="hero">
+        <div class="sky-stars" aria-hidden="true"><i></i><i></i><b></b></div>
         <div class="hero-side">
           <h1><span data-t="heroTitle"></span> <small data-t="heroTitle2"></small></h1>
           <div class="hero-text">
@@ -467,25 +514,28 @@
           </div>
         </div>
         <div class="wheel" aria-hidden="true">
-          <svg viewBox="0 0 360 360">
-          <circle class="w-line" cx="180" cy="180" r="176"/><circle class="w-line" cx="180" cy="180" r="146"/>
-          <path class="w-line" d="M180.0 34.0L180.0 4.0M253.0 53.6L268.0 27.6M306.4 107.0L332.4 92.0M326.0 180.0L356.0 180.0M306.4 253.0L332.4 268.0M253.0 306.4L268.0 332.4M180.0 326.0L180.0 356.0M107.0 306.4L92.0 332.4M53.6 253.0L27.6 268.0M34.0 180.0L4.0 180.0M53.6 107.0L27.6 92.0M107.0 53.6L92.0 27.6"/>
-          <path class="w-line" d="M326.0 180.0L319.0 180.0M325.4 192.7L321.5 192.4M323.8 205.4L319.8 204.7M321.0 217.8L317.2 216.8M317.2 229.9L313.4 228.6M312.3 241.7L308.7 240.0M306.4 253.0L300.4 249.5M299.6 263.7L296.3 261.4M291.8 273.8L288.8 271.3M283.2 283.2L280.4 280.4M273.8 291.8L271.3 288.8M263.7 299.6L261.4 296.3M253.0 306.4L249.5 300.4M241.7 312.3L240.0 308.7M229.9 317.2L228.6 313.4M217.8 321.0L216.8 317.2M205.4 323.8L204.7 319.8M192.7 325.4L192.4 321.5M180.0 326.0L180.0 319.0M167.3 325.4L167.6 321.5M154.6 323.8L155.3 319.8M142.2 321.0L143.2 317.2M130.1 317.2L131.4 313.4M118.3 312.3L120.0 308.7M107.0 306.4L110.5 300.4M96.3 299.6L98.6 296.3M86.2 291.8L88.7 288.8M76.8 283.2L79.6 280.4M68.2 273.8L71.2 271.3M60.4 263.7L63.7 261.4M53.6 253.0L59.6 249.5M47.7 241.7L51.3 240.0M42.8 229.9L46.6 228.6M39.0 217.8L42.8 216.8M36.2 205.4L40.2 204.7M34.6 192.7L38.5 192.4M34.0 180.0L41.0 180.0M34.6 167.3L38.5 167.6M36.2 154.6L40.2 155.3M39.0 142.2L42.8 143.2M42.8 130.1L46.6 131.4M47.7 118.3L51.3 120.0M53.6 107.0L59.6 110.5M60.4 96.3L63.7 98.6M68.2 86.2L71.2 88.7M76.8 76.8L79.6 79.6M86.2 68.2L88.7 71.2M96.3 60.4L98.6 63.7M107.0 53.6L110.5 59.6M118.3 47.7L120.0 51.3M130.1 42.8L131.4 46.6M142.2 39.0L143.2 42.8M154.6 36.2L155.3 40.2M167.3 34.6L167.6 38.5M180.0 34.0L180.0 41.0M192.7 34.6L192.4 38.5M205.4 36.2L204.7 40.2M217.8 39.0L216.8 42.8M229.9 42.8L228.6 46.6M241.7 47.7L240.0 51.3M253.0 53.6L249.5 59.6M263.7 60.4L261.4 63.7M273.8 68.2L271.3 71.2M283.2 76.8L280.4 79.6M291.8 86.2L288.8 88.7M299.6 96.3L296.3 98.6M306.4 107.0L300.4 110.5M312.3 118.3L308.7 120.0M317.2 130.1L313.4 131.4M321.0 142.2L317.2 143.2M323.8 154.6L319.8 155.3M325.4 167.3L321.5 167.6"/>
+          <svg class="ring" viewBox="0 0 360 360">
+          <path id="sign-light" d="M180 4A176 176 0 0 1 268 27.6L253 53.6A146 146 0 0 0 180 34Z"/>
+          <circle class="w-line" pathLength="1" cx="180" cy="180" r="176"/><circle class="w-line" pathLength="1" cx="180" cy="180" r="146"/>
+          <path class="w-line" pathLength="1" d="M180.0 34.0L180.0 4.0M253.0 53.6L268.0 27.6M306.4 107.0L332.4 92.0M326.0 180.0L356.0 180.0M306.4 253.0L332.4 268.0M253.0 306.4L268.0 332.4M180.0 326.0L180.0 356.0M107.0 306.4L92.0 332.4M53.6 253.0L27.6 268.0M34.0 180.0L4.0 180.0M53.6 107.0L27.6 92.0M107.0 53.6L92.0 27.6"/>
+          <path class="w-line" pathLength="1" d="M326.0 180.0L319.0 180.0M325.4 192.7L321.5 192.4M323.8 205.4L319.8 204.7M321.0 217.8L317.2 216.8M317.2 229.9L313.4 228.6M312.3 241.7L308.7 240.0M306.4 253.0L300.4 249.5M299.6 263.7L296.3 261.4M291.8 273.8L288.8 271.3M283.2 283.2L280.4 280.4M273.8 291.8L271.3 288.8M263.7 299.6L261.4 296.3M253.0 306.4L249.5 300.4M241.7 312.3L240.0 308.7M229.9 317.2L228.6 313.4M217.8 321.0L216.8 317.2M205.4 323.8L204.7 319.8M192.7 325.4L192.4 321.5M180.0 326.0L180.0 319.0M167.3 325.4L167.6 321.5M154.6 323.8L155.3 319.8M142.2 321.0L143.2 317.2M130.1 317.2L131.4 313.4M118.3 312.3L120.0 308.7M107.0 306.4L110.5 300.4M96.3 299.6L98.6 296.3M86.2 291.8L88.7 288.8M76.8 283.2L79.6 280.4M68.2 273.8L71.2 271.3M60.4 263.7L63.7 261.4M53.6 253.0L59.6 249.5M47.7 241.7L51.3 240.0M42.8 229.9L46.6 228.6M39.0 217.8L42.8 216.8M36.2 205.4L40.2 204.7M34.6 192.7L38.5 192.4M34.0 180.0L41.0 180.0M34.6 167.3L38.5 167.6M36.2 154.6L40.2 155.3M39.0 142.2L42.8 143.2M42.8 130.1L46.6 131.4M47.7 118.3L51.3 120.0M53.6 107.0L59.6 110.5M60.4 96.3L63.7 98.6M68.2 86.2L71.2 88.7M76.8 76.8L79.6 79.6M86.2 68.2L88.7 71.2M96.3 60.4L98.6 63.7M107.0 53.6L110.5 59.6M118.3 47.7L120.0 51.3M130.1 42.8L131.4 46.6M142.2 39.0L143.2 42.8M154.6 36.2L155.3 40.2M167.3 34.6L167.6 38.5M180.0 34.0L180.0 41.0M192.7 34.6L192.4 38.5M205.4 36.2L204.7 40.2M217.8 39.0L216.8 42.8M229.9 42.8L228.6 46.6M241.7 47.7L240.0 51.3M253.0 53.6L249.5 59.6M263.7 60.4L261.4 63.7M273.8 68.2L271.3 71.2M283.2 76.8L280.4 79.6M291.8 86.2L288.8 88.7M299.6 96.3L296.3 98.6M306.4 107.0L300.4 110.5M312.3 118.3L308.7 120.0M317.2 130.1L313.4 131.4M321.0 142.2L317.2 143.2M323.8 154.6L319.8 155.3M325.4 167.3L321.5 167.6"/>
           <path class="w-glyph" d="M219.4 30.7 221.6 22.1Q222 20.7 221.5 19.7Q221.1 18.7 219.8 18.3Q219 18.1 218.3 18.3Q217.6 18.5 217.1 19.1Q216.5 19.6 216.3 20.5Q216.1 21.2 216.3 21.9Q216.5 22.6 216.9 23.1Q217.4 23.6 218.1 23.8L217.8 24.8Q216.7 24.5 216 23.8Q215.3 23.1 215 22.2Q214.8 21.2 215.1 20.1Q215.4 18.9 216.1 18.2Q216.8 17.5 217.9 17.2Q218.9 16.9 220.1 17.3Q221.4 17.6 222 18.4Q222.7 19.2 222.7 20.6Q223.5 19.4 224.4 19Q225.4 18.7 226.7 19Q227.8 19.3 228.6 20.1Q229.3 20.8 229.6 21.8Q229.9 22.8 229.6 24Q229.3 25.1 228.6 25.8Q227.9 26.5 226.9 26.7Q225.9 27 224.8 26.7L225.1 25.6Q225.8 25.8 226.5 25.6Q227.2 25.4 227.6 24.9Q228.1 24.4 228.3 23.7Q228.5 22.8 228.4 22.1Q228.2 21.4 227.7 20.8Q227.2 20.3 226.4 20.1Q225.1 19.8 224.2 20.4Q223.3 21 222.9 22.5L220.6 31ZM288.6 71.4Q287.9 70.7 287.5 69.7Q287.2 68.8 287.2 67.8Q287.2 66.8 287.5 65.9Q287.9 65 288.6 64.2Q289.3 63.6 290.1 63.2Q290.9 62.8 291.7 62.8Q292.6 62.7 293.5 62.9Q293.3 62.2 293.4 61.4Q293.4 60.7 293.6 60Q293.9 59.1 294 58.5Q294 57.9 293.8 57.5Q293.5 57 292.9 56.5L293.8 55.6Q294.4 56.2 294.9 56.9Q295.3 57.5 295.3 58.3Q295.3 58.6 295.3 59Q295.2 59.4 295.1 59.9Q294.8 60.7 294.7 61.5Q294.6 62.3 294.9 62.9Q295.2 63.6 295.8 64.2Q296.3 64.8 297.1 65.1Q297.8 65.4 298.6 65.3Q299 65.2 299.4 65.1Q299.8 65.1 300.2 64.9Q300.9 64.7 301.8 64.7Q302.6 64.7 303.2 65.2Q303.5 65.4 303.8 65.7Q304.1 66 304.4 66.2L303.5 67.1Q303 66.5 302.5 66.3Q302.1 66 301.5 66Q301 66.1 300 66.4Q299.3 66.6 298.6 66.6Q297.9 66.6 297.1 66.5Q297.3 67.4 297.2 68.3Q297.2 69.1 296.8 69.9Q296.4 70.7 295.8 71.4Q295 72.1 294.1 72.5Q293.2 72.9 292.2 72.9Q291.2 72.9 290.3 72.5Q289.3 72.1 288.6 71.4ZM289.6 70.4Q290.3 71.1 291.3 71.3Q292.2 71.5 293.1 71.3Q294.1 71.1 294.7 70.4Q295.5 69.7 295.7 68.7Q295.9 67.8 295.7 66.9Q295.5 66 294.7 65.3Q294.1 64.6 293.1 64.3Q292.2 64.1 291.3 64.3Q290.3 64.5 289.6 65.3Q288.9 65.9 288.7 66.9Q288.5 67.8 288.7 68.7Q288.9 69.7 289.6 70.4ZM326.5 133.8 327.6 133.5Q328 134 328.3 134.5Q328.7 135.1 328.9 135.6L339.9 132.7Q339.8 131.9 339.8 131.3Q339.9 130.7 339.9 130.2L341 129.9Q340.8 131.4 341 133.1Q341.1 134.8 341.6 136.7Q342.6 140.4 344.5 142.9L343.4 143.2Q342.7 142.3 342.1 141L331.2 143.9Q331.2 144.6 331.2 145.2Q331.2 145.8 331.1 146.5L330 146.8Q330.2 145 330.1 143.4Q329.9 141.8 329.4 140Q328.9 138.2 328.3 136.7Q327.6 135.2 326.5 133.8ZM329.5 136.8Q329.8 137.5 330 138.2Q330.3 138.9 330.5 139.7Q330.7 140.4 330.9 141.2Q331 141.9 331.1 142.7L341.5 139.9Q341.2 139.2 341 138.4Q340.7 137.7 340.5 137Q340.3 136.2 340.2 135.5Q340 134.7 340 134ZM335.8 217.8Q336.3 216.2 337.4 215.4Q338.5 214.7 339.9 215.1Q340.8 215.3 341.4 215.9Q342 216.6 342.2 217.6Q342.4 218.6 342.3 220Q342.1 221.5 341.6 223.5Q341.3 224.7 340.8 225.9Q340.2 227.1 339.6 228.2Q338.9 229.4 338.2 230.2L337 229.8Q338.2 228.5 339.1 226.7Q340 225 340.4 223.2Q340.6 222.5 340.7 222Q340.8 221.5 340.8 221.2Q340.5 221.9 339.7 222.2Q338.9 222.5 338 222.2Q336.6 221.8 336 220.6Q335.4 219.4 335.8 217.8ZM329.4 219.8Q329.7 218.9 330.1 217.9Q330.5 217 330.9 216.1Q331.4 215.2 331.9 214.4Q332.4 213.7 332.8 213.2L334 213.5Q332.9 214.8 332 216.6Q331.1 218.3 330.6 220.2Q330.4 220.8 330.3 221.3Q330.2 221.8 330.2 222.2Q330.5 221.5 331.3 221.2Q332.1 220.9 333.1 221.1Q334 221.4 334.6 222Q335.1 222.6 335.3 223.5Q335.5 224.4 335.2 225.5Q334.8 227.2 333.7 227.9Q332.6 228.6 331.2 228.3Q330.3 228 329.7 227.4Q329.1 226.8 328.8 225.8Q328.6 224.8 328.7 223.3Q328.9 221.8 329.4 219.8ZM336.9 218.1Q336.7 219.1 337 219.9Q337.4 220.6 338.3 220.9Q339.2 221.1 339.9 220.7Q340.6 220.2 340.9 219.2Q341.2 218.1 340.8 217.4Q340.4 216.6 339.5 216.4Q338.6 216.2 337.9 216.6Q337.2 217.1 336.9 218.1ZM330.1 224.2Q329.9 225.2 330.2 226Q330.6 226.7 331.5 226.9Q332.4 227.2 333.1 226.7Q333.8 226.3 334.1 225.2Q334.4 224.2 334 223.4Q333.6 222.7 332.7 222.5Q331.8 222.2 331.1 222.7Q330.4 223.1 330.1 224.2ZM285.8 291.2Q286.6 290.5 287.5 290.5Q288.4 290.6 289.3 291.4Q289.8 291.9 290.3 292.8Q290.7 293.6 291.2 294.7Q291.6 295.8 292.2 296.7Q292.7 297.6 293.5 298.3Q294.2 299.1 295 299.4Q295.9 299.7 296.6 299.5Q297.4 299.4 298 298.8Q298.8 298 298.8 296.9Q298.7 295.8 297.7 294.8Q297.5 294.6 297.2 294.4Q296.9 294.2 296.7 294Q296.1 294.5 295.4 294.6Q294.6 294.7 294 294.5Q293.3 294.3 292.8 293.7Q292.2 293.2 292 292.4Q291.8 291.6 292 290.9Q292.2 290.1 292.8 289.5Q293.3 288.9 294.1 288.7Q294.9 288.5 295.6 288.7Q296.4 288.9 297 289.5Q297.5 290 297.7 290.6Q297.9 291.2 297.9 291.8Q297.8 292.5 297.5 293.1Q297.8 293.2 298 293.5Q298.3 293.7 298.6 293.9Q299.4 294.8 299.7 295.8Q300 296.8 299.8 297.8Q299.5 298.8 298.7 299.6Q297.8 300.5 296.8 300.7Q295.7 300.9 294.7 300.6Q293.6 300.2 292.6 299.2Q292.1 298.7 291.7 298.1Q291.2 297.5 290.8 296.7Q290.3 295.9 289.9 294.8Q289.5 293.9 289.1 293.3Q288.8 292.7 288.4 292.3Q287.9 291.8 287.4 291.8Q287 291.8 286.6 292.2Q286.4 292.4 286.3 292.6Q286.1 292.8 286.1 293L285.1 292.6Q285.2 292.2 285.4 291.9Q285.6 291.5 285.8 291.2ZM293.6 290.4Q293.3 290.7 293.2 291.2Q293 291.6 293.2 292.1Q293.3 292.5 293.6 292.9Q294 293.2 294.4 293.3Q294.9 293.5 295.3 293.3Q295.8 293.2 296.1 292.9Q296.5 292.5 296.6 292.1Q296.7 291.6 296.6 291.2Q296.5 290.7 296.1 290.4Q295.8 290 295.3 289.9Q294.9 289.8 294.4 289.9Q294 290 293.6 290.4ZM216.9 329Q217.2 329.2 217.6 329.6Q218 330 218.3 330.6Q218.8 330.1 219.3 329.7Q219.9 329.4 220.5 329.1L220.7 330.1Q220.2 330.4 219.7 330.7Q219.2 331.1 218.7 331.5Q218.8 331.8 218.9 332Q219 332.3 219 332.6L221.1 340.4Q221.3 340.9 221.5 341.5Q221.8 342 222.1 342.3Q222.3 342.1 222.4 341.7Q222.6 341.4 222.7 340.9Q222.9 340.5 223 340Q223.1 339.5 223.2 339.2Q223.3 338.8 223.2 338.6L221.3 331.3L222.4 331L224.6 339.2Q224.7 339.8 225 340.3Q225.3 340.9 225.7 341.3Q225.8 341.2 226 340.8Q226.1 340.4 226.3 340Q226.4 339.5 226.5 339.1Q226.7 338.6 226.7 338.2Q226.8 337.9 226.8 337.7L224.8 330.4L225.9 330.1L228.1 338.4Q228.2 338.7 228.4 339.2Q228.6 339.6 228.9 340.1Q229.2 340.6 229.6 341.1L228.8 341.4Q228.5 341.1 228.1 340.6Q227.7 340.1 227.3 339.4Q227.3 339.7 227.1 340.2Q226.9 340.7 226.7 341.2Q226.5 341.7 226.3 342.1L225.3 342.3Q224.9 342 224.5 341.4Q224.1 340.8 223.8 340.4Q223.8 340.7 223.6 341.2Q223.4 341.6 223.2 342.1Q222.9 342.6 222.7 343L221.8 343.3Q221 342.7 220.6 342Q220.2 341.4 220 340.6L219.6 339.3Q219.6 339.7 219.3 340.3Q219 340.9 218.8 341.2L217.9 341.4Q217.3 341 216.7 340.1Q216.2 339.2 215.9 338.1Q215.6 336.9 215.7 335.8Q215.7 334.6 216.2 333.6Q216.6 332.5 217.4 331.5Q217.1 330.8 216.7 330.3Q216.3 329.8 215.7 329.3ZM217.9 332.6Q217.3 333.4 217.1 334.2Q216.8 335.1 216.8 336Q216.8 336.9 217 337.8Q217.2 338.7 217.6 339.4Q217.9 340 218.3 340.5Q218.4 340.2 218.6 339.9Q218.7 339.5 218.8 339Q219 338.6 219.1 338.2Q219.2 337.9 219.2 337.6ZM146.1 335.5 145.8 336.7 141.2 335.4Q141.7 336.1 141.9 337Q142 337.9 141.8 338.7Q141.5 339.8 140.8 340.5Q140 341.3 138.9 341.6Q137.8 341.8 136.7 341.5Q135.6 341.2 134.8 340.5Q134 339.7 133.7 338.6Q133.4 337.6 133.7 336.5Q133.9 335.7 134.5 335.1Q135.1 334.4 135.9 334L131.3 332.8L131.6 331.6L138 333.3L137.7 334.6Q137.1 334.7 136.5 335Q135.9 335.3 135.5 335.7Q135.1 336.2 134.9 336.8Q134.7 337.6 134.9 338.4Q135.1 339.1 135.7 339.7Q136.2 340.2 137 340.4Q137.8 340.6 138.6 340.4Q139.3 340.2 139.9 339.7Q140.4 339.1 140.6 338.3Q140.8 337.7 140.7 337.1Q140.5 336.5 140.2 335.9Q139.8 335.4 139.3 335.1L139.7 333.7ZM147.2 331.4 146.9 332.6 132.4 328.8 132.7 327.5ZM68.1 285.1 67 285.8 67.5 286.3Q68.4 287.2 68.5 288Q68.7 288.9 68.1 289.8Q67.6 290.8 66.4 292.1L62.2 296.2Q61.8 296.7 61.4 297.2Q61.1 297.7 61 298.1Q61.3 298.1 61.7 298.1Q62.1 298 62.5 297.9Q63 297.8 63.5 297.7Q63.9 297.6 64.3 297.5Q64.7 297.3 64.8 297.2L70.2 291.8L71.1 292.6L65 298.7Q64.6 299.1 64.2 299.6Q63.9 300.1 63.6 300.7Q63.9 300.8 64.5 300.7Q65 300.6 65.6 300.5Q66.2 300.3 66.7 300.2Q67.3 300 67.5 299.8L72.9 294.4L73.7 295.2L67.5 301.4Q67.3 301.7 67 302.1Q66.7 302.5 66.4 303Q66.1 303.5 65.8 304.1L65.2 303.5Q65.3 303.1 65.6 302.5Q65.8 301.9 66.2 301.2Q65.9 301.3 65.4 301.4Q64.8 301.5 64.3 301.6Q63.7 301.6 63.3 301.6L62.6 300.9Q62.7 300.4 63 299.7Q63.3 299.1 63.6 298.6Q63.3 298.7 62.8 298.8Q62.2 298.9 61.7 298.9Q61.1 299 60.7 299L60 298.3Q60.1 297.3 60.5 296.6Q60.8 295.9 61.4 295.4L65.6 291.2Q66.6 290.2 67 289.5Q67.5 288.7 67.4 288.1Q67.3 287.6 66.8 287L66.3 286.5L65.6 287.6L65.2 284.8ZM33.4 226 32.7 227.2 26.8 223.9 24.8 227.4 23.6 226.7 25.7 223.2 17.3 218.4 19.2 225.3 17.8 225.6 15.4 216.8 15.7 216.3 24.5 213.9 24.9 215.3 17.9 217.1 26.4 222 28.4 218.4 29.6 219.1 27.6 222.7ZM31.1 142.8 30.2 142.6Q30.4 141.8 30.2 141.2Q30.1 140.5 29.6 139.8Q29.2 139.1 28.3 138.3Q27.5 138.6 26.7 138.5Q25.8 138.4 24.9 138.2L20.5 137Q19.7 136.8 19.2 136.8Q18.6 136.9 17.9 137.1Q18.1 137.4 18.5 137.8Q18.9 138.3 19.5 138.8Q20.1 139.4 20.8 139.9Q21.5 140.4 22.2 140.9Q22.8 141.4 23.4 141.7Q24 142 24.4 142.1L27.7 143L27.4 144.2L21.6 142.6Q20.6 142.3 19.9 142.2Q19.1 142 18.6 142Q17.7 142 17.2 142.4Q16.6 142.8 16.4 143.6L15.4 143.3Q15.7 142.2 16.4 141.6Q17.1 141 18.3 140.9Q19.4 140.9 21.2 141.3L21.2 141.3Q20.7 141 20 140.5Q19.3 140 18.7 139.4Q18 138.8 17.5 138.3Q17.1 137.8 16.9 137.5L17.3 136.1Q17.7 135.9 18.3 135.8Q18.9 135.7 19.4 135.7Q20 135.7 20.5 135.8L25.1 137Q25.9 137.2 26.5 137.3Q27.1 137.4 27.4 137.3Q26.7 136.4 26.5 135.6Q26.3 134.9 26.5 134.1Q26.8 133 27.5 132.5Q28.3 131.9 29.3 132.2Q30.4 132.5 30.8 133.4Q31.2 134.3 30.9 135.6Q30.7 136.3 30.4 136.8Q30 137.3 29.3 137.8Q30.1 138.5 30.6 139.3Q31 140.1 31.2 141Q31.3 141.9 31.1 142.8ZM29.9 135.4Q30.1 134.5 29.9 134Q29.6 133.4 29 133.2Q28.5 133.1 28.1 133.4Q27.6 133.7 27.5 134.3Q27.3 134.7 27.4 135.2Q27.5 135.6 27.7 136.1Q28 136.5 28.5 137Q28.9 136.9 29.3 136.4Q29.8 135.9 29.9 135.4ZM60.6 70.5 59.6 70.2 60.8 65.2 63 65.9 63.9 62 66.2 62.7 67.1 58.8 70.5 59.9 70.2 60.9 67.9 60.3 67 64.1 64.7 63.5 63.8 67.3 61.5 66.6ZM64.4 74.3 63.3 73.9 64.6 69 66.8 69.7 67.7 65.8 70 66.5 70.9 62.6 74.3 63.6 74 64.7 71.7 64.1 70.8 67.9 68.5 67.2 67.6 71.1 65.3 70.4ZM134.2 33.4Q135 31.4 135.2 29.5Q135.4 27.7 135.1 26.1L131.6 27L131.3 25.8L134.8 24.8Q134.2 23.2 133.1 21.7Q132 20.2 130.3 18.9L131.7 18.5Q133.4 19.7 134.5 21.2Q135.6 22.6 136.2 24.5L140.2 23.4Q139.8 21.5 140 19.6Q140.2 17.8 141.1 16L142.5 15.6Q141.7 17.6 141.5 19.4Q141.2 21.3 141.6 23L145 22.1L145.4 23.3L141.9 24.2Q142.5 25.8 143.6 27.3Q144.7 28.8 146.4 30.1L145 30.5Q143.3 29.3 142.2 27.9Q141.1 26.4 140.5 24.6L136.5 25.7Q136.9 27.6 136.7 29.4Q136.4 31.2 135.6 33Z"/>
-          <!-- Planets on the orbit around the portrait -->
-          <g transform="translate(180 180)">
-            <circle cx="86" cy="-90" r="14" fill="#f2a71b"/>
-            <circle cx="124" cy="14" r="8" fill="#c98a4b"/>
-            <circle cx="70" cy="103" r="6" fill="#3d78d8"/>
-            <circle cx="-56" cy="111" r="7" fill="#c8452f"/>
-            <circle cx="-122" cy="26" r="6" fill="#8fc7bb"/>
-            <circle cx="-103" cy="-69" r="10" fill="#b9bcc3"/><circle cx="-106" cy="-72" r="2.4" fill="#9a9ea7"/><circle cx="-99" cy="-66" r="1.7" fill="#9a9ea7"/>
-            <circle cx="-10" cy="-124" r="8" fill="#dcc08a"/><ellipse cx="-10" cy="-124" rx="14.5" ry="4" fill="none" stroke="#a58a55" stroke-width="1.4" transform="rotate(-18 -10 -124)"/>
-          </g>
-          </svg>
+</svg>
+          <!-- Each planet turns in a layer of its own, so the phone only moves pictures and never draws again -->
+          <i class="orb" style="--t:95s;--a:44deg;--r:16%;--n:0"><svg viewBox="-16 -16 32 32"><circle r="14" fill="#f2a71b"/></svg></i>
+          <i class="orb" style="--t:52s;--a:96deg;--r:15%;--n:1"><svg viewBox="-16 -16 32 32"><circle r="8" fill="#c98a4b"/></svg></i>
+          <i class="orb" style="--t:70s;--a:146deg;--r:13.5%;--n:2"><svg viewBox="-16 -16 32 32"><circle r="6" fill="#3d78d8"/></svg></i>
+          <i class="orb" style="--t:82s;--a:207deg;--r:17%;--n:3"><svg viewBox="-16 -16 32 32"><circle r="7" fill="#c8452f"/></svg></i>
+          <i class="orb" style="--t:60s;--a:258deg;--r:14%;--n:4"><svg viewBox="-16 -16 32 32"><circle r="6" fill="#8fc7bb"/></svg></i>
+          <i class="orb" style="--t:42s;--a:304deg;--r:16%;--n:5"><svg viewBox="-16 -16 32 32"><circle r="10" fill="#b9bcc3"/><circle cx="-3" cy="-3" r="2.4" fill="#9a9ea7"/><circle cx="4" cy="3" r="1.7" fill="#9a9ea7"/></svg></i>
+          <i class="orb" style="--t:120s;--a:355deg;--r:15%;--n:6"><svg viewBox="-16 -16 32 32"><circle r="8" fill="#dcc08a"/><ellipse rx="14.5" ry="4" fill="none" stroke="#a58a55" stroke-width="1.4" transform="rotate(-18)"/></svg></i>
+          <svg class="spark" style="left:3%;top:9%;--d:0s" viewBox="-10 -10 20 20"><path d="M0-10Q1.3-1.3 10 0 1.3 1.3 0 10-1.3 1.3-10 0-1.3-1.3 0-10Z"/></svg>
+          <svg class="spark" style="right:2%;top:2%;--d:1.3s;--w:5%" viewBox="-10 -10 20 20"><path d="M0-10Q1.3-1.3 10 0 1.3 1.3 0 10-1.3 1.3-10 0-1.3-1.3 0-10Z"/></svg>
+          <svg class="spark" style="right:-3%;bottom:12%;--d:2.2s" viewBox="-10 -10 20 20"><path d="M0-10Q1.3-1.3 10 0 1.3 1.3 0 10-1.3 1.3-10 0-1.3-1.3 0-10Z"/></svg>
+          <svg class="spark" style="left:12%;bottom:0;--d:3.1s;--w:5%" viewBox="-10 -10 20 20"><path d="M0-10Q1.3-1.3 10 0 1.3 1.3 0 10-1.3 1.3-10 0-1.3-1.3 0-10Z"/></svg>
           <div class="face" id="face"><img class="on" src="/img/sketch-8.webp" alt="" /></div>
-          <span class="chip chip-a"><i data-t="based1"></i><b data-t="exMoonShort"></b></span>
-          <span class="chip chip-b"><i data-t="chipMonth"></i><b data-t="exMonth"></b></span>
+          <span class="chip chip-a"><i data-t="based1"></i><b id="chip-sign"></b></span>
+          <span class="chip chip-b"><i data-t="chipMonth"></i><b id="chip-month"></b></span>
         </div>
       </div>
 
@@ -1044,7 +1094,7 @@
           { q: 'How is my sketch made?', a: 'It is made from your answers and the look you choose. It is digital art for entertainment, not a photo of a real person or a prediction.' }
         ],
         heroSubtitle: 'From your Kundali: your good months for love and career. Single or married.',
-        based1: 'Rashi', exMoonShort: 'Cancer', chipMonth: 'Best month',
+        based1: 'Rashi', chipMonth: 'Best month',
         get1: 'Soulmate sketch', get1Sub: 'Drawn from your answers', get2: 'Your Kundali', get2Sub: 'Lagna, 7th house, Dasha',
         get3: 'Love calendar', get3Sub: '12 months, with reasons', get4: 'Career', get4Sub: 'Good months and advice',
         skyHeading: 'Your Kundali, read for love', skySub: 'We draw your birth chart and read the parts that speak about love and marriage.',
@@ -1313,7 +1363,7 @@
           { q: 'मेरा स्केच कैसे बनता है?', a: 'यह आपके जवाबों और आपके चुने हुए लुक से बनता है। यह मनोरंजन के लिए डिजिटल कला है, किसी असली व्यक्ति की फोटो या भविष्यवाणी नहीं।' }
         ],
         heroSubtitle: 'आपकी कुंडली से: प्यार और करियर के अच्छे महीने। सिंगल हों या शादीशुदा।',
-        based1: 'राशि', exMoonShort: 'कर्क', chipMonth: 'सबसे अच्छा महीना',
+        based1: 'राशि', chipMonth: 'सबसे अच्छा महीना',
         get1: 'सोलमेट का स्केच', get1Sub: 'आपके जवाबों से बना', get2: 'आपकी कुंडली', get2Sub: 'लग्न, सातवाँ घर, दशा',
         get3: 'लव कैलेंडर', get3Sub: '12 महीने, वजह के साथ', get4: 'करियर', get4Sub: 'अच्छे महीने और सलाह',
         skyHeading: 'आपकी कुंडली, प्यार के लिए', skySub: 'हम आपकी जन्म कुंडली बनाते हैं और उसमें प्यार और शादी की बातें पढ़ते हैं।',
@@ -1574,6 +1624,7 @@
     var SAMPLE_YEAR = ['good', 'steady', 'steady', 'good', 'good', 'slow', 'good', 'good', 'steady', 'best', 'good', 'steady'];
     function renderSample() {
       var t = i18n[currentLang];
+      showSign();
       document.getElementById('sample-kundali').innerHTML = kundaliSvg(SAMPLE_KUNDALI);
       document.getElementById('sample-year').innerHTML = SAMPLE_YEAR.map(function(level, m) { return '<li class="' + level + '">' + (currentLang === 'hi' ? MONTHS_HI : MONTHS_EN)[m] + '<span>' + t.calLevels[level] + '</span></li>'; }).join('');
     }
@@ -2113,10 +2164,10 @@
         var list = inHouse(k, i + 1).map(function(p) { return t.planetShort[p]; }), rows = [];
         while (list.length) rows.push(list.splice(0, h[4]).join(' '));
         out += '<text class="k-sign" x="' + h[2] + '" y="' + h[3] + '">' + ((k.first + i) % 12 + 1) + '</text>';
-        rows.forEach(function(row, n) { out += '<text class="k-planet" x="' + h[0] + '" y="' + (h[1] + (n - (rows.length - 1) / 2) * 18) + '">' + row + '</text>'; });
+        rows.forEach(function(row, n) { out += '<text class="k-planet" style="--n:' + i + '" x="' + h[0] + '" y="' + (h[1] + (n - (rows.length - 1) / 2) * 18) + '">' + row + '</text>'; });
       });
       return '<svg class="kundali" viewBox="-2 -2 304 304" role="img" aria-label="' + t.kundaliTitle + '"><path class="k-seventh" d="M150 150L225 225L150 300L75 225Z"/>' +
-        '<path class="k-line" d="M0 0H300V300H0ZM0 0L300 300M300 0L0 300M150 0L300 150L150 300L0 150Z"/>' + out + '</svg>';
+        '<path class="k-line" pathLength="1" d="M0 0H300V300H0ZM0 0L300 300M300 0L0 300M150 0L300 150L150 300L0 150Z"/>' + out + '</svg>';
     }
     // The birth chart in words. Also used by api/_lib/report.js for the email, where the drawing cannot be shown.
     function kundaliTexts() {
@@ -2722,11 +2773,37 @@
       }).join('');
     }
 
+    // The cards on the wheel: a sign, which lights up on the ring, and a month. Made-up examples that change with the portrait.
+    var signStep = 0, HERO_SIGNS = [[3, 9], [10, 1], [4, 6], [11, 3], [5, 10]];
+    function showSign() {
+      var now = HERO_SIGNS[signStep % HERO_SIGNS.length], name = rashiLabel(RASHI_KEYS[now[0]]);
+      document.getElementById('chip-sign').textContent = (name.match(/\((.*)\)/) || [0, name])[1];
+      document.getElementById('chip-month').textContent = (currentLang === 'hi' ? MONTHS_HI : MONTHS_LONG)[now[1]];
+    }
+    var signTurn = 90;
+    function nextSign() {
+      var from = HERO_SIGNS[signStep % HERO_SIGNS.length][0], to = HERO_SIGNS[++signStep % HERO_SIGNS.length][0], cards = document.querySelectorAll('.chip b');
+      signTurn += (to - from + 12) % 12 * 30;
+      document.getElementById('sign-light').style.transform = 'rotate(' + signTurn + 'deg)';
+      cards.forEach(function(b) { b.style.opacity = 0; });
+      setTimeout(function() { showSign(); cards.forEach(function(b) { b.style.opacity = 1; }); }, 500);
+    }
+    // Nothing moves while it is off the screen
+    function watchMotion() {
+      document.getElementById('sign-light').style.transform = 'rotate(' + signTurn + 'deg)';
+      if (!window.IntersectionObserver) return;
+      var wheel = document.querySelector('.wheel'), chart = document.getElementById('sample-kundali');
+      new IntersectionObserver(function(e) { wheel.classList.toggle('still', !e[e.length - 1].isIntersecting); }).observe(wheel);
+      chart.className = 'wait';
+      var seen = new IntersectionObserver(function(e) { if (e[e.length - 1].isIntersecting) { chart.className = 'go'; seen.disconnect(); } }, { threshold: 0.35 });
+      seen.observe(chart);
+    }
     // Cross-fades the portrait in the middle of the wheel
     function startFaces() {
       var box = document.getElementById('face'), order = [3, 2, 7, 8], i = 0;
       setInterval(function() {
-        if (currentScreen !== 'landing-screen' || document.hidden) return;
+        if (currentScreen !== 'landing-screen' || document.hidden || document.querySelector('.wheel').classList.contains('still')) return;
+        nextSign();
         var img = new Image(); img.alt = '';
         img.onload = function() {
           box.appendChild(img); img.getBoundingClientRect(); img.className = 'on';
@@ -3332,6 +3409,7 @@
       applyLanguage();
       document.getElementById('demo-outline').innerHTML = portrait({ lookingFor: 'Female', hairStyle: 'wavy' }, questions.length, false);
       startFaces();
+      watchMotion();
       showMySketchButton();
       loadEmailReady();
       wirePhoto();
