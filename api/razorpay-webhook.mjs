@@ -57,6 +57,7 @@ async function processWebhookPayment(paymentId, rawNotes, payment) {
     goal: notes.goal || '',
     whatsappNumber: notes.whatsappNumber || payment.contact || '',
     extra: notes.extra || '',
+    chart: notes.chart || '',
     email: notes.email || '',
     lang: notes.lang || 'en'
   };

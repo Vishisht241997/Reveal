@@ -26,15 +26,24 @@ function readExtra(extra) {
   return out;
 }
 
+// Where the chart is worked out for, written by the page's answersToSend(). Orders from before it have none.
+function readChart(chart) {
+  var m = String(chart || '').match(/^(-?[\d.]*),(-?[\d.]*),(\?|-?[\d.]*)\|/), out = {};
+  if (!m) return out;
+  out.birthPos = m[1] && m[2] ? [Number(m[1]), Number(m[2])] : false;
+  out.birthZone = m[3] === '' || m[3] === '?' ? m[3] : Number(m[3]);
+  return out;
+}
+
 // Returns { rows: [[label, value]], parts: [[heading, text]] }, all plain text
 function buildReport(notes, lang) {
   var p = loadPage();
   p.currentLang = lang === 'hi' ? 'hi' : 'en';
-  p.answers = Object.assign({}, notes, readExtra(notes.extra));
+  p.answers = Object.assign({}, notes, readExtra(notes.extra), readChart(notes.chart));
   var t = p.i18n[p.currentLang], r = p.getMatchProfile();
   return {
     rows: p.chartList().concat([
-      [t.repLbl2, r.matchRashi], [t.repLbl3, r.gunaDisplay], [t.repLbl1, r.initial],
+      [t.repLbl2, r.matchRashi], [t.repLbl3, r.matchScore], [t.repLbl1, r.initial],
       [t.repLbl4, r.luckyMonth], [t.repAstro1Lbl, r.grahaText], [t.repAstro2Lbl, r.remedyMeta]
     ]),
     parts: [

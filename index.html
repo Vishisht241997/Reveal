@@ -199,6 +199,8 @@
     .places button:active { background: var(--blue-tint); }
     .places small { font-size: 14px; font-weight: 400; color: var(--muted); }
     @media (hover: hover) { .places button:hover { background: var(--blue-tint); } }
+    #place-ask { margin-top: 18px; }
+    #place-ask p { margin-bottom: 10px; font-weight: 500; }
     #place-input { scroll-margin-top: 12px; }
     .found { padding: 22px 18px 18px; border-radius: 18px; background: var(--blue-tint); text-align: center; }
     .found strong { display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
@@ -451,7 +453,7 @@
               <p class="demo-top"><b data-t="feat3Card"></b><span data-t="example"></span></p>
               <dl class="facts">
                 <div><dt data-t="teaser2"></dt><dd data-t="exMatch"></dd></div>
-                <div><dt data-t="repLbl3"></dt><dd>30.0/36</dd></div>
+                <div><dt data-t="repLbl3"></dt><dd>83%</dd></div>
                 <div><dt data-t="teaser1"></dt><dd>J / K</dd></div>
                 <div><dt data-t="repLbl4"></dt><dd data-t="exMonth"></dd></div>
               </dl>
@@ -880,7 +882,7 @@
         trustOnce: function(price) { return '₹' + price + ' only once. No other charge.'; },
         photoPayBtn: function(price) { return 'Unlock my sketch for ₹' + price; },
         peekLocked: 'Opens with your full report',
-        peekScore: 'Guna Milan score and best month',
+        peekScore: 'Reveal Match Score and best month',
         payTitle: 'Your sketch and full report',
         payItem1: 'Pencil sketch you can download',
         payItem2: 'Personality, and where and when you may meet',
@@ -920,7 +922,7 @@
         lblMoon: 'Moon sign (Rashi)', lblNakshatra: 'Nakshatra', lblLagna: 'Lagna (rising sign)', lblMulank: 'Mulank',
         exMoon: 'Kark (Cancer)', exNakshatra: 'Pushya', exLagna: 'Tula (Libra)', exMulank: '6, Shukra (Venus)',
         feat3Title: 'Compatibility and match',
-        feat3Desc: 'See which Rashi suits you best, your Guna Milan score, and the first letter of their name.',
+        feat3Desc: 'See which Rashi suits you best, your Reveal Match Score, and the first letter of their name.',
         feat3Card: 'Your match', exMatch: 'Makar (Capricorn)', exMonth: 'July',
         vibeHeading: 'Who are you drawn to?',
         vibeSub: 'Sample sketches for the four looks you can choose from.',
@@ -957,6 +959,8 @@
         errTime: 'Please select the hour and minute, or tap “I don’t know”.',
         errPlace: 'Please enter your birth city.',
         placeFree: 'Not in the list? Type the name and tap Continue.',
+        placeWhere: 'We could not find this place. Is it in India?', placeMany: 'More than one place has this name. Choose yours in the list, or tell us:',
+        placeIndia: 'In India', placeAbroad: 'Outside India',
         rashiFound: function(sure) { return sure ? 'Your Moon sign is' : 'Your Moon sign is most likely'; },
         rashiUse: 'Yes, use this',
         rashiOther: 'Mine is different',
@@ -968,7 +972,7 @@
         mySketch: 'Open my sketch',
         repLbl1: 'Name may start with',
         repLbl2: 'Best matching Rashi',
-        repLbl3: 'Guna Milan',
+        repLbl3: 'Reveal Match Score',
         repLbl4: 'Lucky month',
         repAstro1Lbl: 'Planet and element',
         repAstro2Lbl: 'Numbers, day and colour',
@@ -1075,7 +1079,7 @@
         trustOnce: function(price) { return '₹' + price + ' सिर्फ एक बार। और कोई चार्ज नहीं।'; },
         photoPayBtn: function(price) { return '₹' + price + ' में मेरा स्केच खोलें'; },
         peekLocked: 'पूरी रिपोर्ट के साथ खुलेगा',
-        peekScore: 'गुण मिलान स्कोर और सबसे अच्छा महीना',
+        peekScore: 'Reveal Match Score और सबसे अच्छा महीना',
         payTitle: 'आपका स्केच और पूरी रिपोर्ट',
         payItem1: 'पेंसिल स्केच, जिसे आप डाउनलोड कर सकते हैं',
         payItem2: 'स्वभाव, और आप कहाँ व कब मिल सकते हैं',
@@ -1115,7 +1119,7 @@
         lblMoon: 'चंद्र राशि', lblNakshatra: 'नक्षत्र', lblLagna: 'लग्न', lblMulank: 'मूलांक',
         exMoon: 'कर्क', exNakshatra: 'पुष्य', exLagna: 'तुला', exMulank: '6, शुक्र',
         feat3Title: 'मिलान और मैच',
-        feat3Desc: 'जानें कौन सी राशि आपके लिए सबसे अच्छी है, गुण मिलान कितना है और उनके नाम का पहला अक्षर क्या हो सकता है।',
+        feat3Desc: 'जानें कौन सी राशि आपके लिए सबसे अच्छी है, आपका Reveal Match Score कितना है और उनके नाम का पहला अक्षर क्या हो सकता है।',
         feat3Card: 'आपका मैच', exMatch: 'मकर', exMonth: 'जुलाई',
         vibeHeading: 'आपको कैसा साथी पसंद है?',
         vibeSub: 'चार लुक जिनमें से आप चुन सकते हैं, और उनके सैंपल स्केच।',
@@ -1152,6 +1156,8 @@
         errTime: 'कृपया घंटा और मिनट चुनें, या “मुझे नहीं पता” दबाएं।',
         errPlace: 'कृपया अपने जन्म का शहर लिखें।',
         placeFree: 'सूची में नहीं है? नाम लिखें और आगे बढ़ें।',
+        placeWhere: 'यह जगह हमें नहीं मिली। क्या यह भारत में है?', placeMany: 'इस नाम की एक से ज़्यादा जगहें हैं। सूची में से अपनी चुनें, या बताएँ:',
+        placeIndia: 'भारत में', placeAbroad: 'भारत से बाहर',
         rashiFound: function(sure) { return sure ? 'आपकी चंद्र राशि है' : 'आपकी चंद्र राशि शायद यह है'; },
         rashiUse: 'हाँ, यही रखें',
         rashiOther: 'मेरी राशि दूसरी है',
@@ -1163,7 +1169,7 @@
         mySketch: 'मेरा स्केच खोलें',
         repLbl1: 'नाम का पहला अक्षर',
         repLbl2: 'सबसे अच्छी मैच राशि',
-        repLbl3: 'गुण मिलान',
+        repLbl3: 'Reveal Match Score',
         repLbl4: 'शुभ महीना',
         repAstro1Lbl: 'ग्रह और तत्व',
         repAstro2Lbl: 'अंक, दिन और रंग',
@@ -1429,7 +1435,7 @@
 
       if (q.type === 'text') {
         var existingVal = (answers[q.id] || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-        container.innerHTML = '<div><input id="text-input" class="field" type="text" autocomplete="given-name" aria-labelledby="question-title" value="' + existingVal + '" placeholder="' + q.placeholder[currentLang] + '" />' + errLine + '<button type="button" class="btn" onclick="submitTextQuestion()">' + t.continueBtn + '</button></div>';
+        container.innerHTML = '<div><input id="text-input" class="field" type="text" autocomplete="given-name" maxlength="60" aria-labelledby="question-title" value="' + existingVal + '" placeholder="' + q.placeholder[currentLang] + '" />' + errLine + '<button type="button" class="btn" onclick="submitTextQuestion()">' + t.continueBtn + '</button></div>';
         wireInput('text-input', submitTextQuestion);
       } else if (q.type === 'dob3') {
         var sp = (answers.dob || '').split('-'), has = sp.length === 3;
@@ -1506,6 +1512,7 @@
     // Popular cities as chips until they type, then a list of matching places
     function renderPlaces() {
       var typed = document.getElementById('place-input').value.trim(), box = document.getElementById('place-list');
+      if (document.getElementById('place-ask')) document.getElementById('place-ask').remove();
       var list = typed ? searchCities(typed, 6) : CITIES.slice(0, 6).map(function(c) { return { city: c }; });
       box.className = typed ? (list.length ? 'places' : '') : 'chips';
       box.innerHTML = '';
@@ -1529,17 +1536,34 @@
       var view = window.visualViewport ? window.visualViewport.height : window.innerHeight;
       if (document.getElementById('place-list').getBoundingClientRect().bottom > view) document.getElementById('place-input').scrollIntoView({ block: 'start' });
     }
-    // Keeps the position too, so the Lagna also works after a reload, when the city list is not loaded
-    function choosePlace(name, city) {
+    // Keeps the position and time zone too, so the chart stays the same after a reload, when the city list is not loaded
+    function choosePlace(name, city, zone) {
       if (tapLocked) return;
       answers.birthPos = city ? [city.lat, city.lon] : null;
+      answers.birthZone = city ? city.zone || '' : zone || '';
       answer('birthPlace', name);
+    }
+    // A place we cannot find, or a name that several places have. Only the country matters then, for the time zone.
+    function askCountry(name) {
+      var t = i18n[currentLang], box = document.getElementById('place-list'), ask = document.getElementById('place-ask');
+      if (ask) ask.remove();
+      ask = document.createElement('div'); ask.id = 'place-ask';
+      var many = searchCities(name, 6).filter(function(m) { return plain(m.city.en) === plain(name) || plain(m.city.hi) === plain(name); }).length > 1;
+      var p = document.createElement('p'); p.textContent = many ? t.placeMany : t.placeWhere; ask.appendChild(p);
+      var row = document.createElement('div'); row.className = 'opts two'; ask.appendChild(row);
+      [[t.placeIndia, ''], [t.placeAbroad, '?']].forEach(function(o) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o[0];
+        b.onclick = function() { choosePlace(name, null, o[1]); };
+        row.appendChild(b);
+      });
+      box.parentNode.insertBefore(ask, box.nextSibling);
+      ask.scrollIntoView({ block: 'center' });
     }
     function showInputError(text) { var e = document.getElementById('input-error'); e.textContent = text; e.classList.remove('hidden'); }
     function submitPlace() {
       var v = document.getElementById('place-input').value.trim(), city = findCity(v);
       if (v.length < 2) { showInputError(i18n[currentLang].errPlace); return; }
-      choosePlace(city ? city.id : v, city);
+      if (city) choosePlace(city.id, city); else askCountry(v);
     }
     function submitTime() {
       var h = document.getElementById('time-hour').value, m = document.getElementById('time-minute').value;
@@ -1581,11 +1605,34 @@
       '13|Kerala|केरल,14|Lakshadweep|लक्षद्वीप,16|Maharashtra|महाराष्ट्र,17|Manipur|मणिपुर,18|Meghalaya|मेघालय,19|Karnataka|कर्नाटक,20|Nagaland|नागालैंड,21|Odisha|ओडिशा,22|Puducherry|पुदुचेरी,23|Punjab|पंजाब,24|Rajasthan|राजस्थान,' +
       '25|Tamil Nadu|तमिलनाडु,26|Tripura|त्रिपुरा,28|West Bengal|पश्चिम बंगाल,29|Sikkim|सिक्किम,30|Arunachal Pradesh|अरुणाचल प्रदेश,31|Mizoram|मिज़ोरम,33|Goa|गोवा,34|Bihar|बिहार,35|Madhya Pradesh|मध्य प्रदेश,36|Uttar Pradesh|उत्तर प्रदेश,' +
       '37|Chhattisgarh|छत्तीसगढ़,38|Jharkhand|झारखंड,39|Uttarakhand|उत्तराखंड,40|Telangana|तेलंगाना,41|Ladakh|लद्दाख,52|Dadra, Nagar Haveli, Daman and Diu|दादरा, नगर हवेली, दमन और दीव').split(/,(?=\d)/).forEach(function(x) { var p = x.split('|'); STATES[p[0]] = [p[1], p[2]]; });
+    // Cities outside India: name|Hindi name|latitude|longitude|time zone|country. An Indian village can have the same name (Dubai, Doha, Dhaka).
+    'NP|Nepal|नेपाल,BD|Bangladesh|बांग्लादेश,PK|Pakistan|पाकिस्तान,LK|Sri Lanka|श्रीलंका,BT|Bhutan|भूटान,MV|Maldives|मालदीव,MM|Myanmar|म्यांमार,AF|Afghanistan|अफ़ग़ानिस्तान,AE|UAE|यूएई,QA|Qatar|क़तर,OM|Oman|ओमान,KW|Kuwait|कुवैत,BH|Bahrain|बहरीन,SA|Saudi Arabia|सऊदी अरब,SG|Singapore|सिंगापुर,MY|Malaysia|मलेशिया,TH|Thailand|थाईलैंड,ID|Indonesia|इंडोनेशिया,HK|Hong Kong|हांगकांग,JP|Japan|जापान,GB|UK|यूके,IE|Ireland|आयरलैंड,FR|France|फ्रांस,DE|Germany|जर्मनी,NL|Netherlands|नीदरलैंड,IT|Italy|इटली,RU|Russia|रूस,US|USA|अमेरिका,CA|Canada|कनाडा,AU|Australia|ऑस्ट्रेलिया,NZ|New Zealand|न्यूज़ीलैंड,KE|Kenya|केन्या,ZA|South Africa|दक्षिण अफ़्रीका,MU|Mauritius|मॉरिशस,FJ|Fiji|फ़िजी'.split(',').forEach(function(x) { var p = x.split('|'); STATES[p[0]] = [p[1], p[2]]; });
+    ('Kathmandu|काठमांडू|27.72|85.32|Asia/Kathmandu|NP,Pokhara|पोखरा|28.21|83.99|Asia/Kathmandu|NP,Biratnagar|विराटनगर|26.45|87.27|Asia/Kathmandu|NP,Birgunj|वीरगंज|27.01|84.88|Asia/Kathmandu|NP' +
+      ',Dhaka|ढाका|23.81|90.41|Asia/Dhaka|BD,Chittagong|चटगाँव|22.36|91.78|Asia/Dhaka|BD,Sylhet|सिलहट|24.89|91.87|Asia/Dhaka|BD,Khulna|खुलना|22.82|89.55|Asia/Dhaka|BD' +
+      ',Karachi|कराची|24.86|67.01|Asia/Karachi|PK,Lahore|लाहौर|31.55|74.34|Asia/Karachi|PK,Islamabad|इस्लामाबाद|33.69|73.05|Asia/Karachi|PK,Rawalpindi|रावलपिंडी|33.60|73.04|Asia/Karachi|PK' +
+      ',Faisalabad|फ़ैसलाबाद|31.42|73.08|Asia/Karachi|PK,Hyderabad|हैदराबाद|25.39|68.37|Asia/Karachi|PK,Colombo|कोलंबो|6.93|79.86|Asia/Colombo|LK,Jaffna|जाफ़ना|9.66|80.02|Asia/Colombo|LK' +
+      ',Thimphu|थिम्फू|27.47|89.64|Asia/Thimphu|BT,Male|माले|4.18|73.51|Indian/Maldives|MV,Yangon|यांगून|16.84|96.17|Asia/Yangon|MM,Kabul|काबुल|34.56|69.21|Asia/Kabul|AF' +
+      ',Dubai|दुबई|25.20|55.27|Asia/Dubai|AE,Abu Dhabi|अबू धाबी|24.45|54.38|Asia/Dubai|AE,Sharjah|शारजाह|25.35|55.42|Asia/Dubai|AE,Doha|दोहा|25.29|51.53|Asia/Qatar|QA' +
+      ',Muscat|मस्कट|23.59|58.41|Asia/Muscat|OM,Kuwait City|कुवैत सिटी|29.38|47.99|Asia/Kuwait|KW,Manama|मनामा|26.23|50.59|Asia/Bahrain|BH,Riyadh|रियाद|24.71|46.68|Asia/Riyadh|SA' +
+      ',Jeddah|जेद्दा|21.49|39.19|Asia/Riyadh|SA,Dammam|दम्माम|26.43|50.10|Asia/Riyadh|SA,Singapore|सिंगापुर|1.35|103.82|Asia/Singapore|SG,Kuala Lumpur|कुआलालंपुर|3.14|101.69|Asia/Kuala_Lumpur|MY' +
+      ',Bangkok|बैंकॉक|13.76|100.50|Asia/Bangkok|TH,Jakarta|जकार्ता|-6.21|106.85|Asia/Jakarta|ID,Hong Kong|हांगकांग|22.32|114.17|Asia/Hong_Kong|HK,Tokyo|टोक्यो|35.68|139.69|Asia/Tokyo|JP' +
+      ',London|लंदन|51.51|-0.13|Europe/London|GB,Birmingham|बर्मिंघम|52.49|-1.89|Europe/London|GB,Leicester|लेस्टर|52.64|-1.14|Europe/London|GB,Manchester|मैनचेस्टर|53.48|-2.24|Europe/London|GB' +
+      ',Dublin|डबलिन|53.35|-6.26|Europe/Dublin|IE,Paris|पेरिस|48.86|2.35|Europe/Paris|FR,Berlin|बर्लिन|52.52|13.41|Europe/Berlin|DE,Frankfurt|फ्रैंकफर्ट|50.11|8.68|Europe/Berlin|DE' +
+      ',Amsterdam|एम्स्टर्डम|52.37|4.90|Europe/Amsterdam|NL,Rome|रोम|41.90|12.50|Europe/Rome|IT,Milan|मिलान|45.46|9.19|Europe/Rome|IT,Moscow|मॉस्को|55.76|37.62|Europe/Moscow|RU' +
+      ',New York|न्यूयॉर्क|40.71|-74.01|America/New_York|US,Edison|एडिसन|40.52|-74.41|America/New_York|US,Boston|बोस्टन|42.36|-71.06|America/New_York|US,Washington|वॉशिंगटन|38.91|-77.04|America/New_York|US' +
+      ',Atlanta|अटलांटा|33.75|-84.39|America/New_York|US,Chicago|शिकागो|41.88|-87.63|America/Chicago|US,Houston|ह्यूस्टन|29.76|-95.37|America/Chicago|US,Dallas|डलास|32.78|-96.80|America/Chicago|US' +
+      ',San Francisco|सैन फ्रांसिस्को|37.77|-122.42|America/Los_Angeles|US,San Jose|सैन होज़े|37.34|-121.89|America/Los_Angeles|US,Los Angeles|लॉस एंजिल्स|34.05|-118.24|America/Los_Angeles|US,Seattle|सिएटल|47.61|-122.33|America/Los_Angeles|US' +
+      ',Toronto|टोरंटो|43.65|-79.38|America/Toronto|CA,Brampton|ब्रैम्पटन|43.73|-79.76|America/Toronto|CA,Montreal|मॉन्ट्रियल|45.50|-73.57|America/Toronto|CA,Calgary|कैलगरी|51.05|-114.07|America/Edmonton|CA' +
+      ',Vancouver|वैंकूवर|49.28|-123.12|America/Vancouver|CA,Surrey|सरे|49.19|-122.85|America/Vancouver|CA,Sydney|सिडनी|-33.87|151.21|Australia/Sydney|AU,Melbourne|मेलबर्न|-37.81|144.96|Australia/Melbourne|AU' +
+      ',Brisbane|ब्रिस्बेन|-27.47|153.03|Australia/Brisbane|AU,Perth|पर्थ|-31.95|115.86|Australia/Perth|AU,Auckland|ऑकलैंड|-36.85|174.76|Pacific/Auckland|NZ,Nairobi|नैरोबी|-1.29|36.82|Africa/Nairobi|KE' +
+      ',Johannesburg|जोहान्सबर्ग|-26.20|28.05|Africa/Johannesburg|ZA,Durban|डरबन|-29.86|31.02|Africa/Johannesburg|ZA,Port Louis|पोर्ट लुई|-20.16|57.50|Indian/Mauritius|MU,Suva|सूवा|-18.14|178.44|Pacific/Fiji|FJ').split(',').forEach(function(x) {
+      var p = x.split('|'); CITIES.push({ en: p[0], hi: p[1], lat: Number(p[2]), lon: Number(p[3]), zone: p[4], state: p[5], id: p[0] + ', ' + STATES[p[5]][0] });
+    });
     var citiesReady = false, citiesAsked = false;
     // Each line: name|Hindi name|state|latitude|longitude|other names. Also used by api/_lib/report.js
     function addCities(text) {
       var first = {};
-      CITIES.forEach(function(c) { first[c.en] = c; });
+      CITIES.forEach(function(c) { if (!c.zone) first[c.en] = c; });
       text.split('\n').forEach(function(line) {
         if (!line || line.charAt(0) === '#') return;
         var p = line.split('|'), c = first[p[0]], other = p[5] ? p[5].split(';') : [];
@@ -1637,13 +1684,32 @@
       if (!same.length) same = CITIES.filter(function(c) { return (c.other || []).some(is); });
       return same.length === 1 || (same[0] && same[0].id === same[0].en) ? same[0] : null;
     }
+    // Hours ahead of London time at a local birth time. zone: empty for India, a time zone name, or a number that was worked out before
+    var zoneCache = {};
+    function zoneHours(zone, dob, hours) {
+      if (typeof zone === 'number') return zone;
+      // India put its clocks an hour forward during the war
+      if (!zone || zone === '?') return (dob >= '1941-10-01' && dob < '1942-05-15') || (dob >= '1942-09-01' && dob < '1945-10-15') ? 6.5 : 5.5;
+      var key = zone + dob + hours;
+      if (zoneCache[key] !== undefined) return zoneCache[key];
+      try {
+        var p = dob.split('-').map(Number), local = Date.UTC(p[0], p[1] - 1, p[2]) + Math.round(hours * 60) * 60000, off = 0;
+        var f = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' });
+        for (var i = 0; i < 2; i++) {
+          var at = {};
+          f.formatToParts(new Date(local - off * 3600000)).forEach(function(x) { at[x.type] = Number(x.value); });
+          off = (Date.UTC(at.year, at.month - 1, at.day, at.hour, at.minute) - (local - off * 3600000)) / 3600000;
+        }
+        return zoneCache[key] = off;
+      } catch (e) { return NaN; }
+    }
     function norm360(x) { return ((x % 360) + 360) % 360; }
     function sinDeg(x) { return Math.sin(x * Math.PI / 180); }
     function cosDeg(x) { return Math.cos(x * Math.PI / 180); }
-    // Birth times are read as Indian Standard Time
-    function julianDay(dob, hours) {
+    // zone: hours ahead of London time, Indian Standard Time if left out
+    function julianDay(dob, hours, zone) {
       var p = dob.split('-').map(Number);
-      return Date.UTC(p[0], p[1] - 1, p[2]) / 86400000 + 2440587.5 + (hours - 5.5) / 24;
+      return Date.UTC(p[0], p[1] - 1, p[2]) / 86400000 + 2440587.5 + (hours - (zone === undefined ? 5.5 : zone)) / 24;
     }
     function ayanamsa(jd) { return 23.853 + (jd - 2451545) / 365.25 * 0.013969; }
     function moonLongitude(jd) {
@@ -1664,14 +1730,22 @@
     }
     // moon: Rashi key. sure: false when the Moon changed sign that day and the time is unknown.
     // nakshatra and lagna are filled only when the answers allow it.
+    // jd: the moment of birth, or null. zone '?': born outside India in a place we do not know, so the hour is not certain either.
     function getChart(a) {
       if (!a.dob) return null;
-      var signOf = function(h) { return RASHI_KEYS[Math.floor(moonLongitude(julianDay(a.dob, h)) / 30)]; };
-      if (!/^\d\d:\d\d$/.test(a.birthTime || '')) return { moon: signOf(12), sure: signOf(0) === signOf(24), nakshatra: null, lagna: null };
-      var hm = a.birthTime.split(':'), hours = Number(hm[0]) + Number(hm[1]) / 60, jd = julianDay(a.dob, hours);
-      var city = a.birthPos ? { lat: a.birthPos[0], lon: a.birthPos[1] } : findCity(a.birthPlace);
+      var abroad = a.birthZone === '?', signAt = function(jd) { return RASHI_KEYS[Math.floor(moonLongitude(jd) / 30)]; };
+      var at = function(h) { return julianDay(a.dob, h, abroad ? 0 : zoneHours(a.birthZone, a.dob, h)); };
+      var known = /^\d\d:\d\d$/.test(a.birthTime || ''), hm = known ? a.birthTime.split(':') : [], hours = known ? Number(hm[0]) + Number(hm[1]) / 60 : 12;
+      if (!known || abroad) {
+        // The earliest and the latest moment it can have been
+        var from = at(known ? hours : 0) - (abroad ? 14 / 24 : 0), to = at(known ? hours : 24) + (abroad ? 12 / 24 : 0);
+        return { moon: signAt(at(hours)), sure: signAt(from) === signAt(to), nakshatra: null, lagna: null, jd: null };
+      }
+      var jd = at(hours);
+      // false: looked for when the quiz ended and not found, so that every later page says the same
+      var city = a.birthPos ? { lat: a.birthPos[0], lon: a.birthPos[1] } : a.birthPos === false ? null : findCity(a.birthPlace);
       return {
-        moon: signOf(hours), sure: true,
+        moon: signAt(jd), sure: true, jd: jd,
         nakshatra: NAKSHATRAS[Math.floor(moonLongitude(jd) / (360 / 27))].split('|'),
         lagna: city ? RASHI_KEYS[Math.floor(risingLongitude(jd, city.lat, city.lon) / 30)] : null
       };
@@ -1800,13 +1874,24 @@
       var out = {};
       Object.keys(answers).forEach(function(k) { out[k] = answers[k]; });
       out.extra = 'Time: ' + (answers.birthTime || '-') + ' | Place: ' + (answers.birthPlace || '-') + ' | Manglik: ' + (answers.manglik || '-') + ' | Status: ' + (answers.status || '-') + ' | Wants to know: ' + (answers.wantToKnow || '-');
+      // latitude,longitude,time zone. Read by api/_lib/report.js
+      out.chart = (answers.birthPos ? answers.birthPos.join(',') : ',') + ',' + (answers.birthZone === undefined ? '' : answers.birthZone) + '|';
       out.email = cleanEmail(answers.email);
       out.lang = currentLang;
       return out;
     }
     function logQuizLead() { try { fetch('/api/save-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ answers: answersToSend() }) }).catch(function() {}); } catch (e) {} }
+    // The report must read the same on every page, after a reload and in the email, so what it depends on is fixed when the quiz ends
+    function fixChart() {
+      if (!answers.birthPos) {
+        var city = answers.birthZone ? null : findCity(answers.birthPlace);
+        answers.birthPos = city && !city.zone ? [city.lat, city.lon] : false;
+      }
+      var hm = /^\d/.test(answers.birthTime || '') ? answers.birthTime.split(':') : [12, 0];
+      if (answers.birthZone && answers.birthZone !== '?') { var z = zoneHours(answers.birthZone, answers.dob, Number(hm[0]) + Number(hm[1]) / 60); answers.birthZone = isNaN(z) ? '?' : z; }
+    }
     function startAnalysis() {
-      handlePaymentClick(); logQuizLead(); showScreen('loading-screen');
+      fixChart(); handlePaymentClick(); logQuizLead(); showScreen('loading-screen');
       var step = 0;
       (function tick() {
         if (currentScreen !== 'loading-screen') return;
@@ -1841,7 +1926,8 @@
     function startInlinePayment() {
       if (paymentInProgress) return;
       handlePaymentClick();
-      var t = i18n[currentLang];
+      // This payment belongs to these answers, even if the customer goes back to the home page while it opens
+      var t = i18n[currentLang], ordered = answers, toSend = answersToSend();
       var errMsg = document.getElementById('pay-error-msg');
       errMsg.classList.add('hidden');
       function showPayError(text) {
@@ -1865,7 +1951,7 @@
         return fetch('/api/create-order', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ answers: answersToSend() })
+          body: JSON.stringify({ answers: toSend })
         });
       })
         .then(function(r) { return r.json(); })
@@ -1878,8 +1964,8 @@
             throw new Error(t.priceChanged(price));
           }
 
-          rememberOrder(data);
-          var contactClean = (answers.whatsappNumber || '').replace(/[^+\d]/g, '');
+          rememberOrder(data, ordered);
+          var contactClean = (ordered.whatsappNumber || '').replace(/[^+\d]/g, '');
           var options = {
             key: data.keyId,
             amount: data.amount,
@@ -1889,12 +1975,13 @@
             image: window.location.origin + '/img/logo-square.png',
             order_id: data.orderId,
             prefill: {
-              name: answers.userName || '',
+              name: ordered.userName || '',
               contact: contactClean
             },
             theme: { color: '#1450c4' },
             handler: function(response) {
               openPopup = null;
+              answers = ordered;
               verifyAndUnlockOnSamePage(response);
             },
             modal: {
@@ -1955,24 +2042,25 @@
 
     function retrySketch() {
       setSketchState('loading');
+      var paid = paidResponse, failed = function() { if (paidResponse === paid) setSketchState('pending'); };
       // A payment found again has no signature; generate-sketch.js checks it with Razorpay either way
-      if (!paidResponse.razorpay_signature) {
-        fetchRealSketch(paidResponse.razorpay_payment_id).catch(function() { setSketchState('pending'); });
+      if (!paid.razorpay_signature) {
+        fetchRealSketch(paid.razorpay_payment_id).catch(failed);
         return;
       }
       fetch('/api/verify-payment', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(paidResponse)
+        body: JSON.stringify(paid)
       })
         .then(function(r) { return r.json(); })
         .then(function(res) {
           if (!res.verified) {
             throw new Error(res.error || 'Payment verification failed');
           }
-          return fetchRealSketch(paidResponse.razorpay_payment_id);
+          return fetchRealSketch(paid.razorpay_payment_id);
         })
-        .catch(function() { setSketchState('pending'); });
+        .catch(failed);
     }
 
     // Also used by api/_lib/report.js for the email
@@ -1983,7 +2071,8 @@
       var inputHash = hashString(getInputKey()), initial = rData.initials[inputHash % rData.initials.length];
       var matchRashiList = currentLang === 'hi' ? rData.matchesHi : rData.matchesEn, primaryMatch = matchRashiList[0], secondaryMatch = matchRashiList[1];
       var luckyMonth = currentLang === 'hi' ? rData.monthsHi[(mulank + bhagyank) % rData.monthsHi.length] : rData.monthsEn[(mulank + bhagyank) % rData.monthsEn.length];
-      var gunaScore = Math.min(34.5, rData.baseGuna + ((mulank + bhagyank) % 5) * 0.5), matchPct = Math.round((gunaScore / 36) * 100);
+      // Reveal's own score, not a Guna Milan of two Kundalis
+      var matchPct = Math.round(Math.min(34.5, rData.baseGuna + ((mulank + bhagyank) % 5) * 0.5) / 36 * 100);
       var vibeHi = { 'Warm & Kind': 'शांत और प्यारा', 'Sharp & Mysterious': 'गंभीर और आकर्षक', 'Traditional & Graceful': 'शालीन और पारंपरिक', 'Modern & Creative': 'मॉडर्न और रचनात्मक' };
       var loveHi = { 'Deep Talks': 'दिल की गहरी बातों', 'Loyal Support': 'सच्चे साथ और भरोसे', 'Quality Time': 'साथ बिताए समय', 'Playful Bond': 'हंसी-मज़ाक और अपनेपन' };
       var goalHi = { 'Marriage-Minded': 'गंभीर और जीवनभर के साथ', 'Soul Connection': 'गहरे आत्मिक जुड़ाव', 'Destiny Driven': 'किस्मत के सुंदर संयोग' };
@@ -2010,12 +2099,12 @@
         When: 'आपकी राशि और अंकों में ' + luckyMonth + ' सबसे अनुकूल महीना दिखता है। उस समय नए लोगों से मिलने के मौके खुले रखें।',
         Where: meetingHi[answers.firstDate] || meetingHi['Chai & Rain'],
         Recognise: 'वे स्वभाव से ' + trait + ' होंगे। नाम ' + initial + ' में से किसी अक्षर से शुरू हो सकता है, और उनसे बात करना पहली बार में ही आसान लगेगा।',
-        Last: 'गुण मिलान ' + gunaScore.toFixed(1) + '/36 है, और 18 से ऊपर को अच्छा माना जाता है। खुलकर बात करने की आदत इस रिश्ते को लंबा चला सकती है।'
+        Last: 'आपका Reveal Match Score ' + matchPct + '% है, जो आपकी राशि और अंकों से निकला है। खुलकर बात करने की आदत इस रिश्ते को लंबा चला सकती है।'
       } : {
         When: 'Your Rashi and numbers point to ' + luckyMonth + ' as the most favourable month. Keep some room for new people around then.',
         Where: meetingEn[answers.firstDate] || meetingEn['Chai & Rain'],
         Recognise: 'They are likely to be ' + trait + '. The name may start with ' + initial + ', and talking to them should feel easy from the first day.',
-        Last: 'Your Guna Milan is ' + gunaScore.toFixed(1) + '/36, and anything above 18 is considered good. Talking openly is what can make this one last.'
+        Last: 'Your Reveal Match Score is ' + matchPct + '%, worked out from your Rashi and numbers. Talking openly is what can make this one last.'
       };
       var statusLine = (hiLang ? {
         'Single': ' आप सिंगल हैं, इसलिए जल्दबाज़ी की ज़रूरत नहीं है।', 'Talking': ' जिनसे बात चल रही है, उनमें ये बातें दिखती हैं या नहीं, ध्यान दें।',
@@ -2030,7 +2119,7 @@
         return {
           question: picked.label.hi, answer: replies[picked.value],
           mulank: mulank, bhagyank: bhagyank, genderText: genderText, initial: initial,
-          matchRashi: primaryMatch + ' / ' + secondaryMatch, shortMatchRashi: primaryMatch, gunaDisplay: gunaScore.toFixed(1) + '/36 (' + matchPct + '%)',
+          matchRashi: primaryMatch + ' / ' + secondaryMatch, shortMatchRashi: primaryMatch, matchScore: matchPct + '%',
           luckyMonth: luckyMonth, vibe: rData.tattvaHi + ' • ' + (vibeHi[answers.auraVibe] || 'सौम्य'),
           grahaText: rData.rulerHi + ' • ' + rData.tattvaHi + (star ? ' (' + star + ')' : ''),
           remedyMeta: 'मूलांक ' + mulank + ' (' + mData.planetHi + ') • भाग्यांक ' + bhagyank + ' • ' + rData.dayHi + ' / ' + rData.colorHi,
@@ -2043,7 +2132,7 @@
       return {
         question: picked.label.en, answer: replies[picked.value],
         mulank: mulank, bhagyank: bhagyank, genderText: genderText, initial: initial,
-        matchRashi: primaryMatch + ' / ' + secondaryMatch, shortMatchRashi: primaryMatch, gunaDisplay: gunaScore.toFixed(1) + '/36 (' + matchPct + '%)',
+        matchRashi: primaryMatch + ' / ' + secondaryMatch, shortMatchRashi: primaryMatch, matchScore: matchPct + '%',
         luckyMonth: luckyMonth, vibe: rData.tattvaEn.split(' ')[0] + ' • ' + (answers.auraVibe || 'Warm'),
         grahaText: rData.rulerEn + ' • ' + rData.tattvaEn + (star ? ' (' + star + ')' : ''),
         remedyMeta: 'Mulank ' + mulank + ' (' + mData.planetEn + ') • Bhagyank ' + bhagyank + ' • ' + rData.dayEn + ' / ' + rData.colorEn,
@@ -2068,7 +2157,7 @@
       document.getElementById('result-heading').textContent = t.resultHeading(answers.userName || (currentLang === 'hi' ? 'मित्र' : 'Friend'));
       document.getElementById('report-name-initial').textContent = profile.initial;
       document.getElementById('report-rashi').textContent = profile.matchRashi;
-      document.getElementById('report-match-score').textContent = profile.gunaDisplay;
+      document.getElementById('report-match-score').textContent = profile.matchScore;
       document.getElementById('report-lucky').textContent = profile.luckyMonth;
       document.getElementById('report-graha').textContent = profile.grahaText;
       document.getElementById('report-remedy-meta').textContent = profile.remedyMeta;
@@ -2116,6 +2205,8 @@
             if (res.data.emailTo) { paid.emailTo = res.data.emailTo; paid.emailAuto = true; }
             savePaid(paid);
           }
+          // A second quiz may have been paid while this sketch was on its way
+          if (!paidResponse || paidResponse.razorpay_payment_id !== paymentId) return;
           emailState = { to: (paid && paid.emailTo) || res.data.emailTo || '', auto: paid ? paid.emailAuto : true, imageKey: res.data.imageKey };
           showSketch(res.data.imageDataUrl);
         });
@@ -2620,9 +2711,9 @@
       }
     }
     // reveal_orders: the last orders that were started here, each { id, key, answers, at }
-    function rememberOrder(data) {
+    function rememberOrder(data, ordered) {
       var list = (readSaved('reveal_orders') || []).slice(0, 4);
-      list.unshift({ id: data.orderId, key: data.orderKey, answers: answers, at: Date.now() });
+      list.unshift({ id: data.orderId, key: data.orderKey, answers: ordered, at: Date.now() });
       try { localStorage.setItem('reveal_orders', JSON.stringify(list)); } catch (e) {}
     }
     // Unlocks the sketch if one of those orders was paid

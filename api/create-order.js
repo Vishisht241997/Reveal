@@ -40,6 +40,8 @@ module.exports = async function handler(req, res) {
       whatsappNumber: String(answers.whatsappNumber || '').slice(0, 30),
       // Birth time, birth place and the other newer answers. Razorpay allows 15 notes of 256 characters.
       extra: String(answers.extra || '').slice(0, 250),
+      // Position and time zone of the birth place
+      chart: String(answers.chart || '').slice(0, 60),
       // Optional: where the sketch is also emailed, and the language of that email
       email: cleanEmail(answers.email),
       lang: answers.lang === 'hi' ? 'hi' : 'en'
