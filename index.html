@@ -472,7 +472,7 @@
               <p class="demo-top"><b data-t="feat3Card"></b><span data-t="example"></span></p>
               <dl class="facts">
                 <div><dt data-t="teaser2"></dt><dd data-t="exMatch"></dd></div>
-                <div><dt data-t="repLbl3"></dt><dd>30.0/36</dd></div>
+                <div><dt data-t="repLbl3"></dt><dd>83%</dd></div>
                 <div><dt data-t="teaser1"></dt><dd>J / K</dd></div>
                 <div><dt data-t="repLbl4"></dt><dd data-t="exMonth"></dd></div>
               </dl>
@@ -919,7 +919,7 @@
         trustOnce: function(price) { return '₹' + price + ' only once. No other charge.'; },
         photoPayBtn: function(price) { return 'Unlock my sketch for ₹' + price; },
         peekLocked: 'Opens with your full report',
-        peekScore: 'Guna Milan score and best month',
+        peekScore: 'Reveal Match Score and best month',
         payTitle: 'Your sketch and full report',
         payItem1: 'Pencil sketch you can download',
         payItem2: 'Personality, and where and when you may meet',
@@ -959,7 +959,7 @@
         lblMoon: 'Moon sign (Rashi)', lblNakshatra: 'Nakshatra', lblLagna: 'Lagna (rising sign)', lblMulank: 'Mulank',
         exMoon: 'Kark (Cancer)', exNakshatra: 'Pushya', exLagna: 'Tula (Libra)', exMulank: '6, Shukra (Venus)',
         feat3Title: 'Compatibility and match',
-        feat3Desc: 'See which Rashi suits you best, your Guna Milan score, and the first letter of their name.',
+        feat3Desc: 'See which Rashi suits you best, your Reveal Match Score, and the first letter of their name.',
         feat3Card: 'Your match', exMatch: 'Makar (Capricorn)', exMonth: 'July',
         vibeHeading: 'Who are you drawn to?',
         vibeSub: 'Sample sketches for the four looks you can choose from.',
@@ -1009,7 +1009,7 @@
         mySketch: 'Open my sketch',
         repLbl1: 'Name may start with',
         repLbl2: 'Best matching Rashi',
-        repLbl3: 'Guna Milan',
+        repLbl3: 'Reveal Match Score',
         repLbl4: 'Lucky month',
         repAstro1Lbl: 'Planet and element',
         repAstro2Lbl: 'Numbers, day and colour',
@@ -1167,7 +1167,7 @@
         trustOnce: function(price) { return '₹' + price + ' सिर्फ एक बार। और कोई चार्ज नहीं।'; },
         photoPayBtn: function(price) { return '₹' + price + ' में मेरा स्केच खोलें'; },
         peekLocked: 'पूरी रिपोर्ट के साथ खुलेगा',
-        peekScore: 'गुण मिलान स्कोर और सबसे अच्छा महीना',
+        peekScore: 'Reveal Match Score और सबसे अच्छा महीना',
         payTitle: 'आपका स्केच और पूरी रिपोर्ट',
         payItem1: 'पेंसिल स्केच, जिसे आप डाउनलोड कर सकते हैं',
         payItem2: 'स्वभाव, और आप कहाँ व कब मिल सकते हैं',
@@ -1207,7 +1207,7 @@
         lblMoon: 'चंद्र राशि', lblNakshatra: 'नक्षत्र', lblLagna: 'लग्न', lblMulank: 'मूलांक',
         exMoon: 'कर्क', exNakshatra: 'पुष्य', exLagna: 'तुला', exMulank: '6, शुक्र',
         feat3Title: 'मिलान और मैच',
-        feat3Desc: 'जानें कौन सी राशि आपके लिए सबसे अच्छी है, गुण मिलान कितना है और उनके नाम का पहला अक्षर क्या हो सकता है।',
+        feat3Desc: 'जानें कौन सी राशि आपके लिए सबसे अच्छी है, आपका Reveal Match Score कितना है और उनके नाम का पहला अक्षर क्या हो सकता है।',
         feat3Card: 'आपका मैच', exMatch: 'मकर', exMonth: 'जुलाई',
         vibeHeading: 'आपको कैसा साथी पसंद है?',
         vibeSub: 'चार लुक जिनमें से आप चुन सकते हैं, और उनके सैंपल स्केच।',
@@ -1257,7 +1257,7 @@
         mySketch: 'मेरा स्केच खोलें',
         repLbl1: 'नाम का पहला अक्षर',
         repLbl2: 'सबसे अच्छी मैच राशि',
-        repLbl3: 'गुण मिलान',
+        repLbl3: 'Reveal Match Score',
         repLbl4: 'शुभ महीना',
         repAstro1Lbl: 'ग्रह और तत्व',
         repAstro2Lbl: 'अंक, दिन और रंग',
@@ -2382,7 +2382,8 @@
       var full = getFullChart();
       // With a full chart the lucky month is the calendar's best month, so the two never disagree
       if (full) { var top = getCalendar().filter(function(c) { return c.level === 'best'; })[0].month; luckyMonth = currentLang === 'hi' ? MONTHS_HI[top] : MONTHS_LONG[top]; }
-      var gunaScore = Math.min(34.5, rData.baseGuna + ((mulank + bhagyank) % 5) * 0.5), matchPct = Math.round((gunaScore / 36) * 100);
+      // Reveal's own score, not a Guna Milan of two Kundalis
+      var matchPct = Math.round(Math.min(34.5, rData.baseGuna + ((mulank + bhagyank) % 5) * 0.5) / 36 * 100);
       var vibeHi = { 'Warm & Kind': 'शांत और प्यारा', 'Sharp & Mysterious': 'गंभीर और आकर्षक', 'Traditional & Graceful': 'शालीन और पारंपरिक', 'Modern & Creative': 'मॉडर्न और रचनात्मक' };
       var loveHi = { 'Deep Talks': 'दिल की गहरी बातों', 'Loyal Support': 'सच्चे साथ और भरोसे', 'Quality Time': 'साथ बिताए समय', 'Playful Bond': 'हंसी-मज़ाक और अपनेपन' };
       var goalHi = { 'Marriage-Minded': 'गंभीर और जीवनभर के साथ', 'Soul Connection': 'गहरे आत्मिक जुड़ाव', 'Destiny Driven': 'किस्मत के सुंदर संयोग' };
@@ -2409,12 +2410,12 @@
         When: (full ? 'आपके लग्न और ग्रहों की चाल में ' : 'आपकी राशि और अंकों में ') + luckyMonth + ' सबसे अनुकूल महीना दिखता है। उस समय नए लोगों से मिलने के मौके खुले रखें।',
         Where: meetingHi[answers.firstDate] || meetingHi['Chai & Rain'],
         Recognise: 'वे स्वभाव से ' + trait + ' होंगे। नाम ' + initial + ' में से किसी अक्षर से शुरू हो सकता है, और उनसे बात करना पहली बार में ही आसान लगेगा।',
-        Last: 'गुण मिलान ' + gunaScore.toFixed(1) + '/36 है, और 18 से ऊपर को अच्छा माना जाता है। खुलकर बात करने की आदत इस रिश्ते को लंबा चला सकती है।'
+        Last: 'आपका Reveal Match Score ' + matchPct + '% है, जो आपकी राशि और अंकों से निकला है। खुलकर बात करने की आदत इस रिश्ते को लंबा चला सकती है।'
       } : {
         When: (full ? 'Your Lagna and the planets point to ' : 'Your Rashi and numbers point to ') + luckyMonth + ' as the most favourable month. Keep some room for new people around then.',
         Where: meetingEn[answers.firstDate] || meetingEn['Chai & Rain'],
         Recognise: 'They are likely to be ' + trait + '. The name may start with ' + initial + ', and talking to them should feel easy from the first day.',
-        Last: 'Your Guna Milan is ' + gunaScore.toFixed(1) + '/36, and anything above 18 is considered good. Talking openly is what can make this one last.'
+        Last: 'Your Reveal Match Score is ' + matchPct + '%, worked out from your Rashi and numbers. Talking openly is what can make this one last.'
       };
       var statusLine = (hiLang ? {
         'Single': ' आप सिंगल हैं, इसलिए जल्दबाज़ी की ज़रूरत नहीं है।', 'Talking': ' जिनसे बात चल रही है, उनमें ये बातें दिखती हैं या नहीं, ध्यान दें।',
@@ -2433,7 +2434,7 @@
         return Object.assign({
           question: optionLabel(wantQ, picked), answer: replies[picked.value],
           mulank: mulank, bhagyank: bhagyank, genderText: genderText, initial: initial,
-          matchRashi: primaryMatch + ' / ' + secondaryMatch, shortMatchRashi: primaryMatch, gunaDisplay: gunaScore.toFixed(1) + '/36 (' + matchPct + '%)',
+          matchRashi: primaryMatch + ' / ' + secondaryMatch, shortMatchRashi: primaryMatch, matchScore: matchPct + '%',
           luckyMonth: luckyMonth, vibe: rData.tattvaHi + ' • ' + (vibeHi[answers.auraVibe] || 'सौम्य'),
           grahaText: rData.rulerHi + ' • ' + rData.tattvaHi + (star ? ' (' + star + ')' : ''),
           remedyMeta: 'मूलांक ' + mulank + ' (' + mData.planetHi + ') • भाग्यांक ' + bhagyank + ' • ' + rData.dayHi + ' / ' + rData.colorHi,
@@ -2446,7 +2447,7 @@
       return Object.assign({
         question: optionLabel(wantQ, picked), answer: replies[picked.value],
         mulank: mulank, bhagyank: bhagyank, genderText: genderText, initial: initial,
-        matchRashi: primaryMatch + ' / ' + secondaryMatch, shortMatchRashi: primaryMatch, gunaDisplay: gunaScore.toFixed(1) + '/36 (' + matchPct + '%)',
+        matchRashi: primaryMatch + ' / ' + secondaryMatch, shortMatchRashi: primaryMatch, matchScore: matchPct + '%',
         luckyMonth: luckyMonth, vibe: rData.tattvaEn.split(' ')[0] + ' • ' + (answers.auraVibe || 'Warm'),
         grahaText: rData.rulerEn + ' • ' + rData.tattvaEn + (star ? ' (' + star + ')' : ''),
         remedyMeta: 'Mulank ' + mulank + ' (' + mData.planetEn + ') • Bhagyank ' + bhagyank + ' • ' + rData.dayEn + ' / ' + rData.colorEn,
@@ -2508,7 +2509,7 @@
       document.getElementById('result-heading').textContent = t.resultHeading(answers.userName || (currentLang === 'hi' ? 'मित्र' : 'Friend'));
       document.getElementById('report-name-initial').textContent = profile.initial;
       document.getElementById('report-rashi').textContent = profile.matchRashi;
-      document.getElementById('report-match-score').textContent = profile.gunaDisplay;
+      document.getElementById('report-match-score').textContent = profile.matchScore;
       document.getElementById('report-lucky').textContent = profile.luckyMonth;
       document.getElementById('report-graha').textContent = profile.grahaText;
       document.getElementById('report-remedy-meta').textContent = profile.remedyMeta;

@@ -44,7 +44,7 @@ function buildReport(notes, lang) {
   var t = p.texts(), r = p.getMatchProfile(), calendar = p.calendarTexts(), name = String(notes.userName || '').replace(/\s+/g, ' ').trim();
   return {
     hello: t.resultHeading(name),
-    rows: p.chartList().concat(p.fullChartList(), p.isMarried() ? [] : [[t.repLbl2, r.matchRashi], [t.repLbl3, r.gunaDisplay], [t.repLbl1, r.initial]], [
+    rows: p.chartList().concat(p.fullChartList(), p.isMarried() ? [] : [[t.repLbl2, r.matchRashi], [t.repLbl3, r.matchScore], [t.repLbl1, r.initial]], [
       [t.repLbl4, r.luckyMonth], [t.repAstro1Lbl, r.grahaText], [t.repAstro2Lbl, r.remedyMeta]
     ]),
     parts: [
