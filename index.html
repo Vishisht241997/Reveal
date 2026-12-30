@@ -193,6 +193,13 @@
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .chips button { min-height: 42px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 15px; font-weight: 500; }
     .chips button:hover { border-color: var(--blue); }
+    .places { margin-top: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+    .places button { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; width: 100%; min-height: 48px; padding: 11px 16px; text-align: left; font-weight: 500; line-height: 1.35; }
+    .places button + button { border-top: 1px solid var(--line); }
+    .places button:active { background: var(--blue-tint); }
+    .places small { font-size: 14px; font-weight: 400; color: var(--muted); }
+    @media (hover: hover) { .places button:hover { background: var(--blue-tint); } }
+    #place-input { scroll-margin-top: 12px; }
     .found { padding: 22px 18px 18px; border-radius: 18px; background: var(--blue-tint); text-align: center; }
     .found strong { display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
     .level-up { text-align: center; padding-top: 4px; }
@@ -843,6 +850,7 @@
         hourPh: 'Hour', minutePh: 'Minute', ampm: ['AM', 'PM'],
         errTime: 'Please select the hour and minute, or tap “I don’t know”.',
         errPlace: 'Please enter your birth city.',
+        placeFree: 'Not in the list? Type the name and tap Continue.',
         rashiFound: function(sure) { return sure ? 'Your Moon sign is' : 'Your Moon sign is most likely'; },
         rashiUse: 'Yes, use this',
         rashiOther: 'Mine is different',
@@ -874,7 +882,7 @@
         sketchHelp: function(id) { return 'If it still does not appear, WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
         legal: {
           privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. Your name, birth date, birth time, birth place, WhatsApp number, email address (if you give one), and quiz answers are used only to generate and deliver your Reveal sketch and report, and to see at which step an order stopped so that we can improve the site. Your email address is optional. If you enter it, we send your sketch and report there. We do not sell your personal information to third parties.</p>' },
-          terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal. All portraits and love reports on Reveal are digital art intended for entertainment purposes only and do not guarantee real-world matchmaking or predictions.</p>' },
+          terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal. All portraits and love reports on Reveal are digital art intended for entertainment purposes only and do not guarantee real-world matchmaking or predictions.</p><p>City list from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>' },
           refund: { title: 'Refund & Cancellation Policy', body: '<p>Digital downloads are generally non-refundable once unlocked. If payment is deducted and technical issues prevent unlocking, a full refund is processed within 7 working days.</p>' },
           contact: { title: 'Contact Us', body: '<p>For any support, order help, or questions, reach out to us:<br/><br/><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>Email:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>Website:</strong> thereveal.store • India</p>' }
         }
@@ -998,6 +1006,7 @@
         hourPh: 'घंटा', minutePh: 'मिनट', ampm: ['AM', 'PM'],
         errTime: 'कृपया घंटा और मिनट चुनें, या “मुझे नहीं पता” दबाएं।',
         errPlace: 'कृपया अपने जन्म का शहर लिखें।',
+        placeFree: 'सूची में नहीं है? नाम लिखें और आगे बढ़ें।',
         rashiFound: function(sure) { return sure ? 'आपकी चंद्र राशि है' : 'आपकी चंद्र राशि शायद यह है'; },
         rashiUse: 'हाँ, यही रखें',
         rashiOther: 'मेरी राशि दूसरी है',
@@ -1029,7 +1038,7 @@
         sketchHelp: function(id) { return 'अगर स्केच फिर भी न आए, तो यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
         legal: {
           privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का पूरा सम्मान करते हैं। आपका नाम, जन्म तिथि, जन्म समय, जन्म स्थान, WhatsApp नंबर, ईमेल (अगर आप दें) और क्विज़ के जवाब सिर्फ आपका Reveal स्केच और रिपोर्ट बनाने के लिए, और यह देखने के लिए उपयोग होते हैं कि ऑर्डर किस स्टेप पर रुका, ताकि हम साइट को बेहतर बना सकें। ईमेल देना ज़रूरी नहीं है। अगर आप देते हैं, तो हम आपका स्केच और रिपोर्ट उस पर भेजते हैं। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।</p>' },
-          terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए। यहाँ दिखाए गए सभी पोर्ट्रेट और लव रिपोर्ट डिजिटल कला हैं और केवल मनोरंजन के लिए हैं।</p>' },
+          terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए। यहाँ दिखाए गए सभी पोर्ट्रेट और लव रिपोर्ट डिजिटल कला हैं और केवल मनोरंजन के लिए हैं।</p><p>शहरों की सूची: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>' },
           refund: { title: 'रिफंड पॉलिसी', body: '<p>डिजिटल डाउनलोड अनलॉक होने के बाद सामान्यतः रिफंड योग्य नहीं होते। यदि पेमेंट कटने के बाद तकनीकी समस्या से स्केच न खुले, तो 7 कार्यदिवसों में पूरा रिफंड कर दिया जाएगा।</p>' },
           contact: { title: 'संपर्क करें', body: '<p>किसी भी सहायता या ऑर्डर से जुड़े सवाल के लिए संपर्क करें:<br/><br/><strong>फोन / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>ईमेल:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>वेबसाइट:</strong> thereveal.store • भारत</p>' }
         }
@@ -1219,6 +1228,7 @@
       document.getElementById('quiz-board').classList.remove('hidden');
       document.querySelector('.q-head').classList.remove('hidden');
       renderBoard(animate);
+      if (q.level === 3) loadCities();
       restartAnimation(document.getElementById('question-body'));
       document.getElementById('question-counter').textContent = (currentStep + 1) + ' / ' + questions.length;
       document.getElementById('question-title').textContent = q.title[currentLang];
@@ -1256,11 +1266,12 @@
           '<select id="time-ampm" class="field" aria-label="AM / PM"><option value="0">' + t.ampm[0] + '</option><option value="12"' + (tm && tm[0] >= 12 ? ' selected' : '') + '>' + t.ampm[1] + '</option></select>' +
           '</div>' + errLine + '<button type="button" class="btn" onclick="submitTime()">' + t.continueBtn + '</button></div><button type="button" class="opt wide" onclick="answer(\'birthTime\', \'Not known\')">' + t.unsure + '</button>';
       } else if (q.type === 'place') {
-        container.innerHTML = '<div><input id="place-input" class="field" type="text" autocomplete="off" maxlength="60" aria-labelledby="question-title" placeholder="' + q.placeholder[currentLang] + '" />' + errLine + '<div class="chips" id="place-chips"></div><button type="button" class="btn" onclick="submitPlace()">' + t.continueBtn + '</button></div>';
+        container.innerHTML = '<div><input id="place-input" class="field" type="text" autocomplete="off" maxlength="60" aria-labelledby="question-title" placeholder="' + q.placeholder[currentLang] + '" />' + errLine + '<div id="place-list"></div><button type="button" class="btn" onclick="submitPlace()">' + t.continueBtn + '</button></div>';
         document.getElementById('place-input').value = answers.birthPlace || '';
         wireInput('place-input', submitPlace);
-        document.getElementById('place-input').addEventListener('input', renderPlaceChips);
-        renderPlaceChips();
+        document.getElementById('place-input').addEventListener('input', function() { renderPlaces(); showPlaces(); });
+        renderPlaces();
+        loadCities();
       } else if (q.id === 'rashi' && !answers.rashiPick && getChart(answers)) {
         var chart = getChart(answers);
         document.getElementById('question-subtitle').textContent = '';
@@ -1304,21 +1315,43 @@
       answers[id] = value;
       setTimeout(function() { tapLocked = false; if (currentScreen === 'quiz-screen') nextStep(); }, 180);
     }
-    function renderPlaceChips() {
-      var typed = document.getElementById('place-input').value.trim().toLowerCase(), box = document.getElementById('place-chips');
-      var list = (typed ? CITIES.filter(function(c) { return c.en.toLowerCase().indexOf(typed) === 0 || c.hi.indexOf(typed) === 0; }) : CITIES).slice(0, 6);
+    // Popular cities as chips until they type, then a list of matching places
+    function renderPlaces() {
+      var typed = document.getElementById('place-input').value.trim(), box = document.getElementById('place-list');
+      var list = typed ? searchCities(typed, 6) : CITIES.slice(0, 6).map(function(c) { return { city: c }; });
+      box.className = typed ? (list.length ? 'places' : '') : 'chips';
       box.innerHTML = '';
-      list.forEach(function(c) {
-        var b = document.createElement('button'); b.type = 'button'; b.textContent = c[currentLang];
-        b.onclick = function() { answer('birthPlace', c.en); };
+      list.forEach(function(m) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = m.city[currentLang] || m.city.en;
+        if (typed) {
+          var state = STATES[m.city.state], more = [m.alias, state && state[currentLang === 'hi' ? 1 : 0]].filter(function(x) { return x && x !== b.textContent; });
+          if (more.length) { var s = document.createElement('small'); s.textContent = more.join(', '); b.appendChild(s); }
+        }
+        b.onclick = function() { choosePlace(m.city.id, m.city); };
         box.appendChild(b);
       });
+      if (typed && citiesReady) {
+        var note = document.createElement('p'); note.className = 'note'; note.textContent = i18n[currentLang].placeFree;
+        if (list.length) note.style.padding = '0 16px 12px';
+        box.appendChild(note);
+      }
+    }
+    // The phone keyboard can cover the list, so move the field to the top when it does
+    function showPlaces() {
+      var view = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      if (document.getElementById('place-list').getBoundingClientRect().bottom > view) document.getElementById('place-input').scrollIntoView({ block: 'start' });
+    }
+    // Keeps the position too, so the Lagna also works after a reload, when the city list is not loaded
+    function choosePlace(name, city) {
+      if (tapLocked) return;
+      answers.birthPos = city ? [city.lat, city.lon] : null;
+      answer('birthPlace', name);
     }
     function showInputError(text) { var e = document.getElementById('input-error'); e.textContent = text; e.classList.remove('hidden'); }
     function submitPlace() {
       var v = document.getElementById('place-input').value.trim(), city = findCity(v);
       if (v.length < 2) { showInputError(i18n[currentLang].errPlace); return; }
-      answer('birthPlace', city ? city.en : v);
+      choosePlace(city ? city.id : v, city);
     }
     function submitTime() {
       var h = document.getElementById('time-hour').value, m = document.getElementById('time-minute').value;
@@ -1349,11 +1382,69 @@
       'Gwalior|ग्वालियर|26.22|78.18,Jabalpur|जबलपुर|23.18|79.99,Ujjain|उज्जैन|23.18|75.78,Raipur|रायपुर|21.25|81.63,Ranchi|रांची|23.34|85.31,Jamshedpur|जमशेदपुर|22.80|86.20,Dhanbad|धनबाद|23.80|86.43,Gaya|गया|24.80|85.00,' +
       'Muzaffarpur|मुज़फ़्फ़रपुर|26.12|85.36,Bhubaneswar|भुवनेश्वर|20.30|85.82,Cuttack|कटक|20.46|85.88,Guwahati|गुवाहाटी|26.14|91.74,Siliguri|सिलीगुड़ी|26.73|88.40,Visakhapatnam|विशाखापत्तनम|17.69|83.22,Vijayawada|विजयवाड़ा|16.51|80.65,' +
       'Coimbatore|कोयंबटूर|11.02|76.96,Madurai|मदुरै|9.93|78.12,Kochi|कोच्चि|9.93|76.27,Thiruvananthapuram|तिरुवनंतपुरम|8.52|76.94,Mysuru|मैसूर|12.30|76.64,Mangaluru|मंगलुरु|12.91|74.86,Hubballi|हुबली|15.36|75.12,Goa|गोवा|15.49|73.83').split(',').map(function(c) {
-      var p = c.split('|'); return { en: p[0], hi: p[1], lat: Number(p[2]), lon: Number(p[3]) };
+      var p = c.split('|'); return { en: p[0], hi: p[1], lat: Number(p[2]), lon: Number(p[3]), id: p[0] };
     });
+    // The other towns are in cities-in.txt, loaded during the quiz. Keys are the state codes used there.
+    var STATES = {};
+    ('01|Andaman and Nicobar|अंडमान और निकोबार,02|Andhra Pradesh|आंध्र प्रदेश,03|Assam|असम,05|Chandigarh|चंडीगढ़,07|Delhi|दिल्ली,09|Gujarat|गुजरात,10|Haryana|हरियाणा,11|Himachal Pradesh|हिमाचल प्रदेश,12|Jammu and Kashmir|जम्मू और कश्मीर,' +
+      '13|Kerala|केरल,14|Lakshadweep|लक्षद्वीप,16|Maharashtra|महाराष्ट्र,17|Manipur|मणिपुर,18|Meghalaya|मेघालय,19|Karnataka|कर्नाटक,20|Nagaland|नागालैंड,21|Odisha|ओडिशा,22|Puducherry|पुदुचेरी,23|Punjab|पंजाब,24|Rajasthan|राजस्थान,' +
+      '25|Tamil Nadu|तमिलनाडु,26|Tripura|त्रिपुरा,28|West Bengal|पश्चिम बंगाल,29|Sikkim|सिक्किम,30|Arunachal Pradesh|अरुणाचल प्रदेश,31|Mizoram|मिज़ोरम,33|Goa|गोवा,34|Bihar|बिहार,35|Madhya Pradesh|मध्य प्रदेश,36|Uttar Pradesh|उत्तर प्रदेश,' +
+      '37|Chhattisgarh|छत्तीसगढ़,38|Jharkhand|झारखंड,39|Uttarakhand|उत्तराखंड,40|Telangana|तेलंगाना,41|Ladakh|लद्दाख,52|Dadra, Nagar Haveli, Daman and Diu|दादरा, नगर हवेली, दमन और दीव').split(/,(?=\d)/).forEach(function(x) { var p = x.split('|'); STATES[p[0]] = [p[1], p[2]]; });
+    var citiesReady = false, citiesAsked = false;
+    // Each line: name|Hindi name|state|latitude|longitude|other names. Also used by api/_lib/report.js
+    function addCities(text) {
+      var first = {};
+      CITIES.forEach(function(c) { first[c.en] = c; });
+      text.split('\n').forEach(function(line) {
+        if (!line || line.charAt(0) === '#') return;
+        var p = line.split('|'), c = first[p[0]], other = p[5] ? p[5].split(';') : [];
+        if (c && Math.abs(c.lat - p[3]) < 0.5 && Math.abs(c.lon - p[4]) < 0.5) { c.state = p[2]; c.other = other; return; }
+        CITIES.push({ en: p[0], hi: p[1], state: p[2], lat: Number(p[3]), lon: Number(p[4]), other: other, id: p[0] + ', ' + STATES[p[2]][0] });
+      });
+      citiesReady = true;
+    }
+    function loadCities() {
+      if (citiesAsked) return;
+      citiesAsked = true;
+      fetch('/cities-in.txt').then(function(r) { if (!r.ok) throw new Error('cities'); return r.text(); }).then(function(text) {
+        addCities(text);
+        if (document.getElementById('place-input')) renderPlaces();
+      }).catch(function() { citiesAsked = false; });
+    }
+    // One spelling for the many ways to write a name: Bhopal, Bhopaal and भोपाल all become "bupl"
+    var DEVANAGARI = { 'क': 'k', 'ख': 'k', 'ग': 'g', 'घ': 'g', 'ङ': 'n', 'च': 'c', 'छ': 'c', 'ज': 'j', 'झ': 'j', 'ञ': 'n', 'ट': 't', 'ठ': 't', 'ड': 'd', 'ढ': 'd', 'ण': 'n', 'त': 't', 'थ': 't', 'द': 'd', 'ध': 'd', 'न': 'n', 'प': 'p', 'फ': 'f', 'ब': 'b', 'भ': 'b', 'म': 'n', 'य': 'y', 'र': 'r', 'ल': 'l', 'ळ': 'l', 'व': 'v', 'श': 's', 'ष': 's', 'स': 's', 'ह': 'h',
+      'अ': 'a', 'आ': 'a', 'इ': 'i', 'ई': 'i', 'उ': 'u', 'ऊ': 'u', 'ऋ': 'ri', 'ए': 'i', 'ऐ': 'i', 'ओ': 'u', 'औ': 'u', 'ऑ': 'u', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'ृ': 'ri', 'े': 'i', 'ै': 'i', 'ो': 'u', 'ौ': 'u', 'ॉ': 'u', 'ं': 'n', 'ँ': 'n' };
+    function plain(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function fold(s) {
+      return plain(s).replace(/[डढ]\u093c/g, 'r').replace(/[\u0900-\u097f]/g, function(ch) { return DEVANAGARI[ch] || ''; })
+        .replace(/x/g, 'ks').replace(/ph/g, 'f').replace(/c(?!h)(?=[a-z])/g, function(m, i, all) { return /[\u0900-\u097f]/.test(s) ? 'c' : 'k'; })
+        .replace(/([bcdgjkrst])h+/g, '$1').replace(/w/g, 'v').replace(/z/g, 'j').replace(/q/g, 'k').replace(/m/g, 'n').replace(/ee|e|ai/g, 'i').replace(/oo|ou|au|o/g, 'u')
+        .replace(/[^a-z]/g, '').replace(/(?!^)a/g, '').replace(/(.)\1+/g, '$1');
+    }
+    // Best first: the name starts with what they typed, then a later word or an old name does, then a similar spelling
+    function searchCities(typed, max) {
+      var q = plain(typed), k = fold(typed), ranks = [[], [], []];
+      if (!q) return [];
+      CITIES.forEach(function(c) {
+        if (!c.keys) c.keys = { en: plain(c.en), hi: plain(c.hi), fold: [c.en, c.hi].concat(c.other || []).map(fold) };
+        if (c.keys.en.indexOf(q) === 0 || c.keys.hi.indexOf(q) === 0 || plain(c.id) === q) { ranks[0].push({ city: c }); return; }
+        var alias = (c.other || []).filter(function(o) { return plain(o).indexOf(q) === 0; })[0];
+        if (alias || c.keys.en.indexOf(' ' + q) > 0) ranks[1].push({ city: c, alias: alias });
+        else if (k.length > 2 && c.keys.fold.some(function(f) { return f.indexOf(k) === 0; })) ranks[2].push({ city: c });
+      });
+      var sure = ranks[0].concat(ranks[1]);
+      // Most small towns have no Hindi name in the list, so Hindi typing also needs the similar spellings
+      return (sure.length && !/[\u0900-\u097f]/.test(typed) ? sure : sure.concat(ranks[2])).slice(0, max);
+    }
+    // Null when the list has the name in more than one state, because the Lagna depends on the right one
     function findCity(name) {
-      var n = (name || '').trim().toLowerCase();
-      return CITIES.filter(function(c) { return c.en.toLowerCase() === n || c.hi === n; })[0] || null;
+      var n = plain((name || '').trim()), is = function(x) { return plain(x) === n; };
+      if (!n) return null;
+      var byId = CITIES.filter(function(c) { return is(c.id); })[0];
+      if (byId) return byId;
+      var same = CITIES.filter(function(c) { return is(c.en) || is(c.hi); });
+      if (!same.length) same = CITIES.filter(function(c) { return (c.other || []).some(is); });
+      return same.length === 1 || (same[0] && same[0].id === same[0].en) ? same[0] : null;
     }
     function norm360(x) { return ((x % 360) + 360) % 360; }
     function sinDeg(x) { return Math.sin(x * Math.PI / 180); }
@@ -1386,7 +1477,8 @@
       if (!a.dob) return null;
       var signOf = function(h) { return RASHI_KEYS[Math.floor(moonLongitude(julianDay(a.dob, h)) / 30)]; };
       if (!/^\d\d:\d\d$/.test(a.birthTime || '')) return { moon: signOf(12), sure: signOf(0) === signOf(24), nakshatra: null, lagna: null };
-      var hm = a.birthTime.split(':'), hours = Number(hm[0]) + Number(hm[1]) / 60, jd = julianDay(a.dob, hours), city = findCity(a.birthPlace);
+      var hm = a.birthTime.split(':'), hours = Number(hm[0]) + Number(hm[1]) / 60, jd = julianDay(a.dob, hours);
+      var city = a.birthPos ? { lat: a.birthPos[0], lon: a.birthPos[1] } : findCity(a.birthPlace);
       return {
         moon: signOf(hours), sure: true,
         nakshatra: NAKSHATRAS[Math.floor(moonLongitude(jd) / (360 / 27))].split('|'),
