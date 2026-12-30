@@ -286,6 +286,25 @@
     .report article { padding-top: 28px; }
     .report article p { margin-top: 8px; color: #3a3e46; }
 
+    /* 12-month calendar */
+    .cal > p { margin-top: 8px; color: #3a3e46; }
+    .cal .when { color: var(--muted); font-size: 14px; }
+    .month { padding: 16px 0; border-top: 1px solid var(--line); }
+    .months .month:last-child { border-bottom: 1px solid var(--line); }
+    .months { margin-top: 16px; }
+    .month-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 600; }
+    .month p { margin-top: 6px; color: #3a3e46; }
+    .month .why { font-size: 14px; color: var(--muted); }
+    .cal > .when + .when { margin-top: 2px; }
+    .month .guru { font-size: 14px; font-weight: 500; color: var(--green); }
+    .tag { flex: none; padding: 3px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #eeeeeb; color: var(--muted); }
+    .tag.good { background: var(--blue-tint); color: var(--blue-dark); }
+    .tag.best { background: var(--blue); color: #fff; }
+    .cal .month.open { margin-top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+    .locked { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .locked li { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; font-weight: 500; }
+    .locked svg { flex: none; width: 15px; height: 15px; color: var(--muted); }
+
     /* The customer's own sketch */
     .pair { margin-top: 34px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
     .pair h3 { font-size: 22px; line-height: 1.25; }
@@ -357,7 +376,7 @@
       .steps b { display: block; margin-bottom: 10px; }
       .preview { grid-template-columns: 1fr 1fr; gap: 28px 64px; max-width: 900px; margin: 0 auto; align-items: start; padding-top: 32px; }
       .preview .p-head { grid-column: 1 / -1; text-align: center; }
-      .preview .p-art { grid-row: span 3; }
+      .preview .p-art { grid-row: span 4; }
       .paper { width: 300px; }
       .foot-links { grid-template-columns: repeat(4, auto); justify-content: start; gap: 0 36px; }
       footer p { max-width: 70ch; }
@@ -573,6 +592,14 @@
             <li id="trust-once"></li>
           </ul>
         </div>
+        <div class="cal">
+          <h3 data-t="calTitle"></h3>
+          <p class="when" id="peek-cal-when"></p>
+          <p class="when" id="peek-cal-basis"></p>
+          <div id="peek-cal-open"></div>
+          <ul class="locked" id="peek-cal-locked"></ul>
+          <p id="peek-cal-count"></p>
+        </div>
         <div class="peek">
           <h3 data-t="repSec1"></h3>
           <p id="peek-personality"></p>
@@ -581,6 +608,7 @@
             <li id="peek-question"></li>
             <li data-t="repSec2"></li>
             <li data-t="peekScore"></li>
+            <li data-t="peekCareer"></li>
             <li data-t="repSec3"></li>
           </ul>
         </div>
@@ -592,13 +620,14 @@
           <ul class="ticks">
             <li data-t="payItem1"></li>
             <li data-t="payItem2"></li>
+            <li data-t="payItemCal"></li>
             <li data-t="payItem3"></li>
           </ul>
         </div>
         <dl class="facts">
           <div id="preview-chart" style="display: contents;"></div>
-          <div><dt data-t="teaser2"></dt><dd id="teaser-rashi"></dd></div>
-          <div><dt data-t="teaser1"></dt><dd id="teaser-initial"></dd></div>
+          <div class="unmarried"><dt data-t="teaser2"></dt><dd id="teaser-rashi"></dd></div>
+          <div class="unmarried"><dt data-t="teaser1"></dt><dd id="teaser-initial"></dd></div>
         </dl>
       </div>
 
@@ -654,14 +683,21 @@
       <div class="report">
         <dl class="facts">
           <div id="report-chart" style="display: contents;"></div>
-          <div><dt data-t="repLbl2"></dt><dd id="report-rashi"></dd></div>
-          <div><dt data-t="repLbl3"></dt><dd id="report-match-score"></dd></div>
-          <div><dt data-t="repLbl1"></dt><dd id="report-name-initial"></dd></div>
+          <div class="unmarried"><dt data-t="repLbl2"></dt><dd id="report-rashi"></dd></div>
+          <div class="unmarried"><dt data-t="repLbl3"></dt><dd id="report-match-score"></dd></div>
+          <div class="unmarried"><dt data-t="repLbl1"></dt><dd id="report-name-initial"></dd></div>
           <div><dt data-t="repLbl4"></dt><dd id="report-lucky"></dd></div>
           <div><dt data-t="repAstro1Lbl"></dt><dd id="report-graha"></dd></div>
           <div><dt data-t="repAstro2Lbl"></dt><dd id="report-remedy-meta"></dd></div>
         </dl>
         <article><h3 id="report-question"></h3><p id="report-answer"></p></article>
+        <article class="cal">
+          <h3 data-t="calTitle"></h3>
+          <p class="when" id="report-cal-when"></p>
+          <div class="months" id="report-cal"></div>
+          <p class="when" id="report-cal-how"></p>
+        </article>
+        <article><h3 data-t="careerTitle"></h3><p id="report-career"></p></article>
         <article><h3 data-t="repSec1"></h3><p id="report-personality"></p></article>
         <article><h3 data-t="repSec2"></h3><p id="report-meeting"></p></article>
         <article><h3 data-t="repSec3"></h3><p id="report-advice"></p></article>
@@ -809,6 +845,7 @@
       '🇾🇪 Yemen (+967)|+967,🇿🇲 Zambia (+260)|+260,🇿🇼 Zimbabwe (+263)|+263';
 
     var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     var MONTHS_HI = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
 
     var VEDIC_RASHI = {
@@ -976,6 +1013,57 @@
         repLbl4: 'Lucky month',
         repAstro1Lbl: 'Planet and element',
         repAstro2Lbl: 'Numbers, day and colour',
+        calTitle: 'Your love and marriage calendar',
+        calLevels: { best: 'Best month', good: 'Good', steady: 'Steady', slow: 'Go slow' },
+        calGuru: 'A good month for marriage talks at home.',
+        calBasis: function(full, dasha) { return full ? (dasha ? 'From your Lagna, 7th house and Dasha' : 'From your Lagna and 7th house') : 'From your Moon sign and numbers'; },
+        calHow: function(full, dasha) { return (full ? 'Worked out from your Lagna' + (dasha ? ', 7th house and Dasha' : ' and 7th house') + ', and where Jupiter, Venus and Mars stand.' : 'Worked out from your Moon sign and numbers, and where Venus and Jupiter stand.') + ' Each reason is what holds for the larger part of that month. For fun, not a promise.'; },
+        calWhy: 'Why: ', calBut: 'But ',
+        houses: ['1st house (yourself)', '2nd house (family)', '3rd house (talks and short trips)', '4th house (home)', '5th house (romance)', '6th house (arguments)', '7th house (marriage)', '8th house (deep feelings)', '9th house (travel and luck)', '10th house (work)', '11th house (friends and wishes)', '12th house (rest)'],
+        why: {
+          jupIn: function() { return 'Jupiter is in your 7th house (marriage).'; },
+          jupSees: function(h) { return 'Jupiter looks at your 7th house (marriage) from the ' + h + '.'; },
+          venus: function(h) { return 'Venus (love) is in your ' + h + '.'; },
+          marsIn: function() { return 'Mars is in your 7th house (marriage), which can bring arguments.'; },
+          marsSees: function() { return 'Mars looks at your 7th house (marriage) from the 1st, which can bring arguments.'; },
+          dashaLord: function(p) { return 'Your Dasha is in the ' + p + ' sub-period, and it rules your 7th house.'; },
+          dashaVenus: function() { return 'Your Dasha is in the sub-period of Venus.'; },
+          rashiBoth: function(r, m, b) { return 'This is a lucky month for ' + r + ', and your Mulank ' + m + ' and Bhagyank ' + b + ' point to it.'; },
+          rashi: function(r) { return 'This is a lucky month for ' + r + '.'; },
+          venusMoon: function(h) { return 'Counted from your Moon sign, Venus is in the ' + h + '.'; },
+          jupMoon: function(h) { return 'Jupiter is well placed, in the ' + h + ' from your Moon sign.'; }
+        },
+        calMars: 'Tempers can run short. Take a pause before you reply, and leave big talks for later.',
+        calSeventh: 'All about partnership. A good time to meet, and to say what you want.',
+        lblSeventh: '7th house (marriage)', lblDasha: 'Dasha now',
+        seventh: function(sign, lord) { return sign + ', ruled by ' + lord; },
+        dashaNow: function(a, b, end) { return a + ' – ' + b + ', until ' + end; },
+        calCount: function(best, good) { return 'In the locked months: ' + (best ? '1 best month' + (good ? ' and ' : '') : '') + (good ? good + ' good ' + (good === 1 ? 'month' : 'months') : '') + '.'; },
+        calBest: 'Your strongest month of the twelve. Keep time free to meet, and to talk openly.',
+        // By the house Venus is in, counted from the Moon sign
+        calVenus: ['You come across at your best. Go out, meet people and say what you feel.', 'Family and home are in focus. A good time to say what you want from a relationship.', 'Calls, messages and short trips bring people closer. Make the first plan yourself.', 'Quiet time at home does your heart good. Spend it with the people who matter.', 'Romance comes easily. Say yes to a date or an outing.', 'Small misunderstandings can grow. Clear them up the same day.', 'Listen first this month, and do not push anyone for an answer.', 'Deep feelings come up. Share them with someone you trust.', 'A trip, a class or a family function can lead to a good meeting.', 'Work takes most of your time. Keep one evening a week for love.', 'Friends bring good news. Do not skip their plans.', 'A quieter month. Rest, and think about what you really want.'],
+        careerTitle: 'A look at your career',
+        careerMonths: function(list) { return 'Good months for new work, interviews or asking for more: ' + list + '. The Sun is then well placed from your Moon sign.'; },
+        // By Bhagyank, 1 to 9
+        careerAdvice: ['You do well when you lead. Take on one job that carries your name, and ask others for their view before you decide.', 'You work best with people. Pick a team you trust, and do not take every remark to heart.', 'You explain things well. Teaching, advising or planning suits you. Finish one thing before you start the next.', 'You see what others miss. Use it to fix an old problem at work, and keep your papers in order.', 'You talk and sell with ease. Work that involves people or travel suits you. Avoid changing plans too often.', 'You have an eye for beauty and for people. Design, hospitality or care work suits you. Put a fair price on your time.', 'You think deeply. Research, writing or technical work suits you. Show your work to others sooner.', 'You grow slowly and surely. Stay with one skill this year, and do not measure yourself against others.', 'You have energy and courage. Work with clear targets suits you. Wait a day before you reply in anger.'],
+        peekCareer: 'Career: your good months and advice',
+        married: {
+          previewHeading: function(name) { return name + ', your reading is here'; },
+          resultHeading: function(name) { return name + ', the face of your soulmate'; },
+          selfMate: 'Your soulmate',
+          repSec1: 'Your partner’s nature',
+          repSec2: 'Time for the two of you',
+          peekScore: 'Your best month together',
+          payItem2: 'Your partner’s nature, and time for the two of you',
+          payItemCal: '12-month calendar for the two of you, and career advice',
+          calTitle: 'Your calendar as a couple',
+          calGuru: 'A good month for time together and big decisions.',
+          calBest: 'Your strongest month of the twelve. Take that trip, or make a big decision together.',
+          calMars: 'Tempers can run short. Avoid old arguments, and talk when you are both calm.',
+          calSeventh: 'All about the two of you. Plan a day out with no phones.',
+          calVenus: ['You are warm and easy to be with. Tell your partner what you love about them.', 'Family and money are in focus. Sit down together and plan the big expenses.', 'Talk more than usual. A short trip together will do you both good.', 'Home feels good. Cook, tidy up or decorate one corner together.', 'Romance comes easily. Go on a date, like you used to.', 'Small misunderstandings can grow. Clear them up the same day.', 'Listen first this month. Let your partner finish before you answer.', 'Deep feelings come up. Share one worry you have kept to yourself.', 'A trip or a family function brings you closer. Go together.', 'Work takes most of your time. Keep one evening a week for each other.', 'Good company this month. Invite friends you both enjoy.', 'A quieter month. Rest, and give each other some space.']
+        },
+        payItemCal: '12-month love and marriage calendar, and career advice',
         repSec1: 'Looks and personality',
         repSec2: 'Where and when you may meet',
         repSec3: 'Advice for you',
@@ -1173,6 +1261,55 @@
         repLbl4: 'शुभ महीना',
         repAstro1Lbl: 'ग्रह और तत्व',
         repAstro2Lbl: 'अंक, दिन और रंग',
+        calTitle: 'प्यार और शादी का कैलेंडर',
+        calLevels: { best: 'सबसे अच्छा', good: 'अच्छा', steady: 'सामान्य', slow: 'धीरे चलें' },
+        calGuru: 'घर में शादी की बात करने के लिए अच्छा महीना।',
+        calBasis: function(full, dasha) { return full ? (dasha ? 'आपके लग्न, सातवें घर और दशा से' : 'आपके लग्न और सातवें घर से') : 'आपकी चंद्र राशि और अंकों से'; },
+        calHow: function(full, dasha) { return (full ? 'यह आपके लग्न' + (dasha ? ', सातवें घर और दशा' : ' और सातवें घर') + ' से, और गुरु, शुक्र व मंगल की स्थिति देखकर बना है।' : 'यह आपकी चंद्र राशि और अंकों से, और शुक्र व गुरु की स्थिति देखकर बना है।') + ' हर वजह उस महीने के ज़्यादातर दिनों की है। मनोरंजन के लिए है, कोई वादा नहीं।'; },
+        calWhy: 'वजह: ', calBut: 'लेकिन ',
+        houses: ['पहले घर (स्वयं)', 'दूसरे घर (परिवार)', 'तीसरे घर (बातचीत और छोटी यात्रा)', 'चौथे घर (सुख और घर)', 'पाँचवें घर (प्रेम)', 'छठे घर (मतभेद)', 'सातवें घर (विवाह)', 'आठवें घर (गहरी भावनाएँ)', 'नौवें घर (यात्रा और भाग्य)', 'दसवें घर (काम)', 'ग्यारहवें घर (मित्र और इच्छाएँ)', 'बारहवें घर (विश्राम)'],
+        why: {
+          jupIn: function() { return 'गुरु आपके सातवें घर (विवाह) में है।'; },
+          jupSees: function(h) { return 'गुरु ' + h + ' से आपके सातवें घर (विवाह) को देख रहा है।'; },
+          venus: function(h) { return 'शुक्र (प्रेम) आपके ' + h + ' में है।'; },
+          marsIn: function() { return 'मंगल आपके सातवें घर (विवाह) में है, इससे बहस हो सकती है।'; },
+          marsSees: function() { return 'मंगल पहले घर से आपके सातवें घर (विवाह) को देख रहा है, इससे बहस हो सकती है।'; },
+          dashaLord: function(p) { return 'आपकी ' + p + ' की अंतर्दशा चल रही है, और यही आपके सातवें घर का स्वामी है।'; },
+          dashaVenus: function() { return 'आपकी शुक्र की अंतर्दशा चल रही है।'; },
+          rashiBoth: function(r, m, b) { return 'यह ' + r + ' राशि का शुभ महीना है, और आपका मूलांक ' + m + ' व भाग्यांक ' + b + ' इसी की ओर इशारा करते हैं।'; },
+          rashi: function(r) { return 'यह ' + r + ' राशि का शुभ महीना है।'; },
+          venusMoon: function(h) { return 'चंद्र राशि से गिनें तो शुक्र ' + h + ' में है।'; },
+          jupMoon: function(h) { return 'गुरु चंद्र राशि से ' + h + ' में, अच्छी जगह पर है।'; }
+        },
+        calMars: 'गुस्सा जल्दी आ सकता है। जवाब देने से पहले थोड़ा रुकें, और बड़ी बातें बाद के लिए रखें।',
+        calSeventh: 'यह महीना साथ और साझेदारी का है। मिलने और दिल की बात कहने का अच्छा समय है।',
+        lblSeventh: 'सातवाँ घर (विवाह)', lblDasha: 'अभी की दशा',
+        seventh: function(sign, lord) { return sign + ', स्वामी ' + lord; },
+        dashaNow: function(a, b, end) { return a + ' – ' + b + ', ' + end + ' तक'; },
+        calCount: function(best, good) { return 'बंद महीनों में: ' + (best ? '1 सबसे अच्छा महीना' + (good ? ' और ' : '') : '') + (good ? good + (good === 1 ? ' अच्छा महीना' : ' अच्छे महीने') : '') + '।'; },
+        calBest: 'बारह महीनों में आपका सबसे मज़बूत महीना। मिलने और खुलकर बात करने का समय रखें।',
+        calVenus: ['इस महीने आपका असर सबसे अच्छा रहेगा। बाहर निकलें, लोगों से मिलें और दिल की बात कहें।', 'परिवार और घर पर ध्यान रहेगा। रिश्ते से आप क्या चाहते हैं, यह बताने का अच्छा समय है।', 'फ़ोन, मैसेज और छोटी यात्राएँ लोगों को करीब लाती हैं। पहला प्लान खुद बनाएँ।', 'घर का सुकून दिल को अच्छा लगेगा। यह समय अपने खास लोगों के साथ बिताएँ।', 'रोमांस के लिए आसान महीना। डेट या घूमने के प्लान को हाँ कहें।', 'छोटी गलतफ़हमी बढ़ सकती है। उसी दिन बात करके सुलझा लें।', 'इस महीने पहले सुनें, और किसी पर जवाब के लिए दबाव न डालें।', 'गहरी भावनाएँ सामने आएँगी। किसी भरोसेमंद इंसान से बाँटें।', 'कोई यात्रा, क्लास या परिवार का फ़ंक्शन अच्छी मुलाकात करा सकता है।', 'काम में ज़्यादा समय जाएगा। हफ़्ते की एक शाम प्यार के लिए रखें।', 'दोस्तों से अच्छी खबर मिल सकती है। उनके प्लान न छोड़ें।', 'थोड़ा शांत महीना। आराम करें और सोचें कि आप सच में क्या चाहते हैं।'],
+        careerTitle: 'करियर की झलक',
+        careerMonths: function(list) { return 'नया काम, इंटरव्यू या बढ़ोतरी की बात के लिए अच्छे महीने: ' + list + '। तब सूर्य आपकी चंद्र राशि से अच्छी जगह पर होता है।'; },
+        careerAdvice: ['आगे रहकर काम करना आपको सूट करता है। एक काम की पूरी ज़िम्मेदारी लें, और फ़ैसले से पहले दूसरों की राय पूछें।', 'लोगों के साथ आप सबसे अच्छा काम करते हैं। भरोसे की टीम चुनें, और हर बात दिल पर न लें।', 'आप बातें अच्छे से समझाते हैं। पढ़ाना, सलाह देना या प्लानिंग आपको सूट करती है। एक काम पूरा करके ही अगला शुरू करें।', 'आप वह देख लेते हैं जो दूसरों से छूट जाता है। इससे काम की कोई पुरानी दिक्कत सुलझाएँ, और कागज़ात संभालकर रखें।', 'बात करना और बेचना आपके लिए आसान है। लोगों या यात्रा से जुड़ा काम सूट करता है। प्लान बार-बार न बदलें।', 'आपको सुंदरता और लोगों की अच्छी समझ है। डिज़ाइन, होटल या देखभाल का काम सूट करता है। अपने समय की सही कीमत लें।', 'आप गहराई से सोचते हैं। रिसर्च, लेखन या टेक्निकल काम सूट करता है। अपना काम लोगों को जल्दी दिखाएँ।', 'आप धीरे लेकिन पक्का बढ़ते हैं। इस साल एक ही हुनर पर टिके रहें, और दूसरों से तुलना न करें।', 'आपमें ऊर्जा और हिम्मत है। साफ़ लक्ष्य वाला काम सूट करता है। गुस्से में जवाब देने से पहले एक दिन रुकें।'],
+        peekCareer: 'करियर: आपके अच्छे महीने और सलाह',
+        married: {
+          previewHeading: function(name) { return name + ', आपकी रीडिंग तैयार है'; },
+          resultHeading: function(name) { return name + ', आपके सोलमेट का चेहरा'; },
+          selfMate: 'आपके सोलमेट',
+          repSec1: 'आपके साथी का स्वभाव',
+          repSec2: 'आप दोनों का समय',
+          peekScore: 'साथ के लिए आपका सबसे अच्छा महीना',
+          payItem2: 'साथी का स्वभाव, और आप दोनों का समय',
+          payItemCal: 'आप दोनों का 12 महीने का कैलेंडर, और करियर की सलाह',
+          calTitle: 'आप दोनों का कैलेंडर',
+          calGuru: 'साथ समय बिताने और बड़े फ़ैसले के लिए अच्छा महीना।',
+          calBest: 'बारह महीनों में आपका सबसे मज़बूत महीना। साथ कहीं घूमने जाएँ, या कोई बड़ा फ़ैसला मिलकर लें।',
+          calMars: 'गुस्सा जल्दी आ सकता है। पुरानी बहस न छेड़ें, और दोनों शांत हों तब बात करें।',
+          calSeventh: 'यह महीना आप दोनों का है। एक दिन बिना फ़ोन के साथ बिताएँ।',
+          calVenus: ['इस महीने आपका साथ सबको अच्छा लगेगा। साथी को बताएँ कि उनमें आपको क्या पसंद है।', 'परिवार और पैसों पर ध्यान रहेगा। साथ बैठकर बड़े खर्चों की योजना बनाएँ।', 'रोज़ से थोड़ी ज़्यादा बात करें। साथ में छोटी यात्रा दोनों को अच्छी लगेगी।', 'घर में सुकून रहेगा। साथ खाना बनाएँ या घर का एक कोना सजाएँ।', 'रोमांस के लिए आसान महीना। पहले की तरह डेट पर जाएँ।', 'छोटी गलतफ़हमी बढ़ सकती है। उसी दिन बात करके सुलझा लें।', 'इस महीने पहले सुनें। साथी की बात पूरी होने दें, फिर जवाब दें।', 'गहरी भावनाएँ सामने आएँगी। मन में रखी एक चिंता साथी से बाँटें।', 'कोई यात्रा या परिवार का फ़ंक्शन आपको करीब लाएगा। साथ जाएँ।', 'काम में ज़्यादा समय जाएगा। हफ़्ते की एक शाम एक-दूसरे के लिए रखें।', 'अच्छी संगत का महीना। उन दोस्तों को बुलाएँ जो दोनों को पसंद हैं।', 'थोड़ा शांत महीना। आराम करें और एक-दूसरे को थोड़ा समय दें।']
+        },
+        payItemCal: '12 महीने का प्यार और शादी का कैलेंडर, और करियर की सलाह',
         repSec1: 'रूप-रंग और स्वभाव',
         repSec2: 'आप कहाँ और कब मिल सकते हैं',
         repSec3: 'आपके लिए सलाह',
@@ -1241,11 +1378,11 @@
       { level: 1, id: 'ageVibe', type: 'choice', title: { en: 'How old are they?', hi: 'उनकी उम्र क्या होनी चाहिए?' }, subtitle: { en: '', hi: '' }, options: [{ value: '18-24', label: { en: '18 – 24 Years (Young & Energetic)', hi: '18 – 24 साल (युवा और ऊर्जावान)' } }, { value: '25-30', label: { en: '25 – 30 Years (Mature & Driven)', hi: '25 – 30 साल (समझदार और करियर-फोकस्ड)' } }, { value: '31-36', label: { en: '31 – 36 Years (Calm & Settled)', hi: '31 – 36 साल (शांत और सेटल्ड)' } }, { value: '36+', label: { en: '36+ Years (Wise & Graceful)', hi: '36+ साल (अनुभवी और शालीन)' } }] },
       { level: 1, id: 'auraVibe', type: 'choice', title: { en: 'What draws you to someone?', hi: 'आपको किसी में क्या आकर्षित करता है?' }, subtitle: { en: 'Go with your first instinct.', hi: 'जो पहले मन में आए, वही चुनें।' }, options: [{ value: 'Warm & Kind', label: { en: 'Warm Smile & Kind Eyes', hi: 'प्यारी मुस्कान और नरम आंखें' } }, { value: 'Sharp & Mysterious', label: { en: 'Sharp & Mysterious Look', hi: 'आकर्षक और रहस्यमयी लुक' } }, { value: 'Traditional & Graceful', label: { en: 'Graceful & Traditional Indian Vibe', hi: 'शालीन और पारंपरिक भारतीय अंदाज' } }, { value: 'Modern & Creative', label: { en: 'Modern, Creative & Expressive', hi: 'मॉडर्न, क्रिएटिव और एक्सप्रेसिव' } }] },
       { level: 1, id: 'hairStyle', type: 'choice', title: { en: 'What is their hair like?', hi: 'उनके बाल कैसे हों?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'wavy', label: { en: 'Soft Wavy / Natural Flow', hi: 'हल्के वेवी और नेचुरल बाल' } }, { value: 'classic', label: { en: 'Neat & Classic Styled', hi: 'सलीकेदार और क्लासिक स्टाइल' } }, { value: 'curly', label: { en: 'Soft Curly / Artistic', hi: 'घुंघराले और आर्टिस्टिक बाल' } }, { value: 'simple', label: { en: 'Simple & Effortless', hi: 'सिंपल और सहज लुक' } }] },
-      { level: 2, id: 'status', type: 'choice', title: { en: 'Where is your heart right now?', hi: 'अभी आपका दिल कहाँ है?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Single', label: { en: 'Single and ready', hi: 'सिंगल और तैयार' } }, { value: 'Talking', label: { en: 'Talking to someone', hi: 'किसी से बातचीत चल रही है' } }, { value: 'In a relationship', label: { en: 'In a relationship', hi: 'रिश्ते में हूँ' } }, { value: 'Healing', label: { en: 'Healing from the past', hi: 'पुरानी बातों से उबर रहे हैं' } }] },
+      { level: 2, id: 'status', type: 'choice', title: { en: 'Where is your heart right now?', hi: 'अभी आपका दिल कहाँ है?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Single', label: { en: 'Single and ready', hi: 'सिंगल और तैयार' } }, { value: 'Talking', label: { en: 'Talking to someone', hi: 'किसी से बातचीत चल रही है' } }, { value: 'In a relationship', label: { en: 'In a relationship', hi: 'रिश्ते में हूँ' } }, { value: 'Married', label: { en: 'Married', hi: 'शादीशुदा' } }, { value: 'Healing', label: { en: 'Healing from the past', hi: 'पुरानी बातों से उबर रहे हैं' } }] },
       { level: 2, id: 'loveLanguage', type: 'choice', title: { en: 'What matters most to you in love?', hi: 'प्यार में आपके लिए सबसे ज़रूरी क्या है?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Deep Talks', label: { en: 'Deep Late-Night Conversations', hi: 'रात भर दिल की गहरी बातें' } }, { value: 'Loyal Support', label: { en: 'Loyal Support Through Everything', hi: 'हर मुश्किल में सच्चा साथ' } }, { value: 'Quality Time', label: { en: 'Undivided Quality Time Together', hi: 'साथ बिताया क्वालिटी समय' } }, { value: 'Playful Bond', label: { en: 'Playful Teasing & Shared Laughter', hi: 'हंसी-मज़ाक और प्यारी नोकझोंक' } }] },
-      { level: 2, id: 'firstDate', type: 'choice', title: { en: 'Your dream first date?', hi: 'आपकी ड्रीम फर्स्ट डेट कैसी होगी?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Chai & Rain', label: { en: 'Hot Chai & Walk in the Rain', hi: 'बारिश में गरमा-गरम चाय और वॉक' } }, { value: 'Rooftop Dinner', label: { en: 'Peaceful Rooftop Candlelight Dinner', hi: 'शांत रूफटॉप डिनर' } }, { value: 'Hill Road Trip', label: { en: 'Scenic Road Trip to the Hills', hi: 'पहाड़ों की ओर लॉन्ग रोड ट्रिप' } }, { value: 'Cozy Cafe', label: { en: 'Quiet Bookstore & Cozy Cafe', hi: 'किताबों और कॉफ़ी वाला शांत कैफ़े' } }] },
-      { level: 2, id: 'goal', type: 'choice', title: { en: 'What are you looking for?', hi: 'आप क्या ढूंढ रहे हैं?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Marriage-Minded', label: { en: 'Serious Long-Term / Marriage', hi: 'गंभीर रिश्ता और शादी' } }, { value: 'Soul Connection', label: { en: 'Deep Emotional & Soul Connection', hi: 'गहरा इमोशनल और आत्मिक जुड़ाव' } }, { value: 'Destiny Driven', label: { en: 'Whatever Destiny Has Written', hi: 'जो किस्मत ने लिखा हो' } }] },
-      { level: 2, id: 'wantToKnow', type: 'choice', title: { en: 'What do you want to know most?', hi: 'आप सबसे ज़्यादा क्या जानना चाहते हैं?' }, subtitle: { en: 'Your report answers this first.', hi: 'आपकी रिपोर्ट सबसे पहले इसी का जवाब देगी।' }, options: [{ value: 'When', label: { en: 'When will we meet?', hi: 'हम कब मिलेंगे?' } }, { value: 'Where', label: { en: 'Where will we meet?', hi: 'हम कहाँ मिलेंगे?' } }, { value: 'Recognise', label: { en: 'How will I recognise them?', hi: 'मैं उन्हें कैसे पहचानूं?' } }, { value: 'Last', label: { en: 'Will it last?', hi: 'क्या यह रिश्ता टिकेगा?' } }] },
+      { level: 2, id: 'firstDate', type: 'choice', married: { title: { en: 'Your ideal day out together?', hi: 'साथ बिताने के लिए आपका पसंदीदा दिन कैसा हो?' } }, title: { en: 'Your dream first date?', hi: 'आपकी ड्रीम फर्स्ट डेट कैसी होगी?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Chai & Rain', label: { en: 'Hot Chai & Walk in the Rain', hi: 'बारिश में गरमा-गरम चाय और वॉक' } }, { value: 'Rooftop Dinner', label: { en: 'Peaceful Rooftop Candlelight Dinner', hi: 'शांत रूफटॉप डिनर' } }, { value: 'Hill Road Trip', label: { en: 'Scenic Road Trip to the Hills', hi: 'पहाड़ों की ओर लॉन्ग रोड ट्रिप' } }, { value: 'Cozy Cafe', label: { en: 'Quiet Bookstore & Cozy Cafe', hi: 'किताबों और कॉफ़ी वाला शांत कैफ़े' } }] },
+      { level: 2, id: 'goal', type: 'choice', married: { title: { en: 'What matters most in your marriage now?', hi: 'अभी आपकी शादी में सबसे ज़रूरी क्या है?' }, labels: { 'Marriage-Minded': { en: 'Trust and a steady home', hi: 'भरोसा और सुकून भरा घर' }, 'Soul Connection': { en: 'Feeling closer to each other', hi: 'एक-दूसरे के और करीब आना' }, 'Destiny Driven': { en: 'Taking life as it comes, together', hi: 'जो भी आए, साथ मिलकर जीना' } } }, title: { en: 'What are you looking for?', hi: 'आप क्या ढूंढ रहे हैं?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Marriage-Minded', label: { en: 'Serious Long-Term / Marriage', hi: 'गंभीर रिश्ता और शादी' } }, { value: 'Soul Connection', label: { en: 'Deep Emotional & Soul Connection', hi: 'गहरा इमोशनल और आत्मिक जुड़ाव' } }, { value: 'Destiny Driven', label: { en: 'Whatever Destiny Has Written', hi: 'जो किस्मत ने लिखा हो' } }] },
+      { level: 2, id: 'wantToKnow', type: 'choice', married: { labels: { When: { en: 'Will our bond grow deeper?', hi: 'क्या हमारा रिश्ता और गहरा होगा?' }, Where: { en: 'How should we spend time together?', hi: 'हम साथ में समय कैसे बिताएँ?' }, Recognise: { en: 'What does my partner need most?', hi: 'मेरे साथी को सबसे ज़्यादा क्या चाहिए?' }, Last: { en: 'Will it stay strong?', hi: 'क्या यह रिश्ता मज़बूत रहेगा?' } } }, title: { en: 'What do you want to know most?', hi: 'आप सबसे ज़्यादा क्या जानना चाहते हैं?' }, subtitle: { en: 'Your report answers this first.', hi: 'आपकी रिपोर्ट सबसे पहले इसी का जवाब देगी।' }, options: [{ value: 'When', label: { en: 'When will we meet?', hi: 'हम कब मिलेंगे?' } }, { value: 'Where', label: { en: 'Where will we meet?', hi: 'हम कहाँ मिलेंगे?' } }, { value: 'Recognise', label: { en: 'How will I recognise them?', hi: 'मैं उन्हें कैसे पहचानूं?' } }, { value: 'Last', label: { en: 'Will it last?', hi: 'क्या यह रिश्ता टिकेगा?' } }] },
       { level: 3, id: 'dob', type: 'dob3', title: { en: 'When were you born?', hi: 'आपका जन्म कब हुआ?' }, subtitle: { en: 'Used for your Mulank and Bhagyank. You must be 18 or older.', hi: 'इससे आपका मूलांक और भाग्यांक निकलता है। उम्र 18 या उससे ज़्यादा होनी चाहिए।' } },
       { level: 3, id: 'birthTime', type: 'time', title: { en: 'What time were you born?', hi: 'आपका जन्म किस समय हुआ?' }, subtitle: { en: 'It is often on your birth certificate or Kundali.', hi: 'यह अक्सर जन्म प्रमाण पत्र या कुंडली में लिखा होता है।' } },
       { level: 3, id: 'birthPlace', type: 'place', title: { en: 'Where were you born?', hi: 'आपका जन्म कहाँ हुआ?' }, subtitle: { en: 'City or town.', hi: 'शहर या कस्बा।' }, placeholder: { en: 'Type your city', hi: 'अपना शहर लिखें' } },
@@ -1300,7 +1437,7 @@
       document.documentElement.lang = currentLang;
       document.getElementById('lang-btn-en').setAttribute('aria-pressed', String(currentLang === 'en'));
       document.getElementById('lang-btn-hi').setAttribute('aria-pressed', String(currentLang === 'hi'));
-      document.querySelectorAll('[data-t]').forEach(function(el) { el.textContent = t[el.getAttribute('data-t')]; });
+      fillTexts();
       renderList('landing-faq', t.faqs);
       renderList('preview-faq', t.payFaqs);
       renderList('inside-list', t.inside);
@@ -1408,7 +1545,7 @@
       var box = document.getElementById('options-container');
       box.className = 'level-up';
       box.innerHTML = '<div class="sheet-mini" aria-hidden="true">' + portrait(answers, answeredCount(), true) + '</div><h2>' + t.levelDone(level) + '</h2><p>' + t.levelDoneText[level - 1] + '</p>' +
-        (level === 3 ? '<dl class="facts">' + chartRows() + '</dl>' + (/^\d/.test(answers.birthTime || '') ? '<p class="small">' + t.chartNote + '</p>' : '') : '') +
+        (level === 3 ? '<dl class="facts">' + rowsHtml(chartList()) + '</dl>' + (/^\d/.test(answers.birthTime || '') ? '<p class="small">' + t.chartNote + '</p>' : '') : '') +
         '<button type="button" class="btn" onclick="leaveLevelUp()">' + t.levelNext[level - 1] + '</button>';
       restartAnimation(body);
       window.scrollTo(0, 0);
@@ -1416,6 +1553,11 @@
     function leaveLevelUp() { levelUpShown = 0; currentStep++; renderQuestion(); }
     function restartAnimation(el) { el.classList.remove('q-in'); void el.offsetWidth; el.classList.add('q-in'); }
 
+    function isMarried() { return answers.status === 'Married'; }
+    function optionLabel(q, opt) { return (isMarried() && q.married && q.married.labels && q.married.labels[opt.value] || opt.label)[currentLang]; }
+    // The page's texts, with the ones for married people laid over them
+    function texts() { var t = i18n[currentLang]; return isMarried() ? Object.assign({}, t, t.married) : t; }
+    function fillTexts() { var t = texts(); document.querySelectorAll('[data-t]').forEach(function(el) { el.textContent = t[el.getAttribute('data-t')]; }); }
     function renderQuestion(animate) {
       if (levelUpShown) { renderLevelUp(levelUpShown); return; }
       var q = questions[currentStep], t = i18n[currentLang];
@@ -1425,7 +1567,7 @@
       if (q.level === 3) loadCities();
       restartAnimation(document.getElementById('question-body'));
       document.getElementById('question-counter').textContent = (currentStep + 1) + ' / ' + questions.length;
-      document.getElementById('question-title').textContent = q.title[currentLang];
+      document.getElementById('question-title').textContent = (isMarried() && q.married && q.married.title || q.title)[currentLang];
       document.getElementById('question-subtitle').textContent = q.subtitle[currentLang];
       document.getElementById('back-btn').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
       var container = document.getElementById('options-container');
@@ -1496,7 +1638,7 @@
             img.src = opt.value === 'Male' ? '/img/sketch-3.webp' : '/img/sketch-2.webp'; img.alt = '';
             btn.appendChild(img);
           }
-          btn.appendChild(document.createTextNode(opt.label[currentLang]));
+          btn.appendChild(document.createTextNode(optionLabel(q, opt)));
           btn.onclick = function() { btn.setAttribute('aria-pressed', 'true'); answer(q.id, opt.value); };
           container.appendChild(btn);
         });
@@ -1713,14 +1855,22 @@
     }
     function ayanamsa(jd) { return 23.853 + (jd - 2451545) / 365.25 * 0.013969; }
     function moonLongitude(jd) {
-      var T = (jd - 2451545) / 36525;
+      // The Moon's tables run on an even clock, which is now over a minute ahead of ours: seconds for 1930, 1950, 1970, 1990, 2010 and 2030
+      var y = Math.max(0, Math.min(4.999, (jd - 2425977) / 7305)), ahead = [24, 29, 40, 57, 66, 70], i = Math.floor(y);
+      var T = (jd + (ahead[i] + (ahead[i + 1] - ahead[i]) * (y - i)) / 86400 - 2451545) / 36525;
       var D = 297.8501921 + 445267.1114034 * T, M = 357.5291092 + 35999.0502909 * T, N = 134.9633964 + 477198.8675055 * T, F = 93.272095 + 483202.0175233 * T;
       var lon = 218.3164477 + 481267.88123421 * T;
       // Largest periodic terms (Meeus, Astronomical Algorithms, ch. 47): amplitude, then multiples of D, M, N, F
       [[6.288774, 0, 0, 1, 0], [1.274027, 2, 0, -1, 0], [0.658314, 2, 0, 0, 0], [0.213618, 0, 0, 2, 0], [-0.185116, 0, 1, 0, 0], [-0.114332, 0, 0, 0, 2],
         [0.058793, 2, 0, -2, 0], [0.057066, 2, -1, -1, 0], [0.053322, 2, 0, 1, 0], [0.045758, 2, -1, 0, 0], [-0.040923, 0, 1, -1, 0], [-0.03472, 1, 0, 0, 0],
-        [-0.030383, 0, 1, 1, 0], [0.015327, 2, 0, 0, -2], [-0.012528, 0, 0, 1, 2], [0.01098, 0, 0, 1, -2], [0.010675, 4, 0, -1, 0], [0.010034, 0, 0, 3, 0]
+        [-0.030383, 0, 1, 1, 0], [0.015327, 2, 0, 0, -2], [-0.012528, 0, 0, 1, 2], [0.01098, 0, 0, 1, -2], [0.010675, 4, 0, -1, 0], [0.010034, 0, 0, 3, 0],
+        [0.008548, 4, 0, -2, 0], [-0.007888, 2, 1, -1, 0], [-0.006766, 2, 1, 0, 0], [-0.005163, 1, 0, -1, 0], [0.004987, 1, 1, 0, 0], [0.004036, 2, -1, 1, 0],
+        [0.003994, 2, 0, 2, 0], [0.003861, 4, 0, 0, 0], [0.003665, 2, 0, -3, 0], [-0.002689, 0, 1, -2, 0], [-0.002602, 2, 0, -1, 2], [0.00239, 2, -1, -2, 0],
+        [-0.002348, 1, 0, 1, 0], [0.002236, 2, -2, 0, 0], [-0.00212, 0, 1, 2, 0], [-0.002069, 0, 2, 0, 0], [0.002048, 2, -2, -1, 0], [-0.001773, 2, 0, 1, -2],
+        [-0.001595, 2, 0, 0, 2], [0.001215, 4, -1, -1, 0], [-0.00111, 0, 0, 2, 2]
       ].forEach(function(k) { lon += k[0] * sinDeg(k[1] * D + k[2] * M + k[3] * N + k[4] * F); });
+      // Venus and the flattening of the Earth
+      lon += 0.003958 * sinDeg(119.75 + 131.849 * T) + 0.001962 * sinDeg(218.3164477 + 481267.88123421 * T - F);
       return norm360(lon - ayanamsa(jd));
     }
     function risingLongitude(jd, lat, lon) {
@@ -1750,6 +1900,165 @@
         lagna: city ? RASHI_KEYS[Math.floor(risingLongitude(jd, city.lat, city.lon) / 30)] : null
       };
     }
+    // Orbits from JPL's table for 1800 to 2050: a, e, inclination, mean longitude, perihelion, node, then the change of each per century
+    var ORBITS = {
+      earth: [1.00000261, 0.01671123, -0.00001531, 100.46457166, 102.93768193, 0, 0.00000562, -0.00004392, -0.01294668, 35999.37244981, 0.32327364, 0],
+      venus: [0.72333566, 0.00677672, 3.39467605, 181.9790995, 131.60246718, 76.67984255, 0.0000039, -0.00004107, -0.0007889, 58517.81538729, 0.00268329, -0.27769418],
+      mars: [1.52371034, 0.0933941, 1.84969142, -4.55343205, -23.94362959, 49.55953891, 0.00001847, 0.00007882, -0.00813131, 19140.30268499, 0.44441088, -0.29257343],
+      jupiter: [5.202887, 0.04838624, 1.30439695, 34.39644051, 14.72847983, 100.47390909, -0.00011607, -0.00013253, -0.00183714, 3034.74612775, 0.21252668, 0.20469106]
+    };
+    function orbitPosition(name, jd) {
+      var T = (jd - 2451545) / 36525, k = [0, 1, 2, 3, 4, 5].map(function(i) { return ORBITS[name][i] + ORBITS[name][i + 6] * T; });
+      var M = norm360(k[3] - k[4]), E = M, w = k[4] - k[5];
+      for (var i = 0; i < 8; i++) E = M + k[1] * 180 / Math.PI * sinDeg(E);
+      var x = k[0] * (cosDeg(E) - k[1]), y = k[0] * Math.sqrt(1 - k[1] * k[1]) * sinDeg(E);
+      var u = x * cosDeg(w) - y * sinDeg(w), v = x * sinDeg(w) + y * cosDeg(w);
+      return [u * cosDeg(k[5]) - v * cosDeg(k[2]) * sinDeg(k[5]), u * sinDeg(k[5]) + v * cosDeg(k[2]) * cosDeg(k[5])];
+    }
+    // The sign (0 to 11) that 'sun', 'venus', 'mars' or 'jupiter' stands in, seen from the Earth
+    function planetSign(name, jd) {
+      var e = orbitPosition('earth', jd), p = name === 'sun' ? [0, 0] : orbitPosition(name, jd);
+      // These orbits are measured from the year 2000, so the ayanamsa of 2000 fits
+      return Math.floor(norm360(Math.atan2(p[1] - e[1], p[0] - e[0]) * 180 / Math.PI - ayanamsa(2451545)) / 30);
+    }
+    // Planets are numbered as in VEDIC_MULANK. The rulers of the twelve signs, and the Vimshottari Dasha order with its years.
+    var SIGN_RULERS = [9, 6, 5, 2, 1, 5, 6, 9, 3, 8, 8, 3];
+    var DASHA = [[7, 7], [6, 20], [1, 6], [2, 10], [9, 7], [4, 18], [3, 16], [8, 19], [5, 17]];
+    function planetName(n) { return currentLang === 'hi' ? VEDIC_MULANK[n].planetHi : VEDIC_MULANK[n].planetEn; }
+    // The main and sub-period at a moment: { main, sub, end: when the sub-period ends }
+    function dashaAt(birthJd, jd) {
+      var star = moonLongitude(birthJd) / (360 / 27), i = Math.floor(star) % 9, left = (star % 1) * DASHA[i][1] + (jd - birthJd) / 365.25;
+      while (left >= DASHA[i][1]) { left -= DASHA[i][1]; i = (i + 1) % 9; }
+      var k = i, part = DASHA[i][1] * DASHA[k][1] / 120;
+      while (left >= part) { left -= part; k = (k + 1) % 9; part = DASHA[i][1] * DASHA[k][1] / 120; }
+      return { main: DASHA[i][0], sub: DASHA[k][0], end: jd + (part - left) * 365.25 };
+    }
+    // What the calendar needs from the birth time and place, or null when they are not known.
+    // Reports paid before the calendar existed have no calFrom and keep the lucky month they were sold with.
+    function getFullChart() {
+      var c = getChart(answers);
+      if (!c || !c.lagna || !answers.calFrom) return null;
+      var lagna = RASHI_KEYS.indexOf(c.lagna);
+      return {
+        lagna: lagna, seventh: (lagna + 6) % 12, lord: SIGN_RULERS[(lagna + 6) % 12],
+        // The Dasha counts from the Moon, so it is left out if they picked another Moon sign
+        birthJd: !answers.rashi || answers.rashi === c.moon ? c.jd : null
+      };
+    }
+    // Late in a month the calendar starts with the next one
+    function calendarStart() {
+      var now = new Date();
+      if (now.getDate() > 20) now = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      return now.getFullYear() + '-' + pad2(now.getMonth() + 1);
+    }
+    function monthJd(y, m, day) { return julianDay(y + '-' + pad2(m + 1) + '-' + pad2(day), 12); }
+    // The sign a planet is in for the larger part of a month
+    function monthSign(planet, y, m) {
+      var n = {}, best = -1;
+      [3, 8, 13, 18, 23, 28].forEach(function(day) { var s = planetSign(planet, monthJd(y, m, day)); n[s] = (n[s] || 0) + 1; if (best < 0 || n[s] > n[best]) best = s; });
+      return best;
+    }
+    // Twelve months: { month: 0-11, year, level, tip: 1-12 for calVenus or 'mars' / 'seventh', why: [[text key, values...]], guru, career }
+    function getCalendar() {
+      var from = (answers.calFrom || calendarStart()).split('-').map(Number), key = VEDIC_RASHI[answers.rashi] ? answers.rashi : 'Tula', r = VEDIC_RASHI[key];
+      var full = getFullChart(), moon = RASHI_KEYS.indexOf(key), mulank = getMulank(answers.dob), bhagyank = getBhagyank(answers.dob);
+      var lucky = r.monthsEn[(mulank + bhagyank) % r.monthsEn.length], out = [];
+      for (var i = 0; i < 12; i++) {
+        var m = (from[1] - 1 + i) % 12, y = from[0] + Math.floor((from[1] - 1 + i) / 12);
+        var venus = monthSign('venus', y, m), jupiter = monthSign('jupiter', y, m);
+        var fromMoon = function(sign) { return (sign - moon + 12) % 12 + 1; };
+        var c = { month: m, year: y, why: [], career: [3, 6, 10, 11].indexOf(fromMoon(monthSign('sun', y, m))) >= 0 };
+        var rashiMonth = r.monthsEn.filter(function(name) { return name.slice(0, 3) === MONTHS_EN[m]; })[0];
+        if (full) scoreFull(c, full, venus, jupiter, rashiMonth); else {
+          var v = fromMoon(venus), j = fromMoon(jupiter);
+          c.tip = v;
+          c.level = [6, 7, 10].indexOf(v) >= 0 ? 'slow' : [1, 5, 9, 11].indexOf(v) >= 0 ? 'good' : 'steady';
+          c.why.push(['venusMoon', v]);
+          if (rashiMonth === lucky) { c.level = 'best'; c.why = [['rashiBoth']]; }
+          else if (rashiMonth && c.level === 'steady') { c.level = 'good'; c.why = [['rashi']]; }
+          // The old rule for marriage talks: Jupiter 2, 5, 7, 9 or 11 from the Moon
+          c.guru = c.level !== 'slow' && [2, 5, 7, 9, 11].indexOf(j) >= 0;
+          if (c.guru) c.why.push(['jupMoon', j]);
+        }
+        out.push(c);
+      }
+      if (full) out.reduce(function(a, b) { return b.score > a.score ? b : a; }).level = 'best';
+      return out;
+    }
+    // One month from the Lagna: Jupiter and Mars on the 7th house, the house Venus is in, and the Dasha
+    function scoreFull(c, full, venus, jupiter, rashiMonth) {
+      var house = function(sign) { return (sign - full.lagna + 12) % 12 + 1; };
+      var v = house(venus), j = house(jupiter), mars = house(monthSign('mars', c.year, c.month)), sum = 0, good = [], bad = [];
+      // Jupiter sees the 5th, 7th and 9th house from itself, so it sees the 7th from the 3rd, 1st and 11th
+      if (j === 7) good.push(['jupIn']); else if (j === 1 || j === 3 || j === 11) good.push(['jupSees', j]);
+      c.guru = good.length > 0;
+      if (c.guru) sum += 3;
+      var sub = full.birthJd ? dashaAt(full.birthJd, monthJd(c.year, c.month, 15)).sub : 0, dasha = sub && sub === full.lord ? ['dashaLord', sub] : sub === 6 ? ['dashaVenus'] : null;
+      if (dasha) sum += 1.5;
+      var points = { 7: 2.5, 1: 2, 5: 2, 11: 1, 9: 1, 6: -2, 8: -2, 12: -2 }[v] || 0;
+      sum += points;
+      // The Dasha is the same for many months, so it is told only where little else speaks for the month
+      if (dasha && !c.guru && points <= 0) good.push(dasha);
+      (points < 0 ? bad : good).push(['venus', v]);
+      if (mars === 7) { sum -= 3; bad.push(['marsIn']); } else if (mars === 1) { sum -= 2.5; bad.push(['marsSees']); }
+      c.level = sum <= -2 ? 'slow' : sum >= 2 && !bad.length ? 'good' : 'steady';
+      // The Rashi's own lucky month only decides between equal months; a month with a warning is never the best one
+      c.score = sum + (rashiMonth ? 0.4 : 0) - (bad.length ? 10 : 0);
+      c.tip = c.level === 'slow' && points >= 0 ? 'mars' : v === 7 ? 'seventh' : v;
+      c.guru = c.guru && !bad.length;
+      c.why = good.concat(bad);
+      c.but = good.length && bad.length ? good.length : 0;
+    }
+    function whyText(c) {
+      var t = texts(), rashi = VEDIC_RASHI[answers.rashi] ? answers.rashi : 'Tula';
+      return c.why.map(function(w, i) {
+        var arg = w[0] === 'dashaLord' ? planetName(w[1]) : w[1] ? t.houses[w[1] - 1] : rashiLabel(rashi);
+        return (c.but && i === c.but ? t.calBut : '') + t.why[w[0]](arg, getMulank(answers.dob), getBhagyank(answers.dob));
+      }).join(' ');
+    }
+    // Rows for the paid report, only with a full chart
+    function fullChartList() {
+      var full = getFullChart(), t = texts(), rows = [];
+      if (!full) return rows;
+      rows.push([t.lblSeventh, t.seventh(rashiLabel(RASHI_KEYS[full.seventh]), planetName(full.lord))]);
+      if (full.birthJd) {
+        var from = answers.calFrom.split('-').map(Number), d = dashaAt(full.birthJd, monthJd(from[0], from[1] - 1, 1)), end = new Date((d.end - 2440587.5) * 86400000);
+        rows.push([t.lblDasha, t.dashaNow(planetName(d.main), planetName(d.sub), monthName({ month: end.getUTCMonth(), year: end.getUTCFullYear() }))]);
+      }
+      return rows;
+    }
+    // The calendar and the career part as plain text, for the page and for the email
+    function calendarTexts() {
+      var t = texts(), cal = getCalendar(), full = getFullChart(), dasha = !!(full && full.birthJd), names = currentLang === 'hi' ? MONTHS_HI : MONTHS_EN;
+      return {
+        title: t.calTitle, when: monthName(cal[0]) + (currentLang === 'hi' ? ' से ' : ' to ') + monthName(cal[11]),
+        basis: t.calBasis(!!full, dasha), how: t.calHow(!!full, dasha),
+        months: cal.map(function(c) {
+          var tip = c.level === 'best' ? t.calBest : c.tip === 'mars' ? t.calMars : c.tip === 'seventh' ? t.calSeventh : t.calVenus[c.tip - 1];
+          return { short: names[c.month], name: monthName(c), level: c.level, tag: t.calLevels[c.level], tip: tip, why: t.calWhy + whyText(c), guru: c.guru ? t.calGuru : '' };
+        }),
+        careerTitle: t.careerTitle,
+        career: t.careerMonths(cal.filter(function(c) { return c.career; }).map(function(c) { return names[c.month]; }).join(', ')) + ' ' + t.careerAdvice[getBhagyank(answers.dob) - 1]
+      };
+    }
+    function monthName(c) { return (currentLang === 'hi' ? MONTHS_HI : MONTHS_EN)[c.month] + ' ' + c.year; }
+    function monthCard(m, open) {
+      return '<div class="month' + (open ? ' open' : '') + '"><div class="month-top"><span>' + m.name + '</span><span class="tag ' + m.level + '">' + m.tag + '</span></div>' +
+        '<p>' + m.tip + '</p><p class="why">' + m.why + '</p>' + (m.guru ? '<p class="guru">' + m.guru + '</p>' : '') + '</div>';
+    }
+    function renderCalendar() {
+      var c = calendarTexts(), rest = c.months.slice(1);
+      var set = function(id, html) { document.getElementById(id).innerHTML = html; }, many = function(level) { return rest.filter(function(m) { return m.level === level; }).length; };
+      set('peek-cal-when', c.when); set('report-cal-when', c.when);
+      set('peek-cal-basis', c.basis); set('report-cal-how', c.how);
+      set('peek-cal-open', monthCard(c.months[0], true));
+      set('peek-cal-locked', rest.map(function(m) {
+        return '<li>' + m.short + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></li>';
+      }).join(''));
+      set('peek-cal-count', texts().calCount(many('best'), many('good')));
+      set('report-cal', c.months.map(function(m) { return monthCard(m); }).join(''));
+      set('report-career', c.career);
+    }
     function rashiLabel(key) {
       var q = questions.filter(function(x) { return x.id === 'rashi'; })[0];
       return (q.options.filter(function(o) { return o.value === key; })[0] || q.options[0]).label[currentLang];
@@ -1766,9 +2075,7 @@
       rows.push([t.lblMulank, m + ', ' + (currentLang === 'hi' ? planet.planetHi : planet.planetEn)]);
       return rows;
     }
-    function chartRows() {
-      return chartList().map(function(r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
-    }
+    function rowsHtml(rows) { return rows.map(function(r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join(''); }
 
     // ---- The outline that fills in with every answer. The face stays blank until the real sketch. ----
     var HAIR = {
@@ -1874,8 +2181,8 @@
       var out = {};
       Object.keys(answers).forEach(function(k) { out[k] = answers[k]; });
       out.extra = 'Time: ' + (answers.birthTime || '-') + ' | Place: ' + (answers.birthPlace || '-') + ' | Manglik: ' + (answers.manglik || '-') + ' | Status: ' + (answers.status || '-') + ' | Wants to know: ' + (answers.wantToKnow || '-');
-      // latitude,longitude,time zone. Read by api/_lib/report.js
-      out.chart = (answers.birthPos ? answers.birthPos.join(',') : ',') + ',' + (answers.birthZone === undefined ? '' : answers.birthZone) + '|';
+      // latitude,longitude,time zone|first month of the calendar. Read by api/_lib/report.js
+      out.chart = (answers.birthPos ? answers.birthPos.join(',') : ',') + ',' + (answers.birthZone === undefined ? '' : answers.birthZone) + '|' + (answers.calFrom || '');
       out.email = cleanEmail(answers.email);
       out.lang = currentLang;
       return out;
@@ -1883,6 +2190,7 @@
     function logQuizLead() { try { fetch('/api/save-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ answers: answersToSend() }) }).catch(function() {}); } catch (e) {} }
     // The report must read the same on every page, after a reload and in the email, so what it depends on is fixed when the quiz ends
     function fixChart() {
+      answers.calFrom = calendarStart();
       if (!answers.birthPos) {
         var city = answers.birthZone ? null : findCity(answers.birthPlace);
         answers.birthPos = city && !city.zone ? [city.lat, city.lon] : false;
@@ -2071,6 +2379,9 @@
       var inputHash = hashString(getInputKey()), initial = rData.initials[inputHash % rData.initials.length];
       var matchRashiList = currentLang === 'hi' ? rData.matchesHi : rData.matchesEn, primaryMatch = matchRashiList[0], secondaryMatch = matchRashiList[1];
       var luckyMonth = currentLang === 'hi' ? rData.monthsHi[(mulank + bhagyank) % rData.monthsHi.length] : rData.monthsEn[(mulank + bhagyank) % rData.monthsEn.length];
+      var full = getFullChart();
+      // With a full chart the lucky month is the calendar's best month, so the two never disagree
+      if (full) { var top = getCalendar().filter(function(c) { return c.level === 'best'; })[0].month; luckyMonth = currentLang === 'hi' ? MONTHS_HI[top] : MONTHS_LONG[top]; }
       // Reveal's own score, not a Guna Milan of two Kundalis
       var matchPct = Math.round(Math.min(34.5, rData.baseGuna + ((mulank + bhagyank) % 5) * 0.5) / 36 * 100);
       var vibeHi = { 'Warm & Kind': 'शांत और प्यारा', 'Sharp & Mysterious': 'गंभीर और आकर्षक', 'Traditional & Graceful': 'शालीन और पारंपरिक', 'Modern & Creative': 'मॉडर्न और रचनात्मक' };
@@ -2096,12 +2407,12 @@
       var picked = wantQ.options.filter(function(o) { return o.value === answers.wantToKnow; })[0] || wantQ.options[0];
       var trait = hiLang ? mData.traitHi : mData.traitEn;
       var replies = hiLang ? {
-        When: 'आपकी राशि और अंकों में ' + luckyMonth + ' सबसे अनुकूल महीना दिखता है। उस समय नए लोगों से मिलने के मौके खुले रखें।',
+        When: (full ? 'आपके लग्न और ग्रहों की चाल में ' : 'आपकी राशि और अंकों में ') + luckyMonth + ' सबसे अनुकूल महीना दिखता है। उस समय नए लोगों से मिलने के मौके खुले रखें।',
         Where: meetingHi[answers.firstDate] || meetingHi['Chai & Rain'],
         Recognise: 'वे स्वभाव से ' + trait + ' होंगे। नाम ' + initial + ' में से किसी अक्षर से शुरू हो सकता है, और उनसे बात करना पहली बार में ही आसान लगेगा।',
         Last: 'आपका Reveal Match Score ' + matchPct + '% है, जो आपकी राशि और अंकों से निकला है। खुलकर बात करने की आदत इस रिश्ते को लंबा चला सकती है।'
       } : {
-        When: 'Your Rashi and numbers point to ' + luckyMonth + ' as the most favourable month. Keep some room for new people around then.',
+        When: (full ? 'Your Lagna and the planets point to ' : 'Your Rashi and numbers point to ') + luckyMonth + ' as the most favourable month. Keep some room for new people around then.',
         Where: meetingEn[answers.firstDate] || meetingEn['Chai & Rain'],
         Recognise: 'They are likely to be ' + trait + '. The name may start with ' + initial + ', and talking to them should feel easy from the first day.',
         Last: 'Your Reveal Match Score is ' + matchPct + '%, worked out from your Rashi and numbers. Talking openly is what can make this one last.'
@@ -2115,9 +2426,13 @@
       })[answers.status] || '';
       var manglikLine = answers.manglik === 'Yes' ? (hiLang ? ' आप मांगलिक हैं, इसलिए कई परिवार मांगलिक साथी को प्राथमिकता देते हैं। शादी से पहले पूरी कुंडली किसी ज्योतिषी को दिखा लें।' : ' As you are Manglik, many families prefer a Manglik partner. Show the full Kundali to an astrologer before marriage.') : '';
 
+      var seventh = !full ? '' : hiLang ? 'आपका लग्न ' + rashiLabel(RASHI_KEYS[full.lagna]) + ' है, इसलिए आपका सातवाँ घर (विवाह) ' + rashiLabel(RASHI_KEYS[full.seventh]) + ' में है, जिसका स्वामी ' + planetName(full.lord) + ' है।'
+        : 'Your Lagna is ' + rashiLabel(RASHI_KEYS[full.lagna]) + ', so your 7th house (marriage) falls in ' + rashiLabel(RASHI_KEYS[full.seventh]) + ', ruled by ' + planetName(full.lord) + '.';
+      var married = isMarried() ? marriedReport(name, luckyMonth, trait, mulank, bhagyank, mData, bData, rData, vibeHi, loveHi) : null;
+
       if (currentLang === 'hi') {
-        return {
-          question: picked.label.hi, answer: replies[picked.value],
+        return Object.assign({
+          question: optionLabel(wantQ, picked), answer: replies[picked.value],
           mulank: mulank, bhagyank: bhagyank, genderText: genderText, initial: initial,
           matchRashi: primaryMatch + ' / ' + secondaryMatch, shortMatchRashi: primaryMatch, matchScore: matchPct + '%',
           luckyMonth: luckyMonth, vibe: rData.tattvaHi + ' • ' + (vibeHi[answers.auraVibe] || 'सौम्य'),
@@ -2127,10 +2442,10 @@
           personalityOpen: 'आपके सोलमेट (' + genderText + ', उम्र ' + (answers.ageVibe || '25-30') + ') का स्वभाव ' + mData.traitHi + ' होगा, और उनका अंदाज़ ' + (vibeHi[answers.auraVibe] || 'आकर्षक') + ' होगा। वे दिखावे से ज़्यादा ' + (loveHi[answers.loveLanguage] || 'सच्चे प्यार') + ' को महत्व देंगे।',
           meeting: meetingHi[answers.firstDate] || meetingHi['Chai & Rain'],
           advice: name + ', आपका भाग्यांक ' + bhagyank + ' (' + bData.planetHi + ') "' + (goalHi[answers.goal] || 'सच्चे जुड़ाव') + '" को बल देता है। ' + rData.dayHi + ' के दिन ' + rData.colorHi + ' रंग का उपयोग शुभ रहेगा। धैर्य रखें — जब सही समय आएगा तो यह बंधन खुद ही सरल और स्थिर महसूस होगा।' + statusLine + manglikLine
-        };
+        }, seventh ? { personalityStars: seventh } : null, married);
       }
-      return {
-        question: picked.label.en, answer: replies[picked.value],
+      return Object.assign({
+        question: optionLabel(wantQ, picked), answer: replies[picked.value],
         mulank: mulank, bhagyank: bhagyank, genderText: genderText, initial: initial,
         matchRashi: primaryMatch + ' / ' + secondaryMatch, shortMatchRashi: primaryMatch, matchScore: matchPct + '%',
         luckyMonth: luckyMonth, vibe: rData.tattvaEn.split(' ')[0] + ' • ' + (answers.auraVibe || 'Warm'),
@@ -2140,16 +2455,53 @@
         personalityOpen: 'Your destined partner (' + genderText + ', age ' + (answers.ageVibe || '25-30') + ') is naturally ' + mData.traitEn + ', carrying a ' + (answers.auraVibe || 'warm') + ' aura. They value ' + (answers.loveLanguage || 'loyalty') + ' above superficial gestures.',
         meeting: meetingEn[answers.firstDate] || meetingEn['Chai & Rain'],
         advice: name + ', your Bhagyank ' + bhagyank + ' (' + bData.planetEn + ') supports "' + (answers.goal || 'genuine connection') + '". Wearing or keeping ' + rData.colorEn + ' on ' + rData.dayEn + 's enhances your Venusian harmony. Trust divine timing — the right bond will feel peaceful and grounded.' + statusLine + manglikLine
-      };
+      }, seventh ? { personalityStars: seventh } : null, married);
+    }
+    // The parts of the report that read differently for married people
+    function marriedReport(name, month, trait, mulank, bhagyank, mData, bData, rData, vibeHi, loveHi) {
+      var hi = currentLang === 'hi', wantQ = questions.filter(function(q) { return q.id === 'wantToKnow'; })[0], goalQ = questions.filter(function(q) { return q.id === 'goal'; })[0];
+      var goal = optionLabel(goalQ, goalQ.options.filter(function(o) { return o.value === answers.goal; })[0] || goalQ.options[0]);
+      var together = (hi ? {
+        'Chai & Rain': month + ' में एक शाम सिर्फ़ आप दोनों के लिए रखें: चाय, लंबी वॉक और खुलकर बातें।',
+        'Rooftop Dinner': month + ' में किसी शांत जगह साथ डिनर करें, और परिवार के किसी फ़ंक्शन में साथ जाएँ।',
+        'Hill Road Trip': month + ' के आसपास साथ में एक छोटी ट्रिप बनाएँ। रास्ते की बातें अक्सर सबसे अच्छी होती हैं।',
+        'Cozy Cafe': month + ' में किसी शांत कैफ़े या बुकस्टोर में एक दोपहर साथ बिताएँ, या मिलकर कुछ नया सीखें।'
+      } : {
+        'Chai & Rain': 'Keep an evening in ' + month + ' for just the two of you: chai, a long walk and an honest talk.',
+        'Rooftop Dinner': 'Have a quiet dinner out in ' + month + ', and go to a family function together.',
+        'Hill Road Trip': 'Plan a short trip together around ' + month + '. The best talks often happen on the road.',
+        'Cozy Cafe': 'Spend an afternoon in ' + month + ' at a quiet cafe or bookstore, or learn something new together.'
+      })[answers.firstDate] || (hi ? month + ' में एक दिन सिर्फ़ आप दोनों के लिए रखें।' : 'Keep a day in ' + month + ' for just the two of you.');
+      var reply = (hi ? {
+        When: month + ' साथ के लिए आपका सबसे अच्छा महीना दिखता है। उस समय कुछ प्लान करें, और बात करें कि आप दोनों आगे क्या चाहते हैं। साथ बिताया समय ही रिश्ते को गहरा करता है।',
+        Where: together,
+        Recognise: 'संकेत ऐसे साथी की ओर हैं जो ' + trait + ' है। उनके लिए बड़े तोहफ़ों से ज़्यादा रोज़ का थोड़ा ध्यान मायने रख सकता है। इस हफ़्ते उनसे एक बार पूछें कि उन्हें क्या चाहिए।',
+        Last: 'इसका पक्का जवाब कोई कुंडली नहीं दे सकती। ' + month + ' आपके लिए सबसे अनुकूल दिखता है। खुलकर बात करने की आदत ही रिश्ते को मज़बूत रखती है।'
+      } : {
+        When: month + ' looks like your strongest month together. Plan something then, and talk about what you both want next. Time spent together is what makes a bond deeper.',
+        Where: together,
+        Recognise: 'The signs point to a partner who is ' + trait + '. A little attention every day may mean more to them than big gifts. Ask them once this week what they need.',
+        Last: 'No chart can promise that. ' + month + ' looks the most favourable for you. Talking openly is what keeps a marriage strong.'
+      })[answers.wantToKnow];
+      return Object.assign({
+        meeting: together,
+        personalityOpen: hi ? 'आपकी रीडिंग में साथी का स्वभाव ' + trait + ' और अंदाज़ ' + (vibeHi[answers.auraVibe] || 'आकर्षक') + ' दिखता है, जो दिखावे से ज़्यादा ' + (loveHi[answers.loveLanguage] || 'सच्चे प्यार') + ' को महत्व देता है। देखें कि इनमें से कितनी बातें आपके जीवनसाथी में हैं।'
+          : 'Your reading shows a partner who is ' + trait + ', with a ' + (answers.auraVibe || 'warm') + ' aura, and who values ' + (answers.loveLanguage || 'loyalty') + ' above show. See how much of this you already find in your husband or wife.',
+        advice: hi ? name + ', आपने बताया कि आपके लिए सबसे ज़रूरी है: ' + goal + '। भाग्यांक ' + bhagyank + ' (' + bData.planetHi + ') के साथ धैर्य सबसे काम आता है। ' + rData.dayHi + ' के दिन ' + rData.colorHi + ' रंग शुभ माना जाता है। हफ़्ते में एक बार बिना फ़ोन के साथ बैठें।'
+          : name + ', you told us what matters most now: ' + goal.charAt(0).toLowerCase() + goal.slice(1) + '. With Bhagyank ' + bhagyank + ' (' + bData.planetEn + '), patience helps you most. ' + rData.colorEn + ' on ' + rData.dayEn + 's is considered lucky for you. Sit together once a week without your phones.'
+      }, reply ? { answer: reply } : null);
     }
 
     function prepareReportAndPreview() {
+      renderCalendar();
       handlePaymentClick();
-      var profile = getMatchProfile(), t = i18n[currentLang];
+      fillTexts();
+      document.querySelectorAll('.unmarried').forEach(function(el) { el.classList.toggle('hidden', isMarried()); });
+      var profile = getMatchProfile(), t = texts();
       document.getElementById('teaser-initial').textContent = profile.initial;
       document.getElementById('teaser-rashi').textContent = profile.shortMatchRashi;
-      document.getElementById('preview-chart').innerHTML = chartRows();
-      document.getElementById('report-chart').innerHTML = chartRows();
+      document.getElementById('preview-chart').innerHTML = rowsHtml(chartList());
+      document.getElementById('report-chart').innerHTML = rowsHtml(chartList().concat(fullChartList()));
       renderBlurred();
       document.getElementById('report-question').textContent = profile.question;
       document.getElementById('report-answer').textContent = profile.answer;
@@ -2632,7 +2984,7 @@
       });
     }
     function showFrame(sketch) {
-      var name = String(answers.userName || '').trim(), mateName = i18n[currentLang].selfMate;
+      var name = String(answers.userName || '').trim(), mateName = texts().selfMate;
       var key = [currentLang, name, sketch.length, sketch.slice(-60), generatedImageUrl.slice(-60)].join('|');
       if (selfFrame.key === key) return;
       selfFrame = { key: key, url: '' };
