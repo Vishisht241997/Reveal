@@ -28,11 +28,12 @@ function readExtra(extra) {
 
 // Where and when the chart is worked out for, written by the page's answersToSend(). Orders from before it have none.
 function readChart(chart) {
-  var m = String(chart || '').match(/^(-?[\d.]*),(-?[\d.]*),(\?|-?[\d.]*)\|(\d{4}-\d\d)?$/), out = {};
+  var m = String(chart || '').match(/^(-?[\d.]*),(-?[\d.]*),(\?|-?[\d.]*)\|(\d{4}-\d\d)?(?:\|(\d))?$/), out = {};
   if (!m) return out;
   out.birthPos = m[1] && m[2] ? [Number(m[1]), Number(m[2])] : false;
   out.birthZone = m[3] === '' || m[3] === '?' ? m[3] : Number(m[3]);
   if (m[4]) out.calFrom = m[4];
+  if (m[5]) out.rules = Number(m[5]);
   return out;
 }
 
@@ -48,9 +49,9 @@ function buildReport(notes, lang) {
       [t.repLbl4, r.luckyMonth], [t.repAstro1Lbl, r.grahaText], [t.repAstro2Lbl, r.remedyMeta]
     ]),
     parts: [
-      [r.question, r.answer], null, [calendar.careerTitle, calendar.career], [t.repSec1, r.personalityStars + ' ' + r.personalityOpen],
-      [t.repSec2, r.meeting], [t.repSec3, r.advice]
-    ],
+      [r.question, r.answer], null, [calendar.careerTitle, calendar.career]].concat(calendar.dasha ? [[calendar.dasha.title, calendar.dasha.text]] : [], [
+      [t.repSec1, r.personalityStars + ' ' + r.personalityOpen], [t.repSec2, r.meeting], [t.repSec3, r.advice]
+    ]),
     calendar: calendar,
     kundali: p.kundaliTexts()
   };
