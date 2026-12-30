@@ -284,6 +284,23 @@
     .report article { padding-top: 28px; }
     .report article p { margin-top: 8px; color: #3a3e46; }
 
+    /* 12-month calendar */
+    .cal > p { margin-top: 8px; color: #3a3e46; }
+    .cal .when { color: var(--muted); font-size: 14px; }
+    .month { padding: 16px 0; border-top: 1px solid var(--line); }
+    .months .month:last-child { border-bottom: 1px solid var(--line); }
+    .months { margin-top: 16px; }
+    .month-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 600; }
+    .month p { margin-top: 6px; color: #3a3e46; }
+    .month .guru { font-size: 14px; font-weight: 500; color: var(--green); }
+    .tag { flex: none; padding: 3px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #eeeeeb; color: var(--muted); }
+    .tag.good { background: var(--blue-tint); color: var(--blue-dark); }
+    .tag.best { background: var(--blue); color: #fff; }
+    .cal .month.open { margin-top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+    .locked { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .locked li { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; font-weight: 500; }
+    .locked svg { flex: none; width: 15px; height: 15px; color: var(--muted); }
+
     /* The customer's own sketch */
     .pair { margin-top: 34px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
     .pair h3 { font-size: 22px; line-height: 1.25; }
@@ -355,7 +372,7 @@
       .steps b { display: block; margin-bottom: 10px; }
       .preview { grid-template-columns: 1fr 1fr; gap: 28px 64px; max-width: 900px; margin: 0 auto; align-items: start; padding-top: 32px; }
       .preview .p-head { grid-column: 1 / -1; text-align: center; }
-      .preview .p-art { grid-row: span 3; }
+      .preview .p-art { grid-row: span 4; }
       .paper { width: 300px; }
       .foot-links { grid-template-columns: repeat(4, auto); justify-content: start; gap: 0 36px; }
       footer p { max-width: 70ch; }
@@ -571,6 +588,13 @@
             <li id="trust-once"></li>
           </ul>
         </div>
+        <div class="cal">
+          <h3 data-t="calTitle"></h3>
+          <p class="when" id="peek-cal-when"></p>
+          <div id="peek-cal-open"></div>
+          <ul class="locked" id="peek-cal-locked"></ul>
+          <p id="peek-cal-count"></p>
+        </div>
         <div class="peek">
           <h3 data-t="repSec1"></h3>
           <p id="peek-personality"></p>
@@ -579,6 +603,7 @@
             <li id="peek-question"></li>
             <li data-t="repSec2"></li>
             <li data-t="peekScore"></li>
+            <li data-t="peekCareer"></li>
             <li data-t="repSec3"></li>
           </ul>
         </div>
@@ -590,6 +615,7 @@
           <ul class="ticks">
             <li data-t="payItem1"></li>
             <li data-t="payItem2"></li>
+            <li data-t="payItemCal"></li>
             <li data-t="payItem3"></li>
           </ul>
         </div>
@@ -660,6 +686,13 @@
           <div><dt data-t="repAstro2Lbl"></dt><dd id="report-remedy-meta"></dd></div>
         </dl>
         <article><h3 id="report-question"></h3><p id="report-answer"></p></article>
+        <article class="cal">
+          <h3 data-t="calTitle"></h3>
+          <p class="when" id="report-cal-when"></p>
+          <div class="months" id="report-cal"></div>
+          <p class="when" data-t="calHow"></p>
+        </article>
+        <article><h3 data-t="careerTitle"></h3><p id="report-career"></p></article>
         <article><h3 data-t="repSec1"></h3><p id="report-personality"></p></article>
         <article><h3 data-t="repSec2"></h3><p id="report-meeting"></p></article>
         <article><h3 data-t="repSec3"></h3><p id="report-advice"></p></article>
@@ -972,6 +1005,20 @@
         repLbl4: 'Lucky month',
         repAstro1Lbl: 'Planet and element',
         repAstro2Lbl: 'Numbers, day and colour',
+        calTitle: 'Your love and marriage calendar',
+        calLevels: { best: 'Best month', good: 'Good', steady: 'Steady', slow: 'Go slow' },
+        calGuru: 'A good month for marriage talks at home.',
+        calHow: 'Worked out from where Venus and Jupiter stand from your Moon sign. For fun, not a promise.',
+        calCount: function(best, good) { return 'In the locked months: ' + (best ? '1 best month' + (good ? ' and ' : '') : '') + (good ? good + ' good ' + (good === 1 ? 'month' : 'months') : '') + '.'; },
+        calBest: 'Your Rashi and your numbers both point to this month. Keep time free to meet, and to talk openly.',
+        // By the house Venus is in, counted from the Moon sign
+        calVenus: ['You come across at your best. Go out, meet people and say what you feel.', 'Family and home are in focus. A good time to say what you want from a relationship.', 'Calls, messages and short trips bring people closer. Make the first plan yourself.', 'Quiet time at home does your heart good. Spend it with the people who matter.', 'Romance comes easily. Say yes to a date or an outing.', 'Small misunderstandings can grow. Clear them up the same day.', 'Listen first this month, and do not push anyone for an answer.', 'Deep feelings come up. Share them with someone you trust.', 'A trip, a class or a family function can lead to a good meeting.', 'Work takes most of your time. Keep one evening a week for love.', 'Friends bring good news. Do not skip their plans.', 'A quieter month. Rest, and think about what you really want.'],
+        careerTitle: 'A look at your career',
+        careerMonths: function(list) { return 'Good months for new work, interviews or asking for more: ' + list + '.'; },
+        // By Bhagyank, 1 to 9
+        careerAdvice: ['You do well when you lead. Take on one job that carries your name, and ask others for their view before you decide.', 'You work best with people. Pick a team you trust, and do not take every remark to heart.', 'You explain things well. Teaching, advising or planning suits you. Finish one thing before you start the next.', 'You see what others miss. Use it to fix an old problem at work, and keep your papers in order.', 'You talk and sell with ease. Work that involves people or travel suits you. Avoid changing plans too often.', 'You have an eye for beauty and for people. Design, hospitality or care work suits you. Put a fair price on your time.', 'You think deeply. Research, writing or technical work suits you. Show your work to others sooner.', 'You grow slowly and surely. Stay with one skill this year, and do not measure yourself against others.', 'You have energy and courage. Work with clear targets suits you. Wait a day before you reply in anger.'],
+        peekCareer: 'Career: your good months and advice',
+        payItemCal: '12-month love and marriage calendar, and career advice',
         repSec1: 'Looks and personality',
         repSec2: 'Where and when you may meet',
         repSec3: 'Advice for you',
@@ -1167,6 +1214,18 @@
         repLbl4: 'शुभ महीना',
         repAstro1Lbl: 'ग्रह और तत्व',
         repAstro2Lbl: 'अंक, दिन और रंग',
+        calTitle: 'प्यार और शादी का कैलेंडर',
+        calLevels: { best: 'सबसे अच्छा', good: 'अच्छा', steady: 'सामान्य', slow: 'धीरे चलें' },
+        calGuru: 'घर में शादी की बात करने के लिए अच्छा महीना।',
+        calHow: 'यह आपकी चंद्र राशि से शुक्र और गुरु की स्थिति देखकर बना है। मनोरंजन के लिए है, कोई वादा नहीं।',
+        calCount: function(best, good) { return 'बंद महीनों में: ' + (best ? '1 सबसे अच्छा महीना' + (good ? ' और ' : '') : '') + (good ? good + (good === 1 ? ' अच्छा महीना' : ' अच्छे महीने') : '') + '।'; },
+        calBest: 'आपकी राशि और अंक, दोनों इसी महीने की ओर इशारा करते हैं। मिलने और खुलकर बात करने का समय रखें।',
+        calVenus: ['इस महीने आपका असर सबसे अच्छा रहेगा। बाहर निकलें, लोगों से मिलें और दिल की बात कहें।', 'परिवार और घर पर ध्यान रहेगा। रिश्ते से आप क्या चाहते हैं, यह बताने का अच्छा समय है।', 'फ़ोन, मैसेज और छोटी यात्राएँ लोगों को करीब लाती हैं। पहला प्लान खुद बनाएँ।', 'घर का सुकून दिल को अच्छा लगेगा। यह समय अपने खास लोगों के साथ बिताएँ।', 'रोमांस के लिए आसान महीना। डेट या घूमने के प्लान को हाँ कहें।', 'छोटी गलतफ़हमी बढ़ सकती है। उसी दिन बात करके सुलझा लें।', 'इस महीने पहले सुनें, और किसी पर जवाब के लिए दबाव न डालें।', 'गहरी भावनाएँ सामने आएँगी। किसी भरोसेमंद इंसान से बाँटें।', 'कोई यात्रा, क्लास या परिवार का फ़ंक्शन अच्छी मुलाकात करा सकता है।', 'काम में ज़्यादा समय जाएगा। हफ़्ते की एक शाम प्यार के लिए रखें।', 'दोस्तों से अच्छी खबर मिल सकती है। उनके प्लान न छोड़ें।', 'थोड़ा शांत महीना। आराम करें और सोचें कि आप सच में क्या चाहते हैं।'],
+        careerTitle: 'करियर की झलक',
+        careerMonths: function(list) { return 'नया काम, इंटरव्यू या बढ़ोतरी की बात के लिए अच्छे महीने: ' + list + '।'; },
+        careerAdvice: ['आगे रहकर काम करना आपको सूट करता है। एक काम की पूरी ज़िम्मेदारी लें, और फ़ैसले से पहले दूसरों की राय पूछें।', 'लोगों के साथ आप सबसे अच्छा काम करते हैं। भरोसे की टीम चुनें, और हर बात दिल पर न लें।', 'आप बातें अच्छे से समझाते हैं। पढ़ाना, सलाह देना या प्लानिंग आपको सूट करती है। एक काम पूरा करके ही अगला शुरू करें।', 'आप वह देख लेते हैं जो दूसरों से छूट जाता है। इससे काम की कोई पुरानी दिक्कत सुलझाएँ, और कागज़ात संभालकर रखें।', 'बात करना और बेचना आपके लिए आसान है। लोगों या यात्रा से जुड़ा काम सूट करता है। प्लान बार-बार न बदलें।', 'आपको सुंदरता और लोगों की अच्छी समझ है। डिज़ाइन, होटल या देखभाल का काम सूट करता है। अपने समय की सही कीमत लें।', 'आप गहराई से सोचते हैं। रिसर्च, लेखन या टेक्निकल काम सूट करता है। अपना काम लोगों को जल्दी दिखाएँ।', 'आप धीरे लेकिन पक्का बढ़ते हैं। इस साल एक ही हुनर पर टिके रहें, और दूसरों से तुलना न करें।', 'आपमें ऊर्जा और हिम्मत है। साफ़ लक्ष्य वाला काम सूट करता है। गुस्से में जवाब देने से पहले एक दिन रुकें।'],
+        peekCareer: 'करियर: आपके अच्छे महीने और सलाह',
+        payItemCal: '12 महीने का प्यार और शादी का कैलेंडर, और करियर की सलाह',
         repSec1: 'रूप-रंग और स्वभाव',
         repSec2: 'आप कहाँ और कब मिल सकते हैं',
         repSec3: 'आपके लिए सलाह',
@@ -1676,6 +1735,68 @@
         lagna: city ? RASHI_KEYS[Math.floor(risingLongitude(jd, city.lat, city.lon) / 30)] : null
       };
     }
+    // Orbits from JPL's table for 1800 to 2050: a, e, inclination, mean longitude, perihelion, node, then the change of each per century
+    var ORBITS = {
+      earth: [1.00000261, 0.01671123, -0.00001531, 100.46457166, 102.93768193, 0, 0.00000562, -0.00004392, -0.01294668, 35999.37244981, 0.32327364, 0],
+      venus: [0.72333566, 0.00677672, 3.39467605, 181.9790995, 131.60246718, 76.67984255, 0.0000039, -0.00004107, -0.0007889, 58517.81538729, 0.00268329, -0.27769418],
+      jupiter: [5.202887, 0.04838624, 1.30439695, 34.39644051, 14.72847983, 100.47390909, -0.00011607, -0.00013253, -0.00183714, 3034.74612775, 0.21252668, 0.20469106]
+    };
+    function orbitPosition(name, jd) {
+      var T = (jd - 2451545) / 36525, k = [0, 1, 2, 3, 4, 5].map(function(i) { return ORBITS[name][i] + ORBITS[name][i + 6] * T; });
+      var M = norm360(k[3] - k[4]), E = M, w = k[4] - k[5];
+      for (var i = 0; i < 8; i++) E = M + k[1] * 180 / Math.PI * sinDeg(E);
+      var x = k[0] * (cosDeg(E) - k[1]), y = k[0] * Math.sqrt(1 - k[1] * k[1]) * sinDeg(E);
+      var u = x * cosDeg(w) - y * sinDeg(w), v = x * sinDeg(w) + y * cosDeg(w);
+      return [u * cosDeg(k[5]) - v * cosDeg(k[2]) * sinDeg(k[5]), u * sinDeg(k[5]) + v * cosDeg(k[2]) * cosDeg(k[5])];
+    }
+    // The sign (0 to 11) that 'sun', 'venus' or 'jupiter' stands in, seen from the Earth
+    function planetSign(name, jd) {
+      var e = orbitPosition('earth', jd), p = name === 'sun' ? [0, 0] : orbitPosition(name, jd);
+      // These orbits are measured from the year 2000, so the ayanamsa of 2000 fits
+      return Math.floor(norm360(Math.atan2(p[1] - e[1], p[0] - e[0]) * 180 / Math.PI - ayanamsa(2451545)) / 30);
+    }
+    // Twelve months: { month: 0-11, year, level, venus: house 1-12, guru, career }
+    function getCalendar() {
+      if (!answers.calFrom) {
+        // Late in a month the calendar starts with the next one. Kept with the answers, so the paid report shows the same months.
+        var now = new Date();
+        if (now.getDate() > 20) now = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+        answers.calFrom = now.getFullYear() + '-' + pad2(now.getMonth() + 1);
+      }
+      var from = answers.calFrom.split('-').map(Number), key = VEDIC_RASHI[answers.rashi] ? answers.rashi : 'Tula', r = VEDIC_RASHI[key];
+      var moon = RASHI_KEYS.indexOf(key), lucky = r.monthsEn[(getMulank(answers.dob) + getBhagyank(answers.dob)) % r.monthsEn.length], out = [];
+      for (var i = 0; i < 12; i++) {
+        var m = (from[1] - 1 + i) % 12, y = from[0] + Math.floor((from[1] - 1 + i) / 12), jd = julianDay(y + '-' + pad2(m + 1) + '-20', 12);
+        var house = function(name) { return (planetSign(name, jd) - moon + 12) % 12 + 1; }, v = house('venus');
+        var level = [6, 7, 10].indexOf(v) >= 0 ? 'slow' : [1, 5, 9, 11].indexOf(v) >= 0 ? 'good' : 'steady';
+        r.monthsEn.forEach(function(name) {
+          if (name.slice(0, 3) !== MONTHS_EN[m]) return;
+          if (name === lucky) level = 'best'; else if (level === 'steady') level = 'good';
+        });
+        // Old rules: marriage talks when Jupiter is 2, 5, 7, 9 or 11 from the Moon, work when the Sun is 3, 6, 10 or 11
+        out.push({ month: m, year: y, level: level, venus: v, guru: level !== 'slow' && [2, 5, 7, 9, 11].indexOf(house('jupiter')) >= 0, career: [3, 6, 10, 11].indexOf(house('sun')) >= 0 });
+      }
+      return out;
+    }
+    function monthName(c) { return (currentLang === 'hi' ? MONTHS_HI : MONTHS_EN)[c.month] + ' ' + c.year; }
+    function monthCard(c, open) {
+      var t = i18n[currentLang];
+      return '<div class="month' + (open ? ' open' : '') + '"><div class="month-top"><span>' + monthName(c) + '</span><span class="tag ' + c.level + '">' + t.calLevels[c.level] + '</span></div>' +
+        '<p>' + (c.level === 'best' ? t.calBest : t.calVenus[c.venus - 1]) + '</p>' + (c.guru ? '<p class="guru">' + t.calGuru + '</p>' : '') + '</div>';
+    }
+    function renderCalendar() {
+      var t = i18n[currentLang], cal = getCalendar(), rest = cal.slice(1);
+      var set = function(id, html) { document.getElementById(id).innerHTML = html; }, many = function(level) { return rest.filter(function(c) { return c.level === level; }).length; };
+      var when = monthName(cal[0]) + (currentLang === 'hi' ? ' से ' : ' to ') + monthName(cal[11]);
+      set('peek-cal-when', when); set('report-cal-when', when);
+      set('peek-cal-open', monthCard(cal[0], true));
+      set('peek-cal-locked', rest.map(function(c) {
+        return '<li>' + (currentLang === 'hi' ? MONTHS_HI : MONTHS_EN)[c.month] + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></li>';
+      }).join(''));
+      set('peek-cal-count', t.calCount(many('best'), many('good')));
+      set('report-cal', cal.map(function(c) { return monthCard(c); }).join(''));
+      set('report-career', t.careerMonths(cal.filter(function(c) { return c.career; }).map(function(c) { return (currentLang === 'hi' ? MONTHS_HI : MONTHS_EN)[c.month]; }).join(', ')) + ' ' + t.careerAdvice[getBhagyank(answers.dob) - 1]);
+    }
     function rashiLabel(key) {
       var q = questions.filter(function(x) { return x.id === 'rashi'; })[0];
       return (q.options.filter(function(o) { return o.value === key; })[0] || q.options[0]).label[currentLang];
@@ -2055,6 +2176,7 @@
     }
 
     function prepareReportAndPreview() {
+      renderCalendar();
       handlePaymentClick();
       var profile = getMatchProfile(), t = i18n[currentLang];
       document.getElementById('teaser-initial').textContent = profile.initial;
