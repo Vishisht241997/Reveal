@@ -1,4 +1,4 @@
-// The customer's own sketch, drawn from their photo after a second payment.
+// The second payment, ₹49: three questions answered from the Kundali (ask.js), and the customer's own sketch, drawn from their photo.
 // The photo only passes through: it is never logged, saved or put in a sheet. The finished sketch and frame are.
 var lib = require('./sketch.js');
 
@@ -51,16 +51,21 @@ async function saveNotes(order, changes) {
   }
 }
 
-// A drawing made a moment ago whose answer got lost on the way. Replicate keeps it for about an hour.
-async function findDrawn(id) {
+// What a model made a moment ago, when the answer got lost on the way. Replicate keeps it for about an hour.
+async function findOutput(id) {
   if (!id) return '';
   try {
     var r = await lib.fetchWithTimeout('https://api.replicate.com/v1/predictions/' + encodeURIComponent(id), {
       headers: { Authorization: 'Bearer ' + process.env.REPLICATE_API_TOKEN }
     }, 8000);
     var d = await r.json();
-    var url = Array.isArray(d.output) ? d.output[0] : d.output;
-    if (!r.ok || !url) return '';
+    return r.ok && d.output || '';
+  } catch (e) { return ''; }
+}
+async function findDrawn(id) {
+  var output = await findOutput(id), url = Array.isArray(output) ? output[0] : output;
+  if (!url) return '';
+  try {
     var img = await lib.fetchWithTimeout(url, {}, 10000);
     return img.ok ? Buffer.from(await img.arrayBuffer()).toString('base64') : '';
   } catch (e) { return ''; }
@@ -147,4 +152,4 @@ function savePicture(notes, paymentId, what, redrawn, base64) {
   });
 }
 
-module.exports = { canSell: canSell, recordPaid: recordPaid, savePicture: savePicture, PROMPT: PROMPT, MODEL: MODEL, cleanPhoto: cleanPhoto, loadSelfOrder: loadSelfOrder, saveNotes: saveNotes, drawSelf: drawSelf, MAX_EMAILS: MAX_EMAILS };
+module.exports = { canSell: canSell, recordPaid: recordPaid, savePicture: savePicture, PROMPT: PROMPT, MODEL: MODEL, cleanPhoto: cleanPhoto, loadSelfOrder: loadSelfOrder, saveNotes: saveNotes, findOutput: findOutput, drawSelf: drawSelf, MAX_EMAILS: MAX_EMAILS };

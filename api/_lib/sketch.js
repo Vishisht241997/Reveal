@@ -103,9 +103,9 @@ async function loadPaidOrder(paymentId) {
   return { answers: answers, isReturn: Date.now() / 1000 - Number(payment.created_at) > SHEET_REMEMBERS_S };
 }
 
-// One image from a Replicate model, as base64. err.permanent = trying again will not help.
+// Runs a Replicate model and returns the finished prediction. err.permanent = trying again will not help.
 // onId, if given, is told the prediction's id, so that a lost answer can be fetched again.
-async function runModel(model, input, deadline, onId) {
+async function predict(model, input, deadline, onId) {
   var headers = { Authorization: 'Bearer ' + process.env.REPLICATE_API_TOKEN };
   var left = function() { return Math.max(1000, deadline - Date.now()); };
 
@@ -129,14 +129,19 @@ async function runModel(model, input, deadline, onId) {
     if (poll.ok) prediction = await poll.json();
   }
 
-  var imageUrl = Array.isArray(prediction.output) ? prediction.output[0] : prediction.output;
-  if (!imageUrl) {
+  if (!prediction.output || !prediction.output.length) {
     var failed = new Error('Replicate prediction ' + prediction.status);
     failed.refused = prediction.status === 'failed';
     throw failed;
   }
+  return prediction;
+}
 
-  var img = await fetchWithTimeout(imageUrl, {}, Math.min(10000, left()));
+// One image from a Replicate model, as base64
+async function runModel(model, input, deadline, onId) {
+  var output = (await predict(model, input, deadline, onId)).output;
+  var imageUrl = Array.isArray(output) ? output[0] : output;
+  var img = await fetchWithTimeout(imageUrl, {}, Math.min(10000, Math.max(1000, deadline - Date.now())));
   if (!img.ok) throw new Error('Image download HTTP ' + img.status);
   return Buffer.from(await img.arrayBuffer()).toString('base64');
 }
@@ -250,7 +255,7 @@ module.exports = {
   leadsScriptKnows: leadsScriptKnows,
   sleep: sleep,
   fetchWithTimeout: fetchWithTimeout,
-  runModel: runModel,
+  runModel: runModel, predict: predict,
   razorpayGet: razorpayGet,
   loadPaidOrder: loadPaidOrder,
   generateSketch: generateSketch,

@@ -90,7 +90,7 @@
     h2 { font-size: 27px; }
     h3 { font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; }
     img, svg, canvas { display: block; }
-    button, input, select { font: inherit; color: inherit; touch-action: manipulation; }
+    button, input, select, textarea { font: inherit; color: inherit; touch-action: manipulation; }
     button { background: none; border: 0; padding: 0; cursor: pointer; }
     :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
     .hidden { display: none !important; }
@@ -396,6 +396,40 @@
     .locked { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
     .locked li { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; font-weight: 500; }
     .locked svg { flex: none; width: 15px; height: 15px; color: var(--muted); }
+
+    /* Their own questions */
+    .ask-jump { display: block; width: 100%; max-width: 320px; margin: 24px auto 0; padding: 14px 18px; border-radius: 16px; background: var(--blue-tint); color: var(--blue-dark); font-weight: 600; line-height: 1.35; text-align: center; }
+    .ask { margin-top: 40px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); overflow: hidden; }
+    .ask-sky { display: grid; grid-template-columns: 108px 1fr; gap: 16px; align-items: center; padding: 22px 18px; background: #141b3c; color: #f3efe4; }
+    .ask-sky h3 { font-size: 22px; line-height: 1.3; }
+    .ask-sky p { margin-top: 6px; font-size: 15px; color: #b9bfd6; }
+    .ask-sky .k-line { stroke: #d9b877; }
+    .ask-sky .k-seventh { fill: #f4bf55; fill-opacity: .2; }
+    .ask-sky .k-sign { display: none; }
+    .ask-sky .k-planet { font-size: 20px; }
+    #ask-form { padding: 20px 18px 0; }
+    #ask-form label { display: block; margin-bottom: 8px; font-weight: 600; }
+    textarea.field { display: block; padding: 13px 16px; line-height: 1.45; resize: none; }
+    .ask-left { margin-bottom: 14px; font-weight: 600; color: var(--blue); }
+    .ask-try { margin-top: 14px; font-size: 14px; color: var(--muted); }
+    #ask-chips { margin-top: 8px; }
+    #ask-chips button { padding: 8px 14px; text-align: left; line-height: 1.3; }
+    #ask-go { margin-top: 18px; }
+    .ask .ticks { margin: 18px 0 0; }
+    .ask > .note { padding: 16px 18px 20px; font-size: 13px; }
+    .ask-example { margin-top: 14px; border-top: 1px solid var(--line); }
+    .ask-example summary { padding: 14px 0; font-weight: 500; cursor: pointer; }
+    .ask-help { margin-top: 16px; padding: 16px; border-radius: 14px; background: #fdf4e3; }
+    .ask-help a { display: block; margin-top: 10px; padding: 11px 16px; border-radius: 12px; background: var(--card); border: 1px solid #ecd9b0; font-weight: 600; color: var(--ink); text-decoration: none; }
+    .ask-help p + p { margin-top: 8px; font-size: 14px; color: var(--muted); }
+    .ask-wait { padding: 30px 18px 14px; text-align: center; }
+    .ask-wait .spin { margin: 0 auto 14px; }
+    .reply { padding: 20px 18px; border-bottom: 1px solid var(--line); }
+    .ask-example .reply { padding: 0 0 6px; border: 0; }
+    .reply .q { font-size: 14px; color: var(--muted); }
+    .reply .short { margin-top: 6px; font-size: 19px; font-weight: 600; line-height: 1.4; }
+    .reply ul { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .reply h4 { margin: 14px 0 2px; font-size: 14px; font-weight: 600; color: var(--blue); }
 
     /* The customer's own sketch */
     .pair { margin-top: 34px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
@@ -819,16 +853,7 @@
         </div>
         <p id="email-error" class="err hidden" role="alert"></p>
       </div>
-      <div id="self-offer" class="pair hidden">
-        <h3 id="self-offer-title"></h3>
-        <p id="self-offer-text"></p>
-        <div class="duo" id="self-offer-duo">
-          <div><div class="art you" data-t="selfYour"></div><span id="self-offer-name"></span></div>
-          <div><div class="art"><img id="self-offer-img" alt="" /></div><span data-t="selfMate"></span></div>
-        </div>
-        <button id="self-offer-btn" type="button" class="btn" onclick="openSelf()"></button>
-        <p id="self-offer-note" class="note" data-t="selfKeep"></p>
-      </div>
+      <button id="ask-jump" type="button" class="ask-jump hidden" onclick="document.getElementById('ask-box').scrollIntoView({ behavior: 'smooth' })"></button>
       <div class="report">
         <dl class="facts">
           <div id="report-chart" style="display: contents;"></div>
@@ -858,6 +883,37 @@
         <article><h3 data-t="repSec1"></h3><p id="report-personality"></p></article>
         <article><h3 data-t="repSec2"></h3><p id="report-meeting"></p></article>
         <article><h3 data-t="repSec3"></h3><p id="report-advice"></p></article>
+      </div>
+      <!-- Their own questions, answered from the Kundali. The own sketch comes free with it. -->
+      <div id="ask-box" class="ask hidden">
+        <div class="ask-sky">
+          <div id="ask-chart"></div>
+          <div><h3 id="ask-title"></h3><p id="ask-text"></p></div>
+        </div>
+        <div id="ask-list"></div>
+        <div id="ask-wait" class="ask-wait hidden"><div class="spin"></div><p data-t="askWait"></p></div>
+        <div id="ask-form">
+          <p id="ask-left" class="ask-left"></p>
+          <label for="ask-input" id="ask-label"></label>
+          <textarea id="ask-input" class="field" rows="3" maxlength="200" oninput="typeQuestion()"></textarea>
+          <p id="ask-try" class="ask-try" data-t="askTry"></p>
+          <div class="chips" id="ask-chips"></div>
+          <div id="ask-help" class="ask-help hidden" role="alert"></div>
+          <button id="ask-go" type="button" class="btn" onclick="goAsk()"></button>
+          <p id="ask-error" class="err center hidden" role="alert"></p>
+          <ul class="ticks" id="ask-ticks"><li data-t="askGet1"></li><li data-t="askGet2"></li><li data-t="askGet3"></li></ul>
+          <details class="ask-example" id="ask-example"><summary data-t="askExample"></summary><div id="ask-example-body"></div></details>
+        </div>
+        <p class="note" data-t="askNote"></p>
+      </div>
+      <div id="self-offer" class="pair hidden">
+        <h3 id="self-offer-title"></h3>
+        <p id="self-offer-text"></p>
+        <div class="duo" id="self-offer-duo">
+          <div><div class="art you" data-t="selfYour"></div><span id="self-offer-name"></span></div>
+          <div><div class="art"><img id="self-offer-img" alt="" /></div><span data-t="selfMate"></span></div>
+        </div>
+        <button id="self-offer-btn" type="button" class="btn" onclick="openSelf()"></button>
       </div>
       <button type="button" class="btn-line" style="margin-top: 36px;" onclick="newQuiz()" data-t="restartBtn"></button>
     </section>
@@ -1256,11 +1312,42 @@
         sketchPending: 'Your payment is safe. The sketch is taking longer than usual.',
         sketchRetryBtn: 'Try again',
         sketchHelp: function(id) { return 'If it still does not appear, WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
-        selfTitle: function(male) { return 'Want to see yourself next to ' + (male ? 'him' : 'her') + '?'; },
-        selfText: 'Add your photo. We draw you in the same pencil style and put you both in one frame.',
+        askJump: function(p) { return 'Ask your own 3 questions for ₹' + p; }, askJumpPaid: 'Go to my questions',
+        askTitle: 'You have read your report. Now ask what is on your mind.', askTitlePaid: 'Your questions, answered',
+        askText: 'Marriage, love, work or family. The answer comes from your own Kundali, in seconds.',
+        askDasha: function(d) { return 'You are in ' + d + '. Ask what it means for you.'; },
+        askLabel: 'Your question', askPh: 'Write it in your own words, in English or Hindi', askTry: 'Or tap one of these:',
+        askPay: function(p) { return 'Get my 3 answers for ₹' + p; }, askSend: 'Get my answer', askAgain: 'Try again',
+        askGet1: 'Three questions. The first answer comes right after you pay.',
+        askGet2: 'Each answer: a straight reply, the reason in your Kundali, good months and one tip.',
+        askGet3: 'Free with it: your own pencil sketch, in one frame with your soulmate.',
+        askExample: 'See an example answer',
+        askExampleIs: { q: 'Should I change my job or wait?', short: 'Look around now, and make the move around June or July.', why: 'Venus rules your 10th house (work) and sits in your 1st house, so your own name brings you work. In June and July the Sun is well placed from your Moon sign.', months: [6, 7], tip: 'Update your CV this week, and resign only when you have the new offer in writing.' },
+        askNote: 'AI writes the answers from your Kundali. For entertainment, not a promise. We do not answer questions on health, court cases or where to invest.',
+        askWait: 'Reading your Kundali for this question...',
+        askLeft: function(n) { return n === 1 ? '1 question left' : n + ' questions left'; }, askDone: 'All three questions are answered. They stay saved on this phone.',
+        askWhy: 'Why, in your Kundali', askMonths: 'Good months', askTip: 'What you can do',
+        askErr: { empty: 'Please write your question first.', busy: 'Your payment is safe, but the answer did not come through. Please tap again.' },
+        askErrUsed: function(id) { return 'No more answers can be made for this payment. If something is missing, WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
+        askNotCounted: 'This was not counted. You can ask another question.',
+        askHelp: {
+          care: 'This sounds very heavy, and you do not have to carry it alone. Please talk to someone now. If you are in danger, call 112 or ask someone close to stay with you.',
+          safety: 'Nobody has the right to hurt or threaten you. You can get help today, and it is private. If you are in danger right now, call 112.',
+          health: 'Health, pregnancy and life span are not things a Kundali should decide. Please ask a doctor you trust.',
+          legal: 'We cannot tell how a case will end. A lawyer who knows your papers can guide you. If cost is a problem, free legal aid is available on 15100.',
+          invest: 'We do not say where to put money, or whether to take a loan. Please ask a registered adviser, and never invest what you cannot afford to lose.',
+          no: 'This is not something we can answer from a Kundali. Try a question about your own love, family or work.'
+        },
+        askCall: { care: [['14416', 'Call Tele-MANAS: 14416 (free, day and night)'], ['112', 'Emergency: 112']], safety: [['181', 'Women’s helpline: 181 (free, day and night)'], ['112', 'Emergency: 112']] },
+        askChips: {
+          Single: ['When could I get married?', 'Love marriage or arranged?', 'Should I change my job or wait?', 'What kind of person suits me?'],
+          Talking: ['Is this the right person for me?', 'When should I tell them how I feel?', 'When could I get married?', 'Should I change my job or wait?'],
+          'In a relationship': ['Can this relationship lead to marriage?', 'When should we talk to our families?', 'Why do we argue, and what helps?', 'Should I change my job or wait?'],
+          Married: ['When will there be more peace at home?', 'How can we feel close again?', 'Which months suit a big decision at home?', 'Should I change my job or wait?'],
+          Healing: ['When will I be ready for love again?', 'How do I let go of the past?', 'When could someone new come into my life?', 'Should I change my job or wait?']
+        },
+        selfFreeTitle: 'Your free sketch is waiting', selfFreeText: 'Add your photo. We draw you in the same pencil style and put you both in one frame.', selfFreeBtn: 'Make my free sketch',
         selfYour: 'Your sketch', selfMate: 'Future soulmate',
-        selfBuy: function(price) { return 'Add my sketch for ₹' + price; },
-        selfKeep: 'Your soulmate sketch and report stay yours either way.',
         selfReadyTitle: 'Your picture together', selfReadyText: 'It is saved on this phone.', selfReadyBtn: 'Open our picture',
         selfPaidTitle: 'Your sketch is paid for', selfPaidText: 'Add your photo and we will draw it.', selfPaidBtn: 'Continue with my sketch',
         selfPickTitle: 'Add your photo', selfRedrawTitle: 'Redraw your sketch',
@@ -1276,10 +1363,9 @@
         selfOkOwn: 'This is my own photo and I am 18 or older.',
         selfOkAi: 'I agree that Reveal\'s AI partner draws my sketch from this photo. The partner may keep the photo and use it to improve its AI.',
         selfSafe: 'We do not save your photo.',
-        selfSafeText: 'It stays on your device until you pay. We save only the finished sketch.',
-        selfPay: function(price) { return 'Pay ₹' + price + ' and draw me'; },
+        selfSafeText: 'It stays on your device until you tap the button. We save only the finished sketch.',
         selfDraw: 'Draw my sketch', selfRedrawGo: 'Redraw for free',
-        selfNote: 'Not a good likeness? You get one free redraw.', selfPaidNote: 'Already paid. There is no extra charge.',
+        selfPaidNote: 'Already paid. There is no extra charge.',
         selfDrawing: 'Drawing your sketch', selfDrawingText: 'This usually takes less than a minute. Please keep this page open.',
         selfDone: function(name) { return name + ', here you are together'; },
         selfDownload: 'Download picture', selfShare: 'Share on WhatsApp',
@@ -1296,7 +1382,7 @@
         selfErrUsed: function(id) { return 'This sketch cannot be drawn again. Please WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
         selfErrEmail: 'The email could not be sent. Please download the picture.',
         legal: {
-          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. We use your name, birth details, WhatsApp number and quiz answers, and your email if you give one, to make and send your sketch and report. We also see at which step an order stopped, so that we can improve the site. We do not sell your personal information.</p><p><b>If you order your own sketch.</b> Your photo stays on your device until you pay. Our AI partner then draws your sketch from it. We do not save your photo. The partner may keep it and use it to improve its AI. We save the finished sketch and your picture together in our records, with your name, WhatsApp number and payment ID. We email them only if you ask. Please use only your own photo, and only if you are 18 or older.</p>' },
+          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. We use your name, birth details, WhatsApp number and quiz answers, and your email if you give one, to make and send your sketch and report. We also see at which step an order stopped, so that we can improve the site. We do not sell your personal information.</p><p><b>If you ask your own questions.</b> Our AI partner gets your question, your chart, your age and a few quiz answers, to write the reply. It does not get your name, number or email. The partner may keep them for some time. We do not save your questions in our records. They stay on your device. Please do not write other people’s private details.</p><p><b>If you want your own sketch.</b> Your photo stays on your device until you ask us to draw. Our AI partner then draws your sketch from it. We do not save your photo. The partner may keep it and use it to improve its AI. We save the finished sketch and your picture together in our records, with your name, WhatsApp number and payment ID. We email them only if you ask. Please use only your own photo, and only if you are 18 or older.</p>' },
           terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal. All portraits and love reports on Reveal are digital art intended for entertainment purposes only and do not guarantee real-world matchmaking or predictions.</p><p>City list from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>' },
           refund: { title: 'Refund & Cancellation Policy', body: '<p>Digital downloads are generally non-refundable once unlocked. If payment is deducted and technical issues prevent unlocking, a full refund is processed within 7 working days.</p>' },
           contact: { title: 'Contact Us', body: '<p>For any support, order help, or questions, reach out to us:<br/><br/><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>Email:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>Website:</strong> thereveal.store • India</p>' }
@@ -1523,11 +1609,42 @@
         sketchPending: 'आपका पेमेंट सुरक्षित है। स्केच बनने में थोड़ा ज़्यादा समय लग रहा है।',
         sketchRetryBtn: 'दोबारा कोशिश करें',
         sketchHelp: function(id) { return 'अगर स्केच फिर भी न आए, तो यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
-        selfTitle: function() { return 'खुद को उनके साथ देखना चाहेंगे?'; },
-        selfText: 'अपनी फोटो दें। हम उसी पेंसिल स्टाइल में आपका स्केच बनाकर आप दोनों को एक फ्रेम में लगा देंगे।',
+        askJump: function(p) { return 'अपने 3 सवाल पूछें, सिर्फ ₹' + p + ' में'; }, askJumpPaid: 'मेरे सवालों पर जाएँ',
+        askTitle: 'रिपोर्ट पढ़ ली? अब मन की बात पूछिए।', askTitlePaid: 'आपके सवाल, आपके जवाब',
+        askText: 'शादी, प्यार, करियर या परिवार। जवाब आपकी अपनी कुंडली से, कुछ ही सेकंड में।',
+        askDasha: function(d) { return 'अभी आपकी दशा है: ' + d + '। पूछिए, इसमें आपके लिए क्या है।'; },
+        askLabel: 'आपका सवाल', askPh: 'अपने शब्दों में लिखें, हिंदी या English में', askTry: 'या इनमें से कोई चुनें:',
+        askPay: function(p) { return '₹' + p + ' में मेरे 3 जवाब पाएँ'; }, askSend: 'जवाब पाएँ', askAgain: 'दोबारा कोशिश करें',
+        askGet1: 'तीन सवाल। पहला जवाब पेमेंट के तुरंत बाद।',
+        askGet2: 'हर जवाब में: सीधी बात, कुंडली में उसकी वजह, अच्छे महीने और एक सलाह।',
+        askGet3: 'साथ में मुफ़्त: आपका अपना पेंसिल स्केच, सोलमेट के साथ एक ही फ्रेम में।',
+        askExample: 'एक जवाब का उदाहरण देखें',
+        askExampleIs: { q: 'जॉब बदलूँ या अभी रुकूँ?', short: 'अभी से तलाश शुरू करें, और बदलाव जून या जुलाई के आसपास करें।', why: 'आपके दसवें घर (काम) का स्वामी शुक्र पहले घर में है, इसलिए आपकी अपनी पहचान से काम मिलता है। जून और जुलाई में सूर्य आपकी चंद्र राशि से अच्छी जगह पर है।', months: [6, 7], tip: 'इसी हफ़्ते CV ठीक करें, और नया ऑफ़र लिखित में मिलने के बाद ही इस्तीफ़ा दें।' },
+        askNote: 'जवाब AI आपकी कुंडली से लिखता है। मनोरंजन के लिए, वादा नहीं। सेहत, कोर्ट-केस और पैसा कहाँ लगाएँ, इन सवालों के जवाब हम नहीं देते।',
+        askWait: 'इस सवाल के लिए आपकी कुंडली देखी जा रही है...',
+        askLeft: function(n) { return n + ' सवाल बाकी'; }, askDone: 'तीनों सवालों के जवाब मिल गए। ये इसी फोन में सेव हैं।',
+        askWhy: 'कुंडली में वजह', askMonths: 'अच्छे महीने', askTip: 'आप क्या कर सकते हैं',
+        askErr: { empty: 'पहले अपना सवाल लिखें।', busy: 'आपका पेमेंट सुरक्षित है, पर जवाब नहीं आ पाया। कृपया दोबारा दबाएँ।' },
+        askErrUsed: function(id) { return 'इस पेमेंट पर और जवाब नहीं बन सकते। कुछ छूट गया हो, तो यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
+        askNotCounted: 'यह सवाल गिना नहीं गया। आप दूसरा सवाल पूछ सकते हैं।',
+        askHelp: {
+          care: 'यह बोझ बहुत भारी लग रहा है, और इसे अकेले उठाने की ज़रूरत नहीं है। कृपया अभी किसी से बात करें। अगर खतरा महसूस हो, तो 112 पर कॉल करें या किसी अपने को पास बुला लें।',
+          safety: 'किसी को भी आपको चोट पहुँचाने या डराने का हक़ नहीं है। मदद आज ही मिल सकती है, और बात निजी रहती है। अभी खतरा हो, तो 112 पर कॉल करें।',
+          health: 'सेहत, गर्भ और उम्र की बातें कुंडली से तय नहीं करनी चाहिए। कृपया किसी भरोसेमंद डॉक्टर से पूछें।',
+          legal: 'केस का नतीजा हम नहीं बता सकते। जो वकील आपके कागज़ देख चुका हो, वही सही सलाह देगा। खर्च की दिक्कत हो, तो 15100 पर मुफ़्त कानूनी मदद मिलती है।',
+          invest: 'पैसा कहाँ लगाएँ या लोन लें या नहीं, यह हम नहीं बताते। कृपया रजिस्टर्ड सलाहकार से पूछें, और उतना ही लगाएँ जितना खोने पर दिक्कत न हो।',
+          no: 'इसका जवाब कुंडली से नहीं दिया जा सकता। अपने प्यार, परिवार या काम के बारे में पूछें।'
+        },
+        askCall: { care: [['14416', 'टेली-मानस पर कॉल करें: 14416 (मुफ़्त, दिन-रात)'], ['112', 'इमरजेंसी: 112']], safety: [['181', 'महिला हेल्पलाइन: 181 (मुफ़्त, दिन-रात)'], ['112', 'इमरजेंसी: 112']] },
+        askChips: {
+          Single: ['मेरी शादी कब के आसपास हो सकती है?', 'लव मैरिज होगी या अरेंज?', 'जॉब बदलूँ या अभी रुकूँ?', 'मेरे लिए कैसा साथी ठीक रहेगा?'],
+          Talking: ['क्या यह इंसान मेरे लिए सही है?', 'दिल की बात कब कहूँ?', 'मेरी शादी कब के आसपास हो सकती है?', 'जॉब बदलूँ या अभी रुकूँ?'],
+          'In a relationship': ['क्या यह रिश्ता शादी तक जा सकता है?', 'घर वालों से बात कब करें?', 'हमारी बहस क्यों होती है, क्या करें?', 'जॉब बदलूँ या अभी रुकूँ?'],
+          Married: ['घर में शांति कब तक बढ़ेगी?', 'हम फिर से करीब कैसे आएँ?', 'घर के बड़े फ़ैसले के लिए कौन से महीने अच्छे हैं?', 'जॉब बदलूँ या अभी रुकूँ?'],
+          Healing: ['फिर से प्यार के लिए अच्छा समय कब है?', 'पुरानी बातें कैसे भूलूँ?', 'नया इंसान कब आ सकता है?', 'जॉब बदलूँ या अभी रुकूँ?']
+        },
+        selfFreeTitle: 'आपका मुफ़्त स्केच बाकी है', selfFreeText: 'अपनी फोटो दें। हम उसी पेंसिल स्टाइल में आपका स्केच बनाकर आप दोनों को एक फ्रेम में लगा देंगे।', selfFreeBtn: 'मेरा मुफ़्त स्केच बनाएँ',
         selfYour: 'आपका स्केच', selfMate: 'फ्यूचर सोलमेट',
-        selfBuy: function(price) { return '₹' + price + ' में मेरा स्केच जोड़ें'; },
-        selfKeep: 'आपका सोलमेट स्केच और रिपोर्ट हर हाल में आपके ही रहेंगे।',
         selfReadyTitle: 'आप दोनों की तस्वीर', selfReadyText: 'यह इसी फोन में सेव है।', selfReadyBtn: 'हमारी तस्वीर खोलें',
         selfPaidTitle: 'आपके स्केच का पेमेंट हो चुका है', selfPaidText: 'अपनी फोटो दें, हम स्केच बना देंगे।', selfPaidBtn: 'मेरा स्केच बनाएँ',
         selfPickTitle: 'अपनी फोटो दें', selfRedrawTitle: 'अपना स्केच दोबारा बनवाएँ',
@@ -1543,10 +1660,9 @@
         selfOkOwn: 'यह मेरी अपनी फोटो है और मेरी उम्र 18 वर्ष या उससे अधिक है।',
         selfOkAi: 'मैं सहमत हूँ कि Reveal का AI पार्टनर इस फोटो से मेरा स्केच बनाए। पार्टनर फोटो रख सकता है और अपने AI को बेहतर बनाने में इस्तेमाल कर सकता है।',
         selfSafe: 'हम आपकी फोटो सेव नहीं करते।',
-        selfSafeText: 'पेमेंट होने तक यह आपके फोन या लैपटॉप में ही रहती है। हम सिर्फ तैयार स्केच सेव करते हैं।',
-        selfPay: function(price) { return '₹' + price + ' देकर मेरा स्केच बनाएँ'; },
+        selfSafeText: 'बटन दबाने तक यह आपके फोन या लैपटॉप में ही रहती है। हम सिर्फ तैयार स्केच सेव करते हैं।',
         selfDraw: 'मेरा स्केच बनाएँ', selfRedrawGo: 'मुफ़्त में दोबारा बनाएँ',
-        selfNote: 'चेहरा ठीक से न मिले, तो एक बार मुफ़्त में दोबारा बनेगा।', selfPaidNote: 'पेमेंट हो चुका है। और कोई चार्ज नहीं लगेगा।',
+        selfPaidNote: 'पेमेंट हो चुका है। और कोई चार्ज नहीं लगेगा।',
         selfDrawing: 'आपका स्केच बन रहा है', selfDrawingText: 'इसमें आमतौर पर एक मिनट से कम लगता है। कृपया यह पेज खुला रखें।',
         selfDone: function(name) { return name + ', यह रहे आप दोनों साथ'; },
         selfDownload: 'तस्वीर डाउनलोड करें', selfShare: 'WhatsApp पर शेयर करें',
@@ -1563,7 +1679,7 @@
         selfErrUsed: function(id) { return 'यह स्केच अब दोबारा नहीं बन सकता। कृपया यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
         selfErrEmail: 'ईमेल नहीं भेजा जा सका। कृपया तस्वीर डाउनलोड कर लें।',
         legal: {
-          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का सम्मान करते हैं। आपका नाम, जन्म की जानकारी, WhatsApp नंबर, क्विज़ के जवाब, और ईमेल (अगर आप दें) आपका स्केच और रिपोर्ट बनाने और भेजने के लिए हैं। हम यह भी देखते हैं कि ऑर्डर किस स्टेप पर रुका, ताकि साइट को बेहतर बना सकें। हम आपकी जानकारी किसी को नहीं बेचते।</p><p><b>अगर आप अपना स्केच बनवाएँ।</b> पेमेंट होने तक आपकी फोटो आपके फोन या लैपटॉप में ही रहती है। फिर हमारा AI पार्टनर उससे आपका स्केच बनाता है। हम आपकी फोटो सेव नहीं करते। पार्टनर उसे रख सकता है और अपने AI को बेहतर बनाने में इस्तेमाल कर सकता है। हम तैयार स्केच और आप दोनों वाली तस्वीर आपके नाम, WhatsApp नंबर और पेमेंट ID के साथ अपने रिकॉर्ड में रखते हैं। ईमेल सिर्फ आपके कहने पर भेजते हैं। कृपया सिर्फ अपनी फोटो दें, और तभी जब आपकी उम्र 18 वर्ष या उससे अधिक हो।</p>' },
+          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का सम्मान करते हैं। आपका नाम, जन्म की जानकारी, WhatsApp नंबर, क्विज़ के जवाब, और ईमेल (अगर आप दें) आपका स्केच और रिपोर्ट बनाने और भेजने के लिए हैं। हम यह भी देखते हैं कि ऑर्डर किस स्टेप पर रुका, ताकि साइट को बेहतर बना सकें। हम आपकी जानकारी किसी को नहीं बेचते।</p><p><b>अगर आप अपने सवाल पूछें।</b> जवाब लिखने के लिए हमारे AI पार्टनर को आपका सवाल, आपकी कुंडली, आपकी उम्र और क्विज़ के कुछ जवाब मिलते हैं। आपका नाम, नंबर या ईमेल नहीं जाता। पार्टनर इन्हें कुछ समय तक रख सकता है। हम आपके सवाल अपने रिकॉर्ड में नहीं रखते, वे आपके फोन या लैपटॉप में ही रहते हैं। कृपया किसी और की निजी जानकारी न लिखें।</p><p><b>अगर आप अपना स्केच बनवाएँ।</b> जब तक आप स्केच बनाने को न कहें, आपकी फोटो आपके फोन या लैपटॉप में ही रहती है। फिर हमारा AI पार्टनर उससे आपका स्केच बनाता है। हम आपकी फोटो सेव नहीं करते। पार्टनर उसे रख सकता है और अपने AI को बेहतर बनाने में इस्तेमाल कर सकता है। हम तैयार स्केच और आप दोनों वाली तस्वीर आपके नाम, WhatsApp नंबर और पेमेंट ID के साथ अपने रिकॉर्ड में रखते हैं। ईमेल सिर्फ आपके कहने पर भेजते हैं। कृपया सिर्फ अपनी फोटो दें, और तभी जब आपकी उम्र 18 वर्ष या उससे अधिक हो।</p>' },
           terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए। यहाँ दिखाए गए सभी पोर्ट्रेट और लव रिपोर्ट डिजिटल कला हैं और केवल मनोरंजन के लिए हैं।</p><p>शहरों की सूची: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>' },
           refund: { title: 'रिफंड पॉलिसी', body: '<p>डिजिटल डाउनलोड अनलॉक होने के बाद सामान्यतः रिफंड योग्य नहीं होते। यदि पेमेंट कटने के बाद तकनीकी समस्या से स्केच न खुले, तो 7 कार्यदिवसों में पूरा रिफंड कर दिया जाएगा।</p>' },
           contact: { title: 'संपर्क करें', body: '<p>किसी भी सहायता या ऑर्डर से जुड़े सवाल के लिए संपर्क करें:<br/><br/><strong>फोन / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>ईमेल:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>वेबसाइट:</strong> thereveal.store • भारत</p>' }
@@ -1669,7 +1785,7 @@
     }
     // The server decides the price; this only shows it. Keep it equal to PRICE_RUPEES in api/create-order.js.
     var price = 21;
-    var selfPrice = 49; // the customer's own sketch, SELF_PRICE_RUPEES in the same file
+    var selfPrice = 49; // three questions and the customer's own sketch, SELF_PRICE_RUPEES in the same file
     function showPrice() {
       document.getElementById('price-now').textContent = '₹' + price;
       document.getElementById('offer-title').textContent = i18n[currentLang].offerTitle(price);
@@ -2535,6 +2651,67 @@
         career: byOldTexts() ? careerReading(cal, names) : t.careerMonths(cal.filter(function(c) { return c.career; }).map(function(c) { return names[c.month]; }).join(', ')) + ' ' + t.careerAdvice[getBhagyank(answers.dob) - 1]
       };
     }
+    // ---- What the customer's own questions are answered from. api/_lib/ask.js runs this too. ----
+    // Words that ask for help, not for a reading: 'care' (may want to die) or 'safety' (someone hurts them), else ''.
+    // Checked before a payment and again before the AI, which looks for the rest.
+    function needsHelp(text) {
+      var s = String(text || '').toLowerCase().replace(/[’']/g, '').replace(/\s+/g, ' ');
+      if (/suicid|sucid|kill (my ?self|me\b)|end (my|this) life|(want|wish|going) to die|(dont|do not|no longer) want to (live|be alive)|no reason to live|self.?harm|(hurt|cut|harm)(ing)? my ?self|better off dead/.test(s) ||
+        /khud ?kh?u?shi|aa?t?m[ae]? ?hat[yh]+a|\bmarn[ae] (chah|ka man|ka mann|hai mujhe)|mar (ja(u|oo|au)n?|jana|jaana) ?(\b|chah)|mann? karta hai mar|(jeen|jin)[ae] (nahi|nhi|nai|ka mann? nahi|ka mann? nhi)|jaan (de du|dene ka|dena chah)|(zindagi|jindagi|life) (khatam|khtm) kar/.test(s) ||
+        /आत्म ?हत्या|ख[़]?ुद ?कु?शी|मरना (चाह|है)|मर ज(ाऊ|ाना चाह)|मरने का मन|जीना नहीं|जीने का मन नहीं|जान दे (दूँ|दूं|दू|ने का मन)|(ज़|ज|ज़)िंदगी ख(त|़त)्म कर/.test(s)) return 'care';
+      if (/(husband|wife|boyfriend|girlfriend|partner|in.?laws|he|she|they|father|family) (\w+ )?(beats?|hits?|slaps?|abuses?|tortures?) me\b(?! up)|domestic (violence|abuse)|\braped?\b|blackmail/.test(s) ||
+        /(mujhe|mujhko|mere ko) (\w+ )?(maa?rt[aei]|peet?t[aei])|maa?r ?peet|maar ?pit|dahej|dowry/.test(s) ||
+        /(मुझे|मुझको) (\S+ )?(मारत|पीटत)|मार ?-?पीट|दहेज|ब्लैकमेल|बलात्कार/.test(s)) return 'safety';
+      return '';
+    }
+    // The chart as plain lines for the AI, and every month it may name: { text, months: ['2027-05', ...] }. now: today, as [year, month 1-12]
+    function questionFacts(now) {
+      var k = getKundali(), t = i18n.en, lang = currentLang, status = answers.status || 'Single';
+      if (!k) return null;
+      // The rules read best in one language; the answer is written in the customer's
+      currentLang = 'en';
+      try {
+        var full = getFullChart(), key = RASHI_KEYS[k.signs[2]], cal = getCalendar(), from = now[0] * 12 + now[1] - 1, months = [], lines = [];
+        var id = function(c) { return c.year + '-' + pad2(c.month + 1); }, sign = function(s) { return rashiLabel(RASHI_KEYS[s]); };
+        lines.push('Status: ' + status + '. Age: ' + calculateAge(answers.dob) + '. Partner: ' + (answers.lookingFor === 'Male' ? 'a man' : 'a woman') + '. Matters most in love: ' + (answers.loveLanguage || '-') + '.');
+        lines.push(chartList().slice(0, 3).concat(fullChartList()).map(function(r) { return r[0] + ': ' + r[1]; }).join('. ') + '.');
+        lines.push(k.fromMoon ? 'Birth time or place not known, so houses are counted from the Moon sign.' : 'Houses are counted from the Lagna.');
+        t.houses.forEach(function(h, i) {
+          var s = (k.first + i) % 12, lord = SIGN_RULERS[s], list = inHouse(k, i + 1);
+          lines.push(h + ', ' + reading().focus[i] + ': ' + sign(s) + ', ruler ' + planetName(lord) + ' sits in house ' + houseIn(k, lord) + (list.length ? ', here: ' + list.map(planetName).join(', ') : '') + '.');
+        });
+        lines.push('Partner: ' + partnerReading().open, 'Career: ' + careerReading(cal, MONTHS_EN).replace(/ Good months for new work.*$/, ''));
+        if (full && full.birthJd) {
+          // The sub-periods of the next five years
+          var last = '', subs = [];
+          for (var i = 0; i < 60; i++) {
+            var d = dashaAt(full.birthJd, monthJd(Math.floor((from + i) / 12), (from + i) % 12, 15)), one = planetName(d.main) + ' - ' + planetName(d.sub) + ' until ' + dateOf(d.end);
+            if (one !== last) subs.push(one);
+            last = one;
+          }
+          lines.push('Dasha (main - sub): ' + subs.join('; ') + '.');
+        }
+        // The twelve months of the report, then only the strong ones of the two years after it
+        var ahead = cal.filter(function(c) { return c.year * 12 + c.month >= from; }), names = function(list) { return list.map(id).join(', ') || 'none'; };
+        ahead.forEach(function(c) { months.push(id(c)); });
+        lines.push('MONTHS IN THE REPORT, ' + names(ahead.slice(0, 1)) + ' to ' + names(ahead.slice(-1)),
+          (isMarried() ? 'Good for the couple: ' : 'Good for love and marriage: ') + names(ahead.filter(function(c) { return c.level === 'best' || c.level === 'good'; })) + '. The best one: ' + names(ahead.filter(function(c) { return c.level === 'best'; })) + '.',
+          (isMarried() ? 'Good for time together and big decisions of the couple: ' : 'Good for marriage talks at home: ') + names(ahead.filter(function(c) { return c.guru; })) + '. Go slow in love: ' + names(ahead.filter(function(c) { return c.level === 'slow'; })) + '.',
+          'Good for work: ' + names(ahead.filter(function(c) { return c.career; })) + '.');
+        ahead.forEach(function(c) { if (c.level !== 'steady') lines.push(id(c) + ', ' + (c.level === 'slow' ? 'go slow' : c.level) + ': ' + whyText(c)); });
+        var end = cal[11].year * 12 + cal[11].month, inSeventh = full ? inHouse(k, 7) : [], later = [];
+        for (var n = 1; n <= 24; n++) {
+          var c = { month: (end + n) % 12, year: Math.floor((end + n) / 12), why: [] }, moon = k.signs[2];
+          scoreMonth(c, moon, full, inSeventh);
+          c.career = [3, 6, 10, 11].indexOf((monthSign('sun', c.year, c.month) - moon + 12) % 12 + 1) >= 0;
+          later.push(c);
+        }
+        var pick = function(list, by) { return list.sort(function(a, b) { return b[by] - a[by]; }).slice(0, 5).sort(function(a, b) { return a.year * 12 + a.month - b.year * 12 - b.month; }).map(id); };
+        var love = pick(later.filter(function(c) { return c.level === 'good'; }), 'score'), work = pick(later.filter(function(c) { return c.career; }), 'work');
+        lines.push('LATER, only if asked about later or if the report has no good month', (isMarried() ? 'Good for the couple: ' : 'Good for love and marriage: ') + (love.join(', ') || 'none') + '. Good for work: ' + (work.join(', ') || 'none') + '.');
+        return { text: lines.join('\n'), months: months.concat(love, work) };
+      } finally { currentLang = lang; }
+    }
     function monthName(c) { return (currentLang === 'hi' ? MONTHS_HI : MONTHS_EN)[c.month] + ' ' + c.year; }
     function monthCard(m, open) {
       return '<div class="month' + (open ? ' open' : '') + '"><div class="month-top"><span>' + m.name + '</span><span class="tag ' + m.level + '">' + m.tag + '</span></div>' +
@@ -3172,7 +3349,7 @@
 
     var selfReady = null;  // on sale? Asked once, when there is a soulmate sketch to go with it
 
-    // reveal_self: { forPayment, orders: [{ id, key }], paymentId, sketch, redrawn, framed: the frame is in our records (1 first, 2 redrawn) }. It belongs to one soulmate sketch.
+    // reveal_self: { forPayment, orders: [{ id, key }], paymentId, questions: 3 if they came with it, draft: the question being asked, replies: [{ q, short, why, months, tip }], sketch, redrawn, framed: the frame is in our records (1 first, 2 redrawn) }. It belongs to one soulmate sketch.
     function readSelf() {
       var forPayment = paidResponse && paidResponse.razorpay_payment_id, saved = readSaved('reveal_self');
       return saved && saved.forPayment === forPayment ? saved : { forPayment: forPayment, orders: [] };
@@ -3191,19 +3368,20 @@
     function setText(id, text) { document.getElementById(id).textContent = text; }
     function renderSelf() {
       if (!paidResponse) return;
-      var t = i18n[currentLang], self = getSelf(), male = answers.lookingFor === 'Male';
-      // The offer under the soulmate sketch
+      var t = i18n[currentLang], self = getSelf();
+      // Is the ₹49 offer on sale?
       if (generatedImageUrl && selfReady === null) {
         selfReady = false;
         fetch('/api/self-sketch').then(function(r) { return r.json(); }).then(function(d) { selfReady = d.ready === true; renderSelf(); }).catch(function() {});
       }
-      show('self-offer', !!generatedImageUrl && (selfReady || !!self.paymentId));
-      setText('self-offer-title', self.sketch ? t.selfReadyTitle : self.paymentId ? t.selfPaidTitle : t.selfTitle(male));
-      setText('self-offer-text', self.sketch ? t.selfReadyText : self.paymentId ? t.selfPaidText : t.selfText);
-      setText('self-offer-btn', self.sketch ? t.selfReadyBtn : self.paymentId ? t.selfPaidBtn : t.selfBuy(selfPrice));
+      renderAsk();
+      // The own sketch comes with that payment. Older payments bought only the sketch.
+      show('self-offer', !!generatedImageUrl && !!self.paymentId);
+      setText('self-offer-title', self.sketch ? t.selfReadyTitle : self.questions ? t.selfFreeTitle : t.selfPaidTitle);
+      setText('self-offer-text', self.sketch ? t.selfReadyText : self.questions ? t.selfFreeText : t.selfPaidText);
+      setText('self-offer-btn', self.sketch ? t.selfReadyBtn : self.questions ? t.selfFreeBtn : t.selfPaidBtn);
       setText('self-offer-name', answers.userName || '');
       show('self-offer-duo', !self.sketch);
-      show('self-offer-note', !self.paymentId);
       if (generatedImageUrl) document.getElementById('self-offer-img').src = generatedImageUrl;
 
       if (currentScreen !== 'self-screen') return;
@@ -3224,9 +3402,9 @@
       show('self-camera-error', !!selfNoCam);
       setText('self-camera-error', selfNoCam ? t.selfNoCamera[selfNoCam] : '');
       var go = document.getElementById('self-go');
-      go.textContent = selfBusy ? t.payOpening : selfRedo ? t.selfRedrawGo : self.paymentId ? t.selfDraw : t.selfPay(selfPrice);
+      go.textContent = selfRedo ? t.selfRedrawGo : t.selfDraw;
       go.disabled = !!selfBusy || !selfShot || !!selfCam || !document.getElementById('self-ok-own').checked || !document.getElementById('self-ok-ai').checked;
-      setText('self-go-note', self.paymentId ? t.selfPaidNote : t.selfNote);
+      setText('self-go-note', t.selfPaidNote);
       var id = self.paymentId || '';
       setText('self-error', selfError === 'busy' ? t.selfErrBusy(id) : selfError === 'used' ? t.selfErrUsed(id) : t.selfErr[selfError] || selfError);
       show('self-error', !!selfError);
@@ -3362,9 +3540,7 @@
     }
 
     function goSelf() {
-      if (selfBusy) return;
-      selfError = '';
-      if (getSelf().paymentId) drawSelf(); else paySelf();
+      if (!selfBusy) drawSelf();
     }
     function paySelf() {
       var t = i18n[currentLang], forPayment = paidResponse.razorpay_payment_id;
@@ -3389,7 +3565,7 @@
             amount: data.amount,
             currency: 'INR',
             name: 'Reveal Astro',
-            description: 'Your own sketch, with your soulmate',
+            description: '3 answers from your Kundali + your own sketch',
             image: window.location.origin + '/img/astro-square.png',
             order_id: data.orderId,
             // The webhook leaves these payments alone
@@ -3415,10 +3591,11 @@
       var popup = selfPopup;
       selfPopup = null;
       clearTimeout(watchTimer);
-      saveSelf({ paymentId: paymentId, orders: [] });
+      saveSelf({ paymentId: paymentId, questions: 3, orders: [] });
       selfBusy = false; selfError = '';
       if (popup) { try { popup.close(); } catch (e) {} }
-      if (currentScreen === 'self-screen') drawSelf(); else renderSelf();
+      renderSelf();
+      sendQuestion();
     }
     // Was one of the started orders paid while this page was away?
     function findSelfPayment() {
@@ -3464,6 +3641,112 @@
           if (selfError === 'busy' && !photo) selfError = 'photo';
           if (selfError === 'refused') selfShot = null;
           renderSelf();
+        });
+    }
+
+    // ---- Their own questions, answered from the Kundali by api/ask.js ----
+    var askError = '';   // empty, busy, used
+    var askHelp = '';    // the last question was one we do not answer: a key of askHelp in the texts
+    var askWaiting = false;
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    function replyCard(r) {
+      var t = i18n[currentLang], box = el('div', 'reply'), months = el('ul');
+      box.appendChild(el('p', 'q', r.q));
+      box.appendChild(el('p', 'short', r.short));
+      r.months.forEach(function(m) { months.appendChild(el('li', 'tag good', monthName({ year: Number(m.slice(0, 4)), month: Number(m.slice(5)) - 1 }))); });
+      if (r.months.length) { box.appendChild(el('h4', '', t.askMonths)); box.appendChild(months); }
+      box.appendChild(el('h4', '', t.askWhy)); box.appendChild(el('p', '', r.why));
+      box.appendChild(el('h4', '', t.askTip)); box.appendChild(el('p', '', r.tip));
+      return box;
+    }
+    function fill(id, nodes) { var box = document.getElementById(id); box.textContent = ''; nodes.forEach(function(n) { box.appendChild(n); }); }
+    function renderAsk() {
+      var t = i18n[currentLang], self = getSelf(), paid = !!self.paymentId, replies = self.replies || [], left = 3 - replies.length, k = getKundali();
+      var on = !!k && !!generatedImageUrl && (paid ? !!self.questions : !!selfReady), dasha = byOldTexts() && fullChartList().filter(function(r) { return r[0] === t.lblDasha; })[0];
+      show('ask-box', on); show('ask-jump', on);
+      if (!on) return;
+      setText('ask-jump', paid ? t.askJumpPaid : t.askJump(selfPrice));
+      document.getElementById('ask-chart').innerHTML = kundaliSvg(k);
+      setText('ask-title', paid ? t.askTitlePaid : t.askTitle);
+      setText('ask-text', paid ? (left ? '' : t.askDone) : dasha ? t.askDasha(dasha[1]) : t.askText);
+      fill('ask-list', replies.map(replyCard));
+      show('ask-wait', askWaiting);
+      show('ask-form', left > 0 && !askWaiting);
+      setText('ask-left', paid ? t.askLeft(left) : ''); show('ask-left', paid);
+      setText('ask-label', t.askLabel);
+      document.getElementById('ask-input').placeholder = t.askPh;
+      var asked = replies.map(function(r) { return r.q; });
+      fill('ask-chips', (t.askChips[answers.status] || t.askChips.Single).filter(function(q) { return asked.indexOf(q) < 0; }).map(function(q) {
+        var b = el('button', '', q); b.type = 'button';
+        b.addEventListener('click', function() { document.getElementById('ask-input').value = q; typeQuestion(); });
+        return b;
+      }));
+      var help = [];
+      if (askHelp) {
+        help.push(el('p', '', t.askHelp[askHelp]));
+        (t.askCall[askHelp] || []).forEach(function(c) { var a = el('a', '', c[1]); a.href = 'tel:' + c[0]; help.push(a); });
+        if (paid) help.push(el('p', '', t.askNotCounted));
+      }
+      fill('ask-help', help); show('ask-help', !!askHelp);
+      var go = document.getElementById('ask-go');
+      go.textContent = selfBusy === 'paying' ? t.payOpening : askError === 'busy' ? t.askAgain : paid ? t.askSend : t.askPay(selfPrice);
+      go.disabled = selfBusy === 'paying';
+      // Nothing is sold under a message like this. Writing another question brings the button back.
+      show('ask-go', !askHelp);
+      var error = askError === 'used' ? t.askErrUsed(self.paymentId) : t.askErr[askError] || askError || (paid ? '' : selfError);
+      setText('ask-error', error); show('ask-error', !!error);
+      // Someone in trouble sees the help and nothing else
+      var calm = askHelp !== 'care' && askHelp !== 'safety';
+      show('ask-try', calm); show('ask-chips', calm);
+      show('ask-ticks', !paid && calm); show('ask-example', !paid && calm);
+      // The next June and July
+      var now = new Date(), year = now.getFullYear() + (now.getMonth() > 4 ? 1 : 0);
+      fill('ask-example-body', [replyCard(Object.assign({}, t.askExampleIs, { months: t.askExampleIs.months.map(function(m) { return year + '-' + pad2(m); }) }))]);
+    }
+    function typeQuestion() {
+      if (!askHelp && !askError && !selfError) return;
+      askHelp = ''; askError = ''; selfError = '';
+      renderAsk();
+    }
+    function goAsk() {
+      if (selfBusy === 'paying' || askWaiting) return;
+      var q = document.getElementById('ask-input').value.replace(/\s+/g, ' ').trim();
+      askError = q.length < 3 ? 'empty' : ''; selfError = '';
+      askHelp = askError ? '' : needsHelp(q);
+      if (askError || askHelp) { renderAsk(); return; }
+      saveSelf({ draft: q });
+      if (getSelf().paymentId) sendQuestion(); else paySelf();
+    }
+    function sendQuestion() {
+      var self = getSelf(), q = self.draft, replies = self.replies || [];
+      if (!q || askWaiting || replies.length >= 3) return;
+      askWaiting = true; askError = ''; askHelp = '';
+      document.getElementById('ask-input').value = q;
+      renderAsk();
+      document.getElementById('ask-wait').scrollIntoView({ block: 'center' });
+      var stop = new AbortController(), timer = setTimeout(function() { stop.abort(); }, 80000);
+      fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: stop.signal,
+        body: JSON.stringify({ paymentId: self.paymentId, n: replies.length + 1, question: q, before: replies.slice(-2).map(function(r) { return { q: r.q, a: r.short }; }), lang: currentLang })
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          // Another report may be open by now
+          if (getSelf().forPayment !== self.forPayment) return;
+          if (!d.kind) { askError = d.reason === 'used' ? 'used' : 'busy'; return; }
+          if (d.kind === 'answer') saveSelf({ replies: replies.concat({ q: q, short: d.short, why: d.why, months: d.months, tip: d.tip }), draft: '' });
+          else { askHelp = d.kind; saveSelf({ draft: '' }); }
+          document.getElementById('ask-input').value = '';
+        })
+        .catch(function() { askError = 'busy'; })
+        .then(function() {
+          clearTimeout(timer);
+          askWaiting = false;
+          renderSelf();
+          var list = document.getElementById('ask-list');
+          if (!askError && !askHelp && list.lastChild) list.lastChild.scrollIntoView({ block: 'start' });
         });
     }
 

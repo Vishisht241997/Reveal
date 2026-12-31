@@ -39,9 +39,7 @@ function readChart(chart) {
 
 // Returns { hello, rows: [[label, value]], parts: [[heading, text]], calendar, kundali }, all plain text. In parts, null is the place of the calendar.
 function buildReport(notes, lang) {
-  var p = loadPage();
-  p.currentLang = lang === 'hi' ? 'hi' : 'en';
-  p.answers = Object.assign({}, notes, readExtra(notes.extra), readChart(notes.chart));
+  var p = pageFor(notes, lang);
   var t = p.texts(), r = p.getMatchProfile(), calendar = p.calendarTexts(), name = String(notes.userName || '').replace(/\s+/g, ' ').trim();
   return {
     hello: t.resultHeading(name),
@@ -57,4 +55,12 @@ function buildReport(notes, lang) {
   };
 }
 
-module.exports = { buildReport: buildReport, readExtra: readExtra };
+// The page script, set to this customer
+function pageFor(notes, lang) {
+  var p = loadPage();
+  p.currentLang = lang === 'hi' ? 'hi' : 'en';
+  p.answers = Object.assign({}, notes, readExtra(notes.extra), readChart(notes.chart));
+  return p;
+}
+
+module.exports = { buildReport: buildReport, readExtra: readExtra, pageFor: pageFor };
