@@ -2,6 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     { "source": "/kundali.png", "destination": "/api/kundali" },
+    { "source": "/stop-emails", "destination": "/api/email-sketch?job=stop" },
     { "source": "/:link(kundali|astro)", "destination": "/index.html" }
   ],
   "functions": {

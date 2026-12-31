@@ -250,7 +250,10 @@ function leadsScriptKnows(mark) {
   return check.answer;
 }
 
+function isPaid(payment) { return payment.status === 'captured' || payment.status === 'authorized'; }
+
 module.exports = {
+  isPaid: isPaid,
   postToSheet: postToSheet,
   leadsScriptKnows: leadsScriptKnows,
   sleep: sleep,

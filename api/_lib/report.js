@@ -89,4 +89,4 @@ function pageFor(notes, lang) {
   return p;
 }
 
-module.exports = { buildReport: buildReport, readExtra: readExtra, pageFor: pageFor, readKundaliCode: readKundaliCode };
+module.exports = { buildReport: buildReport, readExtra: readExtra, readChart: readChart, pageFor: pageFor, readKundaliCode: readKundaliCode };
