@@ -2454,7 +2454,7 @@
       return '<svg class="kundali" viewBox="-2 -2 304 304" role="img" aria-label="' + t.kundaliTitle + '"><path class="k-seventh" d="M150 150L225 225L150 300L75 225Z"/>' +
         '<path class="k-line" pathLength="1" d="M0 0H300V300H0ZM0 0L300 300M300 0L0 300M150 0L300 150L150 300L0 150Z"/>' + out + '</svg>';
     }
-    // The birth chart in words. Also used by api/_lib/report.js for the email, where the drawing cannot be shown.
+    // The birth chart in words. Also used by api/_lib/report.js for the email. The email's picture is kundaliSvg() as a PNG (api/kundali.js).
     function kundaliTexts() {
       var k = getKundali(), t = texts();
       if (!k) return null;

@@ -72,7 +72,9 @@ function compose(answers, lang, paymentId, pair) {
   var table = function(list) { return '<table style="width:100%;border-collapse:collapse;font-size:15px">' + list.map(function(r) {
     return '<tr><td style="padding:9px 12px 9px 0;border-top:1px solid #e4e4df;color:#5c616b;vertical-align:top">' + esc(r[0]) + '</td><td style="padding:9px 0;border-top:1px solid #e4e4df;font-weight:600">' + esc(r[1]) + '</td></tr>';
   }).join('') + '</table>'; };
-  var k = rep.kundali, kundali = k ? '<h2 style="margin:26px 0 10px;font-size:18px">' + esc(k.title) + '</h2>' + table(k.rows) +
+  var k = rep.kundali, kundali = k ? '<h2 style="margin:26px 0 10px;font-size:18px">' + esc(k.title) + '</h2>' +
+    '<img src="' + esc(k.picture) + '" alt="' + esc(k.title) + '" width="320" style="display:block;width:100%;max-width:320px;height:auto;margin:0 auto 12px">' +
+    '<p style="margin:0 0 14px;font-size:14px;color:#5c616b">' + esc(k.key) + '</p>' + table(k.rows) +
     '<p style="margin:0;padding-top:12px;border-top:1px solid #e4e4df">' + esc(k.seventh) + '</p><p style="margin:4px 0 0;font-size:14px;color:#5c616b">' + esc(k.how) + '</p>' : '';
   var parts = rep.parts.map(function(p) {
     return p === null ? calendarHtml(rep.calendar) : '<h2 style="margin:26px 0 6px;font-size:18px">' + esc(p[0]) + '</h2><p style="margin:0">' + esc(p[1]) + '</p>';
