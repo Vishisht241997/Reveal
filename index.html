@@ -302,6 +302,8 @@
     @keyframes qin { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .chips button { min-height: 42px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 15px; font-weight: 500; }
+    input[type="email"] + .chips { margin-bottom: 4px; }
+    #email-form .chips, #self-email-box .chips { justify-content: center; }
     .chips button:hover { border-color: var(--blue); }
     .places { margin-top: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
     .places button { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; width: 100%; min-height: 48px; padding: 11px 16px; text-align: left; font-weight: 500; line-height: 1.35; }
@@ -2974,6 +2976,27 @@
       var v = String(value || '').trim();
       return /^[^\s@<>"',;:()\\]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(v) ? v : '';
     }
+    // While an email is typed: the common endings under the field, one tap to finish it. Works for every email field of the page.
+    var EMAIL_ENDINGS = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'rediffmail.com', 'icloud.com', 'yahoo.co.in'];
+    function suggestEmail(inp) {
+      var row = inp.nextElementSibling, m = /^([^\s@]+)(?:@([^\s@]*))?$/.exec(inp.value.trim()), typed = m && (m[2] || '').toLowerCase();
+      var list = !m ? [] : EMAIL_ENDINGS.filter(function(e) { return e.indexOf(typed) === 0; }).slice(0, 4);
+      if (EMAIL_ENDINGS.indexOf(typed) >= 0) list = [];
+      if (!row || !row.classList.contains('chips')) {
+        if (!list.length) return;
+        row = document.createElement('div'); row.className = 'chips';
+        // Keep the keyboard open
+        row.addEventListener('mousedown', function(e) { e.preventDefault(); });
+        inp.parentNode.insertBefore(row, inp.nextSibling);
+      }
+      row.textContent = '';
+      row.classList.toggle('hidden', !list.length);
+      list.forEach(function(end) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = '@' + end;
+        b.addEventListener('click', function() { inp.value = m[1] + '@' + end; inp.dispatchEvent(new Event('input', { bubbles: true })); });
+        row.appendChild(b);
+      });
+    }
     function wireEmail() {
       var inp = document.getElementById('email-input'), note = document.getElementById('email-note');
       inp.value = answers.email || '';
@@ -4243,6 +4266,7 @@
       startFaces();
       watchMotion();
       showMySketchButton();
+      document.addEventListener('input', function(e) { if (e.target.type === 'email') suggestEmail(e.target); });
       loadEmailReady();
       wirePhoto();
       if (!returnFromPaymentPage()) restorePaid();
