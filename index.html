@@ -2885,7 +2885,7 @@
     // Where this visitor came from, for the "Kahan se aaya" column of the leads sheet.
     // Ad links carry utm_source={{site_source_name}}&utm_medium=paid&utm_content=shaadi-hindi. A new ad only needs its own utm_content.
     // Facebook adds fbclid to every link, also to ordinary posts, so fbclid alone does not prove an ad.
-    function visitSource(search, referrer) {
+    function visitSource(search, referrer, path) {
       function param(name) {
         var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(search);
         try { return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')).toLowerCase() : ''; } catch (e) { return ''; }
@@ -2895,7 +2895,10 @@
         var ad = param('utm_content').replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 40).replace(/\b[a-z]/g, function(c) { return c.toUpperCase(); });
         return ({ fb: 'Facebook', ig: 'Instagram' }[from] || 'Meta') + ' ad' + (ad ? ': ' + ad : '');
       }
-      // /?s=broadcast is the link for WhatsApp broadcasts. Links like /?s=8 were shared on WhatsApp before it.
+      // Short links to this same page (see rewrites in vercel.json): /kundali for WhatsApp broadcasts, /astro for personal messages
+      var shortLink = { kundali: 'WhatsApp broadcast', astro: 'Personal message (DM)' }[path.toLowerCase().replace(/\//g, '')];
+      if (shortLink) return shortLink;
+      // Links shared before the short ones
       if (param('s') === 'broadcast') return 'WhatsApp broadcast';
       if (/^\d+$/.test(param('s'))) return 'WhatsApp (purana link)';
       if (from === 'whatsapp' || /whatsapp/i.test(host)) return 'WhatsApp';
@@ -2907,7 +2910,7 @@
     }
     // Someone who clicks an ad and comes back by themselves within 7 days still counts for that ad, as in Ads Manager
     var leadSource = (function() {
-      var found = visitSource(window.location.search, document.referrer), week = 7 * 24 * 60 * 60 * 1000;
+      var found = visitSource(window.location.search, document.referrer, window.location.pathname), week = 7 * 24 * 60 * 60 * 1000;
       try {
         if (found) localStorage.setItem('reveal_source', JSON.stringify({ name: found, at: Date.now() }));
         else {

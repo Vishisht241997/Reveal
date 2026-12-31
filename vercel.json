@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/:link(kundali|astro)", "destination": "/index.html" }
+  ],
   "functions": {
     "api/*": { "includeFiles": "{index.html,cities-in.txt}" }
   }
