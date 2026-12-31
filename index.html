@@ -158,6 +158,7 @@
     .hero h1 span, .hero h1 small { display: block; }
     .hero h1 small { margin-top: 8px; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: var(--blue); }
     .hero-text > p:first-child { max-width: 34ch; margin: 0 auto 18px; color: var(--muted); }
+    .joined { margin-top: 10px; font-size: 14px; font-weight: 600; text-align: center; color: var(--ink); }
     .hero .terms { margin-top: 10px; font-size: 13px; color: var(--muted); }
     .ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; will-change: transform; animation: turn 160s linear infinite; }
     .orb { position: absolute; inset: 0 45.5%; pointer-events: none; animation: orbit var(--t) linear infinite; transform: rotate(var(--a)); will-change: transform; }
@@ -582,6 +583,7 @@
     [data-look="1"] .p-art, [data-look="2"] .p-art { display: flex; flex-direction: column; }
     [data-look="1"] .offer, [data-look="2"] .offer { order: 3; margin-top: 18px; }
     [data-look="1"] .ticks, [data-look="2"] .ticks { order: 2; }
+    [data-look="1"] .joined, [data-look="2"] .joined { order: 1; }
     [data-look="1"] .p-head .muted, [data-look="2"] .p-head .muted { display: none; }
     [data-look="1"] .p-art .btn, [data-look="2"] .p-art .btn { flex: none; }
 
@@ -669,6 +671,7 @@
           <div class="hero-text">
             <p data-t="heroSubtitle"></p>
             <button id="hero-cta" type="button" class="btn" onclick="startQuiz()" data-t="heroCta"></button>
+            <p class="joined hidden"></p>
             <button id="my-sketch-btn" type="button" class="btn-line hidden" style="margin-top: 10px;" onclick="openPaid()" data-t="mySketch"></button>
             <p class="terms"><span data-t="heroMeta"></span> <button type="button" class="link" onclick="openLegal('terms')" data-t="footTerms"></button>&nbsp;&nbsp;<button type="button" class="link" onclick="openLegal('privacy')" data-t="footPrivacy"></button></p>
           </div>
@@ -877,6 +880,7 @@
           <p id="look-soon" class="soon hidden"></p>
           <button id="photo-pay-btn" type="button" class="btn" onclick="startInlinePayment()"></button>
           <p id="pay-error-msg" class="err center hidden" role="alert"></p>
+          <p class="joined hidden"></p>
           <ul class="ticks">
             <li data-t="trustPay"></li>
             <li data-t="trustRefund"></li>
@@ -1243,6 +1247,7 @@
         photoPayBtn: function(price) { return 'Get my full report for ₹' + price; },
         peekLocked: 'Opens with your full report',
         peekScore: 'Reveal Match Score and best month',
+        joined: function(n) { return n + ' people have filled in their form'; },
         lookWheel: function(best, good) { return best ? 'One of these is your best month. Which one?' : good ? good + (good === 1 ? ' of these is a good month. Which one?' : ' of these are good months. Which ones?') : 'How will each month be for you?'; },
         lookLocked: function(name) { return 'How will ' + name + ' be for you? It opens in your full report.'; },
         lookSoon: function(until, n) { return n + (n === 1 ? ' good month is' : ' good months are') + ' coming for you by ' + until + '.'; },
@@ -1552,6 +1557,7 @@
         photoPayBtn: function(price) { return '₹' + price + ' में मेरी पूरी रिपोर्ट पाएँ'; },
         peekLocked: 'पूरी रिपोर्ट के साथ खुलेगा',
         peekScore: 'Reveal Match Score और सबसे अच्छा महीना',
+        joined: function(n) { return n + ' लोग अपना फ़ॉर्म भर चुके हैं'; },
         lookWheel: function(best, good) { return best ? 'इनमें से एक आपका सबसे अच्छा महीना है। कौन सा?' : good ? 'इनमें ' + good + (good === 1 ? ' अच्छा महीना है। कौन सा?' : ' अच्छे महीने हैं। कौन से?') : 'हर महीना आपके लिए कैसा रहेगा?'; },
         lookLocked: function(name) { return name + ' आपके लिए कैसा रहेगा? पूरी रिपोर्ट में खुलेगा।'; },
         lookSoon: function(until, n) { return until + ' तक आपके लिए ' + n + (n === 1 ? ' अच्छा महीना आ रहा है।' : ' अच्छे महीने आ रहे हैं।'); },
@@ -1888,6 +1894,7 @@
       document.getElementById('sample-year').innerHTML = SAMPLE_YEAR.map(function(level, m) { return '<li class="' + level + '">' + (currentLang === 'hi' ? MONTHS_HI : MONTHS_EN)[m] + '<span>' + t.calLevels[level] + '</span></li>'; }).join('');
     }
     function applyLanguage() {
+      renderJoined();
       var t = i18n[currentLang];
       document.documentElement.lang = currentLang;
       document.getElementById('lang-btn-en').setAttribute('aria-pressed', String(currentLang === 'en'));
@@ -1948,6 +1955,18 @@
       setText('offer-career-text', t.offerCareer(cal.filter(function(c) { return c.career; }).length));
       show('offer-dasha', !!dashaReading());
       renderLook();
+    }
+
+    // ---- How many people have filled in the form, counted from the leads sheet (api/total.js). A small number would put people off, so it stays hidden until then. ----
+    var JOINED_FROM = 100, joinedTotal = 0;
+    function renderJoined() {
+      document.querySelectorAll('.joined').forEach(function(el) {
+        el.classList.toggle('hidden', joinedTotal < JOINED_FROM);
+        el.textContent = i18n[currentLang].joined(joinedTotal.toLocaleString('en-IN'));
+      });
+    }
+    function loadJoined() {
+      fetch('/api/total').then(function(r) { return r.json(); }).then(function(d) { joinedTotal = Number(d.total) || 0; renderJoined(); }).catch(function() {});
     }
 
     // ---- Three looks of the payment page: 1 the year wheel, 2 the report as a story, 3 the plain list with motion ----
@@ -4306,6 +4325,7 @@
       watchMotion();
       showMySketchButton();
       loadEmailReady();
+      loadJoined();
       wirePhoto();
       if (!returnFromPaymentPage()) restorePaid();
       window.addEventListener('scroll', updateSticky, { passive: true });
