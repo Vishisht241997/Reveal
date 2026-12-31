@@ -513,6 +513,86 @@
     #legal-body { margin-top: 12px; color: #3a3e46; }
     #legal-body a { color: var(--blue); }
 
+    /* Three looks of the payment page, see renderLook. The dark panel of looks 1 and 2: */
+    .sky-card { position: relative; width: 100%; flex: none; margin: 0 auto 14px; max-width: 420px; padding: 14px; border-radius: 22px; overflow: hidden; background: radial-gradient(circle at 50% 38%, #27336b, #141b3c 70%); color: #f3efe4; }
+    .sky-card button { color: inherit; }
+    .stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #f0c46a; animation: glint 3.6s infinite ease-in-out; }
+    @keyframes glint { 0%, 100% { opacity: .1; } 50% { opacity: .9; } }
+    @keyframes fadeup { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes pop { from { opacity: 0; transform: scale(.6); } }
+    @keyframes line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .sky-card .kundali { width: 100%; height: auto; margin: 0; }
+    .sky-card .k-line { stroke: #f0c46a; stroke-width: 2; fill: none; stroke-dasharray: 1; animation: line 1.6s ease-out both; }
+    .sky-card .k-seventh { fill: #f0c46a; fill-opacity: .18; }
+    .sky-card .k-planet { fill: #f3efe4; transform-box: fill-box; transform-origin: center; animation: pop .5s calc(1.1s + var(--n) * .09s) cubic-bezier(.2, 1.4, .4, 1) backwards; }
+    .sky-card .k-sign { fill: #aeb6dc; }
+
+    /* Look 1: the year wheel */
+    .year-wheel { position: relative; width: min(76vw, 40vh, 310px); min-width: 240px; aspect-ratio: 1; margin: 0 auto; }
+    .year-wheel > svg { width: 100%; height: 100%; overflow: visible; }
+    .mid .k-sign { display: none; }
+    .mid .k-planet { font-size: 21px; font-weight: 600; }
+    .year-wheel .mid { position: absolute; inset: 27.5%; }
+    .seg { cursor: pointer; transform-origin: 160px 160px; animation: pop .45s calc(.35s + var(--i) * .08s) cubic-bezier(.2, 1.3, .4, 1) backwards; }
+    .seg path { fill: #232d5e; stroke: #141b3c; stroke-width: 3; animation: sweep 6s calc(2s + var(--i) * .5s) infinite; }
+    .seg text { fill: #f3efe4; font-size: 13.5px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+    .seg .q { fill: #f0c46a; font-size: 16px; font-weight: 700; }
+    .seg.free path { fill: #f0c46a; animation: none; }
+    .seg.free text { fill: #17191e; }
+    .seg.on path { fill: #4a5cb4; animation: none; }
+    .seg.free.on path { fill: #ffdf98; }
+    .sky-card .seg:focus { outline: none !important; } .seg:focus-visible path { stroke: #fff; }
+    @keyframes sweep { 0%, 16%, 100% { fill: #232d5e; } 6% { fill: #5b6ec9; } }
+    .wheel-say { min-height: 46px; display: grid; place-items: center; margin-top: 8px; font-size: 15px; font-weight: 500; line-height: 1.45; text-align: center; }
+    .wheel-say span { animation: fadeup .3s; }
+
+    /* Look 2: the report told like a story */
+    .bars { display: flex; gap: 5px; }
+    .bars button { flex: 1; height: 28px; padding: 12px 0; }
+    .bars span { display: block; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .25); overflow: hidden; }
+    .bars b { display: block; height: 100%; width: 0; background: #f0c46a; }
+    .bars .past b { width: 100%; }
+    .bars .now b { width: 100%; transform-origin: left; animation: fill 3.6s linear both; }
+    .held .bars .now b { animation-play-state: paused; }
+    @keyframes fill { from { transform: scaleX(0); } }
+    .page { height: min(40vh, 300px); min-height: 270px; display: flex; flex-direction: column; align-items: center; text-align: center; touch-action: manipulation; user-select: none; -webkit-user-select: none; cursor: pointer; }
+    .page h3 { margin-top: 4px; font-size: 21px; animation: fadeup .35s; }
+    .page .pic { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; }
+    .page p { font-size: 15px; line-height: 1.4; animation: fadeup .4s .25s backwards; }
+    .page .kundali { width: auto; height: min(27vh, 185px); }
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; width: 100%; max-width: 280px; }
+    .tiles span { padding: 7px 2px; border-radius: 9px; background: #2b366c; font-size: 13px; font-weight: 600; line-height: 1.3; animation: pop .4s calc(var(--i) * .1s) cubic-bezier(.2, 1.4, .4, 1) backwards; }
+    .tiles span i { display: block; font-style: normal; color: #f0c46a; }
+    .tiles .free { background: #f0c46a; color: #17191e; } .tiles .free i { color: inherit; font-size: 12px; }
+    .big { font-size: 92px; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: #f0c46a; font-variant-numeric: tabular-nums; animation: pop .5s cubic-bezier(.2, 1.4, .4, 1); }
+    .orbits { position: relative; width: 170px; height: 170px; }
+    .orbits div { position: absolute; border: 1.5px solid rgba(240, 196, 106, .4); border-radius: 50%; animation: spin linear infinite; }
+    .orbits div::after { content: ''; position: absolute; left: 50%; top: -7px; width: 13px; height: 13px; margin-left: -7px; border-radius: 50%; background: var(--c); }
+    .orbits b { position: absolute; inset: 58px; display: grid; place-items: center; border-radius: 50%; background: #f0c46a; color: #17191e; font-size: 30px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .shot { position: relative; height: min(27vh, 185px); aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: #f6f0e4; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; }
+    .shot::after, .shine::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .75) 50%, transparent 65%); transform: translateX(-100%); animation: glide 2.4s .5s infinite; }
+    @keyframes glide { 60%, 100% { transform: translateX(100%); } }
+
+    /* The true line that asks for a decision now, above the button */
+    .soon { max-width: 340px; margin: 12px auto 0; font-size: 15px; font-weight: 600; line-height: 1.4; text-align: center; color: var(--blue-dark); }
+    [data-look] #photo-pay-btn { position: relative; overflow: hidden; margin-top: 10px; }
+    [data-look] #photo-pay-btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .38) 50%, transparent 60%); transform: translateX(-100%); animation: glide 4s 2s infinite; }
+    [data-look="1"] .p-art, [data-look="2"] .p-art { display: flex; flex-direction: column; }
+    [data-look="1"] .offer, [data-look="2"] .offer { order: 3; margin-top: 18px; }
+    [data-look="1"] .ticks, [data-look="2"] .ticks { order: 2; }
+    [data-look="1"] .p-head .muted, [data-look="2"] .p-head .muted { display: none; }
+    [data-look="1"] .p-art .btn, [data-look="2"] .p-art .btn { flex: none; }
+
+    /* Look 3: the plain list, moving */
+    [data-look="3"] .offer li { animation: fadeup .5s calc(var(--i) * .32s) backwards; }
+    [data-look="3"] .thumb .k-line { stroke-dasharray: 1; animation: line 1.8s .3s ease-out both; }
+    [data-look="3"] .twelve i { animation: tile 4s calc(1s + var(--i) * .22s) infinite; }
+    @keyframes tile { 0%, 20%, 100% { transform: none; } 8% { transform: scale(1.35); } }
+    [data-look="3"] #offer-dasha svg ellipse { animation: orbit3 5s linear infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes orbit3 { from { transform: rotate(-20deg); } to { transform: rotate(340deg); } }
+
     @media (min-width: 860px) {
       h2 { font-size: 34px; }
       .top { padding-top: 12px; }
@@ -557,6 +637,7 @@
       .face img, .btn { transition: none; }
       .q-in { animation: none; }
       .portrait .draw path { animation: none; stroke-dashoffset: 0; }
+      .sky-card *, .sky-card *::after, [data-look] .btn::after, .shine::after, [data-look] .offer *, [data-look] .offer li { animation: none !important; }
     }
   </style>
 </head>
@@ -785,13 +866,15 @@
           <p class="muted" style="margin-top: 10px;" data-t="previewSubtext"></p>
         </div>
         <div class="p-art">
+          <div id="look-box" class="sky-card hidden"></div>
           <ul class="offer">
             <li><span class="thumb" id="offer-kundali"></span><div><b data-t="offer2"></b><small id="offer-kundali-text"></small></div></li>
             <li><span class="thumb twelve" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><div><b data-t="offer3"></b><small id="offer-cal-text"></small></div></li>
             <li><span class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.500M3 12.500h18"/></svg></span><div><b data-t="offer4"></b><small id="offer-career-text"></small></div></li>
             <li id="offer-dasha"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.500"/><ellipse cx="12" cy="12" rx="10.500" ry="3.500" transform="rotate(-20 12 12)"/></svg></span><div><b data-t="offerDasha"></b><small data-t="offerDashaText"></small></div></li>
-            <li><span class="thumb" id="preview-portrait" aria-hidden="true"></span><div><b data-t="offer1"></b><small data-t="offerSketchText"></small></div></li>
+            <li><span class="thumb shine" id="preview-portrait" aria-hidden="true"></span><div><b data-t="offer1"></b><small data-t="offerSketchText"></small></div></li>
           </ul>
+          <p id="look-soon" class="soon hidden"></p>
           <button id="photo-pay-btn" type="button" class="btn" onclick="startInlinePayment()"></button>
           <p id="pay-error-msg" class="err center hidden" role="alert"></p>
           <ul class="ticks">
@@ -1160,6 +1243,12 @@
         photoPayBtn: function(price) { return 'Get my full report for ₹' + price; },
         peekLocked: 'Opens with your full report',
         peekScore: 'Reveal Match Score and best month',
+        lookWheel: function(best, good) { return best ? 'One of these is your best month. Which one?' : good ? good + (good === 1 ? ' of these is a good month. Which one?' : ' of these are good months. Which ones?') : 'How will each month be for you?'; },
+        lookLocked: function(name) { return 'How will ' + name + ' be for you? It opens in your full report.'; },
+        lookSoon: function(until, n) { return n + (n === 1 ? ' good month is' : ' good months are') + ' coming for you by ' + until + '.'; },
+        lookBest: 'Only one of the next 12 months is your best.', lookTurn: 'Your Dasha sub-period changes within 6 months.',
+        lookCal: '1 best month is hidden here', lookCalAll: 'Every month with its reason',
+        lookCareer: function(n) { return n === 1 ? 'good month for new work. Which one?' : 'good months for new work. Which ones?'; }, lookDasha: 'Which planet leads now, and until when?', lookSketch: 'Drawn from your answers',
         offer1: 'Soulmate sketch', offer2: 'Your Kundali', offer3: '12-month love calendar', offer4: 'Career: good months', offerDasha: 'Your Dasha now', offerDashaText: 'Which planet leads now, and until when',
         offerSketchText: 'Drawn from your answers, to download',
         offerCal: function(best, good) { return [best ? '1 best month' : '', good ? good + (good === 1 ? ' good month' : ' good months') : ''].filter(Boolean).join(', ') || 'Every month with its reason'; },
@@ -1463,6 +1552,12 @@
         photoPayBtn: function(price) { return '₹' + price + ' में मेरी पूरी रिपोर्ट पाएँ'; },
         peekLocked: 'पूरी रिपोर्ट के साथ खुलेगा',
         peekScore: 'Reveal Match Score और सबसे अच्छा महीना',
+        lookWheel: function(best, good) { return best ? 'इनमें से एक आपका सबसे अच्छा महीना है। कौन सा?' : good ? 'इनमें ' + good + (good === 1 ? ' अच्छा महीना है। कौन सा?' : ' अच्छे महीने हैं। कौन से?') : 'हर महीना आपके लिए कैसा रहेगा?'; },
+        lookLocked: function(name) { return name + ' आपके लिए कैसा रहेगा? पूरी रिपोर्ट में खुलेगा।'; },
+        lookSoon: function(until, n) { return until + ' तक आपके लिए ' + n + (n === 1 ? ' अच्छा महीना आ रहा है।' : ' अच्छे महीने आ रहे हैं।'); },
+        lookBest: 'अगले 12 महीनों में आपका सबसे अच्छा महीना सिर्फ़ एक है।', lookTurn: 'आपकी अंतर्दशा अगले 6 महीनों में बदल रही है।',
+        lookCal: '1 सबसे अच्छा महीना यहाँ छिपा है', lookCalAll: 'हर महीना, वजह के साथ',
+        lookCareer: function(n) { return n === 1 ? 'अच्छा महीना नए काम के लिए। कौन सा?' : 'अच्छे महीने नए काम के लिए। कौन से?'; }, lookDasha: 'अभी कौन सा ग्रह चल रहा है, और कब तक?', lookSketch: 'आपके जवाबों से बनेगा',
         offer1: 'सोलमेट का स्केच', offer2: 'आपकी कुंडली', offer3: '12 महीने का लव कैलेंडर', offer4: 'करियर के अच्छे महीने', offerDasha: 'आपकी अभी की दशा', offerDashaText: 'अभी कौन सा ग्रह चल रहा है, और कब तक',
         offerSketchText: 'आपके जवाबों से बनेगा, डाउनलोड कर सकते हैं',
         offerCal: function(best, good) { return [best ? '1 सबसे अच्छा महीना' : '', good ? good + (good === 1 ? ' अच्छा महीना' : ' अच्छे महीने') : ''].filter(Boolean).join(', ') || 'हर महीने की वजह के साथ'; },
@@ -1852,6 +1947,83 @@
       setText('offer-cal-text', t.offerCal(many('best'), many('good')));
       setText('offer-career-text', t.offerCareer(cal.filter(function(c) { return c.career; }).length));
       show('offer-dasha', !!dashaReading());
+      renderLook();
+    }
+
+    // ---- Three looks of the payment page: 1 the year wheel, 2 the report as a story, 3 the plain list with motion ----
+    // A visitor gets one at random and keeps it. The leads sheet shows it after the source, as in "Instagram ad: Shaadi | Page 2".
+    // ?look=2 opens a chosen one.
+    var payLook = (function() {
+      var asked = /[?&]look=([123])\b/.exec(window.location.search), kept = '';
+      try { kept = localStorage.getItem('reveal_look'); } catch (e) {}
+      var look = asked ? Number(asked[1]) : /^[123]$/.test(kept || '') ? Number(kept) : 1 + Math.floor(Math.random() * 3);
+      try { localStorage.setItem('reveal_look', look); } catch (e) {}
+      return look;
+    })();
+    var MONTHS_WHEEL_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुला', 'अग', 'सितं', 'अक्टू', 'नवं', 'दिसं'];
+
+    // What is true for this customer about the locked months. It never says which month.
+    function lookFacts() {
+      var t = texts(), cal = getCalendar(), rest = cal.slice(1), full = getFullChart(), from = [cal[0].year, cal[0].month];
+      var many = function(list, levels) { return list.filter(function(c) { return levels.indexOf(c.level) >= 0; }).length; };
+      var best = many(rest, ['best']), near = many(rest.slice(0, 3), ['best', 'good']), start = monthJd(from[0], from[1], 1);
+      var turns = !!dashaReading() && dashaAt(full.birthJd, start).end - start < 183;
+      return { cal: cal, months: calendarTexts().months, best: best, good: many(rest, ['good']), work: cal.filter(function(c) { return c.career; }).length,
+        soon: near ? t.lookSoon(monthName(cal[3]), near) : turns ? t.lookTurn : best ? t.lookBest : '' };
+    }
+    function lookStars() {
+      return '<div class="stars" aria-hidden="true">' + [[6, 12], [92, 9], [88, 58], [5, 66], [95, 76], [7, 40]].map(function(p, i) { return '<i style="left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + i * 0.6 + 's"></i>'; }).join('') + '</div>';
+    }
+    function renderWheel(box, f) {
+      var t = texts(), step = Math.PI / 6, at = function(r, a) { return (160 + r * Math.sin(a)).toFixed(1) + ' ' + (160 - r * Math.cos(a)).toFixed(1); };
+      box.innerHTML = lookStars() + '<div class="year-wheel"><svg viewBox="0 0 320 320">' + f.months.map(function(m, i) {
+        var a = (i - 0.5) * step, b = a + step, p = at(130, i * step).split(' ').map(Number);
+        return '<g class="seg' + (i ? '' : ' free') + '" style="--i:' + i + '" role="button" tabindex="0" aria-label="' + m.name + '"><path d="M' + at(156, a) + 'A156 156 0 0 1 ' + at(156, b) + 'L' + at(103, b) + 'A103 103 0 0 0 ' + at(103, a) + 'Z"/>' +
+          '<text x="' + p[0] + '" y="' + (p[1] - 1) + '">' + (currentLang === 'hi' ? MONTHS_WHEEL_HI[f.cal[i].month] : m.short.slice(0, 3)) + '</text><text class="q" x="' + p[0] + '" y="' + (p[1] + 16) + '">' + (i ? '?' : '✓') + '</text></g>';
+      }).join('') + '</svg><div class="mid">' + kundaliSvg(getKundali()) + '</div></div><p class="wheel-say" aria-live="polite"></p>';
+      var say = function(text) { box.querySelector('.wheel-say').innerHTML = '<span>' + text + '</span>'; };
+      say(t.lookWheel(f.best, f.good));
+      box.querySelectorAll('.seg').forEach(function(seg, i) {
+        var tap = function() {
+          box.querySelectorAll('.on').forEach(function(o) { o.classList.remove('on'); });
+          seg.classList.add('on');
+          say(i ? t.lookLocked(f.months[i].name) : f.months[0].name + ': ' + f.months[0].tag);
+        };
+        seg.addEventListener('click', tap);
+        seg.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } });
+      });
+    }
+    function renderStory(box, f) {
+      var t = texts(), at = 0, orbits = [[0, 9, '#8fa2ff'], [24, 6, '#f3efe4'], [44, 4, '#f08a6a']];
+      var pages = [
+        [t.offer2, kundaliSvg(getKundali()), document.getElementById('offer-kundali-text').textContent],
+        [t.offer3, '<div class="tiles">' + f.months.map(function(m, i) { return '<span class="' + (i ? '' : 'free') + '" style="--i:' + i + '">' + m.short + '<i>' + (i ? '?' : m.tag) + '</i></span>'; }).join('') + '</div>', f.best ? t.lookCal : t.lookCalAll],
+        [t.offer4, '<div class="big">' + f.work + '</div>', t.lookCareer(f.work)],
+        [t.offerDasha, '<div class="orbits">' + orbits.map(function(o) { return '<div style="inset:' + o[0] + 'px;animation-duration:' + o[1] + 's;--c:' + o[2] + '"></div>'; }).join('') + '<b>?</b></div>', t.lookDasha],
+        [t.offer1, '<div class="shot">' + document.getElementById('preview-portrait').innerHTML + '</div>', t.lookSketch]
+      ].filter(function(p) { return p[0] !== t.offerDasha || dashaReading(); });
+      function go(n) {
+        at = (n + pages.length) % pages.length;
+        box.classList.remove('held');
+        box.innerHTML = lookStars() + '<div class="bars">' + pages.map(function(p, i) { return '<button type="button" aria-label="' + p[0] + '" class="' + (i < at ? 'past' : i === at ? 'now' : '') + '"><span><b></b></span></button>'; }).join('') + '</div>' +
+          '<div class="page"><h3>' + pages[at][0] + '</h3><div class="pic">' + pages[at][1] + '</div><p>' + pages[at][2] + '</p></div>';
+        box.querySelectorAll('.bars button').forEach(function(b, i) { b.addEventListener('click', function() { go(i); }); });
+        box.querySelector('.now b').addEventListener('animationend', function() { go(at + 1); });
+        // Like a story elsewhere: hold to stop, tap the left side to go back
+        var page = box.querySelector('.page');
+        page.addEventListener('pointerdown', function() { box.classList.add('held'); });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(name) { page.addEventListener(name, function() { box.classList.remove('held'); }); });
+        page.addEventListener('click', function(e) { var r = page.getBoundingClientRect(); go(at + (e.clientX - r.left < r.width * 0.3 ? -1 : 1)); });
+      }
+      go(0);
+    }
+    function renderLook() {
+      var root = document.getElementById('preview-screen'), box = document.getElementById('look-box'), f = lookFacts(), look = getKundali() ? payLook : 3;
+      root.setAttribute('data-look', look);
+      document.querySelectorAll('.offer li, .twelve i').forEach(function(el) { el.style.setProperty('--i', Array.prototype.indexOf.call(el.parentNode.children, el)); });
+      show('look-box', look < 3);
+      if (look === 1) renderWheel(box, f); else if (look === 2) renderStory(box, f);
+      setText('look-soon', f.soon); show('look-soon', !!f.soon);
     }
 
     function stickyAction() { if (currentScreen === 'preview-screen') startInlinePayment(); else startQuiz(); }
@@ -2944,7 +3116,7 @@
       } catch (e) {}
       return found || 'Seedha ya pata nahi';
     })();
-    function logQuizLead() { try { fetch('/api/save-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ answers: answersToSend(), source: leadSource }) }).catch(function() {}); } catch (e) {} }
+    function logQuizLead() { try { fetch('/api/save-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ answers: answersToSend(), source: leadSource + ' | Page ' + payLook }) }).catch(function() {}); } catch (e) {} }
     // The report must read the same on every page, after a reload and in the email, so what it depends on is fixed when the quiz ends
     function fixChart() {
       answers.calFrom = calendarStart();
