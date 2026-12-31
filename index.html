@@ -2909,6 +2909,7 @@
       return 'Website: ' + host.slice(0, 40);
     }
     // Someone who clicks an ad and comes back by themselves within 7 days still counts for that ad, as in Ads Manager
+    // This runs while the script loads, so api/_lib/report.js, which loads this script on the server, has to know every browser value used here
     var leadSource = (function() {
       var found = visitSource(window.location.search, document.referrer, window.location.pathname), week = 7 * 24 * 60 * 60 * 1000;
       try {

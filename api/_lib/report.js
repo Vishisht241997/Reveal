@@ -10,7 +10,11 @@ function loadPage() {
   var html = fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8');
   var code = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
   var listen = function() {};
-  var context = vm.createContext({ window: { addEventListener: listen }, document: { addEventListener: listen } });
+  // Everything the page's script touches while it loads must be here, else neither the email's report nor ask.js works
+  var context = vm.createContext({
+    window: { addEventListener: listen, location: { search: '', pathname: '/', hostname: '' } },
+    document: { addEventListener: listen, referrer: '' }
+  });
   vm.runInContext(code, context, { timeout: 2000 });
   // Without the list the report still works, it only leaves out the Lagna for smaller towns
   try { context.addCities(fs.readFileSync(path.join(__dirname, '..', '..', 'cities-in.txt'), 'utf8')); } catch (e) { console.error('City list:', e.message); }
