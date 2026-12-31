@@ -360,7 +360,8 @@
     .p-art .btn { max-width: 340px; margin: 16px auto 0; }
     .pay-head > div { flex: none; text-align: right; }
     .p-art .ticks { width: fit-content; margin: 14px auto 0; font-size: 15px; }
-    .offer { width: fit-content; margin: 24px auto 0; }
+    .offer { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: center; }
+    .offer .paper { width: 100%; max-width: 230px; }
     .offer .ticks { width: auto; margin: 8px 0 0; line-height: 1.35; }
     .offer .ticks li { padding: 5px 0 5px 24px; color: var(--ink); }
     .preview { display: grid; gap: 26px; padding-top: 14px; }
@@ -773,7 +774,20 @@
           <p class="muted" style="margin-top: 10px;" data-t="previewSubtext"></p>
         </div>
         <div class="p-art">
-          <div class="paper" id="preview-portrait" aria-hidden="true"></div>
+          <div class="offer">
+            <div class="paper" id="preview-portrait" aria-hidden="true">
+            </div>
+            <div>
+              <h3 id="offer-title"></h3>
+              <ul class="ticks">
+                <li data-t="offer1"></li>
+                <li data-t="offer2"></li>
+                <li data-t="offer3"></li>
+                <li data-t="offer4"></li>
+                <li data-t="offer5"></li>
+              </ul>
+            </div>
+          </div>
           <button id="photo-pay-btn" type="button" class="btn" onclick="startInlinePayment()"></button>
           <p id="pay-error-msg" class="err center hidden" role="alert"></p>
           <ul class="ticks">
@@ -781,16 +795,6 @@
             <li data-t="trustRefund"></li>
             <li id="trust-once"></li>
           </ul>
-          <div class="offer">
-            <h3 id="offer-title"></h3>
-            <ul class="ticks">
-              <li data-t="offer1"></li>
-              <li data-t="offer2"></li>
-              <li data-t="offer3"></li>
-              <li data-t="offer4"></li>
-              <li data-t="offer5"></li>
-            </ul>
-          </div>
         </div>
         <div class="cal">
           <h3 data-t="calTitle"></h3>
@@ -1149,7 +1153,7 @@
         trustPay: 'Secure payment by Razorpay. UPI works.',
         trustRefund: 'Full refund if you do not get your sketch.',
         trustOnce: function(price) { return '₹' + price + ' only once. No other charge.'; },
-        photoPayBtn: function(price) { return 'Open my sketch for ₹' + price; },
+        photoPayBtn: function(price) { return 'Get sketch + full report for ₹' + price; },
         peekLocked: 'Opens with your full report',
         peekScore: 'Reveal Match Score and best month',
         offerTitle: function(price) { return 'All this for ₹' + price; },
@@ -1159,7 +1163,7 @@
         payItem2: 'Personality, and where and when you may meet',
         payItemKundali: 'Your Kundali with all nine planets',
         payItem3: 'One-time payment, no subscription',
-        stickyPayBtn: function(price) { return 'Open my sketch for ₹' + price; },
+        stickyPayBtn: function(price) { return 'Get sketch + full report for ₹' + price; },
         payOpening: 'Opening secure payment...',
         payChecking: 'Checking your payment...',
         payLate: 'We could not confirm your payment yet. If money was taken, please do not pay again. Open this page again in a few minutes, or message us on WhatsApp at +91 92191 61117.',
@@ -1450,7 +1454,7 @@
         trustPay: 'Razorpay से सुरक्षित पेमेंट, UPI चलेगा।',
         trustRefund: 'स्केच न मिले तो पूरा पैसा वापस।',
         trustOnce: function(price) { return '₹' + price + ' सिर्फ एक बार। और कोई चार्ज नहीं।'; },
-        photoPayBtn: function(price) { return '₹' + price + ' में मेरा स्केच खोलें'; },
+        photoPayBtn: function(price) { return '₹' + price + ' में स्केच + पूरी रिपोर्ट पाएँ'; },
         peekLocked: 'पूरी रिपोर्ट के साथ खुलेगा',
         peekScore: 'Reveal Match Score और सबसे अच्छा महीना',
         offerTitle: function(price) { return '₹' + price + ' में यह सब'; },
@@ -1460,7 +1464,7 @@
         payItem2: 'स्वभाव, और आप कहाँ व कब मिल सकते हैं',
         payItemKundali: 'नौ ग्रहों के साथ आपकी कुंडली',
         payItem3: 'एक बार का पेमेंट, कोई सब्सक्रिप्शन नहीं',
-        stickyPayBtn: function(price) { return '₹' + price + ' में मेरा स्केच खोलें'; },
+        stickyPayBtn: function(price) { return '₹' + price + ' में स्केच + पूरी रिपोर्ट पाएँ'; },
         payOpening: 'सुरक्षित पेमेंट खुल रहा है...',
         payChecking: 'आपका पेमेंट देखा जा रहा है...',
         payLate: 'पेमेंट की पुष्टि अभी नहीं हो पाई। पैसे कट गए हों तो दोबारा पेमेंट न करें। कुछ मिनट बाद यह पेज फिर खोलें, या WhatsApp पर +91 92191 61117 पर मैसेज करें।',
