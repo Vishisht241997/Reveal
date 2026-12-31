@@ -31,12 +31,15 @@ function isReady() { return !!process.env.EMAIL_SCRIPT_URL; }
 var RECHECK_MS = 60 * 1000;
 var checkedAt = 0;
 var working = null;
+var followups = false; // does the script know the second reminder?
 function checkScript() {
   if (!isReady()) return Promise.resolve('no-url');
   if (working && Date.now() - checkedAt < RECHECK_MS) return working;
   checkedAt = Date.now();
   working = fetch(process.env.EMAIL_SCRIPT_URL, { redirect: 'follow', signal: AbortSignal.timeout(15000) }).then(async function(r) {
-    return (await r.text()).indexOf('Reveal Email Sender Active') !== -1 ? 'ok' : 'wrong-answer';
+    var text = await r.text();
+    followups = text.indexOf('reminders-v2') !== -1;
+    return text.indexOf('Reveal Email Sender Active') !== -1 ? 'ok' : 'wrong-answer';
   }).catch(function() { return 'no-answer'; });
   return working;
 }
@@ -115,4 +118,4 @@ async function sendSketchEmail(opts) {
   }
 }
 
-module.exports = { compose: compose, isReady: isReady, checkScript: checkScript, cleanEmail: cleanEmail, sendSketchEmail: sendSketchEmail };
+module.exports = { compose: compose, isReady: isReady, checkScript: checkScript, hasFollowups: function() { return followups; }, cleanEmail: cleanEmail, sendSketchEmail: sendSketchEmail };

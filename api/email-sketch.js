@@ -15,7 +15,7 @@ module.exports = async function handler(req, res) {
   if (req.query && req.query.job === 'stop') return reminder.stop(req, res);
   if (req.method === 'GET') {
     var state = await mailer.checkScript();
-    return res.status(200).json({ ready: state === 'ok', state: state });
+    return res.status(200).json({ ready: state === 'ok', state: state, followups: mailer.hasFollowups() });
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   if (!mailer.isReady() || !process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) return res.status(503).json({ ok: false });
