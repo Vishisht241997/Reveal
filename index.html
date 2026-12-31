@@ -3017,7 +3017,7 @@
           // Without the saved order this page could not find the payment afterwards, so then the popup is safer
           if (fullPage && (readSaved('reveal_orders') || [{}])[0].id === data.orderId) {
             count('popup');
-            openPaymentPage(data, 'HD Soulmate Sketch + Vedic Report', ordered);
+            openPaymentPage(data, ordered.userName || '', contactClean);
             return;
           }
           if (typeof Razorpay === 'undefined') throw new Error(t.payUnavailable);
@@ -3619,14 +3619,13 @@
     }
     function paySelf() {
       var t = i18n[currentLang], forPayment = paidResponse.razorpay_payment_id;
-      selfBusy = 'paying'; askChecking = false;
+      selfBusy = 'paying';
       renderSelf();
       var stop = function(error) { selfBusy = false; selfError = error || ''; renderSelf(); };
       // An earlier try may have been paid after all
       findSelfPayment().then(function() {
         if (getSelf().paymentId) return;
-        var fullPage = inSocialApp();
-        return (fullPage ? Promise.resolve() : loadCheckout()).then(function() {
+        return loadCheckout().then(function() {
           return fetch('/api/create-order', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -3636,13 +3635,6 @@
           if (!data.orderId || !data.keyId) throw new Error(t.payError);
           if (data.amount !== selfPrice * 100) { selfPrice = data.amount / 100; throw new Error(t.priceChanged(selfPrice)); }
           saveSelf({ orders: [{ id: data.orderId, key: data.orderKey }].concat(getSelf().orders).slice(0, 5) });
-          // Only when this page can find the report, the question and the order again afterwards
-          var kept = readSaved('reveal_self') || {}, report = readSaved('reveal_paid') || {};
-          if (fullPage && report.paymentId === forPayment && kept.draft && ((kept.orders || [])[0] || {}).id === data.orderId) {
-            openPaymentPage(data, '3 answers from your Kundali + your own sketch', answers, true);
-            return;
-          }
-          if (typeof Razorpay === 'undefined') throw new Error(t.payUnavailable);
           var rzp = new Razorpay({
             key: data.keyId,
             amount: data.amount,
@@ -3690,12 +3682,10 @@
         .then(function(d) { if (d.paid && getSelf().forPayment === self.forPayment) selfPaid(d.paid.paymentId); })
         .catch(function() {});
     }
-    // notFound: called when no payment was found after the last try
-    function watchForSelfPayment(notFound) {
+    function watchForSelfPayment() {
       var waits = [2000, 6000, 12000, 25000];
       clearTimeout(watchTimer);
       (function next() {
-        if (!waits.length && notFound) notFound();
         if (waits.length) watchTimer = setTimeout(function() { findSelfPayment().then(function() { if (!getSelf().paymentId) next(); }); }, waits.shift());
       })();
     }
@@ -3746,8 +3736,6 @@
       return box;
     }
     function fill(id, nodes) { var box = document.getElementById(id); box.textContent = ''; nodes.forEach(function(n) { box.appendChild(n); }); }
-    var askInView = false; // back from paying for the offer: show it as soon as it is there
-    var askChecking = false; // paid on Razorpay's own page, not confirmed yet
     function renderAsk() {
       var t = i18n[currentLang], self = getSelf(), paid = !!self.paymentId, replies = self.replies || [], left = 3 - replies.length, k = getKundali();
       var on = !!k && !!generatedImageUrl && (paid ? !!self.questions : !!selfReady), dasha = byOldTexts() && fullChartList().filter(function(r) { return r[0] === t.lblDasha; })[0];
@@ -3777,7 +3765,7 @@
       }
       fill('ask-help', help); show('ask-help', !!askHelp);
       var go = document.getElementById('ask-go');
-      go.textContent = selfBusy === 'paying' ? (askChecking ? t.payChecking : t.payOpening) : askError === 'busy' ? t.askAgain : paid ? t.askSend : t.askPay(selfPrice);
+      go.textContent = selfBusy === 'paying' ? t.payOpening : askError === 'busy' ? t.askAgain : paid ? t.askSend : t.askPay(selfPrice);
       go.disabled = selfBusy === 'paying';
       // Nothing is sold under a message like this. Writing another question brings the button back.
       show('ask-go', !askHelp);
@@ -3787,7 +3775,6 @@
       var calm = askHelp !== 'care' && askHelp !== 'safety';
       show('ask-try', calm); show('ask-chips', calm);
       show('ask-ticks', !paid && calm); show('ask-example', !paid && calm);
-      if (askInView) { askInView = false; document.getElementById('ask-go').scrollIntoView({ block: 'center' }); }
       // The next June and July
       var now = new Date(), year = now.getFullYear() + (now.getMonth() > 4 ? 1 : 0);
       fill('ask-example-body', [replyCard(Object.assign({}, t.askExampleIs, { months: t.askExampleIs.months.map(function(m) { return year + '-' + pad2(m); }) }))]);
@@ -3986,18 +3973,15 @@
     // The browsers inside these apps do not show Razorpay's popup, so there the customer pays on Razorpay's own page
     // and comes back through api/payment-return.js. https://razorpay.com/docs/payments/payment-gateway/web-integration/hosted
     function inSocialApp() { return /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.test(navigator.userAgent || ''); }
-    // self: this is the ₹49 offer on the report page
-    function openPaymentPage(data, description, who, self) {
-      try { sessionStorage.setItem('reveal_paying', self ? 'self' : '1'); } catch (e) {}
+    function openPaymentPage(data, name, contact) {
+      try { sessionStorage.setItem('reveal_paying', '1'); } catch (e) {}
       var home = window.location.origin, form = document.createElement('form');
       var fields = {
         key_id: data.keyId, order_id: data.orderId, amount: data.amount, currency: 'INR',
-        name: 'Reveal Astro', description: description, image: home + '/img/astro-square.png',
-        'prefill[name]': who.userName || '', 'prefill[contact]': (who.whatsappNumber || '').replace(/[^+\d]/g, ''),
+        name: 'Reveal Astro', description: 'HD Soulmate Sketch + Vedic Report', image: home + '/img/astro-square.png',
+        'prefill[name]': name, 'prefill[contact]': contact,
         callback_url: home + '/api/payment-return', cancel_url: home + '/?payment=cancelled'
       };
-      // The webhook leaves these payments alone
-      if (self) fields['notes[kind]'] = 'self';
       form.method = 'POST';
       form.action = 'https://api.razorpay.com/v1/checkout/embedded';
       Object.keys(fields).forEach(function(k) {
@@ -4011,16 +3995,10 @@
     }
     // Back from Razorpay's own page: opens the payment page with the same answers again. Returns false on any other visit.
     function returnFromPaymentPage() {
-      var found = /[?&]payment=(done|failed|cancelled)\b/.exec(window.location.search), result = found && found[1], left = '';
-      try { left = sessionStorage.getItem('reveal_paying'); sessionStorage.removeItem('reveal_paying'); } catch (e) {}
+      var found = /[?&]payment=(done|failed|cancelled)\b/.exec(window.location.search), result = found && found[1], left = false;
+      try { left = sessionStorage.getItem('reveal_paying') === '1'; sessionStorage.removeItem('reveal_paying'); } catch (e) {}
       // A reload must not count as another return
       if (result) { try { history.replaceState(null, '', window.location.pathname); } catch (e) {} }
-      if (left === 'self' && readSaved('reveal_paid')) {
-        askInView = true;
-        openPaid();
-        afterSelfPage(result);
-        return true;
-      }
       var order = (readSaved('reveal_orders') || [])[0];
       if ((!result && !left) || !order) return false;
       answers = order.answers;
@@ -4050,27 +4028,11 @@
         });
       });
     }
-    // The same for the ₹49 offer, on the report page
-    function afterSelfPage(result) {
-      if (getSelf().paymentId) return;
-      // Paid: keep the button busy, so that nobody pays twice while Razorpay confirms it
-      selfBusy = result === 'done' ? 'paying' : false;
-      askChecking = !!selfBusy;
-      selfError = result === 'failed' ? i18n[currentLang].payError : '';
-      document.getElementById('ask-input').value = getSelf().draft || '';
-      renderSelf();
-      watchForSelfPayment(result === 'done' && function() {
-        selfBusy = askChecking = false; selfError = i18n[currentLang].payLate;
-        renderSelf();
-      });
-    }
     // The back button can bring the page back exactly as it was left, still saying "Opening secure payment"
     window.addEventListener('pageshow', function(e) {
       if (!e.persisted) return;
-      var left = '';
-      try { left = sessionStorage.getItem('reveal_paying'); sessionStorage.removeItem('reveal_paying'); } catch (err) {}
-      if (left === 'self' && currentScreen === 'result-screen') afterSelfPage();
-      else if (left === '1' && currentScreen === 'preview-screen') afterPaymentPage();
+      try { if (sessionStorage.getItem('reveal_paying') !== '1') return; sessionStorage.removeItem('reveal_paying'); } catch (err) { return; }
+      if (currentScreen === 'preview-screen') afterPaymentPage();
     });
     // Unlocks the sketch if one of those orders was paid
     function findPayment() {
