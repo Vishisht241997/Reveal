@@ -3013,9 +3013,8 @@
         showPrice();
       }
 
-      var fullPage = inSocialApp();
       // The checkout script loads in the background, so get it again here if it has not arrived
-      (fullPage ? Promise.resolve() : loadCheckout()).then(function() {
+      loadCheckout().then(function() {
         return fetch('/api/create-order', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -3034,12 +3033,6 @@
 
           rememberOrder(data, ordered);
           var contactClean = (ordered.whatsappNumber || '').replace(/[^+\d]/g, '');
-          // Without the saved order this page could not find the payment afterwards, so then the popup is safer
-          if (fullPage && (readSaved('reveal_orders') || [{}])[0].id === data.orderId) {
-            count('popup');
-            openPaymentPage(data, 'HD Soulmate Sketch + Vedic Report', ordered);
-            return;
-          }
           if (typeof Razorpay === 'undefined') throw new Error(t.payUnavailable);
           var options = {
             key: data.keyId,
@@ -3646,8 +3639,7 @@
       // An earlier try may have been paid after all
       findSelfPayment().then(function() {
         if (getSelf().paymentId) return;
-        var fullPage = inSocialApp();
-        return (fullPage ? Promise.resolve() : loadCheckout()).then(function() {
+        return loadCheckout().then(function() {
           return fetch('/api/create-order', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -3657,12 +3649,6 @@
           if (!data.orderId || !data.keyId) throw new Error(t.payError);
           if (data.amount !== selfPrice * 100) { selfPrice = data.amount / 100; throw new Error(t.priceChanged(selfPrice)); }
           saveSelf({ orders: [{ id: data.orderId, key: data.orderKey }].concat(getSelf().orders).slice(0, 5) });
-          // Only when this page can find the report, the question and the order again afterwards
-          var kept = readSaved('reveal_self') || {}, report = readSaved('reveal_paid') || {};
-          if (fullPage && report.paymentId === forPayment && kept.draft && ((kept.orders || [])[0] || {}).id === data.orderId) {
-            openPaymentPage(data, '3 answers from your Kundali + your own sketch', answers, true);
-            return;
-          }
           if (typeof Razorpay === 'undefined') throw new Error(t.payUnavailable);
           var rzp = new Razorpay({
             key: data.keyId,
@@ -4004,32 +3990,9 @@
       list.unshift({ id: data.orderId, key: data.orderKey, answers: ordered, at: Date.now() });
       try { localStorage.setItem('reveal_orders', JSON.stringify(list)); } catch (e) {}
     }
-    // The browsers inside these apps do not show Razorpay's popup, so there the customer pays on Razorpay's own page
-    // and comes back through api/payment-return.js. https://razorpay.com/docs/payments/payment-gateway/web-integration/hosted
-    function inSocialApp() { return /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.test(navigator.userAgent || ''); }
-    // self: this is the ₹49 offer on the report page
-    function openPaymentPage(data, description, who, self) {
-      try { sessionStorage.setItem('reveal_paying', self ? 'self' : '1'); } catch (e) {}
-      var home = window.location.origin, form = document.createElement('form');
-      var fields = {
-        key_id: data.keyId, order_id: data.orderId, amount: data.amount, currency: 'INR',
-        name: 'Reveal Astro', description: description, image: home + '/img/astro-square.png',
-        'prefill[name]': who.userName || '', 'prefill[contact]': (who.whatsappNumber || '').replace(/[^+\d]/g, ''),
-        callback_url: home + '/api/payment-return', cancel_url: home + '/?payment=cancelled'
-      };
-      // The webhook leaves these payments alone
-      if (self) fields['notes[kind]'] = 'self';
-      form.method = 'POST';
-      form.action = 'https://api.razorpay.com/v1/checkout/embedded';
-      Object.keys(fields).forEach(function(k) {
-        var input = document.createElement('input');
-        input.type = 'hidden'; input.name = k; input.value = fields[k];
-        form.appendChild(input);
-      });
-      document.body.appendChild(form);
-      form.submit();
-      form.remove();
-    }
+    // Razorpay's popup is used everywhere, also inside Instagram and Facebook: it offers the UPI apps there, while
+    // Razorpay's own page (v1/checkout/embedded) only takes a typed UPI ID, a flow that ended on 28 February 2026 except on iPhones.
+    // The code below brings back customers who left for that page while it was in use on 31 December 2026.
     // Back from Razorpay's own page: opens the payment page with the same answers again. Returns false on any other visit.
     function returnFromPaymentPage() {
       var found = /[?&]payment=(done|failed|cancelled)\b/.exec(window.location.search), result = found && found[1], left = '';
