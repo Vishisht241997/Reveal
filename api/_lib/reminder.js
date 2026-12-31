@@ -1,4 +1,4 @@
-// The one reminder for someone who finished the quiz, left an email and did not pay.
+// The reminders for someone who finished the quiz, left an email and did not pay: at most two, a day apart.
 // It only says what the payment page already shows for free. notes: the order's notes, payUrl and stopUrl: this customer's own links.
 var report = require('./report.js');
 var lib = require('./sketch.js');
@@ -17,24 +17,28 @@ var FIRST_NIGHT_ENDS = Date.parse('2027-01-01T00:00:00+05:30');
 var TEXT = {
   en: {
     title: function(n) { return n + ', your report is ready. You only have to open it.'; },
+    title2: function(n) { return n + ', your report is still waiting for you'; },
     intro: 'You answered our questions on thereveal.store. Your Kundali and 12-month calendar are worked out from those answers.',
     button: function(p) { return 'Pay ₹' + p + ' and open my report'; },
     under: 'The payment opens as soon as you tap. You do not have to fill in the quiz again.',
     inside: 'What is inside your report',
     after: 'After the payment, your sketch and report open right there, and we email them to you too.',
     help: 'Need help? WhatsApp us on +91 92191 61117.',
-    why: 'You got this because this address was entered on thereveal.store. We send this reminder only once. For entertainment only.',
+    why: 'You got this because this address was entered on thereveal.store. ',
+    times: 'We send at most two reminders.', last: 'This was our last reminder.', fun: 'For entertainment only.',
     stop: 'Do not email me again'
   },
   hi: {
     title: function(n) { return n + ', आपकी रिपोर्ट तैयार है, बस खोलनी बाकी है'; },
+    title2: function(n) { return n + ', आपकी रिपोर्ट अब भी आपका इंतज़ार कर रही है'; },
     intro: 'आपने thereveal.store पर हमारे सवालों के जवाब दिए थे। उन्हीं से आपकी कुंडली और 12 महीने का कैलेंडर बना है।',
     button: function(p) { return '₹' + p + ' देकर मेरी रिपोर्ट खोलें'; },
     under: 'बटन दबाते ही पेमेंट खुल जाएगा। फ़ॉर्म दोबारा नहीं भरना है।',
     inside: 'आपकी रिपोर्ट में क्या है',
     after: 'पेमेंट होते ही स्केच और रिपोर्ट वहीं खुल जाएगी, और ईमेल पर भी आएगी।',
     help: 'मदद चाहिए? WhatsApp करें: +91 92191 61117',
-    why: 'यह ईमेल इसलिए आई क्योंकि यह पता thereveal.store पर डाला गया था। यह याद हम सिर्फ़ एक बार दिलाते हैं। केवल मनोरंजन के लिए।',
+    why: 'यह ईमेल इसलिए आई क्योंकि यह पता thereveal.store पर डाला गया था। ',
+    times: 'हम ज़्यादा से ज़्यादा दो बार याद दिलाते हैं।', last: 'यह हमारी आखिरी याद थी।', fun: 'केवल मनोरंजन के लिए।',
     stop: 'मुझे दोबारा ईमेल न भेजें'
   }
 };
@@ -43,7 +47,7 @@ function esc(s) {
   return String(s).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
 }
 
-function composeReminder(notes, lang, price, payUrl, stopUrl) {
+function composeReminder(notes, lang, price, payUrl, stopUrl, second) {
   var w = TEXT[lang === 'hi' ? 'hi' : 'en'], name = String(notes.userName || '').replace(/\s+/g, ' ').trim();
   var kundali = report.buildReport(notes, lang).kundali, p = report.pageFor(notes, lang), t = p.texts(), cal = p.getCalendar();
   var many = function(level) { return cal.filter(function(c) { return c.level === level; }).length; };
@@ -52,7 +56,7 @@ function composeReminder(notes, lang, price, payUrl, stopUrl) {
     [t.offer3, p.calendarTexts().when + ': ' + t.offerCal(many('best'), many('good'))],
     [t.offer4, t.offerCareer(cal.filter(function(c) { return c.career; }).length)]
   ].concat(p.dashaReading() ? [[t.offerDasha, t.offerDashaText]] : [], [[t.offer1, t.offerSketchText]]);
-  var soon = p.lookFacts().soon, title = w.title(name), trust = [t.trustPay, t.trustRefund, t.trustOnce(price)];
+  var soon = p.lookFacts().soon, title = (second ? w.title2 : w.title)(name), why = w.why + (second ? w.last : w.times) + ' ' + w.fun, trust = [t.trustPay, t.trustRefund, t.trustOnce(price)];
   var small = 'font-size:14px;color:#5c616b';
 
   return {
@@ -69,8 +73,8 @@ function composeReminder(notes, lang, price, payUrl, stopUrl) {
       rows.map(function(r) { return '<div style="padding:10px 0;border-top:1px solid #e4e4df"><b>' + esc(r[0]) + '</b><br><span style="' + small + '">' + esc(r[1]) + '</span></div>'; }).join('') +
       '<p style="margin:0;padding:14px 0 0;border-top:1px solid #e4e4df">' + esc(w.after) + '</p>' +
       '<p style="margin:14px 0 0;' + small + '">' + trust.map(esc).join('<br>') + '</p>' +
-      '<p style="margin:26px 0 0;padding-top:16px;border-top:1px solid #e4e4df;font-size:13px;color:#5c616b">' + esc(w.help) + '<br><br>' + esc(w.why) + '<br><a href="' + esc(stopUrl) + '" style="color:#5c616b">' + esc(w.stop) + '</a></p></div>',
-    text: [title, w.intro, w.button(price) + ':\n' + payUrl, w.under, soon, rows.map(function(r) { return r[0] + ': ' + r[1]; }).join('\n'), w.after, trust.join('\n'), w.help, w.why, w.stop + ': ' + stopUrl].filter(Boolean).join('\n\n')
+      '<p style="margin:26px 0 0;padding-top:16px;border-top:1px solid #e4e4df;font-size:13px;color:#5c616b">' + esc(w.help) + '<br><br>' + esc(why) + '<br><a href="' + esc(stopUrl) + '" style="color:#5c616b">' + esc(w.stop) + '</a></p></div>',
+    text: [title, w.intro, w.button(price) + ':\n' + payUrl, w.under, soon, rows.map(function(r) { return r[0] + ': ' + r[1]; }).join('\n'), w.after, trust.join('\n'), w.help, why, w.stop + ': ' + stopUrl].filter(Boolean).join('\n\n')
   };
 }
 
@@ -119,7 +123,7 @@ function whoToRemind(orders, now) {
 }
 
 // ?job=reminders: the email script calls this every 30 minutes. Anyone may call it, because it only does what is due:
-// the script writes each address down before it sends, so nobody gets a second reminder.
+// the script writes each address down before it sends, and it alone decides who is due the first or the second reminder.
 async function run(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   if (!process.env.EMAIL_SCRIPT_URL || !process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) return res.status(503).json({ ok: false });
@@ -129,7 +133,8 @@ async function run(req, res) {
     var now = Math.floor(Date.now() / 1000), due = whoToRemind(await recentOrders(now), now);
     if (!due.length) return res.status(200).json({ ok: true });
     var to = function(o) { return cleanEmail(o.notes.email).toLowerCase(); };
-    var open = (await askScript({ reminderCheck: due.map(to) })).open;
+    // second: those of them who had the first one a day ago. The script from before the second reminder never lists any.
+    var check = await askScript({ reminderCheck: due.map(to) }), open = check.open, second = check.second || [];
     due = due.filter(function(o) { return open.indexOf(to(o)) !== -1; }).slice(0, MAX_EACH_RUN * 2);
     // A payment can be there before its order says so
     var free = await Promise.all(due.map(async function(o) {
@@ -139,7 +144,7 @@ async function run(req, res) {
     var mails = due.filter(function(o, i) { return free[i]; }).map(function(o) {
       var link = o.id + '.' + signing.sign('order|' + o.id), lang = o.notes.lang === 'hi' ? 'hi' : 'en';
       try {
-        var mail = composeReminder(o.notes, lang, Math.min(PRICE_RUPEES, o.amount / 100), SITE + '?pay=' + link, SITE + 'stop-emails?o=' + link);
+        var mail = composeReminder(o.notes, lang, Math.min(PRICE_RUPEES, o.amount / 100), SITE + '?pay=' + link, SITE + 'stop-emails?o=' + link, second.indexOf(to(o)) !== -1);
         return Object.assign(mail, { to: to(o), userName: o.notes.userName, orderId: o.id });
       } catch (e) { console.error('Reminder for ' + o.id + ' not written:', e.message); return null; }
     }).filter(Boolean).slice(0, MAX_EACH_RUN);
