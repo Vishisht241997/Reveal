@@ -637,7 +637,11 @@
       .face img, .btn { transition: none; }
       .q-in { animation: none; }
       .portrait .draw path { animation: none; stroke-dashoffset: 0; }
-      .sky-card *, .sky-card *::after, [data-look] .btn::after, .shine::after, [data-look] .offer *, [data-look] .offer li { animation: none !important; }
+      /* Battery saver on many phones asks for this too. The payment page keeps fades and colour changes, and the story still turns: only things that slide, grow or spin stop. */
+      @keyframes fadeup { from { opacity: 0; } }
+      @keyframes pop { from { opacity: 0; } }
+      @keyframes tile { 0%, 20%, 100% { opacity: 1; } 8% { opacity: .3; } }
+      .orbits div, .shot::after, [data-look] .btn::after, .shine::after, [data-look] .offer svg ellipse { animation: none !important; }
     }
   </style>
 </head>
