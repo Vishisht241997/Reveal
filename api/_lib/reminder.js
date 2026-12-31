@@ -170,6 +170,32 @@ async function sample(req, res) {
   return res.status(200).json(Object.assign({ ok: true }, composeReminder(notes, lang, PRICE_RUPEES, SITE + '?pay=' + link, SITE + 'stop-emails?o=' + link)));
 }
 
+// ?job=audit: how many people of the last days each rule leaves out. Only counts, sends nothing, and only for who holds the key.
+var AUDIT_KEY_SHA256 = 'e3a5754dee4167464271f90c3edfab1377b0f54f4e396e3ee5ba5bb10d8cf2d1';
+async function audit(req, res) {
+  var key = require('crypto').createHash('sha256').update(String((req.headers && req.headers['x-audit-key']) || '')).digest('hex');
+  if (key !== AUDIT_KEY_SHA256) return res.status(404).json({ ok: false });
+  try {
+    var now = Math.floor(Date.now() / 1000), all = await recentOrders(now), quiz = all.filter(function(o) { return o.notes && o.notes.userName && !o.notes.kind; });
+    var mail = function(o) { return cleanEmail(o.notes.email).toLowerCase(); }, unique = function(list) { return list.filter(function(x, i) { return x && list.indexOf(x) === i; }); };
+    var due = whoToRemind(all, now).map(mail), check = due.length ? await askScript({ reminderCheck: due }) : { open: [] };
+    var days = {};
+    quiz.forEach(function(o) {
+      var d = new Date((o.created_at + 19800) * 1000).toISOString().slice(0, 10), x = days[d] = days[d] || { orders: 0, paid: 0, withEmail: 0 };
+      x.orders++; if (o.status === 'paid') x.paid++; if (mail(o)) x.withEmail++;
+    });
+    var emails = unique(quiz.map(mail)), paidMails = unique(quiz.filter(function(o) { return o.status === 'paid'; }).map(mail));
+    var active = unique(quiz.filter(function(o) { return now - o.created_at < WAIT_S; }).map(mail));
+    return res.status(200).json({
+      ok: true, days: days, people: unique(quiz.map(function(o) { return digits(o.notes.whatsappNumber); })).length, badEmail: quiz.filter(function(o) { return o.notes.email && !mail(o); }).length,
+      emails: emails.length, emailsPaid: paidMails.length, emailsWithinHour: active.filter(function(e) { return paidMails.indexOf(e) === -1; }).length,
+      due: due.length, notYetReminded: check.open.length
+    });
+  } catch (err) {
+    return res.status(502).json({ ok: false, problem: err.message });
+  }
+}
+
 var STOP = {
   en: { ask: 'Stop reminder emails?', button: 'Yes, do not email me again', done: 'Done. You will get no more reminder emails.', failed: 'That did not work. Please try again in a minute, or WhatsApp us on +91 92191 61117.' },
   hi: { ask: 'याद दिलाने वाली ईमेल बंद करें?', button: 'हाँ, मुझे दोबारा ईमेल न भेजें', done: 'हो गया। अब आपको याद दिलाने वाली ईमेल नहीं आएगी।', failed: 'यह अभी नहीं हो पाया। एक मिनट बाद फिर कोशिश करें, या WhatsApp करें: +91 92191 61117' }
@@ -193,4 +219,4 @@ async function stop(req, res) {
     (form ? '<form method="post"><button style="width:100%;padding:16px;border:0;border-radius:28px;background:#1450c4;color:#fff;font-size:17px;font-weight:700">' + t.button + '</button></form>' : '') + '</body></html>');
 }
 
-module.exports = { composeReminder: composeReminder, whoToRemind: whoToRemind, run: run, sample: sample, stop: stop };
+module.exports = { composeReminder: composeReminder, whoToRemind: whoToRemind, run: run, sample: sample, audit: audit, stop: stop };
