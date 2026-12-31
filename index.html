@@ -360,8 +360,7 @@
     .p-art .btn { max-width: 340px; margin: 16px auto 0; }
     .pay-head > div { flex: none; text-align: right; }
     .p-art .ticks { width: fit-content; margin: 14px auto 0; font-size: 15px; }
-    .offer { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: center; }
-    .offer .paper { width: 100%; max-width: 230px; }
+    .offer { width: fit-content; margin: 24px auto 0; }
     .offer .ticks { width: auto; margin: 8px 0 0; line-height: 1.35; }
     .offer .ticks li { padding: 5px 0 5px 24px; color: var(--ink); }
     .preview { display: grid; gap: 26px; padding-top: 14px; }
@@ -417,6 +416,7 @@
     .cal .month.open { margin-top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
     .locked { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
     .locked li { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; font-weight: 500; }
+    #teaser-initial svg { width: 16px; height: 16px; color: var(--muted); vertical-align: -2px; }
     .locked svg { flex: none; width: 15px; height: 15px; color: var(--muted); }
 
     /* Their own questions */
@@ -773,20 +773,7 @@
           <p class="muted" style="margin-top: 10px;" data-t="previewSubtext"></p>
         </div>
         <div class="p-art">
-          <div class="offer">
-            <div class="paper" id="preview-portrait" aria-hidden="true">
-            </div>
-            <div>
-              <h3 id="offer-title"></h3>
-              <ul class="ticks">
-                <li data-t="offer1"></li>
-                <li data-t="offer2"></li>
-                <li data-t="offer3"></li>
-                <li data-t="offer4"></li>
-                <li data-t="offer5"></li>
-              </ul>
-            </div>
-          </div>
+          <div class="paper" id="preview-portrait" aria-hidden="true"></div>
           <button id="photo-pay-btn" type="button" class="btn" onclick="startInlinePayment()"></button>
           <p id="pay-error-msg" class="err center hidden" role="alert"></p>
           <ul class="ticks">
@@ -794,6 +781,16 @@
             <li data-t="trustRefund"></li>
             <li id="trust-once"></li>
           </ul>
+          <div class="offer">
+            <h3 id="offer-title"></h3>
+            <ul class="ticks">
+              <li data-t="offer1"></li>
+              <li data-t="offer2"></li>
+              <li data-t="offer3"></li>
+              <li data-t="offer4"></li>
+              <li data-t="offer5"></li>
+            </ul>
+          </div>
         </div>
         <div class="cal">
           <h3 data-t="calTitle"></h3>
@@ -1152,7 +1149,7 @@
         trustPay: 'Secure payment by Razorpay. UPI works.',
         trustRefund: 'Full refund if you do not get your sketch.',
         trustOnce: function(price) { return '₹' + price + ' only once. No other charge.'; },
-        photoPayBtn: function(price) { return 'Get sketch + full report for ₹' + price; },
+        photoPayBtn: function(price) { return 'Open my sketch for ₹' + price; },
         peekLocked: 'Opens with your full report',
         peekScore: 'Reveal Match Score and best month',
         offerTitle: function(price) { return 'All this for ₹' + price; },
@@ -1162,8 +1159,10 @@
         payItem2: 'Personality, and where and when you may meet',
         payItemKundali: 'Your Kundali with all nine planets',
         payItem3: 'One-time payment, no subscription',
-        stickyPayBtn: function(price) { return 'Get sketch + full report for ₹' + price; },
+        stickyPayBtn: function(price) { return 'Open my sketch for ₹' + price; },
         payOpening: 'Opening secure payment...',
+        payChecking: 'Checking your payment...',
+        payLate: 'We could not confirm your payment yet. If money was taken, please do not pay again. Open this page again in a few minutes, or message us on WhatsApp at +91 92191 61117.',
         payUnavailable: 'The payment window could not load. Please check your internet and tap again.',
         payError: 'Payment was cancelled or could not complete. Please try again.',
         teaser1: 'Name may start with',
@@ -1451,7 +1450,7 @@
         trustPay: 'Razorpay से सुरक्षित पेमेंट, UPI चलेगा।',
         trustRefund: 'स्केच न मिले तो पूरा पैसा वापस।',
         trustOnce: function(price) { return '₹' + price + ' सिर्फ एक बार। और कोई चार्ज नहीं।'; },
-        photoPayBtn: function(price) { return '₹' + price + ' में स्केच + पूरी रिपोर्ट पाएँ'; },
+        photoPayBtn: function(price) { return '₹' + price + ' में मेरा स्केच खोलें'; },
         peekLocked: 'पूरी रिपोर्ट के साथ खुलेगा',
         peekScore: 'Reveal Match Score और सबसे अच्छा महीना',
         offerTitle: function(price) { return '₹' + price + ' में यह सब'; },
@@ -1461,8 +1460,10 @@
         payItem2: 'स्वभाव, और आप कहाँ व कब मिल सकते हैं',
         payItemKundali: 'नौ ग्रहों के साथ आपकी कुंडली',
         payItem3: 'एक बार का पेमेंट, कोई सब्सक्रिप्शन नहीं',
-        stickyPayBtn: function(price) { return '₹' + price + ' में स्केच + पूरी रिपोर्ट पाएँ'; },
+        stickyPayBtn: function(price) { return '₹' + price + ' में मेरा स्केच खोलें'; },
         payOpening: 'सुरक्षित पेमेंट खुल रहा है...',
+        payChecking: 'आपका पेमेंट देखा जा रहा है...',
+        payLate: 'पेमेंट की पुष्टि अभी नहीं हो पाई। पैसे कट गए हों तो दोबारा पेमेंट न करें। कुछ मिनट बाद यह पेज फिर खोलें, या WhatsApp पर +91 92191 61117 पर मैसेज करें।',
         payUnavailable: 'पेमेंट विंडो नहीं खुल पाई। कृपया इंटरनेट देखें और फिर से दबाएँ।',
         payError: 'पेमेंट पूरा नहीं हुआ या कैंसिल हो गया। कृपया दोबारा कोशिश करें।',
         teaser1: 'नाम का पहला अक्षर',
@@ -1729,6 +1730,7 @@
       { level: 4, id: 'whatsappNumber', type: 'phone', title: { en: 'Your WhatsApp number?', hi: 'आपका WhatsApp नंबर?' }, subtitle: { en: 'Last step. We use it to deliver your sketch and help with your order.', hi: 'आखिरी कदम। स्केच पहुँचाने और ऑर्डर में मदद के लिए।' } }
     ];
 
+    var LOCK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
     var screens = ['landing-screen', 'quiz-screen', 'loading-screen', 'preview-screen', 'result-screen', 'self-screen'];
     function pad2(n) { return n < 10 ? '0' + n : String(n); }
     function calculateAgeFromParts(y, m, d) {
@@ -2746,7 +2748,7 @@
       set('peek-cal-basis', c.basis); set('report-cal-how', c.how);
       set('peek-cal-open', monthCard(c.months[0], true));
       set('peek-cal-locked', rest.map(function(m) {
-        return '<li>' + m.short + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></li>';
+        return '<li>' + m.short + LOCK_ICON + '</li>';
       }).join(''));
       set('peek-cal-count', texts().calCount(many('best'), many('good')));
       set('report-cal', c.months.map(function(m) { return monthCard(m); }).join(''));
@@ -2967,19 +2969,19 @@
       });
     }
 
+    function showPayError(text) {
+      var errMsg = document.getElementById('pay-error-msg');
+      errMsg.textContent = text || i18n[currentLang].payError;
+      errMsg.classList.remove('hidden');
+      // The tapped button may be far from the message
+      errMsg.scrollIntoView({ block: 'center' });
+    }
     function startInlinePayment() {
       if (paymentInProgress) return;
       handlePaymentClick();
       // This payment belongs to these answers, even if the customer goes back to the home page while it opens
       var t = i18n[currentLang], ordered = answers, toSend = answersToSend();
-      var errMsg = document.getElementById('pay-error-msg');
-      errMsg.classList.add('hidden');
-      function showPayError(text) {
-        errMsg.textContent = text || t.payError;
-        errMsg.classList.remove('hidden');
-        // The tapped button may be far from the message
-        errMsg.scrollIntoView({ block: 'center' });
-      }
+      document.getElementById('pay-error-msg').classList.add('hidden');
 
       paymentInProgress = true;
       setPayButtons(t.payOpening);
@@ -2991,8 +2993,9 @@
         showPrice();
       }
 
+      var fullPage = inSocialApp();
       // The checkout script loads in the background, so get it again here if it has not arrived
-      loadCheckout().then(function() {
+      (fullPage ? Promise.resolve() : loadCheckout()).then(function() {
         return fetch('/api/create-order', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -3011,6 +3014,13 @@
 
           rememberOrder(data, ordered);
           var contactClean = (ordered.whatsappNumber || '').replace(/[^+\d]/g, '');
+          // Without the saved order this page could not find the payment afterwards, so then the popup is safer
+          if (fullPage && (readSaved('reveal_orders') || [{}])[0].id === data.orderId) {
+            count('popup');
+            openPaymentPage(data, ordered.userName || '', contactClean);
+            return;
+          }
+          if (typeof Razorpay === 'undefined') throw new Error(t.payUnavailable);
           var options = {
             key: data.keyId,
             amount: data.amount,
@@ -3074,6 +3084,7 @@
 
     var paidResponse = null;
     function verifyAndUnlockOnSamePage(rzpResponse) {
+      paymentInProgress = false;
       paidResponse = rzpResponse;
       trackPurchase(rzpResponse.razorpay_payment_id, price);
       // Kept before the sketch exists, so that a page that closes now can still get it later
@@ -3256,7 +3267,7 @@
       fillTexts();
       document.querySelectorAll('.unmarried').forEach(function(el) { el.classList.toggle('hidden', isMarried()); });
       var profile = getMatchProfile(), t = texts();
-      document.getElementById('teaser-initial').textContent = profile.initial;
+      document.getElementById('teaser-initial').innerHTML = LOCK_ICON;
       document.getElementById('teaser-rashi').textContent = profile.shortMatchRashi;
       document.getElementById('preview-chart').innerHTML = rowsHtml(chartList());
       document.getElementById('report-chart').innerHTML = rowsHtml(chartList().concat(fullChartList()));
@@ -3959,6 +3970,70 @@
       list.unshift({ id: data.orderId, key: data.orderKey, answers: ordered, at: Date.now() });
       try { localStorage.setItem('reveal_orders', JSON.stringify(list)); } catch (e) {}
     }
+    // The browsers inside these apps do not show Razorpay's popup, so there the customer pays on Razorpay's own page
+    // and comes back through api/payment-return.js. https://razorpay.com/docs/payments/payment-gateway/web-integration/hosted
+    function inSocialApp() { return /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.test(navigator.userAgent || ''); }
+    function openPaymentPage(data, name, contact) {
+      try { sessionStorage.setItem('reveal_paying', '1'); } catch (e) {}
+      var home = window.location.origin, form = document.createElement('form');
+      var fields = {
+        key_id: data.keyId, order_id: data.orderId, amount: data.amount, currency: 'INR',
+        name: 'Reveal Astro', description: 'HD Soulmate Sketch + Vedic Report', image: home + '/img/astro-square.png',
+        'prefill[name]': name, 'prefill[contact]': contact,
+        callback_url: home + '/api/payment-return', cancel_url: home + '/?payment=cancelled'
+      };
+      form.method = 'POST';
+      form.action = 'https://api.razorpay.com/v1/checkout/embedded';
+      Object.keys(fields).forEach(function(k) {
+        var input = document.createElement('input');
+        input.type = 'hidden'; input.name = k; input.value = fields[k];
+        form.appendChild(input);
+      });
+      document.body.appendChild(form);
+      form.submit();
+      form.remove();
+    }
+    // Back from Razorpay's own page: opens the payment page with the same answers again. Returns false on any other visit.
+    function returnFromPaymentPage() {
+      var found = /[?&]payment=(done|failed|cancelled)\b/.exec(window.location.search), result = found && found[1], left = false;
+      try { left = sessionStorage.getItem('reveal_paying') === '1'; sessionStorage.removeItem('reveal_paying'); } catch (e) {}
+      // A reload must not count as another return
+      if (result) { try { history.replaceState(null, '', window.location.pathname); } catch (e) {} }
+      var order = (readSaved('reveal_orders') || [])[0];
+      if ((!result && !left) || !order) return false;
+      answers = order.answers;
+      prepareReportAndPreview();
+      showScreen('preview-screen');
+      afterPaymentPage(result);
+      return true;
+    }
+    // result: 'done', 'failed', 'cancelled' or nothing, when the customer used the back button
+    function afterPaymentPage(result) {
+      paymentInProgress = false;
+      showPrice();
+      if (result !== 'done') {
+        count(result === 'failed' ? 'failed' : 'closed');
+        if (result === 'failed') showPayError();
+        watchForPayment();
+        return;
+      }
+      // Paid: keep the button busy, so that nobody pays twice while Razorpay confirms it
+      paymentInProgress = true;
+      setPayButtons(i18n[currentLang].payChecking);
+      findPayment().then(function() {
+        if (currentScreen === 'preview-screen') watchForPayment(function() {
+          paymentInProgress = false;
+          showPrice();
+          showPayError(i18n[currentLang].payLate);
+        });
+      });
+    }
+    // The back button can bring the page back exactly as it was left, still saying "Opening secure payment"
+    window.addEventListener('pageshow', function(e) {
+      if (!e.persisted) return;
+      try { if (sessionStorage.getItem('reveal_paying') !== '1') return; sessionStorage.removeItem('reveal_paying'); } catch (err) { return; }
+      if (currentScreen === 'preview-screen') afterPaymentPage();
+    });
     // Unlocks the sketch if one of those orders was paid
     function findPayment() {
       var list = (readSaved('reveal_orders') || []).filter(function(o) { return o.at > Date.now() - 3 * 86400000; });
@@ -3982,11 +4057,13 @@
         .catch(function() {});
     }
     // A UPI payment can be confirmed a little after the customer is back
-    function watchForPayment() {
+    // notFound: called when no payment was found after the last try
+    function watchForPayment(notFound) {
       var waits = [2000, 6000, 12000, 25000];
       clearTimeout(watchTimer);
       (function next() {
-        if (!waits.length) return;
+        if (currentScreen === 'result-screen') return;
+        if (!waits.length) { if (notFound) notFound(); return; }
         watchTimer = setTimeout(function() { findPayment().then(next); }, waits.shift());
       })();
     }
@@ -4036,7 +4113,7 @@
       showMySketchButton();
       loadEmailReady();
       wirePhoto();
-      restorePaid();
+      if (!returnFromPaymentPage()) restorePaid();
       window.addEventListener('scroll', updateSticky, { passive: true });
       window.addEventListener('resize', updateSticky);
     });
