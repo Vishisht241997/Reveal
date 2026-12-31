@@ -3090,7 +3090,7 @@
       if (answers.birthZone && answers.birthZone !== '?') { var z = zoneHours(answers.birthZone, answers.dob, Number(hm[0]) + Number(hm[1]) / 60); answers.birthZone = isNaN(z) ? '?' : z; }
     }
     function startAnalysis() {
-      fixChart(); handlePaymentClick(); logQuizLead(); showScreen('loading-screen');
+      fixChart(); handlePaymentClick(); logQuizLead(); prepareOrder(); showScreen('loading-screen');
       var step = 0;
       (function tick() {
         if (currentScreen !== 'loading-screen') return;
@@ -3122,6 +3122,31 @@
       });
     }
 
+    function createOrder(toSend) {
+      return fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ answers: toSend })
+      }).then(function(r) { return r.json(); });
+    }
+    // The order is made as soon as the quiz ends, so that the tap on the pay button does not wait for it.
+    // It is used once, and only for exactly the answers it was made with. In every other case the tap makes a new one.
+    var readyOrder = null;
+    function prepareOrder() {
+      var toSend = answersToSend(), order = { made: JSON.stringify(toSend), at: Date.now() };
+      if (readyOrder && readyOrder.made === order.made && order.at - readyOrder.at < 600000) return;
+      order.data = createOrder(toSend).catch(function() { return {}; });
+      readyOrder = order;
+    }
+    function takeOrder(toSend) {
+      var order = readyOrder;
+      readyOrder = null;
+      if (!order || order.made !== JSON.stringify(toSend) || Date.now() - order.at > 1800000) return createOrder(toSend);
+      // A phone that slept can leave a request that never answers
+      var late = new Promise(function(resolve) { setTimeout(function() { resolve({}); }, 4000); });
+      return Promise.race([order.data, late]).then(function(data) { return data.orderId && data.keyId ? data : createOrder(toSend); });
+    }
+
     function showPayError(text) {
       var errMsg = document.getElementById('pay-error-msg');
       errMsg.textContent = text || i18n[currentLang].payError;
@@ -3148,13 +3173,8 @@
 
       // The checkout script loads in the background, so get it again here if it has not arrived
       loadCheckout().then(function() {
-        return fetch('/api/create-order', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ answers: toSend })
-        });
+        return takeOrder(toSend);
       })
-        .then(function(r) { return r.json(); })
         .then(function(data) {
           if (!data.orderId || !data.keyId) throw new Error(data.error || t.payError);
 
