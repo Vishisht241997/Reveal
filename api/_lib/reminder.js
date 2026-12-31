@@ -142,10 +142,11 @@ async function run(req, res) {
       } catch (e) { console.error('Reminder for ' + o.id + ' not written:', e.message); return null; }
     }).filter(Boolean).slice(0, MAX_EACH_RUN);
     if (mails.length) await askScript({ reminders: mails });
-    return res.status(200).json({ ok: true });
+    return res.status(200).json({ ok: true, ready: true });
   } catch (err) {
     console.error('Reminders:', err.message);
-    return res.status(502).json({ ok: false });
+    // The script's log shows this answer, so it says which side to look at
+    return res.status(502).json({ ok: false, problem: /^email script/.test(err.message) ? 'email script' : 'orders or connection' });
   }
 }
 
