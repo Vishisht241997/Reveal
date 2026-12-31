@@ -49,6 +49,28 @@
   <link rel="apple-touch-icon" href="/img/astro-touch.png" />
   <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
   <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
+  <!-- Meta Pixel: shows which Facebook or Instagram ad led to a payment. Only on the live site, so that test copies of the page do not count as visits.
+       autoConfig is off, so Meta does not read button texts by itself. Never pass a name, number, birth detail or answer to track(). -->
+  <script>
+    var META_PIXEL_ID = /(^|\.)thereveal\.store$/.test(window.location.hostname) ? '2286446246087481' : '';
+    if (META_PIXEL_ID) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq.disablePushState = true;
+      fbq('set', 'autoConfig', false, META_PIXEL_ID);
+      fbq('init', META_PIXEL_ID);
+      fbq('track', 'PageView');
+    }
+    function track(event, rupees) {
+      try { if (META_PIXEL_ID) fbq('track', event, rupees ? { value: rupees, currency: 'INR' } : {}); } catch (e) {}
+    }
+    // The same payment can be reported twice, by the popup and by find-payment.js
+    var trackedPayments = {};
+    function trackPurchase(paymentId, rupees) {
+      if (trackedPayments[paymentId]) return;
+      trackedPayments[paymentId] = true;
+      track('Purchase', rupees);
+    }
+  </script>
   <style>
     @font-face { font-family: 'Instrument Sans'; src: url('/fonts/instrument-sans.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
     /* Instrument Sans has no rupee sign, so that one glyph comes from here */
@@ -1382,7 +1404,7 @@
         selfErrUsed: function(id) { return 'This sketch cannot be drawn again. Please WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
         selfErrEmail: 'The email could not be sent. Please download the picture.',
         legal: {
-          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. We use your name, birth details, WhatsApp number and quiz answers, and your email if you give one, to make and send your sketch and report. We also see at which step an order stopped, so that we can improve the site. We do not sell your personal information.</p><p><b>If you ask your own questions.</b> Our AI partner gets your question, your chart, your age and a few quiz answers, to write the reply. It does not get your name, number or email. The partner may keep them for some time. We do not save your questions in our records. They stay on your device. Please do not write other people’s private details.</p><p><b>If you want your own sketch.</b> Your photo stays on your device until you ask us to draw. Our AI partner then draws your sketch from it. We do not save your photo. The partner may keep it and use it to improve its AI. We save the finished sketch and your picture together in our records, with your name, WhatsApp number and payment ID. We email them only if you ask. Please use only your own photo, and only if you are 18 or older.</p>' },
+          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. We use your name, birth details, WhatsApp number and quiz answers, and your email if you give one, to make and send your sketch and report. We also see at which step an order stopped, so that we can improve the site. We do not sell your personal information.</p><p><b>Our ads on Facebook.</b> We use the Meta Pixel to see which ad brought a visit or an order. It uses cookies. Meta gets the page address, your IP address, your type of device and browser, that you finished the quiz, started a payment or paid, and the price. Meta may link this to your Facebook or Instagram account and use it to show ads. We do not send Meta your name, number, birth details, answers or photo. You can control this in your Facebook or Instagram settings under ad preferences.</p><p><b>If you ask your own questions.</b> Our AI partner gets your question, your chart, your age and a few quiz answers, to write the reply. It does not get your name, number or email. The partner may keep them for some time. We do not save your questions in our records. They stay on your device. Please do not write other people’s private details.</p><p><b>If you want your own sketch.</b> Your photo stays on your device until you ask us to draw. Our AI partner then draws your sketch from it. We do not save your photo. The partner may keep it and use it to improve its AI. We save the finished sketch and your picture together in our records, with your name, WhatsApp number and payment ID. We email them only if you ask. Please use only your own photo, and only if you are 18 or older.</p>' },
           terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal. All portraits and love reports on Reveal are digital art intended for entertainment purposes only and do not guarantee real-world matchmaking or predictions.</p><p>City list from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>' },
           refund: { title: 'Refund & Cancellation Policy', body: '<p>Digital downloads are generally non-refundable once unlocked. If payment is deducted and technical issues prevent unlocking, a full refund is processed within 7 working days.</p>' },
           contact: { title: 'Contact Us', body: '<p>For any support, order help, or questions, reach out to us:<br/><br/><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>Email:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>Website:</strong> thereveal.store • India</p>' }
@@ -1679,7 +1701,7 @@
         selfErrUsed: function(id) { return 'यह स्केच अब दोबारा नहीं बन सकता। कृपया यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
         selfErrEmail: 'ईमेल नहीं भेजा जा सका। कृपया तस्वीर डाउनलोड कर लें।',
         legal: {
-          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का सम्मान करते हैं। आपका नाम, जन्म की जानकारी, WhatsApp नंबर, क्विज़ के जवाब, और ईमेल (अगर आप दें) आपका स्केच और रिपोर्ट बनाने और भेजने के लिए हैं। हम यह भी देखते हैं कि ऑर्डर किस स्टेप पर रुका, ताकि साइट को बेहतर बना सकें। हम आपकी जानकारी किसी को नहीं बेचते।</p><p><b>अगर आप अपने सवाल पूछें।</b> जवाब लिखने के लिए हमारे AI पार्टनर को आपका सवाल, आपकी कुंडली, आपकी उम्र और क्विज़ के कुछ जवाब मिलते हैं। आपका नाम, नंबर या ईमेल नहीं जाता। पार्टनर इन्हें कुछ समय तक रख सकता है। हम आपके सवाल अपने रिकॉर्ड में नहीं रखते, वे आपके फोन या लैपटॉप में ही रहते हैं। कृपया किसी और की निजी जानकारी न लिखें।</p><p><b>अगर आप अपना स्केच बनवाएँ।</b> जब तक आप स्केच बनाने को न कहें, आपकी फोटो आपके फोन या लैपटॉप में ही रहती है। फिर हमारा AI पार्टनर उससे आपका स्केच बनाता है। हम आपकी फोटो सेव नहीं करते। पार्टनर उसे रख सकता है और अपने AI को बेहतर बनाने में इस्तेमाल कर सकता है। हम तैयार स्केच और आप दोनों वाली तस्वीर आपके नाम, WhatsApp नंबर और पेमेंट ID के साथ अपने रिकॉर्ड में रखते हैं। ईमेल सिर्फ आपके कहने पर भेजते हैं। कृपया सिर्फ अपनी फोटो दें, और तभी जब आपकी उम्र 18 वर्ष या उससे अधिक हो।</p>' },
+          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का सम्मान करते हैं। आपका नाम, जन्म की जानकारी, WhatsApp नंबर, क्विज़ के जवाब, और ईमेल (अगर आप दें) आपका स्केच और रिपोर्ट बनाने और भेजने के लिए हैं। हम यह भी देखते हैं कि ऑर्डर किस स्टेप पर रुका, ताकि साइट को बेहतर बना सकें। हम आपकी जानकारी किसी को नहीं बेचते।</p><p><b>Facebook पर हमारे विज्ञापन।</b> कौन से विज्ञापन से कोई साइट पर आया या ऑर्डर हुआ, यह देखने के लिए हम Meta Pixel का उपयोग करते हैं। यह कुकीज़ का उपयोग करता है। Meta को पेज का पता, आपका IP एड्रेस, आपका डिवाइस और ब्राउज़र, यह कि आपने क्विज़ पूरा किया, पेमेंट शुरू किया या पेमेंट किया, और कीमत मिलती है। Meta इसे आपके Facebook या Instagram अकाउंट से जोड़ सकता है और विज्ञापन दिखाने में इस्तेमाल कर सकता है। हम Meta को आपका नाम, नंबर, जन्म की जानकारी, जवाब या फोटो नहीं भेजते। आप इसे अपने Facebook या Instagram की सेटिंग में विज्ञापन पसंद (Ad preferences) से बदल सकते हैं।</p><p><b>अगर आप अपने सवाल पूछें।</b> जवाब लिखने के लिए हमारे AI पार्टनर को आपका सवाल, आपकी कुंडली, आपकी उम्र और क्विज़ के कुछ जवाब मिलते हैं। आपका नाम, नंबर या ईमेल नहीं जाता। पार्टनर इन्हें कुछ समय तक रख सकता है। हम आपके सवाल अपने रिकॉर्ड में नहीं रखते, वे आपके फोन या लैपटॉप में ही रहते हैं। कृपया किसी और की निजी जानकारी न लिखें।</p><p><b>अगर आप अपना स्केच बनवाएँ।</b> जब तक आप स्केच बनाने को न कहें, आपकी फोटो आपके फोन या लैपटॉप में ही रहती है। फिर हमारा AI पार्टनर उससे आपका स्केच बनाता है। हम आपकी फोटो सेव नहीं करते। पार्टनर उसे रख सकता है और अपने AI को बेहतर बनाने में इस्तेमाल कर सकता है। हम तैयार स्केच और आप दोनों वाली तस्वीर आपके नाम, WhatsApp नंबर और पेमेंट ID के साथ अपने रिकॉर्ड में रखते हैं। ईमेल सिर्फ आपके कहने पर भेजते हैं। कृपया सिर्फ अपनी फोटो दें, और तभी जब आपकी उम्र 18 वर्ष या उससे अधिक हो।</p>' },
           terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए। यहाँ दिखाए गए सभी पोर्ट्रेट और लव रिपोर्ट डिजिटल कला हैं और केवल मनोरंजन के लिए हैं।</p><p>शहरों की सूची: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>' },
           refund: { title: 'रिफंड पॉलिसी', body: '<p>डिजिटल डाउनलोड अनलॉक होने के बाद सामान्यतः रिफंड योग्य नहीं होते। यदि पेमेंट कटने के बाद तकनीकी समस्या से स्केच न खुले, तो 7 कार्यदिवसों में पूरा रिफंड कर दिया जाएगा।</p>' },
           contact: { title: 'संपर्क करें', body: '<p>किसी भी सहायता या ऑर्डर से जुड़े सवाल के लिए संपर्क करें:<br/><br/><strong>फोन / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>ईमेल:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>वेबसाइट:</strong> thereveal.store • भारत</p>' }
@@ -2879,7 +2901,7 @@
         if (currentScreen !== 'loading-screen') return;
         var steps = i18n[currentLang].loadingSteps;
         if (step < steps.length) { document.getElementById('loading-step').textContent = steps[step++]; setTimeout(tick, 600); return; }
-        prepareReportAndPreview(); showScreen('preview-screen'); count('page');
+        prepareReportAndPreview(); showScreen('preview-screen'); count('page'); track('ViewContent', price);
       })();
     }
     function handlePaymentClick() { try { localStorage.setItem('reveal_answers', JSON.stringify(answers)); localStorage.setItem('reveal_lang', currentLang); } catch (e) {} }
@@ -2922,6 +2944,7 @@
       paymentInProgress = true;
       setPayButtons(t.payOpening);
       count('button');
+      track('InitiateCheckout', price);
 
       function resetPayBtns() {
         paymentInProgress = false;
@@ -3012,6 +3035,7 @@
     var paidResponse = null;
     function verifyAndUnlockOnSamePage(rzpResponse) {
       paidResponse = rzpResponse;
+      trackPurchase(rzpResponse.razorpay_payment_id, price);
       // Kept before the sketch exists, so that a page that closes now can still get it later
       savePaid({ paymentId: rzpResponse.razorpay_payment_id, answers: answers });
       try { localStorage.removeItem('reveal_orders'); } catch (e) {}
@@ -3588,6 +3612,7 @@
     }
     function selfPaid(paymentId) {
       if (getSelf().paymentId) return;
+      trackPurchase(paymentId, selfPrice);
       var popup = selfPopup;
       selfPopup = null;
       clearTimeout(watchTimer);
@@ -3961,6 +3986,9 @@
     window.addEventListener('DOMContentLoaded', function() {
       if (/^hi\b/i.test(navigator.language || '')) currentLang = 'hi';
       try { var sl = localStorage.getItem('reveal_lang'); if (sl === 'hi' || sl === 'en') currentLang = sl; } catch (e) {}
+      // Hindi ads link to /?lang=hi, so that the page speaks the language of the ad
+      var linkLang = /[?&]lang=(hi|en)\b/.exec(window.location.search);
+      if (linkLang) currentLang = linkLang[1];
       applyLanguage();
       document.getElementById('demo-outline').innerHTML = portrait({ lookingFor: 'Female', hairStyle: 'wavy' }, questions.length, false);
       startFaces();
