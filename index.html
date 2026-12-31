@@ -4242,6 +4242,28 @@
         watchTimer = setTimeout(function() { findPayment().then(next); }, waits.shift());
       })();
     }
+    // The pay button in the reminder email: /?pay=<order>.<key>. Shows the payment page with that customer's answers
+    // and opens the payment of the same order. Returns false on any other visit.
+    function openPayLink() {
+      var m = /[?&]pay=(order_[A-Za-z0-9]+)\.([0-9a-f]+)/.exec(window.location.search);
+      if (!m) return false;
+      try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+      fetch('/api/pay-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: m[1], key: m[2] }) })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          if (!d.answers) return restorePaid();
+          answers = d.answers;
+          setLanguage(d.lang);
+          // Paid already: findPayment opens the report instead of a second payment
+          if (d.paid) { rememberOrder(d.order, answers); return findPayment(); }
+          prepareReportAndPreview();
+          showScreen('preview-screen');
+          readyOrder = { made: JSON.stringify(answersToSend()), at: Date.now(), data: Promise.resolve(d.order) };
+          startInlinePayment();
+        })
+        .catch(restorePaid);
+      return true;
+    }
     function openPaid() {
       var paid = readSaved('reveal_paid');
       if (!paid) return;
@@ -4289,7 +4311,7 @@
       document.addEventListener('input', function(e) { if (e.target.type === 'email') suggestEmail(e.target); });
       loadEmailReady();
       wirePhoto();
-      if (!returnFromPaymentPage()) restorePaid();
+      if (!openPayLink() && !returnFromPaymentPage()) restorePaid();
       window.addEventListener('scroll', updateSticky, { passive: true });
       window.addEventListener('resize', updateSticky);
     });
