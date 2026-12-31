@@ -11,6 +11,8 @@ var SITE = 'https://www.thereveal.store/';
 var HOUR = 3600, WAIT_S = HOUR, KEEP_S = 7 * 24 * HOUR;
 var MAX_PAGES = 100; // of 100 orders
 var MAX_EACH_RUN = 10;
+// Vishisht asked for the first reminders to go out on the night of 31 December 2026, so that night has no 10 PM stop
+var FIRST_NIGHT_ENDS = Date.parse('2027-01-01T00:00:00+05:30');
 
 var TEXT = {
   en: {
@@ -122,7 +124,7 @@ async function run(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   if (!process.env.EMAIL_SCRIPT_URL || !process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) return res.status(503).json({ ok: false });
   var hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
-  if (hour < 9 || hour >= 22) return res.status(200).json({ ok: true, night: true });
+  if ((hour < 9 || hour >= 22) && Date.now() >= FIRST_NIGHT_ENDS) return res.status(200).json({ ok: true, night: true });
   try {
     var now = Math.floor(Date.now() / 1000), due = whoToRemind(await recentOrders(now), now);
     if (!due.length) return res.status(200).json({ ok: true });
@@ -141,8 +143,8 @@ async function run(req, res) {
         return Object.assign(mail, { to: to(o), userName: o.notes.userName, orderId: o.id });
       } catch (e) { console.error('Reminder for ' + o.id + ' not written:', e.message); return null; }
     }).filter(Boolean).slice(0, MAX_EACH_RUN);
-    if (mails.length) await askScript({ reminders: mails });
-    return res.status(200).json({ ok: true, ready: true });
+    var sent = mails.length ? (await askScript({ reminders: mails })).sent : 0;
+    return res.status(200).json({ ok: true, ready: true, sent: sent, more: open.length > due.length });
   } catch (err) {
     console.error('Reminders:', err.message);
     // The script's log shows this answer, so it says which side to look at
