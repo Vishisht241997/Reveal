@@ -12,6 +12,7 @@ module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.query && req.query.job === 'reminders') return reminder.run(req, res);
   if (req.query && req.query.job === 'sample') return reminder.sample(req, res);
+  if (req.query && req.query.job === 'audit') return reminder.audit(req, res);
   if (req.query && req.query.job === 'stop') return reminder.stop(req, res);
   if (req.method === 'GET') {
     var state = await mailer.checkScript();
