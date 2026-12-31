@@ -61,6 +61,8 @@ module.exports = async function handler(req, res) {
       whatsappNumber: answers.whatsappNumber || '',
       extra: answers.extra || '',
       email: cleanEmail(answers.email),
+      // Which ad, app or website the visitor came from. An older sheet script ignores it.
+      source: String(body.source || '').slice(0, 80),
       paymentId: ''
     }).catch(function(err) {
       console.error('Lead not saved:', err.message);
