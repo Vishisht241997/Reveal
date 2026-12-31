@@ -3,11 +3,16 @@ var lib = require('./_lib/sketch.js');
 var mailer = require('./_lib/email.js');
 var matches = require('./_lib/sign.js').matches;
 var self = require('./_lib/self.js');
+var reminder = require('./_lib/reminder.js');
 
+// ?job=reminders and ?job=stop: the reminder emails, see _lib/reminder.js. They live here because Vercel's plan allows 12 functions, and all are used.
 // GET: can the site send emails? The page shows its email boxes only then.
 // POST: emails a paid sketch to the address typed on the result page, or with pair: true the frame with both sketches.
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.query && req.query.job === 'reminders') return reminder.run(req, res);
+  if (req.query && req.query.job === 'sample') return reminder.sample(req, res);
+  if (req.query && req.query.job === 'stop') return reminder.stop(req, res);
   if (req.method === 'GET') {
     var state = await mailer.checkScript();
     return res.status(200).json({ ready: state === 'ok', state: state });

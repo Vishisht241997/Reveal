@@ -1,6 +1,16 @@
 // The one reminder for someone who finished the quiz, left an email and did not pay.
 // It only says what the payment page already shows for free. notes: the order's notes, payUrl and stopUrl: this customer's own links.
 var report = require('./report.js');
+var lib = require('./sketch.js');
+var signing = require('./sign.js');
+var cleanEmail = require('./email.js').cleanEmail;
+var createOrder = require('../create-order.js');
+var PRICE_RUPEES = createOrder.PRICE_RUPEES;
+
+var SITE = 'https://www.thereveal.store/';
+var HOUR = 3600, WAIT_S = HOUR, KEEP_S = 7 * 24 * HOUR;
+var MAX_PAGES = 100; // of 100 orders
+var MAX_EACH_RUN = 10;
 
 var TEXT = {
   en: {
@@ -62,4 +72,117 @@ function composeReminder(notes, lang, price, payUrl, stopUrl) {
   };
 }
 
-module.exports = { composeReminder: composeReminder };
+
+// The email script keeps the list of who got a reminder, who asked for none and who already got a report
+async function askScript(payload) {
+  var r = await lib.fetchWithTimeout(process.env.EMAIL_SCRIPT_URL, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, redirect: 'follow', body: JSON.stringify(payload)
+  }, 100000);
+  var data = await r.json();
+  // The script from before the reminders answers every such question with an error
+  if (!data.ok) throw new Error('email script: ' + data.error);
+  return data;
+}
+
+async function recentOrders(now) {
+  var all = [];
+  for (var page = 0; page < MAX_PAGES; page++) {
+    var r = await lib.razorpayGet('orders?count=100&skip=' + page * 100 + '&from=' + (now - KEEP_S - 24 * HOUR) + '&to=' + now);
+    // Without the whole list we could write to someone who has paid
+    if (!r.ok) throw new Error('orders not read');
+    all = all.concat(r.data.items);
+    if (r.data.items.length < 100) return all;
+  }
+  throw new Error('too many orders for one run');
+}
+
+function digits(v) { return String(v || '').replace(/\D/g, ''); }
+
+// The latest unpaid order of everyone with an email who has not paid any order, newest first.
+// Someone who made an order within the last hour may still be paying, so they wait.
+function whoToRemind(orders, now) {
+  var paid = {}, seen = {};
+  orders = orders.filter(function(o) { return o.notes && !Array.isArray(o.notes); }).sort(function(a, b) { return b.created_at - a.created_at; });
+  var mail = function(o) { return cleanEmail(o.notes.email).toLowerCase(); };
+  orders.forEach(function(o) {
+    if (o.status !== 'paid') return;
+    [mail(o), digits(o.notes.whatsappNumber)].forEach(function(k) { if (k) paid[k] = true; });
+  });
+  return orders.filter(function(o) {
+    var to = mail(o), number = digits(o.notes.whatsappNumber);
+    if (!to || o.notes.kind || !o.notes.userName || seen[to]) return false;
+    seen[to] = true;
+    return !paid[to] && !(number && paid[number]) && now - o.created_at >= WAIT_S && now - o.created_at <= KEEP_S;
+  });
+}
+
+// ?job=reminders: the email script calls this every 30 minutes. Anyone may call it, because it only does what is due:
+// the script writes each address down before it sends, so nobody gets a second reminder.
+async function run(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ ok: false });
+  if (!process.env.EMAIL_SCRIPT_URL || !process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) return res.status(503).json({ ok: false });
+  var hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
+  if (hour < 9 || hour >= 22) return res.status(200).json({ ok: true, night: true });
+  try {
+    var now = Math.floor(Date.now() / 1000), due = whoToRemind(await recentOrders(now), now);
+    if (!due.length) return res.status(200).json({ ok: true });
+    var to = function(o) { return cleanEmail(o.notes.email).toLowerCase(); };
+    var open = (await askScript({ reminderCheck: due.map(to) })).open;
+    due = due.filter(function(o) { return open.indexOf(to(o)) !== -1; }).slice(0, MAX_EACH_RUN * 2);
+    // A payment can be there before its order says so
+    var free = await Promise.all(due.map(async function(o) {
+      var r = await lib.razorpayGet('orders/' + o.id + '/payments');
+      return r.ok && !r.data.items.some(lib.isPaid);
+    }));
+    var mails = due.filter(function(o, i) { return free[i]; }).map(function(o) {
+      var link = o.id + '.' + signing.sign('order|' + o.id), lang = o.notes.lang === 'hi' ? 'hi' : 'en';
+      try {
+        var mail = composeReminder(o.notes, lang, Math.min(PRICE_RUPEES, o.amount / 100), SITE + '?pay=' + link, SITE + 'stop-emails?o=' + link);
+        return Object.assign(mail, { to: to(o), userName: o.notes.userName, orderId: o.id });
+      } catch (e) { console.error('Reminder for ' + o.id + ' not written:', e.message); return null; }
+    }).filter(Boolean).slice(0, MAX_EACH_RUN);
+    if (mails.length) await askScript({ reminders: mails });
+    return res.status(200).json({ ok: true });
+  } catch (err) {
+    console.error('Reminders:', err.message);
+    return res.status(502).json({ ok: false });
+  }
+}
+
+// ?job=sample: the reminder of a made-up customer with a real unpaid order, so that the email and its button can be tried.
+// The script sends it to its own account. The order has no email, so it never gets a reminder itself.
+async function sample(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ ok: false });
+  var lang = req.query.lang === 'en' ? 'en' : 'hi', order = null;
+  var notes = { userName: lang === 'hi' ? 'आरव' : 'Aarav', dob: '1998-08-14', lookingFor: 'Female', rashi: 'Mesh', ageVibe: '25-30', auraVibe: 'Warm & Kind', hairStyle: 'wavy', loveLanguage: 'Deep Talks', firstDate: 'Cozy Cafe', goal: 'Marriage-Minded', lang: lang,
+    extra: 'Time: 07:20 | Place: Jaipur | Manglik: No | Status: Single | Wants to know: When', chart: '26.91,75.79,|' + report.pageFor({}, lang).calendarStart() + '|2' };
+  await createOrder({ method: 'POST', body: { answers: notes } }, { status: function() { return this; }, json: function(d) { order = d; } });
+  if (!order || !order.orderId) return res.status(502).json({ ok: false });
+  var link = order.orderId + '.' + order.orderKey;
+  return res.status(200).json(Object.assign({ ok: true }, composeReminder(notes, lang, PRICE_RUPEES, SITE + '?pay=' + link, SITE + 'stop-emails?o=' + link)));
+}
+
+var STOP = {
+  en: { ask: 'Stop reminder emails?', button: 'Yes, do not email me again', done: 'Done. You will get no more reminder emails.', failed: 'That did not work. Please try again in a minute, or WhatsApp us on +91 92191 61117.' },
+  hi: { ask: 'याद दिलाने वाली ईमेल बंद करें?', button: 'हाँ, मुझे दोबारा ईमेल न भेजें', done: 'हो गया। अब आपको याद दिलाने वाली ईमेल नहीं आएगी।', failed: 'यह अभी नहीं हो पाया। एक मिनट बाद फिर कोशिश करें, या WhatsApp करें: +91 92191 61117' }
+};
+
+// ?job=stop, shown as /stop-emails: a button, because mail apps open links by themselves to check them
+async function stop(req, res) {
+  var m = /^(order_[A-Za-z0-9]+)\.([0-9a-f]+)$/.exec(String(req.query.o || ''));
+  if (!m || !signing.matches('order|' + m[1], m[2])) return res.status(404).send('Not found.');
+  var order = await lib.razorpayGet('orders/' + m[1]), notes = (order.ok && order.data.notes) || {}, t = STOP[notes.lang === 'hi' ? 'hi' : 'en'], text = t.ask, form = true;
+  if (req.method === 'POST') {
+    try {
+      if (!cleanEmail(notes.email)) throw new Error('no email');
+      await askScript({ reminderStop: cleanEmail(notes.email).toLowerCase() });
+      text = t.done; form = false;
+    } catch (e) { console.error('Stop reminders:', e.message); text = t.failed; }
+  }
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  return res.status(200).send('<!DOCTYPE html><html lang="' + (t === STOP.hi ? 'hi' : 'en') + '"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Reveal Astro</title>' +
+    '<body style="max-width:420px;margin:0 auto;padding:60px 20px;font-family:Arial,sans-serif;color:#16181d;text-align:center"><h1 style="font-size:24px;line-height:1.35">' + text + '</h1>' +
+    (form ? '<form method="post"><button style="width:100%;padding:16px;border:0;border-radius:28px;background:#1450c4;color:#fff;font-size:17px;font-weight:700">' + t.button + '</button></form>' : '') + '</body></html>');
+}
+
+module.exports = { composeReminder: composeReminder, whoToRemind: whoToRemind, run: run, sample: sample, stop: stop };
