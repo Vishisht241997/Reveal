@@ -2895,6 +2895,9 @@
         var ad = param('utm_content').replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 40).replace(/\b[a-z]/g, function(c) { return c.toUpperCase(); });
         return ({ fb: 'Facebook', ig: 'Instagram' }[from] || 'Meta') + ' ad' + (ad ? ': ' + ad : '');
       }
+      // /?s=broadcast is the link for WhatsApp broadcasts. Links like /?s=8 were shared on WhatsApp before it.
+      if (param('s') === 'broadcast') return 'WhatsApp broadcast';
+      if (/^\d+$/.test(param('s'))) return 'WhatsApp (purana link)';
       if (from === 'whatsapp' || /whatsapp/i.test(host)) return 'WhatsApp';
       if (/instagram/i.test(host)) return 'Instagram (ad ka naam nahi mila)';
       if (param('fbclid') || /facebook/i.test(host)) return 'Facebook/Instagram (ad ka naam nahi mila)';
