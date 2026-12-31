@@ -153,6 +153,9 @@
     .hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 12px; }
     .hero h1 { font-size: clamp(32px, 9.4vw, 40px); max-width: 11em; }
     .hero-side { display: contents; }
+    .new-year { width: max-content; max-width: 100%; margin: 0 auto 10px; padding: 5px 16px; border-radius: 999px; background: #fbe7b8; color: #17191e; font-size: 15px; font-weight: 600; }
+    #quiz-again { display: block; min-height: 44px; margin: 6px auto 0; font-weight: 500; }
+    #quiz-again.hidden { display: none; }
     .wheel { position: relative; width: min(72vw, 38vh, 320px); min-width: 210px; aspect-ratio: 1; margin: 20px 0 18px; order: 1; }
     .hero-text { order: 2; width: 100%; max-width: 420px; }
     .hero h1 span, .hero h1 small { display: block; }
@@ -573,6 +576,8 @@
       .block { padding-top: 104px; }
       .hero { flex-direction: row; justify-content: space-between; gap: 48px; text-align: left; padding-top: 32px; }
       .hero-side { display: block; max-width: 480px; }
+      .new-year { margin: 0 0 16px; }
+      #quiz-again { margin-left: 0; }
       .hero h1 { font-size: 60px; margin-bottom: 20px; }
       .hero h1 small { margin-top: 14px; font-size: 30px; }
       .hero-text > p:first-child { margin: 0 0 26px; font-size: 18px; }
@@ -642,10 +647,12 @@
     <section id="landing-screen" class="wrap">
       <div class="hero">
         <div class="hero-side">
+          <p id="new-year" class="new-year hidden"></p>
           <h1><span data-t="heroTitle"></span> <small data-t="heroTitle2"></small></h1>
           <div class="hero-text">
             <p data-t="heroSubtitle"></p>
             <button id="hero-cta" type="button" class="btn" onclick="startQuiz()" data-t="heroCta"></button>
+            <button id="quiz-again" type="button" class="link hidden" onclick="freshQuiz()" data-t="quizAgain"></button>
             <button id="my-sketch-btn" type="button" class="btn-line hidden" style="margin-top: 10px;" onclick="openPaid()" data-t="mySketch"></button>
             <p class="terms"><span data-t="heroMeta"></span> <button type="button" class="link" onclick="openLegal('terms')" data-t="footTerms"></button>&nbsp;&nbsp;<button type="button" class="link" onclick="openLegal('privacy')" data-t="footPrivacy"></button></p>
           </div>
@@ -1179,6 +1186,9 @@
       en: {
         heroTitle: 'See the face of your soulmate', heroTitle2: '+ 12-month love & career report',
         heroCta: 'See my soulmate',
+        newYear: 'The new year is here', newYearHero: function(y) { return '+ ' + y + ' love & career report'; },
+        newYearBest: function(y) { return 'The new year is here. Which is your best month of ' + y + '?'; }, newYearAll: function(y) { return 'The new year is here. How will each month of ' + y + ' be for you?'; },
+        quizGoOn: function(n, all) { return 'Continue from question ' + n + ' of ' + all; }, quizDone: 'Open my report', quizAgain: 'Start again from the beginning',
         heroMeta: '18+ only, for entertainment. By continuing you agree to our',
         galHeading: 'Sample sketches',
         galSub: 'Yours is made from your own answers.',
@@ -1486,6 +1496,9 @@
       hi: {
         heroTitle: 'देखिए अपने सोलमेट का चेहरा', heroTitle2: '+ 12 महीने की लव और करियर रिपोर्ट',
         heroCta: 'मेरा सोलमेट देखें',
+        newYear: 'नया साल आ गया है', newYearHero: function(y) { return '+ ' + y + ' की लव और करियर रिपोर्ट'; },
+        newYearBest: function(y) { return 'नया साल आ गया है। ' + y + ' में आपका सबसे अच्छा महीना कौन सा है?'; }, newYearAll: function(y) { return 'नया साल आ गया है। ' + y + ' का हर महीना आपके लिए कैसा रहेगा?'; },
+        quizGoOn: function(n, all) { return 'सवाल ' + n + ' से आगे बढ़ें (कुल ' + all + ')'; }, quizDone: 'मेरी रिपोर्ट खोलें', quizAgain: 'शुरू से करें',
         heroMeta: 'केवल 18+, मनोरंजन के लिए। आगे बढ़कर आप इनसे सहमत होते हैं:',
         galHeading: 'सैंपल स्केच',
         galSub: 'आपका स्केच आपके अपने जवाबों से बनेगा।',
@@ -1885,7 +1898,7 @@
       if (!mainBtn) { wrap.classList.add('hidden'); return; }
       var r = document.getElementById(mainBtn).getBoundingClientRect();
       wrap.classList.toggle('hidden', r.top < window.innerHeight - 20 && r.bottom > 0);
-      if (currentScreen === 'landing-screen') document.getElementById('sticky-cta-btn').textContent = i18n[currentLang].heroCta;
+      if (currentScreen === 'landing-screen') document.getElementById('sticky-cta-btn').textContent = document.getElementById('hero-cta').textContent;
     }
     // The server decides the price; this only shows it. Keep it equal to PRICE_RUPEES in api/create-order.js.
     var price = 21;
@@ -1928,10 +1941,10 @@
     function lookFacts() {
       var t = texts(), cal = getCalendar(), rest = cal.slice(1), full = getFullChart(), from = [cal[0].year, cal[0].month];
       var many = function(list, levels) { return list.filter(function(c) { return levels.indexOf(c.level) >= 0; }).length; };
-      var best = many(rest, ['best']), near = many(rest.slice(0, 3), ['best', 'good']), start = monthJd(from[0], from[1], 1);
+      var year = newYear(), best = many(rest, ['best']), near = many(rest.slice(0, 3), ['best', 'good']), start = monthJd(from[0], from[1], 1);
       var turns = !!dashaReading() && dashaAt(full.birthJd, start).end - start < 183;
       return { months: calendarTexts().months, best: best, work: cal.filter(function(c) { return c.career; }).length,
-        soon: near ? t.lookSoon(monthName(cal[3]), near) : turns ? t.lookTurn : best ? t.lookBest : '' };
+        soon: year ? (cal.some(function(c, i) { return i && c.level === 'best' && c.year === year; }) ? t.newYearBest(year) : t.newYearAll(year)) : near ? t.lookSoon(monthName(cal[3]), near) : turns ? t.lookTurn : best ? t.lookBest : '' };
     }
     function lookStars() {
       return '<div class="stars" aria-hidden="true">' + [[6, 12], [92, 9], [88, 58], [5, 66], [95, 76], [7, 40]].map(function(p, i) { return '<i style="left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + i * 0.6 + 's"></i>'; }).join('') + '</div>';
@@ -1974,6 +1987,7 @@
       screens.forEach(function(s) { document.getElementById(s).classList.add('hidden'); });
       document.getElementById(id).classList.remove('hidden');
       currentScreen = id;
+      if (id === 'landing-screen') renderHero();
       showMySketchButton();
       document.getElementById('site-footer').classList.toggle('hidden', id === 'quiz-screen' || id === 'loading-screen');
       window.scrollTo(0, 0);
@@ -1987,7 +2001,16 @@
     }
     // The logo must not throw away a sketch that was just paid for
     function headerHome() { if (currentScreen === 'self-screen') { if (!selfBusy) showScreen('result-screen'); } else if (currentScreen !== 'result-screen') goHome(); }
-    function startQuiz() { counted = {}; currentStep = 0; levelUpShown = 0; answers = {}; generatedImageUrl = ''; showScreen('quiz-screen'); renderQuestion(); }
+    function startQuiz() {
+      var quiz = savedQuiz();
+      if (!quiz) { freshQuiz(); return; }
+      counted = {}; levelUpShown = 0; generatedImageUrl = '';
+      currentStep = quiz.step; answers = quiz.answers;
+      if (!quiz.done) { showScreen('quiz-screen'); renderQuestion(); return; }
+      counted.page = true;
+      fixChart(); prepareOrder(); prepareReportAndPreview(); showScreen('preview-screen');
+    }
+    function freshQuiz() { forgetQuiz(); counted = {}; currentStep = 0; levelUpShown = 0; answers = {}; generatedImageUrl = ''; showScreen('quiz-screen'); renderQuestion(); }
     function onDobDropdownChange() {
       var d = document.getElementById('dob-day') ? document.getElementById('dob-day').value : '';
       var m = document.getElementById('dob-month') ? document.getElementById('dob-month').value : '';
@@ -2018,6 +2041,7 @@
     function renderLevelUp(level) {
       var t = i18n[currentLang], body = document.getElementById('question-body');
       levelUpShown = level;
+      saveQuiz(currentStep + 1);
       document.getElementById('quiz-board').classList.add('hidden');
       document.getElementById('question-title').textContent = '';
       document.getElementById('question-subtitle').textContent = '';
@@ -2037,9 +2061,28 @@
     function optionLabel(q, opt) { return (isMarried() && q.married && q.married.labels && q.married.labels[opt.value] || opt.label)[currentLang]; }
     // The page's texts, with the ones for married people laid over them
     function texts() { var t = i18n[currentLang]; return isMarried() ? Object.assign({}, t, t.married) : t; }
-    function fillTexts() { var t = texts(); document.querySelectorAll('[data-t]').forEach(function(el) { el.textContent = t[el.getAttribute('data-t')]; }); }
+    function fillTexts() { var t = texts(); document.querySelectorAll('[data-t]').forEach(function(el) { el.textContent = t[el.getAttribute('data-t')]; }); renderHero(); }
+    // The whole of January, by the visitor's own clock
+    function newYear() { var now = new Date(); return now.getMonth() === 0 ? now.getFullYear() : 0; }
+    function renderHero() {
+      var t = i18n[currentLang], year = newYear(), quiz = savedQuiz();
+      setText('new-year', t.newYear); show('new-year', !!year);
+      if (year) document.querySelector('[data-t="heroTitle2"]').textContent = t.newYearHero(year);
+      setText('hero-cta', !quiz ? t.heroCta : quiz.done ? t.quizDone : t.quizGoOn(quiz.step + 1, questions.length));
+      show('quiz-again', !!quiz);
+    }
+    // ---- A quiz that was left goes on where it stopped, for 7 days. reveal_quiz: { step, answers, done, at } ----
+    function savedQuiz() {
+      var q = readSaved('reveal_quiz');
+      return q && q.answers && q.step > 0 && q.step < questions.length && Date.now() - q.at < 7 * 86400000 ? q : null;
+    }
+    function saveQuiz(step, done) {
+      if (step > 0) try { localStorage.setItem('reveal_quiz', JSON.stringify({ step: step, answers: answers, done: !!done, at: Date.now() })); } catch (e) {}
+    }
+    function forgetQuiz() { try { localStorage.removeItem('reveal_quiz'); } catch (e) {} }
     function renderQuestion(animate) {
       if (levelUpShown) { renderLevelUp(levelUpShown); return; }
+      saveQuiz(currentStep);
       var q = questions[currentStep], t = i18n[currentLang];
       document.getElementById('quiz-board').classList.remove('hidden');
       document.querySelector('.q-head').classList.remove('hidden');
@@ -3090,7 +3133,7 @@
       if (answers.birthZone && answers.birthZone !== '?') { var z = zoneHours(answers.birthZone, answers.dob, Number(hm[0]) + Number(hm[1]) / 60); answers.birthZone = isNaN(z) ? '?' : z; }
     }
     function startAnalysis() {
-      fixChart(); handlePaymentClick(); logQuizLead(); prepareOrder(); showScreen('loading-screen');
+      fixChart(); saveQuiz(currentStep, true); handlePaymentClick(); logQuizLead(); prepareOrder(); showScreen('loading-screen');
       var step = 0;
       (function tick() {
         if (currentScreen !== 'loading-screen') return;
@@ -3256,6 +3299,7 @@
       // Kept before the sketch exists, so that a page that closes now can still get it later
       savePaid({ paymentId: rzpResponse.razorpay_payment_id, answers: answers });
       try { localStorage.removeItem('reveal_orders'); } catch (e) {}
+      forgetQuiz();
       clearTimeout(watchTimer);
       startEmailBox({});
       prepareReportAndPreview();
@@ -4258,7 +4302,7 @@
     function newQuiz() {
       var paid = readSaved('reveal_paid');
       if (paid) { paid.left = true; savePaid(paid); }
-      startQuiz();
+      freshQuiz();
     }
     // A refresh or a new visit opens the paid sketch, until the customer asks for a new quiz
     function restorePaid() {
