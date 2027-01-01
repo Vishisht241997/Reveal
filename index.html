@@ -293,6 +293,8 @@
     .board { display: grid; grid-template-columns: 78px 1fr; gap: 16px; align-items: center; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
     .sheet-mini { background: #f6f0e4; border-radius: 10px; overflow: hidden; }
     .board .sheet-mini { width: 78px; height: 104px; }
+    .board .sheet-mini { display: grid; place-items: center; }
+    .sheet-mini .kundali { padding: 5px; color: #4c463d; }
     .board p { font-size: 14px; color: var(--muted); }
     .board strong { display: block; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--ink); }
     .levels { display: flex; gap: 5px; margin: 10px 0 7px; }
@@ -324,6 +326,7 @@
     .found strong { display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
     .level-up { text-align: center; padding-top: 4px; }
     .level-up .sheet-mini { width: 120px; height: 160px; margin: 0 auto 16px; }
+    .level-up .chart { width: 216px; height: 216px; }
     .level-up > p { margin-top: 8px; color: var(--muted); }
     .level-up .facts { text-align: left; margin-top: 18px; }
     .level-up .btn { margin-top: 22px; }
@@ -1311,18 +1314,18 @@
           { q: 'Lucky day and colour', a: 'Small details to carry with you, based on your Rashi.' }
         ],
         stepsHeading: 'How Reveal Astro works',
-        step1Title: 'Build their look', step1Desc: 'Pick the age, vibe and hair. The outline starts to appear as you answer.',
+        step1Title: 'Unlock your stars', step1Desc: 'Add your birth date, time and place to see your Kundali, Rashi and Nakshatra.',
         step2Title: 'Share your heart', step2Desc: 'A few quick taps about love and what you are looking for.',
-        step3Title: 'Unlock your stars', step3Desc: 'Add your birth date, time and place to find your Rashi and Nakshatra.',
+        step3Title: 'Build their look', step3Desc: 'Pick the age, vibe and hair. The outline starts to appear as you answer.',
         step4Title: 'Meet your match', step4Desc: 'Open your sketch, your love report and your 12-month calendar.',
         startHeading: 'Start your reading',
         startItem1: 'Four short levels, about two minutes', startItem2: 'No account and no password', startItem3: 'In English and Hindi',
         startBtn: 'Begin level 1',
         levelLabel: function(n, total) { return 'Level ' + n + ' of ' + total; },
-        levelNames: ['Their look', 'Your heart', 'Your stars', 'Final step'],
-        levelNote: function(pct) { return pct === 0 ? 'Answer to start the outline' : 'Outline ' + pct + '% done'; },
+        levelNames: ['Your Kundali', 'Your heart', 'Their look', 'Final step'],
+        levelNote: function(pct) { return pct === 0 ? 'Answer to start your Kundali' : 'Report ' + pct + '% done'; },
         levelDone: function(n) { return 'Level ' + n + ' complete'; },
-        levelDoneText: ['The outline has begun. Now tell us about you.', 'Your heart is clear. Next, your stars.', 'This is what your birth details say.'],
+        levelDoneText: ['Your Kundali is ready. Now tell us what you want to know from it.', 'Your heart is clear. Next, the sketch: four quick taps.', 'The outline is ready. One last step.'],
         levelNext: ['Go to level 2', 'Go to level 3', 'Go to the final step'],
         unsure: 'I don’t know',
         hourPh: 'Hour', minutePh: 'Minute', ampm: ['AM', 'PM'],
@@ -1621,18 +1624,18 @@
           { q: 'शुभ दिन और रंग', a: 'आपकी राशि के अनुसार छोटी-छोटी काम की बातें।' }
         ],
         stepsHeading: 'Reveal Astro कैसे काम करता है',
-        step1Title: 'उनका लुक बनाएं', step1Desc: 'उम्र, अंदाज़ और बाल चुनें। जवाब देते ही आउटलाइन बनने लगती है।',
+        step1Title: 'अपने सितारे खोलें', step1Desc: 'जन्म की तारीख, समय और जगह डालें, और अपनी कुंडली, राशि व नक्षत्र देखें।',
         step2Title: 'दिल की बात बताएं', step2Desc: 'प्यार और आपकी पसंद के बारे में कुछ आसान टैप।',
-        step3Title: 'अपने सितारे खोलें', step3Desc: 'जन्म की तारीख, समय और जगह डालें, और राशि व नक्षत्र जानें।',
+        step3Title: 'उनका लुक बनाएं', step3Desc: 'उम्र, अंदाज़ और बाल चुनें। जवाब देते ही आउटलाइन बनने लगती है।',
         step4Title: 'अपने मैच से मिलें', step4Desc: 'अपना स्केच, लव रिपोर्ट और 12 महीने का कैलेंडर देखें।',
         startHeading: 'अपनी रीडिंग शुरू करें',
         startItem1: 'चार छोटे लेवल, करीब दो मिनट', startItem2: 'न अकाउंट, न पासवर्ड', startItem3: 'हिंदी और अंग्रेज़ी में',
         startBtn: 'लेवल 1 शुरू करें',
         levelLabel: function(n, total) { return 'लेवल ' + n + ' / ' + total; },
-        levelNames: ['उनका लुक', 'आपका दिल', 'आपके सितारे', 'आखिरी कदम'],
-        levelNote: function(pct) { return pct === 0 ? 'जवाब दें, आउटलाइन शुरू होगी' : 'आउटलाइन ' + pct + '% तैयार'; },
+        levelNames: ['आपकी कुंडली', 'आपका दिल', 'उनका लुक', 'आखिरी कदम'],
+        levelNote: function(pct) { return pct === 0 ? 'जवाब दें, कुंडली बननी शुरू होगी' : 'रिपोर्ट ' + pct + '% तैयार'; },
         levelDone: function(n) { return 'लेवल ' + n + ' पूरा'; },
-        levelDoneText: ['आउटलाइन शुरू हो गई है। अब अपने बारे में बताएं।', 'दिल की बात समझ ली। अब आपके सितारे।', 'आपके जन्म विवरण यह बताते हैं।'],
+        levelDoneText: ['आपकी कुंडली बन गई। अब बताएं कि आप इससे क्या जानना चाहते हैं।', 'दिल की बात समझ ली। अब स्केच के लिए चार आसान टैप।', 'आउटलाइन तैयार है। बस आखिरी कदम बाकी है।'],
         levelNext: ['लेवल 2 पर चलें', 'लेवल 3 पर चलें', 'आखिरी कदम पर चलें'],
         unsure: 'मुझे नहीं पता',
         hourPh: 'घंटा', minutePh: 'मिनट', ampm: ['AM', 'PM'],
@@ -1806,22 +1809,22 @@
       }
     };
 
-    // Four levels: easy taps first, personal details last
+    // Four levels: the birth details first, because people come for the Kundali and the calendar. The sketch questions come late, contact details last.
     var questions = [
-      { level: 1, id: 'lookingFor', type: 'choice', title: { en: 'Who would you like to see?', hi: 'आप किसे देखना चाहते हैं?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Male', label: { en: 'Male Soulmate', hi: 'मेल सोलमेट' } }, { value: 'Female', label: { en: 'Female Soulmate', hi: 'फीमेल सोलमेट' } }] },
-      { level: 1, id: 'ageVibe', type: 'choice', title: { en: 'How old are they?', hi: 'उनकी उम्र क्या होनी चाहिए?' }, subtitle: { en: '', hi: '' }, options: [{ value: '18-24', label: { en: '18 – 24 Years (Young & Energetic)', hi: '18 – 24 साल (युवा और ऊर्जावान)' } }, { value: '25-30', label: { en: '25 – 30 Years (Mature & Driven)', hi: '25 – 30 साल (समझदार और करियर-फोकस्ड)' } }, { value: '31-36', label: { en: '31 – 36 Years (Calm & Settled)', hi: '31 – 36 साल (शांत और सेटल्ड)' } }, { value: '36+', label: { en: '36+ Years (Wise & Graceful)', hi: '36+ साल (अनुभवी और शालीन)' } }] },
-      { level: 1, id: 'auraVibe', type: 'choice', title: { en: 'What draws you to someone?', hi: 'आपको किसी में क्या आकर्षित करता है?' }, subtitle: { en: 'Go with your first instinct.', hi: 'जो पहले मन में आए, वही चुनें।' }, options: [{ value: 'Warm & Kind', label: { en: 'Warm Smile & Kind Eyes', hi: 'प्यारी मुस्कान और नरम आंखें' } }, { value: 'Sharp & Mysterious', label: { en: 'Sharp & Mysterious Look', hi: 'आकर्षक और रहस्यमयी लुक' } }, { value: 'Traditional & Graceful', label: { en: 'Graceful & Traditional Indian Vibe', hi: 'शालीन और पारंपरिक भारतीय अंदाज' } }, { value: 'Modern & Creative', label: { en: 'Modern, Creative & Expressive', hi: 'मॉडर्न, क्रिएटिव और एक्सप्रेसिव' } }] },
-      { level: 1, id: 'hairStyle', type: 'choice', title: { en: 'What is their hair like?', hi: 'उनके बाल कैसे हों?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'wavy', label: { en: 'Soft Wavy / Natural Flow', hi: 'हल्के वेवी और नेचुरल बाल' } }, { value: 'classic', label: { en: 'Neat & Classic Styled', hi: 'सलीकेदार और क्लासिक स्टाइल' } }, { value: 'curly', label: { en: 'Soft Curly / Artistic', hi: 'घुंघराले और आर्टिस्टिक बाल' } }, { value: 'simple', label: { en: 'Simple & Effortless', hi: 'सिंपल और सहज लुक' } }] },
+      { level: 1, id: 'dob', type: 'dob3', title: { en: 'When were you born?', hi: 'आपका जन्म कब हुआ?' }, subtitle: { en: 'Your Kundali and 12-month calendar are made from this. You must be 18 or older.', hi: 'इसी से आपकी कुंडली और 12 महीने का कैलेंडर बनता है। उम्र 18 या उससे ज़्यादा होनी चाहिए।' } },
+      { level: 1, id: 'birthTime', type: 'time', title: { en: 'What time were you born?', hi: 'आपका जन्म किस समय हुआ?' }, subtitle: { en: 'It is often on your birth certificate or Kundali.', hi: 'यह अक्सर जन्म प्रमाण पत्र या कुंडली में लिखा होता है।' } },
+      { level: 1, id: 'birthPlace', type: 'place', title: { en: 'Where were you born?', hi: 'आपका जन्म कहाँ हुआ?' }, subtitle: { en: 'City or town.', hi: 'शहर या कस्बा।' }, placeholder: { en: 'Type your city', hi: 'अपना शहर लिखें' } },
+      { level: 1, id: 'rashi', type: 'choice', grid: true, title: { en: 'What is your Rashi?', hi: 'आपकी राशि क्या है?' }, subtitle: { en: 'Pick your Moon sign (Janma Rashi).', hi: 'अपनी चंद्र राशि (जन्म राशि) चुनें।' }, options: [{ value: 'Mesh', label: { en: 'Mesh (Aries)', hi: 'मेष' } }, { value: 'Vrishabh', label: { en: 'Vrishabh (Taurus)', hi: 'वृषभ' } }, { value: 'Mithun', label: { en: 'Mithun (Gemini)', hi: 'मिथुन' } }, { value: 'Kark', label: { en: 'Kark (Cancer)', hi: 'कर्क' } }, { value: 'Singh', label: { en: 'Singh (Leo)', hi: 'सिंह' } }, { value: 'Kanya', label: { en: 'Kanya (Virgo)', hi: 'कन्या' } }, { value: 'Tula', label: { en: 'Tula (Libra)', hi: 'तुला' } }, { value: 'Vrishchik', label: { en: 'Vrishchik (Scorpio)', hi: 'वृश्चिक' } }, { value: 'Dhanu', label: { en: 'Dhanu (Sagittarius)', hi: 'धनु' } }, { value: 'Makar', label: { en: 'Makar (Capricorn)', hi: 'मकर' } }, { value: 'Kumbh', label: { en: 'Kumbh (Aquarius)', hi: 'कुंभ' } }, { value: 'Meen', label: { en: 'Meen (Pisces)', hi: 'मीन' } }] },
+      { level: 1, id: 'manglik', type: 'choice', title: { en: 'Are you Manglik?', hi: 'क्या आप मांगलिक हैं?' }, subtitle: { en: 'Many families check this in a Kundali.', hi: 'कई परिवार कुंडली में यह देखते हैं।' }, options: [{ value: 'Yes', label: { en: 'Yes', hi: 'हाँ' } }, { value: 'No', label: { en: 'No', hi: 'नहीं' } }, { value: 'Not sure', label: { en: 'I don’t know', hi: 'मुझे नहीं पता' } }] },
       { level: 2, id: 'status', type: 'choice', title: { en: 'Where is your heart right now?', hi: 'अभी आपका दिल कहाँ है?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Single', label: { en: 'Single and ready', hi: 'सिंगल और तैयार' } }, { value: 'Talking', label: { en: 'Talking to someone', hi: 'किसी से बातचीत चल रही है' } }, { value: 'In a relationship', label: { en: 'In a relationship', hi: 'रिश्ते में हूँ' } }, { value: 'Married', label: { en: 'Married', hi: 'शादीशुदा' } }, { value: 'Healing', label: { en: 'Healing from the past', hi: 'पुरानी बातों से उबर रहे हैं' } }] },
       { level: 2, id: 'loveLanguage', type: 'choice', title: { en: 'What matters most to you in love?', hi: 'प्यार में आपके लिए सबसे ज़रूरी क्या है?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Deep Talks', label: { en: 'Deep Late-Night Conversations', hi: 'रात भर दिल की गहरी बातें' } }, { value: 'Loyal Support', label: { en: 'Loyal Support Through Everything', hi: 'हर मुश्किल में सच्चा साथ' } }, { value: 'Quality Time', label: { en: 'Undivided Quality Time Together', hi: 'साथ बिताया क्वालिटी समय' } }, { value: 'Playful Bond', label: { en: 'Playful Teasing & Shared Laughter', hi: 'हंसी-मज़ाक और प्यारी नोकझोंक' } }] },
       { level: 2, id: 'firstDate', type: 'choice', married: { title: { en: 'Your ideal day out together?', hi: 'साथ बिताने के लिए आपका पसंदीदा दिन कैसा हो?' } }, title: { en: 'Your dream first date?', hi: 'आपकी ड्रीम फर्स्ट डेट कैसी होगी?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Chai & Rain', label: { en: 'Hot Chai & Walk in the Rain', hi: 'बारिश में गरमा-गरम चाय और वॉक' } }, { value: 'Rooftop Dinner', label: { en: 'Peaceful Rooftop Candlelight Dinner', hi: 'शांत रूफटॉप डिनर' } }, { value: 'Hill Road Trip', label: { en: 'Scenic Road Trip to the Hills', hi: 'पहाड़ों की ओर लॉन्ग रोड ट्रिप' } }, { value: 'Cozy Cafe', label: { en: 'Quiet Bookstore & Cozy Cafe', hi: 'किताबों और कॉफ़ी वाला शांत कैफ़े' } }] },
       { level: 2, id: 'goal', type: 'choice', married: { title: { en: 'What matters most in your marriage now?', hi: 'अभी आपकी शादी में सबसे ज़रूरी क्या है?' }, labels: { 'Marriage-Minded': { en: 'Trust and a steady home', hi: 'भरोसा और सुकून भरा घर' }, 'Soul Connection': { en: 'Feeling closer to each other', hi: 'एक-दूसरे के और करीब आना' }, 'Destiny Driven': { en: 'Taking life as it comes, together', hi: 'जो भी आए, साथ मिलकर जीना' } } }, title: { en: 'What are you looking for?', hi: 'आप क्या ढूंढ रहे हैं?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Marriage-Minded', label: { en: 'Serious Long-Term / Marriage', hi: 'गंभीर रिश्ता और शादी' } }, { value: 'Soul Connection', label: { en: 'Deep Emotional & Soul Connection', hi: 'गहरा इमोशनल और आत्मिक जुड़ाव' } }, { value: 'Destiny Driven', label: { en: 'Whatever Destiny Has Written', hi: 'जो किस्मत ने लिखा हो' } }] },
       { level: 2, id: 'wantToKnow', type: 'choice', married: { labels: { When: { en: 'Will our bond grow deeper?', hi: 'क्या हमारा रिश्ता और गहरा होगा?' }, Where: { en: 'How should we spend time together?', hi: 'हम साथ में समय कैसे बिताएँ?' }, Recognise: { en: 'What does my partner need most?', hi: 'मेरे साथी को सबसे ज़्यादा क्या चाहिए?' }, Last: { en: 'Will it stay strong?', hi: 'क्या यह रिश्ता मज़बूत रहेगा?' } } }, title: { en: 'What do you want to know most?', hi: 'आप सबसे ज़्यादा क्या जानना चाहते हैं?' }, subtitle: { en: 'Your report answers this first.', hi: 'आपकी रिपोर्ट सबसे पहले इसी का जवाब देगी।' }, options: [{ value: 'When', label: { en: 'When will we meet?', hi: 'हम कब मिलेंगे?' } }, { value: 'Where', label: { en: 'Where will we meet?', hi: 'हम कहाँ मिलेंगे?' } }, { value: 'Recognise', label: { en: 'How will I recognise them?', hi: 'मैं उन्हें कैसे पहचानूं?' } }, { value: 'Last', label: { en: 'Will it last?', hi: 'क्या यह रिश्ता टिकेगा?' } }] },
-      { level: 3, id: 'dob', type: 'dob3', title: { en: 'When were you born?', hi: 'आपका जन्म कब हुआ?' }, subtitle: { en: 'Used for your Mulank and Bhagyank. You must be 18 or older.', hi: 'इससे आपका मूलांक और भाग्यांक निकलता है। उम्र 18 या उससे ज़्यादा होनी चाहिए।' } },
-      { level: 3, id: 'birthTime', type: 'time', title: { en: 'What time were you born?', hi: 'आपका जन्म किस समय हुआ?' }, subtitle: { en: 'It is often on your birth certificate or Kundali.', hi: 'यह अक्सर जन्म प्रमाण पत्र या कुंडली में लिखा होता है।' } },
-      { level: 3, id: 'birthPlace', type: 'place', title: { en: 'Where were you born?', hi: 'आपका जन्म कहाँ हुआ?' }, subtitle: { en: 'City or town.', hi: 'शहर या कस्बा।' }, placeholder: { en: 'Type your city', hi: 'अपना शहर लिखें' } },
-      { level: 3, id: 'rashi', type: 'choice', grid: true, title: { en: 'What is your Rashi?', hi: 'आपकी राशि क्या है?' }, subtitle: { en: 'Pick your Moon sign (Janma Rashi).', hi: 'अपनी चंद्र राशि (जन्म राशि) चुनें।' }, options: [{ value: 'Mesh', label: { en: 'Mesh (Aries)', hi: 'मेष' } }, { value: 'Vrishabh', label: { en: 'Vrishabh (Taurus)', hi: 'वृषभ' } }, { value: 'Mithun', label: { en: 'Mithun (Gemini)', hi: 'मिथुन' } }, { value: 'Kark', label: { en: 'Kark (Cancer)', hi: 'कर्क' } }, { value: 'Singh', label: { en: 'Singh (Leo)', hi: 'सिंह' } }, { value: 'Kanya', label: { en: 'Kanya (Virgo)', hi: 'कन्या' } }, { value: 'Tula', label: { en: 'Tula (Libra)', hi: 'तुला' } }, { value: 'Vrishchik', label: { en: 'Vrishchik (Scorpio)', hi: 'वृश्चिक' } }, { value: 'Dhanu', label: { en: 'Dhanu (Sagittarius)', hi: 'धनु' } }, { value: 'Makar', label: { en: 'Makar (Capricorn)', hi: 'मकर' } }, { value: 'Kumbh', label: { en: 'Kumbh (Aquarius)', hi: 'कुंभ' } }, { value: 'Meen', label: { en: 'Meen (Pisces)', hi: 'मीन' } }] },
-      { level: 3, id: 'manglik', type: 'choice', title: { en: 'Are you Manglik?', hi: 'क्या आप मांगलिक हैं?' }, subtitle: { en: 'Many families check this in a Kundali.', hi: 'कई परिवार कुंडली में यह देखते हैं।' }, options: [{ value: 'Yes', label: { en: 'Yes', hi: 'हाँ' } }, { value: 'No', label: { en: 'No', hi: 'नहीं' } }, { value: 'Not sure', label: { en: 'I don’t know', hi: 'मुझे नहीं पता' } }] },
+      { level: 3, id: 'lookingFor', type: 'choice', title: { en: 'Who would you like to see?', hi: 'आप किसे देखना चाहते हैं?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Male', label: { en: 'Male Soulmate', hi: 'मेल सोलमेट' } }, { value: 'Female', label: { en: 'Female Soulmate', hi: 'फीमेल सोलमेट' } }] },
+      { level: 3, id: 'ageVibe', type: 'choice', title: { en: 'How old are they?', hi: 'उनकी उम्र क्या होनी चाहिए?' }, subtitle: { en: '', hi: '' }, options: [{ value: '18-24', label: { en: '18 – 24 Years (Young & Energetic)', hi: '18 – 24 साल (युवा और ऊर्जावान)' } }, { value: '25-30', label: { en: '25 – 30 Years (Mature & Driven)', hi: '25 – 30 साल (समझदार और करियर-फोकस्ड)' } }, { value: '31-36', label: { en: '31 – 36 Years (Calm & Settled)', hi: '31 – 36 साल (शांत और सेटल्ड)' } }, { value: '36+', label: { en: '36+ Years (Wise & Graceful)', hi: '36+ साल (अनुभवी और शालीन)' } }] },
+      { level: 3, id: 'auraVibe', type: 'choice', title: { en: 'What draws you to someone?', hi: 'आपको किसी में क्या आकर्षित करता है?' }, subtitle: { en: 'Go with your first instinct.', hi: 'जो पहले मन में आए, वही चुनें।' }, options: [{ value: 'Warm & Kind', label: { en: 'Warm Smile & Kind Eyes', hi: 'प्यारी मुस्कान और नरम आंखें' } }, { value: 'Sharp & Mysterious', label: { en: 'Sharp & Mysterious Look', hi: 'आकर्षक और रहस्यमयी लुक' } }, { value: 'Traditional & Graceful', label: { en: 'Graceful & Traditional Indian Vibe', hi: 'शालीन और पारंपरिक भारतीय अंदाज' } }, { value: 'Modern & Creative', label: { en: 'Modern, Creative & Expressive', hi: 'मॉडर्न, क्रिएटिव और एक्सप्रेसिव' } }] },
+      { level: 3, id: 'hairStyle', type: 'choice', title: { en: 'What is their hair like?', hi: 'उनके बाल कैसे हों?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'wavy', label: { en: 'Soft Wavy / Natural Flow', hi: 'हल्के वेवी और नेचुरल बाल' } }, { value: 'classic', label: { en: 'Neat & Classic Styled', hi: 'सलीकेदार और क्लासिक स्टाइल' } }, { value: 'curly', label: { en: 'Soft Curly / Artistic', hi: 'घुंघराले और आर्टिस्टिक बाल' } }, { value: 'simple', label: { en: 'Simple & Effortless', hi: 'सिंपल और सहज लुक' } }] },
       { level: 4, id: 'userName', type: 'text', title: { en: 'What is your name?', hi: 'आपका नाम क्या है?' }, subtitle: { en: 'It goes on your report.', hi: 'यह आपकी रिपोर्ट पर लिखा जाएगा।' }, placeholder: { en: 'Your name', hi: 'अपना नाम लिखें' } },
       { level: 4, id: 'whatsappNumber', type: 'phone', title: { en: 'Your WhatsApp number?', hi: 'आपका WhatsApp नंबर?' }, subtitle: { en: 'Last step. We use it to deliver your sketch and help with your order.', hi: 'आखिरी कदम। स्केच पहुँचाने और ऑर्डर में मदद के लिए।' } }
     ];
@@ -2008,12 +2011,12 @@
       var quiz = savedQuiz();
       if (!quiz) { freshQuiz(); return; }
       counted = {}; levelUpShown = 0; generatedImageUrl = '';
-      currentStep = quiz.step; answers = quiz.answers;
+      currentStep = quiz.step; answers = quiz.answers; answeredBefore = quiz.before;
       if (!quiz.done) { showScreen('quiz-screen'); renderQuestion(); return; }
       counted.page = true;
       fixChart(); prepareOrder(); prepareReportAndPreview(); showScreen('preview-screen');
     }
-    function freshQuiz() { forgetQuiz(); counted = {}; currentStep = 0; levelUpShown = 0; answers = {}; generatedImageUrl = ''; showScreen('quiz-screen'); renderQuestion(); }
+    function freshQuiz() { forgetQuiz(); counted = {}; currentStep = 0; answeredBefore = []; levelUpShown = 0; answers = {}; generatedImageUrl = ''; showScreen('quiz-screen'); renderQuestion(); }
     function onDobDropdownChange() {
       var d = document.getElementById('dob-day') ? document.getElementById('dob-day').value : '';
       var m = document.getElementById('dob-month') ? document.getElementById('dob-month').value : '';
@@ -2029,6 +2032,13 @@
     }
 
     function answeredCount() { return questions.filter(function(q) { return answers[q.id]; }).length; }
+    // The Kundali fills in with the birth details, the outline with the four sketch questions
+    function quizPicture(level, animate) {
+      if (level === 3) return portrait(answers, questions.filter(function(q) { return q.level === 3 && answers[q.id]; }).length * 4 || 1, animate, 4);
+      if (answers.birthPlace && getKundali()) return kundaliSvg(getKundali());
+      var lines = ['M0 0H300V300H0Z', 'M0 0L300 300M300 0L0 300', 'M150 0L300 150L150 300L0 150Z'].slice(0, 1 + (answers.dob ? 1 : 0) + (answers.birthTime ? 1 : 0));
+      return '<svg class="kundali" viewBox="-2 -2 304 304"><path class="k-line" d="' + lines.join('') + '"/></svg>';
+    }
     function renderBoard(animate) {
       var t = i18n[currentLang], level = questions[currentStep].level, done = answeredCount(), names = t.levelNames;
       document.getElementById('level-label').textContent = t.levelLabel(level, names.length);
@@ -2038,26 +2048,26 @@
         var qs = questions.filter(function(q) { return q.level === i + 1; }), got = qs.filter(function(q) { return answers[q.id]; }).length;
         return '<i style="flex: ' + qs.length + '; --v: ' + Math.round(got / qs.length * 100) + '%"></i>';
       }).join('');
-      document.getElementById('quiz-portrait').innerHTML = portrait(answers, done, animate);
+      document.getElementById('quiz-portrait').innerHTML = quizPicture(level, animate);
     }
     // Shown between levels
     function renderLevelUp(level) {
       var t = i18n[currentLang], body = document.getElementById('question-body');
       levelUpShown = level;
-      saveQuiz(currentStep + 1);
+      saveQuiz(following());
       document.getElementById('quiz-board').classList.add('hidden');
       document.getElementById('question-title').textContent = '';
       document.getElementById('question-subtitle').textContent = '';
       document.querySelector('.q-head').classList.add('hidden');
       var box = document.getElementById('options-container');
       box.className = 'level-up';
-      box.innerHTML = '<div class="sheet-mini" aria-hidden="true">' + portrait(answers, answeredCount(), true) + '</div><h2>' + t.levelDone(level) + '</h2><p>' + t.levelDoneText[level - 1] + '</p>' +
-        (level === 3 ? '<dl class="facts">' + rowsHtml(chartList()) + '</dl>' + (/^\d/.test(answers.birthTime || '') ? '<p class="small">' + t.chartNote + '</p>' : '') : '') +
+      box.innerHTML = '<div class="sheet-mini' + (level === 3 ? '' : ' chart') + '" aria-hidden="true">' + quizPicture(level, true) + '</div><h2>' + t.levelDone(level) + '</h2><p>' + t.levelDoneText[level - 1] + '</p>' +
+        (level === 1 ? '<dl class="facts">' + rowsHtml(chartList()) + '</dl>' + (/^\d/.test(answers.birthTime || '') ? '<p class="small">' + t.chartNote + '</p>' : '<p class="small">' + t.kundaliHow(true) + '</p>') : '') +
         '<button type="button" class="btn" onclick="leaveLevelUp()">' + t.levelNext[level - 1] + '</button>';
       restartAnimation(body);
       window.scrollTo(0, 0);
     }
-    function leaveLevelUp() { levelUpShown = 0; currentStep++; renderQuestion(); }
+    function leaveLevelUp() { levelUpShown = 0; currentStep = following(); renderQuestion(); }
     function restartAnimation(el) { el.classList.remove('q-in'); void el.offsetWidth; el.classList.add('q-in'); }
 
     function isMarried() { return answers.status === 'Married'; }
@@ -2071,16 +2081,24 @@
       var t = i18n[currentLang], year = newYear(), quiz = savedQuiz();
       setText('new-year', t.newYear); show('new-year', !!year);
       if (year) document.querySelector('[data-t="heroTitle2"]').textContent = t.newYearHero(year);
-      setText('hero-cta', !quiz ? t.heroCta : quiz.done ? t.quizDone : t.quizGoOn(quiz.step + 1, questions.length));
+      setText('hero-cta', !quiz || !quiz.step ? t.heroCta : quiz.done ? t.quizDone : t.quizGoOn(quiz.step + 1, questions.length));
       show('quiz-again', !!quiz);
     }
-    // ---- A quiz that was left goes on where it stopped, for 7 days. reveal_quiz: { step, answers, done, at } ----
+    // ---- A quiz that was left goes on where it stopped, for 7 days. reveal_quiz: { step, answers, done, at, before } ----
+    // Until January 2027 the sketch questions came first. Such a quiz has no "before": it goes on at the first open question,
+    // and before then lists what need not be asked again. Birth details are not in it, because a changed date changes the Rashi.
+    var answeredBefore = [];
     function savedQuiz() {
       var q = readSaved('reveal_quiz');
+      if (q && q.answers && !q.before) {
+        q.before = questions.filter(function(x) { return x.level > 1 && q.answers[x.id]; }).map(function(x) { return x.id; });
+        if (!q.done) q.step = questions.findIndex(function(x, i) { return !q.answers[x.id] || i === questions.length - 1; });
+        return q.before.length && Date.now() - q.at < 7 * 86400000 ? q : null;
+      }
       return q && q.answers && q.step > 0 && q.step < questions.length && Date.now() - q.at < 7 * 86400000 ? q : null;
     }
     function saveQuiz(step, done) {
-      if (step > 0) try { localStorage.setItem('reveal_quiz', JSON.stringify({ step: step, answers: answers, done: !!done, at: Date.now() })); } catch (e) {}
+      if (step > 0) try { localStorage.setItem('reveal_quiz', JSON.stringify({ step: step, answers: answers, done: !!done, at: Date.now(), before: answeredBefore })); } catch (e) {}
     }
     function forgetQuiz() { try { localStorage.removeItem('reveal_quiz'); } catch (e) {} }
     function renderQuestion(animate) {
@@ -2090,7 +2108,7 @@
       document.getElementById('quiz-board').classList.remove('hidden');
       document.querySelector('.q-head').classList.remove('hidden');
       renderBoard(animate);
-      if (q.level === 3) loadCities();
+      if (q.level === 1) loadCities();
       restartAnimation(document.getElementById('question-body'));
       document.getElementById('question-counter').textContent = (currentStep + 1) + ' / ' + questions.length;
       document.getElementById('question-title').textContent = (isMarried() && q.married && q.married.title || q.title)[currentLang];
@@ -2967,7 +2985,7 @@
         simple: 'M48 82C44 50 62 30 90 30C118 30 136 50 132 82M48 82C54 62 70 54 90 54C110 54 126 62 132 82'
       }
     };
-    function portrait(a, done, animate) {
+    function portrait(a, done, animate, fresh) { // fresh: how many of the last layers draw themselves
       var f = a.lookingFor === 'Female', hair = HAIR[f ? 'Female' : 'Male'][a.hairStyle] || HAIR[f ? 'Female' : 'Male'].simple;
       var mirror = function(d) { return [['', d], [' transform="translate(180) scale(-1 1)"', d]]; };
       var one = function(d) { return [['', d]]; };
@@ -2990,7 +3008,7 @@
         ['fine', one('M124 116L114 144M120 112L108 148')]
       ];
       return '<svg class="portrait" viewBox="0 0 180 240">' + layers.slice(0, done).map(function(l, i) {
-        return '<g class="' + l[0] + (animate && i === done - 1 ? ' draw' : '') + '">' + l[1].map(function(p) { return '<path pathLength="1" d="' + p[1] + '"' + p[0] + '/>'; }).join('') + '</g>';
+        return '<g class="' + l[0] + (animate && i >= done - (fresh || 1) ? ' draw' : '') + '">' + l[1].map(function(p) { return '<path pathLength="1" d="' + p[1] + '"' + p[0] + '/>'; }).join('') + '</g>';
       }).join('') + '</svg>';
     }
 
@@ -3069,8 +3087,14 @@
     function nextStep() {
       if (currentStep === questions.length - 1) { startAnalysis(); return; }
       var level = questions[currentStep].level;
-      if (questions[currentStep + 1].level !== level) { renderLevelUp(level); return; }
-      currentStep++; renderQuestion(true);
+      if (questions[following()].level !== level) { renderLevelUp(level); return; }
+      currentStep = following(); renderQuestion(true);
+    }
+    // The next question, without the ones already answered in a quiz left in the earlier order
+    function following() {
+      var n = currentStep + 1;
+      while (n < questions.length - 1 && answeredBefore.indexOf(questions[n].id) >= 0) n++;
+      return n;
     }
     // The newer answers travel together in one field, because a Razorpay order holds at most 15 notes
     function answersToSend() {
