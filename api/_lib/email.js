@@ -47,6 +47,8 @@ function checkScript() {
 // One plain address, or '' if it is not one
 function cleanEmail(value) {
   var v = String(value || '').trim();
+  // Gmail allows only letters, digits and dots before the @, at least 6 of them. Same rule in index.html
+  if (/@gmail\.com$/i.test(v) && !/^[a-z0-9.]{6,}(\+[^@]*)?@/i.test(v)) return '';
   return v.length <= 100 && /^[^\s@<>"',;:()\\]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(v) ? v : '';
 }
 

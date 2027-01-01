@@ -1222,6 +1222,9 @@
         errEmail: 'Please enter a complete email address.',
         errEmailSend: 'The email could not be sent. Your sketch is safe here, please download it.',
         errPhone: 'Please enter a valid number (10 digits for India).',
+        errPhoneFake: 'This number does not look right. Please enter the WhatsApp number you use. If it is not an Indian number, change the country code.',
+        emailStop: 'This email does not look right. Please correct it, or press the button again to go on without it.',
+        emailTypo: function(to) { return 'Did you mean ' + to + '? Tap the suggestion to correct it, or press the button again to keep yours.'; },
         loadingHeading: 'Preparing your reading',
         loadingSteps: ['Reading your birth date', 'Matching your Rashi', 'Getting your preview ready'],
         previewHeading: function(name) { return name + ', your full report is ready'; },
@@ -1532,6 +1535,9 @@
         errEmail: 'कृपया पूरा ईमेल पता डालें।',
         errEmailSend: 'ईमेल नहीं जा सका। आपका स्केच यहाँ सुरक्षित है, कृपया डाउनलोड कर लें।',
         errPhone: 'कृपया सही नंबर डालें (भारत के लिए 10 अंक)।',
+        errPhoneFake: 'यह नंबर सही नहीं लग रहा। कृपया अपना WhatsApp नंबर डालें। नंबर भारत का नहीं है, तो देश का कोड बदलें।',
+        emailStop: 'यह ईमेल सही नहीं लग रहा। कृपया ठीक कर लें, या इसके बिना आगे बढ़ने के लिए बटन दोबारा दबाएँ।',
+        emailTypo: function(to) { return 'क्या आपका ईमेल ' + to + ' है? ठीक करने के लिए सुझाव पर टैप करें, या यही रखने के लिए बटन दोबारा दबाएँ।'; },
         loadingHeading: 'आपकी रीडिंग तैयार हो रही है',
         loadingSteps: ['जन्म तिथि देख रहे हैं', 'राशि का मिलान कर रहे हैं', 'प्रीव्यू तैयार कर रहे हैं'],
         previewHeading: function(name) { return name + ', आपकी पूरी रिपोर्ट तैयार है'; },
@@ -3010,7 +3016,7 @@
       if (age < 18) { if (errEl) { errEl.textContent = i18n[currentLang].errDobUnder18; errEl.classList.remove('hidden'); } return; }
       answers.dob = y + '-' + pad2(Number(m)) + '-' + pad2(Number(d)); answers.rashiPick = false; nextStep();
     }
-    // ---- Optional email. A wrong or missing one never stops the quiz; the result page asks again. ----
+    // ---- Optional email. A wrong one is asked about once, a missing one never; the result page asks again. ----
     var emailReady = false; // stays false until the server can send emails
     function loadEmailReady() {
       fetch('/api/email-sketch').then(function(r) { return r.json(); }).then(function(d) {
@@ -3020,14 +3026,37 @@
     }
     function cleanEmail(value) {
       var v = String(value || '').trim();
-      return /^[^\s@<>"',;:()\\]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(v) ? v : '';
+      return /^[^\s@<>"',;:()\\]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(v) && !badGmail(v) ? v : '';
     }
+    // Gmail allows only letters, digits and dots before the @, at least 6 of them. Same rule in api/_lib/email.js
+    function badGmail(v) { return /@gmail\.com$/i.test(v) && !/^[a-z0-9.]{6,}(\+[^@]*)?@/i.test(v); }
     // While an email is typed: the common endings under the field, one tap to finish it. Works for every email field of the page.
     var EMAIL_ENDINGS = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'rediffmail.com', 'icloud.com', 'yahoo.co.in'];
+    // The ending that was probably meant, like gmail.com for gmial.com, or ''. Real endings that only look alike are left alone.
+    var REAL_ENDINGS = /^(mail|ymail|email|rediff|cloud|gmx)\.com$|^yahoo\.co\.[a-z]{2}$/;
+    function meantEnding(domain) {
+      var d = String(domain || '').toLowerCase();
+      if (!d || EMAIL_ENDINGS.indexOf(d) >= 0 || REAL_ENDINGS.test(d)) return '';
+      if (/^gmail\./.test(d)) return 'gmail.com';
+      return EMAIL_ENDINGS.filter(function(e) { return typingSlips(d, e) <= 2; })[0] || '';
+    }
+    // How many letters are wrong, missing, extra or swapped with the next one
+    function typingSlips(a, b) {
+      var n = [], i, j;
+      for (i = 0; i <= a.length; i++) {
+        n[i] = [i];
+        for (j = 1; j <= b.length; j++) {
+          n[i][j] = !i ? j : Math.min(n[i - 1][j] + 1, n[i][j - 1] + 1, n[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) n[i][j] = Math.min(n[i][j], n[i - 2][j - 2] + 1);
+        }
+      }
+      return n[a.length][b.length];
+    }
     function suggestEmail(inp) {
       var row = inp.nextElementSibling, m = /^([^\s@]+)(?:@([^\s@]*))?$/.exec(inp.value.trim()), typed = m && (m[2] || '').toLowerCase();
       var list = !m ? [] : EMAIL_ENDINGS.filter(function(e) { return e.indexOf(typed) === 0; }).slice(0, 4);
       if (EMAIL_ENDINGS.indexOf(typed) >= 0) list = [];
+      else if (!list.length && meantEnding(typed)) list = [meantEnding(typed)];
       if (!row || !row.classList.contains('chips')) {
         if (!list.length) return;
         row = document.createElement('div'); row.className = 'chips';
@@ -3054,13 +3083,31 @@
       inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') submitPhoneQuestion(); });
     }
 
+    var emailAsked = ''; // the email we already asked about. The second press goes on, so an email never stops the quiz.
+    function askAboutEmail() {
+      var inp = document.getElementById('email-input'), note = document.getElementById('email-note'), t = i18n[currentLang];
+      var v = inp ? inp.value.trim() : '', at = v.lastIndexOf('@'), end = at > 0 ? meantEnding(v.slice(at + 1)) : '';
+      if (!v || v === emailAsked || (cleanEmail(v) && !end)) return false;
+      emailAsked = v;
+      suggestEmail(inp);
+      note.className = 'err'; note.textContent = end ? t.emailTypo(v.slice(0, at + 1) + end) : t.emailStop;
+      inp.focus();
+      return true;
+    }
+    // Numbers nobody has: 9999999999, 9876543210 (the example in the box). Indian mobile numbers start with 6 to 9.
+    function fakePhone(code, digits) {
+      return (code === '+91' && !/^[6-9]/.test(digits)) || /(\d)\1{7}/.test(digits) || /12345678|98765432/.test(digits);
+    }
+
     function submitPhoneQuestion() {
       var sel = document.getElementById('country-code-select'), inp = document.getElementById('phone-input'), errEl = document.getElementById('input-error');
       var code = sel ? sel.value : '+91', raw = inp ? inp.value.trim() : '', digits = raw.replace(/\D/g, '');
       if (code === '+91') digits = digits.replace(/^(0|91)(?=\d{10}$)/, ''); // autofill may add the code again
       var valid = code === '+91' ? digits.length === 10 : (digits.length >= 6 && digits.length <= 15);
-      if (!valid) { if (errEl) { errEl.textContent = i18n[currentLang].errPhone; errEl.classList.remove('hidden'); } if (inp) inp.focus(); return; }
-      answers.countryCode = code; answers.phoneLocal = digits; answers.whatsappNumber = code + ' ' + digits; nextStep();
+      var fake = valid && fakePhone(code, digits);
+      if (!valid || fake) { if (errEl) { errEl.textContent = i18n[currentLang][fake ? 'errPhoneFake' : 'errPhone']; errEl.classList.remove('hidden'); } if (inp) inp.focus(); return; }
+      answers.countryCode = code; answers.phoneLocal = digits; answers.whatsappNumber = code + ' ' + digits;
+      if (!askAboutEmail()) nextStep();
     }
     function prevQuestion() {
       if (levelUpShown) { levelUpShown = 0; renderQuestion(); return; }
