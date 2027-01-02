@@ -3,7 +3,6 @@ import { waitUntil } from '@vercel/functions';
 import lib from './_lib/sketch.js';
 import mailer from './_lib/email.js';
 import self from './_lib/self.js';
-import report from './_lib/report.js';
 
 // Time given to the customer's own page to finish first. A normal sketch takes 3-6 seconds.
 var FRONTEND_HEAD_START_MS = 20000;
@@ -15,27 +14,10 @@ async function recordSelfPayment(paymentId, payment) {
 }
 
 // Backup for when the customer's page did not deliver: they closed it, or the sketch failed there.
-// Razorpay tells the webhooks of both sites about every payment of the account. onSketchSite: this is the sketch site's.
-// Each site acts only on its own orders, so nobody gets two sketches or emails and each sheet gets only its own customers.
-async function processWebhookPayment(paymentId, rawNotes, payment, onSketchSite) {
+async function processWebhookPayment(paymentId, rawNotes, payment) {
   var LINK_SHEET_URL = process.env.SKETCH_LINK_SHEET_URL;
 
-  // The ₹49 sketch is sold only on the main site
-  if (rawNotes && rawNotes.kind === 'self') return onSketchSite ? undefined : recordSelfPayment(paymentId, payment);
-
-  // The quiz answers are in the order's notes
-  var notes = (rawNotes && !Array.isArray(rawNotes)) ? Object.assign({}, rawNotes) : {};
-  var orderKnown = true;
-  if (payment.order_id) {
-    var orderRes = await lib.razorpayGet('orders/' + encodeURIComponent(payment.order_id));
-    orderKnown = orderRes.ok;
-    if (orderRes.ok && orderRes.data.notes && !Array.isArray(orderRes.data.notes)) {
-      notes = Object.assign({}, orderRes.data.notes, notes);
-    }
-  }
-  // An order that could not be read stays with the main site, which writes it down for help by hand
-  if (report.sketchOnly(notes) !== onSketchSite) return;
-  if (notes.kind === 'self') return recordSelfPayment(paymentId, payment);
+  if (rawNotes && rawNotes.kind === 'self') return recordSelfPayment(paymentId, payment);
 
   await lib.sleep(FRONTEND_HEAD_START_MS);
 
@@ -49,6 +31,18 @@ async function processWebhookPayment(paymentId, rawNotes, payment, onSketchSite)
       if (claimData && claimData.claimed === false) return;
     } catch (e) {}
   }
+
+  // The quiz answers are in the order's notes
+  var notes = (rawNotes && !Array.isArray(rawNotes)) ? Object.assign({}, rawNotes) : {};
+  var orderKnown = true;
+  if (payment.order_id) {
+    var orderRes = await lib.razorpayGet('orders/' + encodeURIComponent(payment.order_id));
+    orderKnown = orderRes.ok;
+    if (orderRes.ok && orderRes.data.notes && !Array.isArray(orderRes.data.notes)) {
+      notes = Object.assign({}, orderRes.data.notes, notes);
+    }
+  }
+  if (notes.kind === 'self') return recordSelfPayment(paymentId, payment);
 
   var answers = {
     userName: notes.userName || 'Customer',
@@ -95,6 +89,9 @@ async function processWebhookPayment(paymentId, rawNotes, payment, onSketchSite)
 }
 
 export async function POST(request) {
+  // Both sites share one Razorpay account, which tells every webhook about every payment. Only the main site acts on them.
+  if (/sketch/i.test(request.headers.get('host') || '')) return Response.json({ ok: true, ignored: true });
+
   var webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
   if (!webhookSecret) {
     return Response.json({ error: 'RAZORPAY_WEBHOOK_SECRET missing' }, { status: 500 });
@@ -119,7 +116,7 @@ export async function POST(request) {
       return Response.json({ ok: true });
     }
 
-    waitUntil(processWebhookPayment(payment.id, payment.notes || {}, payment, /sketch/i.test(request.headers.get('host') || '')).catch(function(err) {
+    waitUntil(processWebhookPayment(payment.id, payment.notes || {}, payment).catch(function(err) {
       console.error('Webhook background error:', err);
     }));
     return Response.json({ ok: true });
