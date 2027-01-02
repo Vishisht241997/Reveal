@@ -6,7 +6,7 @@ var readExtra = require('./_lib/report.js').readExtra;
 
 // index.html shows this price, so change both together
 var PRICE_RUPEES = 21;
-// Three questions and the customer's own sketch, offered after the report. index.html shows it as selfPrice.
+// Three questions, offered after the report. Customers who have a soulmate sketch also get their own sketch. index.html shows it as selfPrice.
 var SELF_PRICE_RUPEES = 49;
 
 module.exports = async function handler(req, res) {
@@ -51,7 +51,7 @@ module.exports = async function handler(req, res) {
     var amount = PRICE_RUPEES * 100;
 
     if (body.kind === 'self') {
-      // Only for someone who already has a soulmate sketch. The photo is never part of the order.
+      // Only for someone who has paid for a report. The photo is never part of the order.
       if (!await self.canSell()) return res.status(503).json({ error: 'Not available right now.' });
       var first = await lib.loadPaidOrder(String(body.paymentId || ''));
       if (first.error) return res.status(first.status).json({ error: first.error });

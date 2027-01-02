@@ -27,6 +27,9 @@ function readExtra(extra) {
   var m = String(extra || '').match(/^Time: (.*?) \| Place: (.*) \| Manglik: (.*?) \| Status: (.*?) \| Wants to know: (.*)$/);
   var out = {};
   if (m) ['birthTime', 'birthPlace', 'manglik', 'status', 'wantToKnow'].forEach(function(k, i) { if (m[i + 1] !== '-') out[k] = m[i + 1]; });
+  // Since January 2027 the last one also says what they came for and how work is going: "JobWhen, Career, Looking"
+  var last = (out.wantToKnow || '').split(', ');
+  if (last.length > 1) { out.wantToKnow = last[0]; out.focus = last[1]; if (last[2]) out.work = last[2]; }
   return out;
 }
 
@@ -43,6 +46,9 @@ function readChart(chart) {
 
 // Orders of the sketch site (the sketch-site branch) bought only the sketch. Every other order bought the report too. Same rule in the sketch site's index.html
 function sketchOnly(notes) { return readChart(notes.chart).rules === 3; }
+
+// Since January 2027 this site's orders buy the Kundali and the report, without a sketch. Same rule in hasSketch() of index.html
+function kundaliOnly(notes) { return readChart(notes.chart).rules === 4; }
 
 // Returns { hello, rows: [[label, value]], parts: [[heading, text]], calendar, kundali }, all plain text. In parts, null is the place of the calendar.
 function buildReport(notes, lang) {
@@ -92,4 +98,4 @@ function pageFor(notes, lang) {
   return p;
 }
 
-module.exports = { sketchOnly: sketchOnly, buildReport: buildReport, readExtra: readExtra, readChart: readChart, pageFor: pageFor, readKundaliCode: readKundaliCode };
+module.exports = { kundaliOnly: kundaliOnly, sketchOnly: sketchOnly, buildReport: buildReport, readExtra: readExtra, readChart: readChart, pageFor: pageFor, readKundaliCode: readKundaliCode };

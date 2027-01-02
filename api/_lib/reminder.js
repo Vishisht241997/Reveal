@@ -22,7 +22,7 @@ var TEXT = {
     button: function(p) { return 'Pay ₹' + p + ' and open my report'; },
     under: 'The payment opens as soon as you tap. You do not have to fill in the quiz again.',
     inside: 'What is inside your report',
-    after: 'After the payment, your sketch and report open right there, and we email them to you too.',
+    after: 'After the payment, your Kundali and report open right there, and we email them to you too.',
     help: 'Need help? WhatsApp us on +91 92191 61117.',
     why: 'You got this because this address was entered on thereveal.store. ',
     times: 'We send at most two reminders.', last: 'This was our last reminder.', fun: 'For entertainment only.',
@@ -35,7 +35,7 @@ var TEXT = {
     button: function(p) { return '₹' + p + ' देकर मेरी रिपोर्ट खोलें'; },
     under: 'बटन दबाते ही पेमेंट खुल जाएगा। फ़ॉर्म दोबारा नहीं भरना है।',
     inside: 'आपकी रिपोर्ट में क्या है',
-    after: 'पेमेंट होते ही स्केच और रिपोर्ट वहीं खुल जाएगी, और ईमेल पर भी आएगी।',
+    after: 'पेमेंट होते ही आपकी कुंडली और रिपोर्ट वहीं खुल जाएगी, और ईमेल पर भी आएगी।',
     help: 'मदद चाहिए? WhatsApp करें: +91 92191 61117',
     why: 'यह ईमेल इसलिए आई क्योंकि यह पता thereveal.store पर डाला गया था। ',
     times: 'हम ज़्यादा से ज़्यादा दो बार याद दिलाते हैं।', last: 'यह हमारी आखिरी याद थी।', fun: 'केवल मनोरंजन के लिए।',
@@ -55,14 +55,14 @@ function composeReminder(notes, lang, price, payUrl, stopUrl, second) {
   var rows = [
     [t.offer3, p.calendarTexts().when + ': ' + t.offerCal(many('best'), many('good'))],
     [t.offer4, t.offerCareer(cal.filter(function(c) { return c.career; }).length)]
-  ].concat(p.dashaReading() ? [[t.offerDasha, t.offerDashaText]] : [], [[t.offer1, t.offerSketchText]]);
+  ].concat(p.dashaReading() ? [[t.offerDasha, t.offerDashaText]] : [], report.kundaliOnly(notes) ? [] : [[t.offer1, t.offerSketchText]]);
   var soon = p.lookFacts().soon, title = (second ? w.title2 : w.title)(name), why = w.why + (second ? w.last : w.times) + ' ' + w.fun, trust = [t.trustPay, t.trustRefund, t.trustOnce(price)];
   var small = 'font-size:14px;color:#5c616b';
 
   return {
     subject: title,
     html: '<div style="max-width:520px;margin:0 auto;padding:20px;font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#16181d">' +
-      '<p style="margin:0 0 18px;font-size:18px;font-weight:700">Reveal <span style="color:#1450c4">Astro</span></p>' +
+      '<p style="margin:0 0 18px;font-size:18px;font-weight:700">Reveal <span style="color:#1450c4">Kundali</span></p>' +
       '<h1 style="margin:0 0 10px;font-size:25px;line-height:1.3">' + esc(title) + '</h1><p style="margin:0 0 20px">' + esc(w.intro) + '</p>' +
       '<a href="' + esc(payUrl) + '" style="display:block;padding:16px 20px;border-radius:28px;background:#1450c4;color:#ffffff;font-size:17px;font-weight:700;text-align:center;text-decoration:none">' + esc(w.button(price)) + '</a>' +
       '<p style="margin:10px 0 24px;text-align:center;' + small + '">' + esc(w.under) + '</p>' +
@@ -165,8 +165,8 @@ async function run(req, res) {
 async function sample(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   var lang = req.query.lang === 'en' ? 'en' : 'hi', order = null;
-  var notes = { userName: lang === 'hi' ? 'आरव' : 'Aarav', dob: '1998-08-14', lookingFor: 'Female', rashi: 'Mesh', ageVibe: '25-30', auraVibe: 'Warm & Kind', hairStyle: 'wavy', loveLanguage: 'Deep Talks', firstDate: 'Cozy Cafe', goal: 'Marriage-Minded', lang: lang,
-    extra: 'Time: 07:20 | Place: Jaipur | Manglik: No | Status: Single | Wants to know: When', chart: '26.91,75.79,|' + report.pageFor({}, lang).calendarStart() + '|2' };
+  var notes = { userName: lang === 'hi' ? 'आरव' : 'Aarav', dob: '1998-08-14', rashi: 'Mesh', loveLanguage: 'Deep Talks', firstDate: 'Cozy Cafe', goal: 'Marriage-Minded', lang: lang,
+    extra: 'Time: 07:20 | Place: Jaipur | Manglik: No | Status: Single | Wants to know: When', chart: '26.91,75.79,|' + report.pageFor({}, lang).calendarStart() + '|4' };
   await createOrder({ method: 'POST', body: { answers: notes } }, { status: function() { return this; }, json: function(d) { order = d; } });
   if (!order || !order.orderId) return res.status(502).json({ ok: false });
   var link = order.orderId + '.' + order.orderKey;
@@ -217,7 +217,7 @@ async function stop(req, res) {
     } catch (e) { console.error('Stop reminders:', e.message); text = t.failed; }
   }
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  return res.status(200).send('<!DOCTYPE html><html lang="' + (t === STOP.hi ? 'hi' : 'en') + '"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Reveal Astro</title>' +
+  return res.status(200).send('<!DOCTYPE html><html lang="' + (t === STOP.hi ? 'hi' : 'en') + '"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Reveal Kundali</title>' +
     '<body style="max-width:420px;margin:0 auto;padding:60px 20px;font-family:Arial,sans-serif;color:#16181d;text-align:center"><h1 style="font-size:24px;line-height:1.35">' + text + '</h1>' +
     (form ? '<form method="post"><button style="width:100%;padding:16px;border:0;border-radius:28px;background:#1450c4;color:#fff;font-size:17px;font-weight:700">' + t.button + '</button></form>' : '') + '</body></html>');
 }

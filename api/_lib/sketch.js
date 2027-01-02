@@ -215,7 +215,8 @@ function saveSketchRow(answers, paymentId, base64, ms) {
 function markLeadPaid(answers, paymentId, ms) {
   return postToSheet('Leads', process.env.GOOGLE_SHEET_WEBHOOK_URL, {
     source: /\|3$/.test(answers.chart || '') ? 'Sketch site' : undefined,
-    status: 'Paid • Sketch Unlocked',
+    // The 4 is the mark of report.js's kundaliOnly()
+    status: /\|4$/.test(answers.chart || '') ? 'Paid • Report Unlocked' : 'Paid • Sketch Unlocked',
     userName: answers.userName || '',
     dob: answers.dob || '',
     lookingFor: answers.lookingFor || '',

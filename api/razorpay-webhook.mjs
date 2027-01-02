@@ -3,6 +3,7 @@ import { waitUntil } from '@vercel/functions';
 import lib from './_lib/sketch.js';
 import mailer from './_lib/email.js';
 import self from './_lib/self.js';
+import report from './_lib/report.js';
 
 // Time given to the customer's own page to finish first. A normal sketch takes 3-6 seconds.
 var FRONTEND_HEAD_START_MS = 20000;
@@ -21,17 +22,6 @@ async function processWebhookPayment(paymentId, rawNotes, payment) {
 
   await lib.sleep(FRONTEND_HEAD_START_MS);
 
-  // The new sheet answers claimed:false once a sketch for this payment has been saved
-  if (LINK_SHEET_URL) {
-    try {
-      var claimRes = await fetch(LINK_SHEET_URL + '?claimPaymentId=' + encodeURIComponent(paymentId), {
-        redirect: 'follow'
-      });
-      var claimData = await claimRes.json();
-      if (claimData && claimData.claimed === false) return;
-    } catch (e) {}
-  }
-
   // The quiz answers are in the order's notes
   var notes = (rawNotes && !Array.isArray(rawNotes)) ? Object.assign({}, rawNotes) : {};
   var orderKnown = true;
@@ -43,6 +33,27 @@ async function processWebhookPayment(paymentId, rawNotes, payment) {
     }
   }
   if (notes.kind === 'self') return recordSelfPayment(paymentId, payment);
+
+  // No sketch was bought. The sheet and the email script each count a payment once, so nothing happens twice if the page was first.
+  if (report.kundaliOnly(notes)) {
+    if (!notes.whatsappNumber) notes.whatsappNumber = payment.contact || '';
+    await Promise.all([
+      lib.markLeadPaid(notes, paymentId, 20000),
+      mailer.sendSketchEmail({ to: notes.email, answers: notes, lang: notes.lang, paymentId: paymentId, auto: true })
+    ]);
+    return;
+  }
+
+  // The new sheet answers claimed:false once a sketch for this payment has been saved
+  if (LINK_SHEET_URL) {
+    try {
+      var claimRes = await fetch(LINK_SHEET_URL + '?claimPaymentId=' + encodeURIComponent(paymentId), {
+        redirect: 'follow'
+      });
+      var claimData = await claimRes.json();
+      if (claimData && claimData.claimed === false) return;
+    } catch (e) {}
+  }
 
   var answers = {
     userName: notes.userName || 'Customer',

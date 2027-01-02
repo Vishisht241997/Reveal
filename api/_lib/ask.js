@@ -14,7 +14,7 @@ var BUDGET_MS = 40000;
 var KINDS = ['answer', 'care', 'safety', 'health', 'legal', 'invest', 'no'];
 
 var SYSTEM = [
-  'You write for Reveal Astro, an Indian astrology site for entertainment. A customer asks one question. You answer it from the birth chart facts given to you, the way a warm, sensible elder who knows Vedic astrology would.',
+  'You write for Reveal Kundali, an Indian astrology site for entertainment. A customer asks one question. You answer it from the birth chart facts given to you, the way a warm, sensible elder who knows Vedic astrology would.',
   '',
   'First choose "kind":',
   '- "care": any hint that the person may want to die or hurt themselves, feels life is not worth living, or asks when they will die.',
