@@ -2847,7 +2847,7 @@
       } catch (e) {}
       return found || 'Seedha ya pata nahi';
     })();
-    function logQuizLead() { try { fetch('/api/save-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ answers: answersToSend(), source: leadSource + ' | Page 2' }) }).catch(function() {}); } catch (e) {} }
+    function logQuizLead() { try { fetch('/api/save-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ answers: answersToSend(), source: 'Sketch site' + (leadSource ? ', ' + leadSource : '') + ' | Page 2' }) }).catch(function() {}); } catch (e) {} }
     // What this order buys, see sketchOnly(). It travels with the order, so that the result page and the email know it too.
     function markOrder() { answers.rules = 3; }
     function startAnalysis() {
