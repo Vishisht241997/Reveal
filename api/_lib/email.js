@@ -6,6 +6,7 @@ var TEXT = {
   en: {
     subject: function(n) { return n + ', your soulmate sketch is here'; },
     hello: function(n) { return n + ', meet your soulmate'; },
+    sketchIntro: 'Here is your sketch. It is also attached, so you can save it.',
     intro: 'Here is your sketch, with your report below it. The sketch is also attached, so you can save it.',
     help: 'Need help? WhatsApp us on +91 92191 61117. Your payment ID:',
     why: 'You got this email because this address was entered on thereveal.store. For entertainment only.',
@@ -16,6 +17,7 @@ var TEXT = {
   hi: {
     subject: function(n) { return n + ', आपका सोलमेट स्केच आ गया है'; },
     hello: function(n) { return n + ', मिलिए अपने सोलमेट से'; },
+    sketchIntro: 'यह रहा आपका स्केच। यह साथ में अटैच भी है, ताकि आप इसे सेव कर सकें।',
     intro: 'यह रहा आपका स्केच, और उसके नीचे आपकी रिपोर्ट। स्केच साथ में अटैच भी है, ताकि आप उसे सेव कर सकें।',
     help: 'मदद चाहिए? WhatsApp करें: +91 92191 61117। आपकी पेमेंट ID:',
     why: 'यह ईमेल इसलिए आया क्योंकि यह पता thereveal.store पर डाला गया था। केवल मनोरंजन के लिए।',
@@ -65,12 +67,12 @@ function calendarText(c) {
   return [c.title, c.when].concat(c.months.map(function(m) { return '\n' + m.name + ' (' + m.tag + ')\n' + m.tip + '\n' + m.why + (m.guru ? '\n' + m.guru : ''); }), ['\n' + c.how]).join('\n');
 }
 
-// pair: the frame with the customer and the soulmate, which comes without the report
+// pair: the frame with the customer and the soulmate, which comes without the report. So does an order that bought only the sketch.
 function compose(answers, lang, paymentId, pair) {
   var t = TEXT[lang], name = String(answers.userName || '').replace(/\s+/g, ' ').trim();
-  var rep = { rows: [], parts: [] };
+  var rep = { rows: [], parts: [] }, alone = !pair && report.sketchOnly(answers);
   // The sketch is worth sending even without the report
-  if (!pair) try { rep = report.buildReport(answers, lang); } catch (e) { console.error('Email report error:', e.message); }
+  if (!pair && !alone) try { rep = report.buildReport(answers, lang); } catch (e) { console.error('Email report error:', e.message); }
 
   var table = function(list) { return '<table style="width:100%;border-collapse:collapse;font-size:15px">' + list.map(function(r) {
     return '<tr><td style="padding:9px 12px 9px 0;border-top:1px solid #e4e4df;color:#5c616b;vertical-align:top">' + esc(r[0]) + '</td><td style="padding:9px 0;border-top:1px solid #e4e4df;font-weight:600">' + esc(r[1]) + '</td></tr>';
@@ -82,7 +84,7 @@ function compose(answers, lang, paymentId, pair) {
   var parts = rep.parts.map(function(p) {
     return p === null ? calendarHtml(rep.calendar) : '<h2 style="margin:26px 0 6px;font-size:18px">' + esc(p[0]) + '</h2><p style="margin:0">' + esc(p[1]) + '</p>';
   }).join('');
-  var hello = pair ? t.pairSubject(name) : rep.hello || t.hello(name), intro = pair ? (answers.married ? t.pairMarried : t.pairIntro) : t.intro;
+  var hello = pair ? t.pairSubject(name) : rep.hello || t.hello(name), intro = pair ? (answers.married ? t.pairMarried : t.pairIntro) : alone ? t.sketchIntro : t.intro;
   return {
     subject: pair ? hello : t.subject(name),
     html: '<div style="max-width:520px;margin:0 auto;padding:20px;font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#16181d">' +

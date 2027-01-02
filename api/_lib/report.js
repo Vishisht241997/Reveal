@@ -41,6 +41,9 @@ function readChart(chart) {
   return out;
 }
 
+// Orders of the sketch site (the sketch-site branch) bought only the sketch. Every other order bought the report too. Same rule in the sketch site's index.html
+function sketchOnly(notes) { return readChart(notes.chart).rules === 3; }
+
 // Returns { hello, rows: [[label, value]], parts: [[heading, text]], calendar, kundali }, all plain text. In parts, null is the place of the calendar.
 function buildReport(notes, lang) {
   var p = pageFor(notes, lang);
@@ -89,4 +92,4 @@ function pageFor(notes, lang) {
   return p;
 }
 
-module.exports = { buildReport: buildReport, readExtra: readExtra, readChart: readChart, pageFor: pageFor, readKundaliCode: readKundaliCode };
+module.exports = { sketchOnly: sketchOnly, buildReport: buildReport, readExtra: readExtra, readChart: readChart, pageFor: pageFor, readKundaliCode: readKundaliCode };

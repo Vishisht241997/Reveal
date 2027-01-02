@@ -7,7 +7,9 @@ var cleanEmail = require('./email.js').cleanEmail;
 var createOrder = require('../create-order.js');
 var PRICE_RUPEES = createOrder.PRICE_RUPEES;
 
-var SITE = 'https://www.thereveal.store/';
+var SITE = 'https://www.thereveal.store/', SKETCH_SITE = 'https://sketch.thereveal.store/';
+// Each order's links open the site it came from
+function siteOf(notes) { return report.sketchOnly(notes) ? SKETCH_SITE : SITE; }
 var HOUR = 3600, WAIT_S = HOUR, KEEP_S = 7 * 24 * HOUR;
 var MAX_PAGES = 100; // of 100 orders
 var MAX_EACH_RUN = 10;
@@ -26,7 +28,14 @@ var TEXT = {
     help: 'Need help? WhatsApp us on +91 92191 61117.',
     why: 'You got this because this address was entered on thereveal.store. ',
     times: 'We send at most two reminders.', last: 'This was our last reminder.', fun: 'For entertainment only.',
-    stop: 'Do not email me again'
+    stop: 'Do not email me again',
+    sketch: {
+      title: function(n) { return n + ', your soulmate sketch is one step away'; },
+      title2: function(n) { return n + ', your soulmate sketch is still waiting'; },
+      intro: 'You answered our questions on thereveal.store. We draw your sketch from those answers as soon as you pay.',
+      button: function(p) { return 'Get my sketch for ₹' + p; },
+      after: 'After the payment, your sketch opens right there, and we email it to you too.'
+    }
   },
   hi: {
     title: function(n) { return n + ', आपकी रिपोर्ट तैयार है, बस खोलनी बाकी है'; },
@@ -39,7 +48,14 @@ var TEXT = {
     help: 'मदद चाहिए? WhatsApp करें: +91 92191 61117',
     why: 'यह ईमेल इसलिए आई क्योंकि यह पता thereveal.store पर डाला गया था। ',
     times: 'हम ज़्यादा से ज़्यादा दो बार याद दिलाते हैं।', last: 'यह हमारी आखिरी याद थी।', fun: 'केवल मनोरंजन के लिए।',
-    stop: 'मुझे दोबारा ईमेल न भेजें'
+    stop: 'मुझे दोबारा ईमेल न भेजें',
+    sketch: {
+      title: function(n) { return n + ', आपके सोलमेट का स्केच बस एक कदम दूर है'; },
+      title2: function(n) { return n + ', आपके सोलमेट का स्केच अब भी बाकी है'; },
+      intro: 'आपने thereveal.store पर हमारे सवालों के जवाब दिए थे। पेमेंट होते ही उन्हीं जवाबों से आपका स्केच बनेगा।',
+      button: function(p) { return '₹' + p + ' में मेरा स्केच पाएँ'; },
+      after: 'पेमेंट होते ही स्केच वहीं खुल जाएगा, और ईमेल पर भी आएगा।'
+    }
   }
 };
 
@@ -48,15 +64,17 @@ function esc(s) {
 }
 
 function composeReminder(notes, lang, price, payUrl, stopUrl, second) {
-  var w = TEXT[lang === 'hi' ? 'hi' : 'en'], name = String(notes.userName || '').replace(/\s+/g, ' ').trim();
-  var kundali = report.buildReport(notes, lang).kundali, p = report.pageFor(notes, lang), t = p.texts(), cal = p.getCalendar();
+  var alone = report.sketchOnly(notes), w = TEXT[lang === 'hi' ? 'hi' : 'en'], name = String(notes.userName || '').replace(/\s+/g, ' ').trim();
+  if (alone) w = Object.assign({}, w, w.sketch);
+  var kundali = alone ? null : report.buildReport(notes, lang).kundali, p = report.pageFor(notes, lang), t = p.texts(), cal = alone ? [] : p.getCalendar();
   var many = function(level) { return cal.filter(function(c) { return c.level === level; }).length; };
-  var chart = p.chartList().filter(function(r) { return r[0] === t.lblLagna || r[0] === t.lblMoon; }).map(function(r) { return r[0] + ': ' + r[1]; }).join(', ');
-  var rows = [
+  var chart = alone ? '' : p.chartList().filter(function(r) { return r[0] === t.lblLagna || r[0] === t.lblMoon; }).map(function(r) { return r[0] + ': ' + r[1]; }).join(', ');
+  // An order for the sketch alone has no list of parts
+  var rows = alone ? [] : [
     [t.offer3, p.calendarTexts().when + ': ' + t.offerCal(many('best'), many('good'))],
     [t.offer4, t.offerCareer(cal.filter(function(c) { return c.career; }).length)]
   ].concat(p.dashaReading() ? [[t.offerDasha, t.offerDashaText]] : [], [[t.offer1, t.offerSketchText]]);
-  var soon = p.lookFacts().soon, title = (second ? w.title2 : w.title)(name), why = w.why + (second ? w.last : w.times) + ' ' + w.fun, trust = [t.trustPay, t.trustRefund, t.trustOnce(price)];
+  var soon = alone ? '' : p.lookFacts().soon, title = (second ? w.title2 : w.title)(name), why = w.why + (second ? w.last : w.times) + ' ' + w.fun, trust = [t.trustPay, t.trustRefund, t.trustOnce(price)];
   var small = 'font-size:14px;color:#5c616b';
 
   return {
@@ -69,7 +87,7 @@ function composeReminder(notes, lang, price, payUrl, stopUrl, second) {
       (kundali ? '<h2 style="margin:0 0 4px;font-size:18px">' + esc(t.offer2) + '</h2><p style="margin:0 0 12px;' + small + '">' + esc(chart) + '</p>' +
         '<img src="' + esc(kundali.picture) + '" alt="' + esc(t.offer2) + '" width="260" style="display:block;width:100%;max-width:260px;height:auto;margin:0 auto 20px">' : '') +
       (soon ? '<p style="margin:0 0 20px;padding:12px 16px;border-radius:12px;background:#eef3fd;color:#0f3f9e;font-weight:600">' + esc(soon) + '</p>' : '') +
-      '<h2 style="margin:0 0 8px;font-size:18px">' + esc(w.inside) + '</h2>' +
+      (rows.length ? '<h2 style="margin:0 0 8px;font-size:18px">' + esc(w.inside) + '</h2>' : '') +
       rows.map(function(r) { return '<div style="padding:10px 0;border-top:1px solid #e4e4df"><b>' + esc(r[0]) + '</b><br><span style="' + small + '">' + esc(r[1]) + '</span></div>'; }).join('') +
       '<p style="margin:0;padding:14px 0 0;border-top:1px solid #e4e4df">' + esc(w.after) + '</p>' +
       '<p style="margin:14px 0 0;' + small + '">' + trust.map(esc).join('<br>') + '</p>' +
@@ -101,6 +119,9 @@ async function recentOrders(now) {
   }
   throw new Error('too many orders for one run');
 }
+
+// The sketch site's own address, or the vercel.app address of its project. The main site has no "sketch" in its address
+function onSketchSite(req) { return /sketch/i.test(String((req.headers && req.headers.host) || '')); }
 
 function digits(v) { return String(v || '').replace(/\D/g, ''); }
 
@@ -159,6 +180,8 @@ async function orderForLead(lead) {
 // the script writes each address down before it sends, and it alone decides who is due the first or the second reminder.
 async function run(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
+  // Both sites share one Razorpay account, so the main site reminds the customers of both
+  if (onSketchSite(req)) return res.status(200).json({ ok: true, otherSite: true });
   if (!process.env.EMAIL_SCRIPT_URL || !process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) return res.status(503).json({ ok: false });
   var hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
   if ((hour < 9 || hour >= 22) && Date.now() >= FIRST_NIGHT_ENDS) return res.status(200).json({ ok: true, night: true });
@@ -181,7 +204,7 @@ async function run(req, res) {
     var mails = due.filter(function(o, i) { return free[i]; }).map(function(o) {
       var link = o.id + '.' + signing.sign('order|' + o.id), lang = o.notes.lang === 'hi' ? 'hi' : 'en';
       try {
-        var mail = composeReminder(o.notes, lang, Math.min(PRICE_RUPEES, o.amount / 100), SITE + '?pay=' + link, SITE + 'stop-emails?o=' + link, second.indexOf(to(o)) !== -1);
+        var mail = composeReminder(o.notes, lang, Math.min(PRICE_RUPEES, o.amount / 100), siteOf(o.notes) + '?pay=' + link, siteOf(o.notes) + 'stop-emails?o=' + link, second.indexOf(to(o)) !== -1);
         return Object.assign(mail, { to: to(o), userName: o.notes.userName, orderId: o.id });
       } catch (e) { console.error('Reminder for ' + o.id + ' not written:', e.message); return null; }
     }).filter(Boolean).slice(0, MAX_EACH_RUN);
