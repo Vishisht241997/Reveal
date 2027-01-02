@@ -5,6 +5,7 @@
     { "source": "/stop-emails", "destination": "/api/email-sketch?job=stop" },
     { "source": "/:link(kundali|astro|about|pricing|contact|delivery|refund|privacy|terms)", "destination": "/index.html" }
   ],
+  "ignoreCommand": "case \"$VERCEL_PROJECT_PRODUCTION_URL\" in ''|*sketch*) exit 1;; *) exit 0;; esac",
   "functions": {
     "api/*": { "includeFiles": "{index.html,cities-in.txt,fonts/*.ttf}" }
   }
