@@ -47,6 +47,9 @@ function readChart(chart) {
 // Orders of the sketch site (the sketch-site branch) bought only the sketch. Every other order bought the report too. Same rule in the sketch site's index.html
 function sketchOnly(notes) { return readChart(notes.chart).rules === 3; }
 
+// Since January 2027 this site's orders buy the Kundali and the report, without a sketch. Same rule in hasSketch() of index.html
+function kundaliOnly(notes) { return readChart(notes.chart).rules === 4; }
+
 // Returns { hello, rows: [[label, value]], parts: [[heading, text]], calendar, kundali }, all plain text. In parts, null is the place of the calendar.
 function buildReport(notes, lang) {
   var p = pageFor(notes, lang);
@@ -95,4 +98,4 @@ function pageFor(notes, lang) {
   return p;
 }
 
-module.exports = { sketchOnly: sketchOnly, buildReport: buildReport, readExtra: readExtra, readChart: readChart, pageFor: pageFor, readKundaliCode: readKundaliCode };
+module.exports = { kundaliOnly: kundaliOnly, sketchOnly: sketchOnly, buildReport: buildReport, readExtra: readExtra, readChart: readChart, pageFor: pageFor, readKundaliCode: readKundaliCode };

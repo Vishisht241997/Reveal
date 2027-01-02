@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Reveal Astro: Soulmate Sketch, Kundali &amp; Love Report</title>
-  <meta name="description" content="Reveal Astro draws a pencil sketch of your soulmate and gives you your Kundali, a 12-month love calendar and career advice, in Hindi or English. 18+, for entertainment." />
+  <title>Reveal Astro: Kundali, 12-Month Love &amp; Career Report</title>
+  <meta name="description" content="Reveal Astro makes your Kundali from your birth details and reads it for you: a 12-month love calendar, your good months for work and your Dasha, in Hindi or English. 18+, for entertainment." />
   <link rel="canonical" href="https://www.thereveal.store/" />
   <!-- Proves to Google Search Console who owns the site. Keep it, or the site loses its verification -->
   <meta name="google-site-verification" content="wgHZdREXR2eXerNNMEnc04mFFuJFD6cyGXfMxOyOtHY" />
@@ -36,13 +36,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Reveal Astro" />
   <meta property="og:url" content="https://www.thereveal.store/" />
-  <meta property="og:title" content="Reveal Astro: your soulmate's face + love &amp; career report" />
-  <meta property="og:description" content="Soulmate sketch, Kundali, 12-month love calendar, career and Dasha. For fun, 18+." />
-  <meta property="og:image" content="https://www.thereveal.store/img/share-6.jpg" />
+  <meta property="og:title" content="Reveal Astro: your Kundali + 12-month love &amp; career report" />
+  <meta property="og:description" content="Kundali, 12-month love calendar, career months and Dasha. For fun, 18+." />
+  <meta property="og:image" content="https://www.thereveal.store/img/share-7.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Reveal Astro: soulmate sketch, Kundali, 12-month love calendar, career and Dasha" />
+  <meta property="og:image:alt" content="Reveal Astro: Kundali, 12-month love calendar, career and Dasha" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#fafaf8" />
   <link rel="icon" type="image/png" href="/img/astro-favicon.png" />
@@ -182,13 +182,13 @@
     .w-line { fill: none; stroke: #9b9fa8; stroke-width: .9; }
     .w-glyph { fill: var(--ink); }
     @keyframes turn { to { transform: rotate(360deg); } }
-    .face { position: absolute; inset: 20.5%; border-radius: 50%; overflow: hidden; background: #f6efe2; }
-    .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; opacity: 0; transition: opacity .9s; }
-    .face img.on { opacity: 1; }
+    .face { position: absolute; inset: 20.5%; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #27336b, #141b3c 75%); color: #f3efe4; }
+    .face .kundali { width: 69%; }
+    .face .k-line { stroke: #f0c46a; stroke-width: 3; stroke-dasharray: 1; animation: draw 2s ease-in-out backwards; }
+    .face .k-seventh { fill: #f0c46a; fill-opacity: .2; }
+    .face .k-sign { display: none; }
+    .face .k-planet { font-size: 19px; }
 
-    .strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; padding: 26px var(--gutter) 6px; margin: 0 calc(var(--gutter) * -1); scrollbar-width: none; }
-    .strip::-webkit-scrollbar { display: none; }
-    .strip img { width: 170px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); background: #f6efe2; flex: none; scroll-snap-align: center; }
 
     .chip { position: absolute; display: grid; padding: 7px 13px 8px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; box-shadow: 0 6px 18px rgba(23, 25, 30, .08); text-align: left; font-size: 14px; line-height: 1.3; }
     .chip i { font-style: normal; font-size: 12px; color: var(--muted); }
@@ -238,26 +238,15 @@
     .year span { display: block; font-size: 11px; font-weight: 500; }
     .year .good { background: var(--blue-tint); color: var(--blue-dark); }
     .year .best { background: var(--blue); color: #fff; }
-    .year-work { margin-top: 12px; color: var(--muted); }
-    .year-work b { color: var(--ink); font-weight: 500; }
 
     .features { display: grid; gap: 44px; max-width: 480px; margin: 34px auto 0; }
     .features h3 + p { margin-top: 6px; color: var(--muted); }
     .demo { margin-top: 18px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; font-size: 14px; }
     .demo-top { display: flex; justify-content: space-between; margin-bottom: 12px; font-weight: 500; }
     .demo-top span { color: var(--muted); font-weight: 400; }
-    .demo-draw { display: grid; grid-template-columns: 1fr 20px 1fr; gap: 10px; align-items: center; }
-    .demo-draw > * { width: 100%; }
-    .demo-draw img, .demo-draw .sheet-mini { height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; background: #f6f0e4; }
     .demo .facts > div { padding: 9px 0; }
     .demo .facts > div:last-child { border-bottom: 0; padding-bottom: 0; }
 
-    .people { display: grid; gap: 14px; max-width: 480px; margin: 30px auto 0; }
-    .person { padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
-    .person header { display: flex; align-items: center; gap: 14px; }
-    .person img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; }
-    .person p { color: var(--muted); }
-    .person > p { margin: 12px 0 14px; }
     .btn-line { width: 100%; min-height: 46px; border: 1px solid #c9cbc8; border-radius: 999px; font-weight: 500; }
     .btn-line:hover { border-color: var(--blue); color: var(--blue); }
 
@@ -299,10 +288,6 @@
     .board strong { display: block; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--ink); }
     .levels { display: flex; gap: 5px; margin: 10px 0 7px; }
     .levels i { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--blue) var(--v, 0%), var(--line) var(--v, 0%)); }
-    .portrait { width: 100%; height: 100%; fill: none; stroke: #4c463d; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .portrait .guide { stroke: #a89e8d; stroke-width: 1.1; }
-    .portrait .fine { stroke-width: 1.1; }
-    .portrait .draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .8s ease-out forwards; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     .q-head { padding: 24px 0 18px; }
     .q-head p { color: var(--muted); margin-top: 8px; }
@@ -341,8 +326,6 @@
     .opt { min-height: 58px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); text-align: left; font-weight: 500; line-height: 1.35; transition: border-color .15s, background-color .15s; }
     .opt:active, .opt[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-tint); }
     .opts.two .opt { min-height: 50px; padding: 8px 14px; }
-    .opts.two .opt.pic { padding: 0 0 14px; overflow: hidden; text-align: center; }
-    .opt.pic img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; margin-bottom: 12px; }
     .opt.wide { grid-column: 1 / -1; text-align: center; color: var(--blue); }
     @media (hover: hover) { .opt:hover { border-color: var(--blue); } }
     .field { width: 100%; min-height: 56px; padding: 0 16px; border: 1px solid #c9cbc8; border-radius: 14px; background: var(--card); font-size: 17px; }
@@ -387,7 +370,6 @@
     .thumb text { display: none; }
     .thumb .k-line { stroke-width: 9; }
     .thumb .k-seventh { fill: currentColor; fill-opacity: .25; }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; }
     .twelve { grid-template-columns: repeat(4, 6px); gap: 3px; place-content: center; }
     .twelve i { width: 6px; height: 8px; border-radius: 2px; background: currentColor; opacity: .3; }
     .twelve i:nth-child(5n + 2) { opacity: 1; }
@@ -566,10 +548,6 @@
     .orbits div::after { content: ''; position: absolute; left: 50%; top: -7px; width: 13px; height: 13px; margin-left: -7px; border-radius: 50%; background: var(--c); }
     .orbits b { position: absolute; inset: 58px; display: grid; place-items: center; border-radius: 50%; background: #f0c46a; color: #17191e; font-size: 30px; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .shot { position: relative; height: min(27vh, 185px); aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: #f6f0e4; }
-    .shot img { width: 100%; height: 100%; object-fit: cover; }
-    .shot::after, .shine::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .75) 50%, transparent 65%); transform: translateX(-100%); animation: glide 2.4s .5s infinite; }
-    @keyframes glide { 60%, 100% { transform: translateX(100%); } }
 
     /* The true line that asks for a decision now, above the button */
     .soon { max-width: 340px; margin: 12px auto 0; font-size: 15px; font-weight: 600; line-height: 1.4; text-align: center; color: var(--blue-dark); }
@@ -594,8 +572,6 @@
       .hero-text > p:first-child { margin: 0 0 26px; font-size: 18px; }
       .hero-text .btn { width: auto; padding: 12px 44px; display: inline-flex; }
       .wheel { width: min(44vw, 64vh, 500px); margin: 0; }
-      .strip { justify-content: center; flex-wrap: wrap; }
-      .strip img { width: 190px; }
       .features { max-width: none; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 44px; }
       .features > div { display: flex; flex-direction: column; }
       .features .demo { flex: 1; }
@@ -648,8 +624,8 @@
   <noscript>
     <div class="wrap">
       <h2>Reveal Astro</h2>
-      <p>Reveal Astro draws a pencil sketch of your soulmate from your answers, with your Kundali, a 12-month love calendar and career advice. For entertainment, 18+ only. Please turn on JavaScript to use this site.</p>
-      <p lang="hi">Reveal Astro आपके जवाबों से आपके सोलमेट का पेंसिल स्केच बनाता है, साथ में आपकी कुंडली, 12 महीने का लव कैलेंडर और करियर की सलाह। मनोरंजन के लिए, केवल 18+।</p>
+      <p>Reveal Astro makes your Kundali from your birth details, with a 12-month love calendar, your good months for work and career advice. For entertainment, 18+ only. Please turn on JavaScript to use this site.</p>
+      <p lang="hi">Reveal Astro आपके जन्म की जानकारी से आपकी कुंडली बनाता है, साथ में 12 महीने का लव कैलेंडर, काम के अच्छे महीने और करियर की सलाह। मनोरंजन के लिए, केवल 18+।</p>
     </div>
   </noscript>
 
@@ -688,17 +664,17 @@
           <svg class="spark" style="right:2%;top:2%;--d:1.3s;--w:5%" viewBox="-10 -10 20 20"><path d="M0-10Q1.3-1.3 10 0 1.3 1.3 0 10-1.3 1.3-10 0-1.3-1.3 0-10Z"/></svg>
           <svg class="spark" style="right:-3%;bottom:12%;--d:2.2s" viewBox="-10 -10 20 20"><path d="M0-10Q1.3-1.3 10 0 1.3 1.3 0 10-1.3 1.3-10 0-1.3-1.3 0-10Z"/></svg>
           <svg class="spark" style="left:12%;bottom:0;--d:3.1s;--w:5%" viewBox="-10 -10 20 20"><path d="M0-10Q1.3-1.3 10 0 1.3 1.3 0 10-1.3 1.3-10 0-1.3-1.3 0-10Z"/></svg>
-          <div class="face" id="face"><img class="on" src="/img/sketch-8.webp" alt="" /></div>
+          <div class="face" id="hero-kundali"></div>
           <span class="chip chip-a"><i data-t="based1"></i><b id="chip-sign"></b></span>
           <span class="chip chip-b"><i data-t="chipMonth"></i><b id="chip-month"></b></span>
         </div>
       </div>
 
       <ul class="gets">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M4.5 20.5c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8"/></svg><b data-t="get1"></b><span data-t="get1Sub"></span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5h17v17h-17zM3.5 3.5l17 17M20.5 3.5l-17 17M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/></svg><b data-t="get2"></b><span data-t="get2Sub"></span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8"/><path d="M12 17.6c-1.800-1.200-2.6-2-2.6-3a1.300 1.300 0 0 1 2.6-.5 1.300 1.300 0 0 1 2.6.5c0 1-.8 1.800-2.6 3z"/></svg><b data-t="get3"></b><span data-t="get3Sub"></span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8h17v12h-17zM9 8V5h6v3M3.5 13h17"/></svg><b data-t="get4"></b><span data-t="get4Sub"></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.5" transform="rotate(-20 12 12)"/></svg><b data-t="get1"></b><span data-t="get1Sub"></span></li>
       </ul>
 
       <div class="block">
@@ -724,18 +700,6 @@
         <p class="muted" data-t="featSub"></p>
         <div class="features">
           <div>
-            <h3 data-t="feat1Title"></h3>
-            <p data-t="feat1Desc"></p>
-            <div class="demo">
-              <p class="demo-top"><b data-t="feat1Card"></b><span data-t="example"></span></p>
-              <div class="demo-draw">
-                <div class="sheet-mini" id="demo-outline"></div>
-                <svg viewBox="0 0 20 20" fill="none" stroke="#5c616b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg>
-                <img src="/img/sketch-6.webp" width="480" height="617" loading="lazy" alt="" />
-              </div>
-            </div>
-          </div>
-          <div>
             <h3 data-t="feat3Title"></h3>
             <p data-t="feat3Desc"></p>
             <div class="demo">
@@ -754,36 +718,20 @@
             <div class="demo">
               <p class="demo-top"><b data-t="feat4Card"></b><span data-t="example"></span></p>
               <ul class="year" id="sample-year"></ul>
-              <p class="year-work"><span data-t="exCareer"></span> <b data-t="exCareerMonths"></b></p>
             </div>
           </div>
-        </div>
-      </div>
-
-      <div class="block">
-        <h2 data-t="vibeHeading"></h2>
-        <p class="muted" data-t="vibeSub"></p>
-        <div class="people">
-          <article class="person">
-            <header><img src="/img/sketch-6.webp" width="58" height="58" loading="lazy" alt="" /><div><h3 data-t="vibe1Title"></h3><p class="small" data-t="vibe1Tag"></p></div></header>
-            <p data-t="vibe1Desc"></p>
-            <button type="button" class="btn-line" onclick="startQuiz()" data-t="vibeBtn"></button>
-          </article>
-          <article class="person">
-            <header><img src="/img/sketch-3.webp" width="58" height="58" loading="lazy" alt="" /><div><h3 data-t="vibe2Title"></h3><p class="small" data-t="vibe2Tag"></p></div></header>
-            <p data-t="vibe2Desc"></p>
-            <button type="button" class="btn-line" onclick="startQuiz()" data-t="vibeBtn"></button>
-          </article>
-          <article class="person">
-            <header><img src="/img/sketch-2.webp" width="58" height="58" loading="lazy" alt="" /><div><h3 data-t="vibe3Title"></h3><p class="small" data-t="vibe3Tag"></p></div></header>
-            <p data-t="vibe3Desc"></p>
-            <button type="button" class="btn-line" onclick="startQuiz()" data-t="vibeBtn"></button>
-          </article>
-          <article class="person">
-            <header><img src="/img/sketch-7.webp" width="58" height="58" loading="lazy" alt="" /><div><h3 data-t="vibe4Title"></h3><p class="small" data-t="vibe4Tag"></p></div></header>
-            <p data-t="vibe4Desc"></p>
-            <button type="button" class="btn-line" onclick="startQuiz()" data-t="vibeBtn"></button>
-          </article>
+          <div>
+            <h3 data-t="feat1Title"></h3>
+            <p data-t="feat1Desc"></p>
+            <div class="demo">
+              <p class="demo-top"><b data-t="feat1Card"></b><span data-t="example"></span></p>
+              <dl class="facts">
+                <div><dt data-t="exTenth"></dt><dd data-t="exTenthIs"></dd></div>
+                <div><dt data-t="exRuler"></dt><dd data-t="exRulerIs"></dd></div>
+                <div><dt data-t="exCareer"></dt><dd data-t="exCareerMonths"></dd></div>
+              </dl>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -799,7 +747,6 @@
           <li><b>01</b><div><h3 data-t="step1Title"></h3><p data-t="step1Desc"></p></div></li>
           <li><b>02</b><div><h3 data-t="step2Title"></h3><p data-t="step2Desc"></p></div></li>
           <li><b>03</b><div><h3 data-t="step3Title"></h3><p data-t="step3Desc"></p></div></li>
-          <li><b>04</b><div><h3 data-t="step4Title"></h3><p data-t="step4Desc"></p></div></li>
         </ol>
       </div>
 
@@ -867,7 +814,6 @@
             <li><span class="thumb twelve" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><div><b data-t="offer3"></b><small id="offer-cal-text"></small></div></li>
             <li><span class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.500M3 12.500h18"/></svg></span><div><b data-t="offer4"></b><small id="offer-career-text"></small></div></li>
             <li id="offer-dasha"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.500"/><ellipse cx="12" cy="12" rx="10.500" ry="3.500" transform="rotate(-20 12 12)"/></svg></span><div><b data-t="offerDasha"></b><small data-t="offerDashaText"></small></div></li>
-            <li><span class="thumb shine" id="preview-portrait" aria-hidden="true"></span><div><b data-t="offer1"></b><small data-t="offerSketchText"></small></div></li>
           </ul>
           <p id="look-soon" class="soon hidden"></p>
           <button id="photo-pay-btn" type="button" class="btn" onclick="startInlinePayment()"></button>
@@ -908,7 +854,6 @@
             <li data-t="payItemKundali"></li>
             <li data-t="payItemCal"></li>
             <li data-t="payItem2"></li>
-            <li data-t="payItem1"></li>
             <li data-t="payItem3"></li>
           </ul>
         </div>
@@ -920,12 +865,6 @@
       </div>
 
       <div class="block">
-        <h2 data-t="galHeading"></h2>
-        <p class="muted" data-t="galSub"></p>
-        <div class="strip" id="preview-gallery"></div>
-      </div>
-
-      <div class="block">
         <h2 data-t="faqHeading"></h2>
         <div class="faq" id="preview-faq"></div>
       </div>
@@ -934,7 +873,8 @@
     <!-- 5. UNLOCKED RESULT -->
     <section id="result-screen" class="narrow hidden">
       <h2 id="result-heading" class="center" style="padding-top: 14px;"></h2>
-      <div class="sheet">
+      <!-- Only for orders from before January 2027, which bought a sketch with the report: see hasSketch() -->
+      <div id="sketch-sheet" class="sheet hidden">
         <div id="sketch-loader">
           <div class="spin"></div>
           <p data-t="sketchLoader"></p>
@@ -989,7 +929,7 @@
         <article><h3 data-t="repSec2"></h3><p id="report-meeting"></p></article>
         <article><h3 data-t="repSec3"></h3><p id="report-advice"></p></article>
       </div>
-      <!-- Their own questions, answered from the Kundali. The own sketch comes free with it. -->
+      <!-- Their own questions, answered from the Kundali. Customers who have a soulmate sketch also get their own sketch with it. -->
       <div id="ask-box" class="ask hidden">
         <div class="ask-sky">
           <div id="ask-chart"></div>
@@ -1006,7 +946,7 @@
           <div id="ask-help" class="ask-help hidden" role="alert"></div>
           <button id="ask-go" type="button" class="btn" onclick="goAsk()"></button>
           <p id="ask-error" class="err center hidden" role="alert"></p>
-          <ul class="ticks" id="ask-ticks"><li data-t="askGet1"></li><li data-t="askGet2"></li><li data-t="askGet3"></li></ul>
+          <ul class="ticks" id="ask-ticks"><li data-t="askGet1"></li><li data-t="askGet2"></li><li id="ask-get3" data-t="askGet3"></li></ul>
           <details class="ask-example" id="ask-example"><summary data-t="askExample"></summary><div id="ask-example-body"></div></details>
         </div>
         <p class="note" data-t="askNote"></p>
@@ -1023,7 +963,7 @@
       <button type="button" class="btn-line" style="margin-top: 36px;" onclick="newQuiz()" data-t="restartBtn"></button>
     </section>
 
-    <!-- 6. THE CUSTOMER'S OWN SKETCH, next to the soulmate -->
+    <!-- 6. THE CUSTOMER'S OWN SKETCH, next to the soulmate. Only for customers who have a soulmate sketch -->
     <section id="self-screen" class="narrow hidden">
       <button id="self-back" type="button" onclick="showScreen('result-screen')" data-t="back"></button>
       <div id="self-pick">
@@ -1195,15 +1135,13 @@
 
     var i18n = {
       en: {
-        heroTitle: 'See the face of your soulmate', heroTitle2: '+ 12-month love & career report',
-        heroCta: 'See my soulmate',
+        heroTitle: 'See your Kundali', heroTitle2: '+ 12-month love & career report',
+        heroCta: 'See my Kundali',
         focusTitle: function(y) { return 'what do you want to know first about ' + y + '?'; },
         newYear: 'The new year is here', newYearHero: function(y) { return '+ ' + y + ' love & career report'; },
         newYearBest: function(y) { return 'The new year is here. Which is your best month of ' + y + '?'; }, newYearAll: function(y) { return 'The new year is here. How will each month of ' + y + ' be for you?'; },
         quizGoOn: function(n, all) { return 'Continue from question ' + n + ' of ' + all; }, quizDone: 'Open my report', quizAgain: 'Start again from the beginning',
         heroMeta: '18+ only, for entertainment. By continuing you agree to our',
-        galHeading: 'Sample sketches',
-        galSub: 'Yours is made from your own answers.',
         back: '← Back',
         continueBtn: 'Continue',
         finishBtn: 'Show my report',
@@ -1220,7 +1158,7 @@
         phonePh: '98765 43210',
         phoneHelper: 'Your number stays private. We never sell it or share it publicly.',
         emailLbl: 'Email (optional)',
-        emailHelper: 'Add it to get your sketch and report by email too.',
+        emailHelper: 'Add it to get your Kundali and report by email too.',
         emailCheck: 'This email looks incomplete. Please check it, or leave it empty.',
         emailResultLbl: 'Get it by email too',
         emailSend: 'Send to my email',
@@ -1229,7 +1167,7 @@
         emailSent: function(to) { return 'Sent to ' + to + '. If you do not see it, check your spam folder.'; },
         emailOther: 'Send to another email',
         errEmail: 'Please enter a complete email address.',
-        errEmailSend: 'The email could not be sent. Your sketch is safe here, please download it.',
+        errEmailSend: 'The email could not be sent. Your report is safe here. Please try again in a minute.',
         errPhone: 'Please enter a valid number (10 digits for India).',
         errPhoneFake: 'This number does not look right. Please enter the WhatsApp number you use. If it is not an Indian number, change the country code.',
         emailStop: 'This email does not look right. Please correct it, or press the button again to go on without it.',
@@ -1237,10 +1175,10 @@
         loadingHeading: 'Preparing your reading',
         loadingSteps: ['Reading your birth date', 'Matching your Rashi', 'Getting your preview ready'],
         previewHeading: function(name) { return name + ', your full report is ready'; },
-        previewSubtext: 'All of this opens right here after you pay. Your sketch is drawn in about a minute.',
+        previewSubtext: 'All of this opens right here, as soon as you pay.',
         priceChanged: function(price) { return 'The price is now ₹' + price + '. Tap again to pay.'; },
         trustPay: 'Secure payment by Razorpay. UPI works.',
-        trustRefund: 'Full refund if you do not get your sketch.',
+        trustRefund: 'Full refund if your report does not open.',
         trustOnce: function(price) { return '₹' + price + ' only once. No other charge.'; },
         photoPayBtn: function(price) { return 'Get my full report for ₹' + price; },
         peekLocked: 'Opens with your full report',
@@ -1248,13 +1186,12 @@
         lookSoon: function(until, n) { return n + (n === 1 ? ' good month is' : ' good months are') + ' coming for you by ' + until + '.'; },
         lookBest: 'Only one of the next 12 months is your best.', lookTurn: 'Your Dasha sub-period changes within 6 months.',
         lookCal: '1 best month is hidden here', lookCalAll: 'Every month with its reason',
-        lookCareer: function(n) { return n === 1 ? 'good month for new work. Which one?' : 'good months for new work. Which ones?'; }, lookDasha: 'Which planet leads now, and until when?', lookSketch: 'Drawn from your answers',
+        lookCareer: function(n) { return n === 1 ? 'good month for new work. Which one?' : 'good months for new work. Which ones?'; }, lookDasha: 'Which planet leads now, and until when?',
         offer1: 'Soulmate sketch', offer2: 'Your Kundali', offer3: '12-month love calendar', offer4: 'Career: good months', offerDasha: 'Your Dasha now', offerDashaText: 'Which planet leads now, and until when',
         offerSketchText: 'Drawn from your answers, to download',
         offerCal: function(best, good) { return [best ? '1 best month' : '', good ? good + (good === 1 ? ' good month' : ' good months') : ''].filter(Boolean).join(', ') || 'Every month with its reason'; },
         offerCareer: function(n) { return n + (n === 1 ? ' good month' : ' good months') + ', and advice for you'; },
         payTitle: 'Your full report',
-        payItem1: 'Pencil sketch you can download',
         payItem2: 'Personality, and where and when you may meet',
         payItemKundali: 'Your Kundali with all nine planets',
         payItem3: 'One-time payment, no subscription',
@@ -1268,22 +1205,22 @@
         teaser2: 'Best matching Rashi',
         faqHeading: 'Frequently asked questions',
         faqs: [
-          { q: 'How is my sketch made?', a: 'It is made from your answers and the look you choose. It is digital art for entertainment, not a photo of a real person or a prediction.' },
+          { q: 'How is my Kundali made?', a: 'From your birth date, time and place. We work out where the nine planets stood at that moment, and read your houses, Moon sign and Dasha from it. It is for entertainment, not a promise.' },
           { q: 'I am married. Is it for me?', a: 'Yes. Choose “Married” in the quiz. Your questions, calendar and advice are then written for the two of you.' },
           { q: 'What if I do not know my birth time?', a: 'That is fine. Tap “I don’t know” and we will use your birth date. With the time and place we can also show your Nakshatra and Lagna.' },
           { q: 'Do I need to log in?', a: 'No. There is no account and no password. Just answer and see your match.' },
           { q: 'How long does it take?', a: 'About two minutes. Most answers are a single tap.' },
-          { q: 'Is my information safe?', a: 'Yes. Your details are used only for your reading and to deliver your sketch. We never sell them.' }
+          { q: 'Is my information safe?', a: 'Yes. Your details are used only for your reading and to deliver your report. We never sell them.' }
         ],
         payFaqs: [
-          { q: 'What happens after I pay?', a: 'You stay on this page. Your sketch and full love report open here, usually in under a minute.' },
+          { q: 'What happens after I pay?', a: 'You stay on this page. Your Kundali and full report open here at once. If you gave your email, they come there too.' },
           { q: 'Will I be charged again?', a: 'No. It is a one-time payment. There is no subscription.' },
-          { q: 'What if my sketch does not open?', a: 'Your payment stays safe. Open this site again on the same phone and your sketch will load. If it still does not open, message us on WhatsApp at +91 92191 61117 and we will help or refund you.' },
-          { q: 'How is my sketch made?', a: 'It is made from your answers and the look you choose. It is digital art for entertainment, not a photo of a real person or a prediction.' }
+          { q: 'What if my report does not open?', a: 'Your payment stays safe. Open this site again on the same phone and your report will load. If it still does not open, message us on WhatsApp at +91 92191 61117 and we will help or refund you.' },
+          { q: 'How is my report made?', a: 'From your birth date, time and place, and the answers you gave. The rules follow old astrology texts; the advice is in our own words. It is for entertainment, not a promise.' }
         ],
-        heroSubtitle: 'From your Kundali: your good months for love and career. Single or married.',
+        heroSubtitle: 'Your good months for love, marriage and work, with the reason in your Kundali. Single or married.',
         based1: 'Rashi', chipMonth: 'Best month',
-        get1: 'Soulmate sketch', get1Sub: 'Drawn from your answers', get2: 'Your Kundali', get2Sub: 'Lagna, 7th house, Dasha',
+        get1: 'Dasha', get1Sub: 'Which planet leads now', get2: 'Your Kundali', get2Sub: 'Lagna, houses, nine planets',
         get3: 'Love calendar', get3Sub: '12 months, with reasons', get4: 'Career', get4Sub: 'Good months and advice',
         skyHeading: 'Your Kundali, read for love', skySub: 'We draw your birth chart and read the parts that speak about love and marriage.',
         sky1: 'Lagna', sky1Ex: 'Tula (Libra)', sky1Text: 'The sign that was rising when you were born. Your chart starts here.',
@@ -1291,24 +1228,17 @@
         sky3: 'Dasha', sky3Ex: 'Venus – Sun', sky3Text: 'The planet period you are in now. It shapes your months.',
         example: 'Example',
         featHeading: 'A love reading made for you',
-        featSub: 'Your sketch, your match and your next 12 months, in one report.',
-        feat1Title: 'Your soulmate sketch',
-        feat1Desc: 'Choose the age, look and hair you are drawn to. Your answers turn into a pencil portrait you can keep.',
-        feat1Card: 'From answers to portrait',
+        featSub: 'Your Kundali, your match and your next 12 months, in one report.',
+        feat1Title: 'Career, from your Kundali',
+        feat1Desc: 'The 10th house is the house of work. See which fields suit you, and which months are good for a new job, an interview or asking for a raise.',
+        feat1Card: 'Work in your chart', exTenth: '10th house', exTenthIs: 'Kark (Cancer)', exRuler: 'Its ruler', exRulerIs: 'Moon, in the 10th house',
         lblMoon: 'Moon sign (Rashi)', lblNakshatra: 'Nakshatra', lblLagna: 'Lagna (rising sign)', lblMulank: 'Mulank',
         feat3Title: 'Compatibility and match',
         feat3Desc: 'See which Rashi suits you best, your Reveal Match Score, and the first letter of their name.',
         feat3Card: 'Your match', exMatch: 'Mesh (Aries)', exMonth: 'October',
-        feat4Title: '12-month love calendar and career',
-        feat4Desc: 'See which months are good for love, marriage talks or time together, with the reason for each one. You also get your good months for work.',
-        feat4Card: 'Your next 12 months', exCareer: 'Good months for work', exCareerMonths: 'Jan, May, Jun, Oct',
-        vibeHeading: 'Who are you drawn to?',
-        vibeSub: 'Sample sketches for the four looks you can choose from.',
-        vibeBtn: 'Start with my answers',
-        vibe1Title: 'Warm and kind', vibe1Tag: 'Soft smile, gentle eyes', vibe1Desc: 'Someone who makes a hard day feel lighter, and listens before they speak.',
-        vibe2Title: 'Sharp and mysterious', vibe2Tag: 'Strong features, calm look', vibe2Desc: 'Someone who says little at first, and is worth getting to know slowly.',
-        vibe3Title: 'Graceful and traditional', vibe3Tag: 'Classic Indian look', vibe3Desc: 'Someone close to family and roots, with a quiet kind of confidence.',
-        vibe4Title: 'Modern and creative', vibe4Tag: 'Expressive, full of ideas', vibe4Desc: 'Someone who always has a plan, a playlist or a place to show you.',
+        feat4Title: '12-month love calendar',
+        feat4Desc: 'See which months are good for love, marriage talks or time together, with the reason for each one.',
+        feat4Card: 'Your next 12 months', exCareer: 'Good months', exCareerMonths: 'Jan, May, Jun, Oct',
         insideHeading: 'Inside your reading',
         insideSub: 'Everything comes together in one report.',
         inside: [
@@ -1324,20 +1254,19 @@
         ],
         stepsHeading: 'How Reveal Astro works',
         step1Title: 'Unlock your stars', step1Desc: 'Add your name, birth date, time and place to see your Kundali, Rashi and Nakshatra.',
-        step2Title: 'Share your heart', step2Desc: 'A few quick taps about love and what you are looking for.',
-        step3Title: 'Build their look', step3Desc: 'Pick the age, vibe and hair. The outline starts to appear as you answer.',
-        step4Title: 'Meet your match', step4Desc: 'Open your sketch, your love report and your 12-month calendar.',
+        step2Title: 'Tell us about you', step2Desc: 'A few quick taps about love, work and what you want to know.',
+        step3Title: 'Open your report', step3Desc: 'Your Kundali explained, your 12-month calendar, your match and your career months.',
         startHeading: 'Start your reading',
-        startItem1: 'Four short levels, about two minutes', startItem2: 'No account and no password', startItem3: 'In English and Hindi',
+        startItem1: 'Three short levels, about two minutes', startItem2: 'No account and no password', startItem3: 'In English and Hindi',
         startBtn: 'Begin level 1',
         levelLabel: function(n, total) { return 'Level ' + n + ' of ' + total; },
-        levelNames: ['Your Kundali', 'About you', 'Their look', 'Final step'],
+        levelNames: ['Your Kundali', 'About you', 'Final step'],
         levelNote: function(pct) { return pct === 0 ? 'Answer to start your Kundali' : 'Report ' + pct + '% done'; },
         levelDone: function(n) { return 'Level ' + n + ' complete'; },
-        levelDoneText: ['Your Kundali is ready', 'Your report comes with a pencil sketch too. Four quick taps and its outline is done.', 'The outline is ready. Only your number is left, then see what is in your report.'],
+        levelDoneText: ['Your Kundali is ready', 'Only your number is left, then see what is in your report.'],
         peekYear: function(best, n) { return (best ? '1 of these 12 months is your best' + (n ? ', and ' : '. Which one?') : '') + (n ? (best ? n : n + ' of these 12 months') + (n === 1 ? ' is' : ' are') + ' good for new work. Which ones?' : ''); }, peekWhere: 'The answer is in your full report.',
         workLine: { Looking: 'You are looking for a job: keep your CV and applications ready before these months begin.', Change: 'You want to change your job: start looking now, and resign only with the new offer in writing.', Grow: 'You want a raise or promotion: write down what you achieved this year and take it into that talk.', Business: 'For your own work: keep new launches and big meetings for these months, and try things small first.', Study: 'You are studying: keep a fixed daily plan, and use these months for applications and interviews.' },
-        levelNext: ['Go to level 2', 'Go to level 3', 'Go to the final step'],
+        levelNext: ['Go to level 2', 'Go to the final step'],
         unsure: 'I don’t know',
         hourPh: 'Hour', minutePh: 'Minute', ampm: ['AM', 'PM'],
         errTime: 'Please select the hour and minute, or tap “I don’t know”.',
@@ -1349,11 +1278,11 @@
         rashiUse: 'Yes, use this',
         rashiOther: 'Mine is different',
         chartNote: 'Worked out with Indian Standard Time.',
-        resultHeading: function(name) { return name + ', meet your soulmate'; },
+        resultHeading: function(name) { return name + ', your Kundali and full report'; },
         sketchLoader: 'Payment received. Drawing your sketch now, please keep this page open. If it closes, open this site again on this phone.',
         downloadBtn: 'Download sketch',
         downloadHint: 'If it does not download, take a screenshot. You can also open this site again on this phone to see your sketch.',
-        mySketch: 'Open my sketch',
+        mySketch: 'Open my report',
         repLbl1: 'Name may start with',
         repLbl2: 'Best matching Rashi',
         repLbl3: 'Reveal Match Score',
@@ -1404,9 +1333,7 @@
         peekCareer: 'Career: your good months and advice',
         married: {
           previewHeading: function(name) { return name + ', your full report is ready'; },
-          resultHeading: function(name) { return name + ', the face of your soulmate'; },
           selfMate: 'Your soulmate',
-          repSec1: 'Your partner’s nature',
           repSec2: 'Time for the two of you',
           peekScore: 'Your best month together',
           offer3: '12-month calendar for two',
@@ -1419,13 +1346,20 @@
           calSeventh: 'All about the two of you. Plan a day out with no phones.',
           calVenus: ['You are warm and easy to be with. Tell your partner what you love about them.', 'Family and money are in focus. Sit down together and plan the big expenses.', 'Talk more than usual. A short trip together will do you both good.', 'Home feels good. Cook, tidy up or decorate one corner together.', 'Romance comes easily. Go on a date, like you used to.', 'Small misunderstandings can grow. Clear them up the same day.', 'Listen first this month. Let your partner finish before you answer.', 'Deep feelings come up. Share one worry you have kept to yourself.', 'A trip or a family function brings you closer. Go together.', 'Work takes most of your time. Keep one evening a week for each other.', 'Good company this month. Invite friends you both enjoy.', 'A quieter month. Rest, and give each other some space.']
         },
+        // Laid over the texts above for an order that bought a sketch too, see hasSketch()
+        sketch: {
+          resultHeading: function(name) { return name + ', meet your soulmate'; },
+          errEmailSend: 'The email could not be sent. Your sketch is safe here, please download it.',
+          privacy: '<p><b>If you want your own sketch.</b> Your photo stays on your device until you ask us to draw. Our AI partner then draws your sketch from it. We do not save your photo. The partner may keep it and use it to improve its AI. We save the finished sketch and your picture together in our records, with your name, WhatsApp number and payment ID. We email them only if you ask. Please use only your own photo, and only if you are 18 or older. Your photo is never sent to Meta.</p>',
+          married: { resultHeading: function(name) { return name + ', the face of your soulmate'; } }
+        },
         payItemCal: '12-month love and marriage calendar, and career advice',
-        repSec1: 'Looks and personality',
+        repSec1: 'Your partner’s nature',
         repSec2: 'Where and when you may meet',
         repSec3: 'Advice for you',
         restartBtn: 'Take a new quiz',
         close: 'Close',
-        footerNote: 'Readings and sketches on Reveal Astro are for entertainment only and should not replace professional advice. 18+ only.',
+        footerNote: 'Readings on Reveal Astro are for entertainment only and should not replace professional advice. 18+ only.',
         footPrivacy: 'Privacy Policy',
         footTerms: 'Terms',
         footRefund: 'Refund Policy',
@@ -1504,22 +1438,20 @@
         selfErrUsed: function(id) { return 'This sketch cannot be drawn again. Please WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
         selfErrEmail: 'The email could not be sent. Please download the picture.',
         legal: {
-          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. We use your name, birth details, WhatsApp number and quiz answers, and your email if you give one, to make and send your sketch and report. We also see at which step an order stopped, so that we can improve the site. We note which ad, app or website brought you here and save it with your quiz answers. Your browser remembers it for 7 days. We do not sell your personal information.</p><p><b>Our ads on Facebook.</b> We use the Meta Pixel to see which ad brought a visit or an order. It uses cookies. Meta gets the page address, your IP address, your type of device and browser, that you finished the quiz, started a payment or paid, and the price. Meta may link this to your Facebook or Instagram account and use it to show ads. We do not send Meta your name, number, birth details, answers or photo. You can control this in your Facebook or Instagram settings under ad preferences.</p><p><b>If you ask your own questions.</b> Our AI partner gets your question, your chart, your age and a few quiz answers, to write the reply. It does not get your name, number or email. The partner may keep them for some time. We do not save your questions in our records. They stay on your device. Please do not write other people’s private details.</p><p><b>If you want your own sketch.</b> Your photo stays on your device until you ask us to draw. Our AI partner then draws your sketch from it. We do not save your photo. The partner may keep it and use it to improve its AI. We save the finished sketch and your picture together in our records, with your name, WhatsApp number and payment ID. We email them only if you ask. Please use only your own photo, and only if you are 18 or older.</p>' },
-          terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal. All portraits and love reports on Reveal are digital art intended for entertainment purposes only and do not guarantee real-world matchmaking or predictions.</p><p>City list from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>' },
+          privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. We use your name, birth details, WhatsApp number and quiz answers, and your email if you give one, to make and send your report. We also see at which step an order stopped, so that we can improve the site. We note which ad, app or website brought you here and save it with your quiz answers. Your browser remembers it for 7 days. We do not sell your personal information.</p><p><b>Our ads on Facebook.</b> We use the Meta Pixel to see which ad brought a visit or an order. It uses cookies. Meta gets the page address, your IP address, your type of device and browser, that you finished the quiz, started a payment or paid, and the price. Meta may link this to your Facebook or Instagram account and use it to show ads. We do not send Meta your name, number, birth details or answers. You can control this in your Facebook or Instagram settings under ad preferences.</p><p><b>If you ask your own questions.</b> Our AI partner gets your question, your chart, your age and a few quiz answers, to write the reply. It does not get your name, number or email. The partner may keep them for some time. We do not save your questions in our records. They stay on your device. Please do not write other people’s private details.</p>' },
+          terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal. All readings and reports on Reveal are for entertainment only. They are not professional advice and do not guarantee any event, match or result.</p><p>City list from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>' },
           refund: { title: 'Refund & Cancellation Policy', body: '<p>Digital downloads are generally non-refundable once unlocked. If payment is deducted and technical issues prevent unlocking, a full refund is processed within 7 working days.</p>' },
           contact: { title: 'Contact Us', body: '<p>For any support, order help, or questions, reach out to us:<br/><br/><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>Email:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>Website:</strong> thereveal.store • India</p>' }
         }
       },
       hi: {
-        heroTitle: 'देखिए अपने सोलमेट का चेहरा', heroTitle2: '+ 12 महीने की लव और करियर रिपोर्ट',
-        heroCta: 'मेरा सोलमेट देखें',
+        heroTitle: 'देखिए अपनी कुंडली', heroTitle2: '+ 12 महीने की लव और करियर रिपोर्ट',
+        heroCta: 'मेरी कुंडली देखें',
         focusTitle: function(y) { return y + ' में सबसे पहले क्या जानना है?'; },
         newYear: 'नया साल आ गया है', newYearHero: function(y) { return '+ ' + y + ' की लव और करियर रिपोर्ट'; },
         newYearBest: function(y) { return 'नया साल आ गया है। ' + y + ' में आपका सबसे अच्छा महीना कौन सा है?'; }, newYearAll: function(y) { return 'नया साल आ गया है। ' + y + ' का हर महीना आपके लिए कैसा रहेगा?'; },
         quizGoOn: function(n, all) { return 'सवाल ' + n + ' से आगे बढ़ें (कुल ' + all + ')'; }, quizDone: 'मेरी रिपोर्ट खोलें', quizAgain: 'शुरू से करें',
         heroMeta: 'केवल 18+, मनोरंजन के लिए। आगे बढ़कर आप इनसे सहमत होते हैं:',
-        galHeading: 'सैंपल स्केच',
-        galSub: 'आपका स्केच आपके अपने जवाबों से बनेगा।',
         back: '← पीछे',
         continueBtn: 'आगे बढ़ें',
         finishBtn: 'मेरी रिपोर्ट दिखाएं',
@@ -1536,7 +1468,7 @@
         phonePh: '98765 43210',
         phoneHelper: 'आपका नंबर प्राइवेट रहता है। हम इसे न बेचते हैं, न सार्वजनिक करते हैं।',
         emailLbl: 'ईमेल (ज़रूरी नहीं)',
-        emailHelper: 'स्केच और रिपोर्ट ईमेल पर भी चाहिए तो यहाँ लिखें।',
+        emailHelper: 'कुंडली और रिपोर्ट ईमेल पर भी चाहिए तो यहाँ लिखें।',
         emailCheck: 'यह ईमेल अधूरा लग रहा है। कृपया जाँच लें, या खाली छोड़ दें।',
         emailResultLbl: 'ईमेल पर भी पाएँ',
         emailSend: 'मेरे ईमेल पर भेजें',
@@ -1545,7 +1477,7 @@
         emailSent: function(to) { return to + ' पर भेज दिया गया। न दिखे तो स्पैम फ़ोल्डर देखें।'; },
         emailOther: 'दूसरे ईमेल पर भेजें',
         errEmail: 'कृपया पूरा ईमेल पता डालें।',
-        errEmailSend: 'ईमेल नहीं जा सका। आपका स्केच यहाँ सुरक्षित है, कृपया डाउनलोड कर लें।',
+        errEmailSend: 'ईमेल नहीं जा सका। आपकी रिपोर्ट यहाँ सुरक्षित है। कृपया एक मिनट बाद फिर कोशिश करें।',
         errPhone: 'कृपया सही नंबर डालें (भारत के लिए 10 अंक)।',
         errPhoneFake: 'यह नंबर सही नहीं लग रहा। कृपया अपना WhatsApp नंबर डालें। नंबर भारत का नहीं है, तो देश का कोड बदलें।',
         emailStop: 'यह ईमेल सही नहीं लग रहा। कृपया ठीक कर लें, या इसके बिना आगे बढ़ने के लिए बटन दोबारा दबाएँ।',
@@ -1553,10 +1485,10 @@
         loadingHeading: 'आपकी रीडिंग तैयार हो रही है',
         loadingSteps: ['जन्म तिथि देख रहे हैं', 'राशि का मिलान कर रहे हैं', 'प्रीव्यू तैयार कर रहे हैं'],
         previewHeading: function(name) { return name + ', आपकी पूरी रिपोर्ट तैयार है'; },
-        previewSubtext: 'पेमेंट के बाद यह सब यहीं खुलेगा। स्केच करीब एक मिनट में बन जाता है।',
+        previewSubtext: 'पेमेंट होते ही यह सब यहीं खुल जाएगा।',
         priceChanged: function(price) { return 'अब कीमत ₹' + price + ' है। पेमेंट के लिए फिर से दबाएँ।'; },
         trustPay: 'Razorpay से सुरक्षित पेमेंट, UPI चलेगा।',
-        trustRefund: 'स्केच न मिले तो पूरा पैसा वापस।',
+        trustRefund: 'रिपोर्ट न खुले तो पूरा पैसा वापस।',
         trustOnce: function(price) { return '₹' + price + ' सिर्फ एक बार। और कोई चार्ज नहीं।'; },
         photoPayBtn: function(price) { return '₹' + price + ' में मेरी पूरी रिपोर्ट पाएँ'; },
         peekLocked: 'पूरी रिपोर्ट के साथ खुलेगा',
@@ -1564,13 +1496,12 @@
         lookSoon: function(until, n) { return until + ' तक आपके लिए ' + n + (n === 1 ? ' अच्छा महीना आ रहा है।' : ' अच्छे महीने आ रहे हैं।'); },
         lookBest: 'अगले 12 महीनों में आपका सबसे अच्छा महीना सिर्फ़ एक है।', lookTurn: 'आपकी अंतर्दशा अगले 6 महीनों में बदल रही है।',
         lookCal: '1 सबसे अच्छा महीना यहाँ छिपा है', lookCalAll: 'हर महीना, वजह के साथ',
-        lookCareer: function(n) { return n === 1 ? 'अच्छा महीना नए काम के लिए। कौन सा?' : 'अच्छे महीने नए काम के लिए। कौन से?'; }, lookDasha: 'अभी कौन सा ग्रह चल रहा है, और कब तक?', lookSketch: 'आपके जवाबों से बनेगा',
+        lookCareer: function(n) { return n === 1 ? 'अच्छा महीना नए काम के लिए। कौन सा?' : 'अच्छे महीने नए काम के लिए। कौन से?'; }, lookDasha: 'अभी कौन सा ग्रह चल रहा है, और कब तक?',
         offer1: 'सोलमेट का स्केच', offer2: 'आपकी कुंडली', offer3: '12 महीने का लव कैलेंडर', offer4: 'करियर के अच्छे महीने', offerDasha: 'आपकी अभी की दशा', offerDashaText: 'अभी कौन सा ग्रह चल रहा है, और कब तक',
         offerSketchText: 'आपके जवाबों से बनेगा, डाउनलोड कर सकते हैं',
         offerCal: function(best, good) { return [best ? '1 सबसे अच्छा महीना' : '', good ? good + (good === 1 ? ' अच्छा महीना' : ' अच्छे महीने') : ''].filter(Boolean).join(', ') || 'हर महीने की वजह के साथ'; },
         offerCareer: function(n) { return n + (n === 1 ? ' अच्छा महीना' : ' अच्छे महीने') + ', और आपके लिए सलाह'; },
         payTitle: 'आपकी पूरी रिपोर्ट',
-        payItem1: 'पेंसिल स्केच, जिसे आप डाउनलोड कर सकते हैं',
         payItem2: 'स्वभाव, और आप कहाँ व कब मिल सकते हैं',
         payItemKundali: 'नौ ग्रहों के साथ आपकी कुंडली',
         payItem3: 'एक बार का पेमेंट, कोई सब्सक्रिप्शन नहीं',
@@ -1584,22 +1515,22 @@
         teaser2: 'सबसे अच्छी मैच राशि',
         faqHeading: 'अक्सर पूछे जाने वाले सवाल',
         faqs: [
-          { q: 'मेरा स्केच कैसे बनता है?', a: 'यह आपके जवाबों और आपके चुने हुए लुक से बनता है। यह मनोरंजन के लिए डिजिटल कला है, किसी असली व्यक्ति की फोटो या भविष्यवाणी नहीं।' },
+          { q: 'मेरी कुंडली कैसे बनती है?', a: 'आपके जन्म की तारीख, समय और जगह से। हम देखते हैं कि उस समय नौ ग्रह कहाँ थे, और उसी से आपके घर, चंद्र राशि और दशा पढ़ते हैं। यह मनोरंजन के लिए है, वादा नहीं।' },
           { q: 'मैं शादीशुदा हूँ। क्या यह मेरे लिए है?', a: 'जी हाँ। क्विज़ में “शादीशुदा” चुनें। फिर सवाल, कैलेंडर और सलाह आप दोनों के हिसाब से होंगे।' },
           { q: 'अगर जन्म का समय न पता हो?', a: 'कोई बात नहीं। “मुझे नहीं पता” दबाएं, हम जन्म तिथि से काम चला लेंगे। समय और जगह हो तो आपका नक्षत्र और लग्न भी दिखा सकते हैं।' },
           { q: 'क्या लॉगिन करना होगा?', a: 'नहीं। न अकाउंट, न पासवर्ड। बस जवाब दें और अपना मैच देखें।' },
           { q: 'कितना समय लगता है?', a: 'करीब दो मिनट। ज़्यादातर जवाब बस एक टैप में हो जाते हैं।' },
-          { q: 'क्या मेरी जानकारी सुरक्षित है?', a: 'जी हाँ। आपकी जानकारी सिर्फ आपकी रीडिंग और स्केच पहुँचाने के लिए उपयोग होती है। हम इसे कभी नहीं बेचते।' }
+          { q: 'क्या मेरी जानकारी सुरक्षित है?', a: 'जी हाँ। आपकी जानकारी सिर्फ आपकी रीडिंग और रिपोर्ट पहुँचाने के लिए उपयोग होती है। हम इसे कभी नहीं बेचते।' }
         ],
         payFaqs: [
-          { q: 'पेमेंट करने के बाद क्या होगा?', a: 'आप इसी पेज पर रहेंगे। आपका स्केच और पूरी लव रिपोर्ट यहीं खुलेगी, आम तौर पर एक मिनट के अंदर।' },
+          { q: 'पेमेंट करने के बाद क्या होगा?', a: 'आप इसी पेज पर रहेंगे। आपकी कुंडली और पूरी रिपोर्ट तुरंत यहीं खुल जाएगी। ईमेल दिया है, तो वहाँ भी आएगी।' },
           { q: 'क्या दोबारा पैसे कटेंगे?', a: 'नहीं। यह सिर्फ एक बार का पेमेंट है। कोई सब्सक्रिप्शन नहीं है।' },
-          { q: 'अगर स्केच न खुले तो?', a: 'आपका पेमेंट सुरक्षित रहता है। इसी फ़ोन पर यह साइट दोबारा खोलें, आपका स्केच आ जाएगा। फिर भी न खुले तो WhatsApp +91 92191 61117 पर मैसेज करें, हम मदद या रिफंड करेंगे।' },
-          { q: 'मेरा स्केच कैसे बनता है?', a: 'यह आपके जवाबों और आपके चुने हुए लुक से बनता है। यह मनोरंजन के लिए डिजिटल कला है, किसी असली व्यक्ति की फोटो या भविष्यवाणी नहीं।' }
+          { q: 'अगर रिपोर्ट न खुले तो?', a: 'आपका पेमेंट सुरक्षित रहता है। इसी फ़ोन पर यह साइट दोबारा खोलें, आपकी रिपोर्ट खुल जाएगी। फिर भी न खुले तो WhatsApp +91 92191 61117 पर मैसेज करें, हम मदद या रिफंड करेंगे।' },
+          { q: 'मेरी रिपोर्ट कैसे बनती है?', a: 'आपके जन्म की तारीख, समय, जगह और आपके जवाबों से। नियम पुराने ज्योतिष ग्रंथों के हिसाब से हैं, सलाह हमारे अपने शब्दों में है। यह मनोरंजन के लिए है, वादा नहीं।' }
         ],
-        heroSubtitle: 'आपकी कुंडली से: प्यार और करियर के अच्छे महीने। सिंगल हों या शादीशुदा।',
+        heroSubtitle: 'प्यार, शादी और काम के अच्छे महीने, आपकी कुंडली से वजह के साथ। सिंगल हों या शादीशुदा।',
         based1: 'राशि', chipMonth: 'सबसे अच्छा महीना',
-        get1: 'सोलमेट का स्केच', get1Sub: 'आपके जवाबों से बना', get2: 'आपकी कुंडली', get2Sub: 'लग्न, सातवाँ घर, दशा',
+        get1: 'दशा', get1Sub: 'अभी कौन सा ग्रह चल रहा है', get2: 'आपकी कुंडली', get2Sub: 'लग्न, घर और नौ ग्रह',
         get3: 'लव कैलेंडर', get3Sub: '12 महीने, वजह के साथ', get4: 'करियर', get4Sub: 'अच्छे महीने और सलाह',
         skyHeading: 'आपकी कुंडली, प्यार के लिए', skySub: 'हम आपकी जन्म कुंडली बनाते हैं और उसमें प्यार और शादी की बातें पढ़ते हैं।',
         sky1: 'लग्न', sky1Ex: 'तुला', sky1Text: 'आपके जन्म के समय उदय हो रही राशि। कुंडली यहीं से शुरू होती है।',
@@ -1607,24 +1538,17 @@
         sky3: 'दशा', sky3Ex: 'शुक्र – सूर्य', sky3Text: 'अभी आप पर किस ग्रह का समय है। इसका असर हर महीने पर पड़ता है।',
         example: 'उदाहरण',
         featHeading: 'सिर्फ आपके लिए बनी लव रीडिंग',
-        featSub: 'आपका स्केच, मैच और अगले 12 महीने, एक ही रिपोर्ट में।',
-        feat1Title: 'आपके सोलमेट का स्केच',
-        feat1Desc: 'उम्र, लुक और बाल चुनें। आपके जवाब एक पेंसिल पोर्ट्रेट बन जाते हैं, जिसे आप अपने पास रख सकते हैं।',
-        feat1Card: 'जवाबों से पोर्ट्रेट तक',
+        featSub: 'आपकी कुंडली, मैच और अगले 12 महीने, एक ही रिपोर्ट में।',
+        feat1Title: 'करियर, आपकी कुंडली से',
+        feat1Desc: 'दसवाँ घर काम का घर है। जानें कौन से काम आपको सूट करते हैं, और नई नौकरी, इंटरव्यू या सैलरी की बात के लिए कौन से महीने अच्छे हैं।',
+        feat1Card: 'कुंडली में आपका काम', exTenth: 'दसवाँ घर', exTenthIs: 'कर्क', exRuler: 'इसका स्वामी', exRulerIs: 'चंद्र, दसवें घर में',
         lblMoon: 'चंद्र राशि', lblNakshatra: 'नक्षत्र', lblLagna: 'लग्न', lblMulank: 'मूलांक',
         feat3Title: 'मिलान और मैच',
         feat3Desc: 'जानें कौन सी राशि आपके लिए सबसे अच्छी है, आपका Reveal Match Score कितना है और उनके नाम का पहला अक्षर क्या हो सकता है।',
         feat3Card: 'आपका मैच', exMatch: 'मेष', exMonth: 'अक्टूबर',
-        feat4Title: '12 महीने का लव कैलेंडर और करियर',
-        feat4Desc: 'देखें कौन से महीने प्यार, शादी की बात या साथ समय बिताने के लिए अच्छे हैं, और हर महीने की वजह क्या है। काम के लिए अच्छे महीने भी जानें।',
-        feat4Card: 'आपके अगले 12 महीने', exCareer: 'काम के लिए अच्छे महीने', exCareerMonths: 'जनवरी, मई, जून, अक्टूबर',
-        vibeHeading: 'आपको कैसा साथी पसंद है?',
-        vibeSub: 'चार लुक जिनमें से आप चुन सकते हैं, और उनके सैंपल स्केच।',
-        vibeBtn: 'मेरे जवाबों से शुरू करें',
-        vibe1Title: 'प्यारा और दयालु', vibe1Tag: 'नरम मुस्कान, कोमल आंखें', vibe1Desc: 'जो मुश्किल दिन को हल्का कर दे, और बोलने से पहले सुने।',
-        vibe2Title: 'आकर्षक और रहस्यमयी', vibe2Tag: 'तीखे नैन-नक्श, शांत अंदाज़', vibe2Desc: 'जो शुरू में कम बोले, और जिसे धीरे-धीरे जानने में मज़ा आए।',
-        vibe3Title: 'शालीन और पारंपरिक', vibe3Tag: 'क्लासिक भारतीय लुक', vibe3Desc: 'जो परिवार और जड़ों से जुड़ा हो, और जिसमें शांत आत्मविश्वास हो।',
-        vibe4Title: 'मॉडर्न और क्रिएटिव', vibe4Tag: 'खुलकर जीने वाला, नए आइडिया', vibe4Desc: 'जिसके पास हमेशा कोई प्लान, कोई गाना या कोई नई जगह हो।',
+        feat4Title: '12 महीने का लव कैलेंडर',
+        feat4Desc: 'देखें कौन से महीने प्यार, शादी की बात या साथ समय बिताने के लिए अच्छे हैं, और हर महीने की वजह क्या है।',
+        feat4Card: 'आपके अगले 12 महीने', exCareer: 'अच्छे महीने', exCareerMonths: 'जनवरी, मई, जून, अक्टूबर',
         insideHeading: 'आपकी रीडिंग में क्या है',
         insideSub: 'सब कुछ एक ही रिपोर्ट में।',
         inside: [
@@ -1640,20 +1564,19 @@
         ],
         stepsHeading: 'Reveal Astro कैसे काम करता है',
         step1Title: 'अपने सितारे खोलें', step1Desc: 'नाम, जन्म की तारीख, समय और जगह डालें, और अपनी कुंडली, राशि व नक्षत्र देखें।',
-        step2Title: 'दिल की बात बताएं', step2Desc: 'प्यार और आपकी पसंद के बारे में कुछ आसान टैप।',
-        step3Title: 'उनका लुक बनाएं', step3Desc: 'उम्र, अंदाज़ और बाल चुनें। जवाब देते ही आउटलाइन बनने लगती है।',
-        step4Title: 'अपने मैच से मिलें', step4Desc: 'अपना स्केच, लव रिपोर्ट और 12 महीने का कैलेंडर देखें।',
+        step2Title: 'अपने बारे में बताएँ', step2Desc: 'प्यार, काम और आप क्या जानना चाहते हैं, इस पर कुछ आसान टैप।',
+        step3Title: 'अपनी रिपोर्ट खोलें', step3Desc: 'आपकी कुंडली का मतलब, 12 महीने का कैलेंडर, आपका मैच और काम के अच्छे महीने।',
         startHeading: 'अपनी रीडिंग शुरू करें',
-        startItem1: 'चार छोटे लेवल, करीब दो मिनट', startItem2: 'न अकाउंट, न पासवर्ड', startItem3: 'हिंदी और अंग्रेज़ी में',
+        startItem1: 'तीन छोटे लेवल, करीब दो मिनट', startItem2: 'न अकाउंट, न पासवर्ड', startItem3: 'हिंदी और अंग्रेज़ी में',
         startBtn: 'लेवल 1 शुरू करें',
         levelLabel: function(n, total) { return 'लेवल ' + n + ' / ' + total; },
-        levelNames: ['आपकी कुंडली', 'आपके बारे में', 'उनका लुक', 'आखिरी कदम'],
+        levelNames: ['आपकी कुंडली', 'आपके बारे में', 'आखिरी कदम'],
         levelNote: function(pct) { return pct === 0 ? 'जवाब दें, कुंडली बननी शुरू होगी' : 'रिपोर्ट ' + pct + '% तैयार'; },
         levelDone: function(n) { return 'लेवल ' + n + ' पूरा'; },
-        levelDoneText: ['आपकी कुंडली बन गई', 'इसी रिपोर्ट में एक पेंसिल स्केच भी मिलेगा। चार आसान टैप, और उसकी आउटलाइन तैयार।', 'आउटलाइन तैयार है। बस आपका नंबर बाकी है, फिर देखें आपकी रिपोर्ट में क्या-क्या है।'],
+        levelDoneText: ['आपकी कुंडली बन गई', 'बस आपका नंबर बाकी है, फिर देखें आपकी रिपोर्ट में क्या-क्या है।'],
         peekYear: function(best, n) { return (best ? 'इन 12 में से 1 महीना आपका सबसे अच्छा है' + (n ? ', और ' : '। कौन सा?') : '') + (n ? (best ? '' : 'इन 12 में से ') + n + (n === 1 ? ' महीना नए काम के लिए अच्छा है। कौन सा?' : ' महीने नए काम के लिए अच्छे हैं। कौन से?') : ''); }, peekWhere: 'जवाब आपकी पूरी रिपोर्ट में है।',
         workLine: { Looking: 'आप नौकरी ढूँढ रहे हैं: इन महीनों से पहले अपना CV और आवेदन तैयार रखें।', Change: 'आपको नौकरी बदलनी है: तलाश अभी से शुरू करें, और नया ऑफ़र लिखित में मिलने के बाद ही इस्तीफ़ा दें।', Grow: 'आपको प्रमोशन या सैलरी बढ़वानी है: इस साल के अपने अच्छे काम लिख लें और बात करते समय साथ रखें।', Business: 'अपने काम के लिए: नई शुरुआत और बड़ी मीटिंग इन महीनों में रखें, और पहले छोटे स्तर पर आज़माएँ।', Study: 'आप पढ़ाई या तैयारी में हैं: रोज़ का समय तय रखें, और आवेदन व इंटरव्यू इन महीनों में रखें।' },
-        levelNext: ['लेवल 2 पर चलें', 'लेवल 3 पर चलें', 'आखिरी कदम पर चलें'],
+        levelNext: ['लेवल 2 पर चलें', 'आखिरी कदम पर चलें'],
         unsure: 'मुझे नहीं पता',
         hourPh: 'घंटा', minutePh: 'मिनट', ampm: ['AM', 'PM'],
         errTime: 'कृपया घंटा और मिनट चुनें, या “मुझे नहीं पता” दबाएं।',
@@ -1665,11 +1588,11 @@
         rashiUse: 'हाँ, यही रखें',
         rashiOther: 'मेरी राशि दूसरी है',
         chartNote: 'भारतीय मानक समय (IST) के अनुसार।',
-        resultHeading: function(name) { return name + ', मिलिए अपने सोलमेट से'; },
+        resultHeading: function(name) { return name + ', यह रही आपकी कुंडली और पूरी रिपोर्ट'; },
         sketchLoader: 'पेमेंट मिल गया। आपका स्केच बन रहा है, कृपया यह पेज खुला रखें। बंद हो जाए तो इसी फ़ोन पर साइट दोबारा खोलें।',
         downloadBtn: 'स्केच डाउनलोड करें',
         downloadHint: 'डाउनलोड न हो तो स्क्रीनशॉट ले लें। इसी फ़ोन पर यह साइट दोबारा खोलकर भी आप अपना स्केच देख सकते हैं।',
-        mySketch: 'मेरा स्केच खोलें',
+        mySketch: 'मेरी रिपोर्ट खोलें',
         repLbl1: 'नाम का पहला अक्षर',
         repLbl2: 'सबसे अच्छी मैच राशि',
         repLbl3: 'Reveal Match Score',
@@ -1718,9 +1641,7 @@
         peekCareer: 'करियर: आपके अच्छे महीने और सलाह',
         married: {
           previewHeading: function(name) { return name + ', आपकी पूरी रिपोर्ट तैयार है'; },
-          resultHeading: function(name) { return name + ', आपके सोलमेट का चेहरा'; },
           selfMate: 'आपके सोलमेट',
-          repSec1: 'आपके साथी का स्वभाव',
           repSec2: 'आप दोनों का समय',
           peekScore: 'साथ के लिए आपका सबसे अच्छा महीना',
           offer3: 'आप दोनों का 12 महीने का कैलेंडर',
@@ -1733,13 +1654,19 @@
           calSeventh: 'यह महीना आप दोनों का है। एक दिन बिना फ़ोन के साथ बिताएँ।',
           calVenus: ['इस महीने आपका साथ सबको अच्छा लगेगा। साथी को बताएँ कि उनमें आपको क्या पसंद है।', 'परिवार और पैसों पर ध्यान रहेगा। साथ बैठकर बड़े खर्चों की योजना बनाएँ।', 'रोज़ से थोड़ी ज़्यादा बात करें। साथ में छोटी यात्रा दोनों को अच्छी लगेगी।', 'घर में सुकून रहेगा। साथ खाना बनाएँ या घर का एक कोना सजाएँ।', 'रोमांस के लिए आसान महीना। पहले की तरह डेट पर जाएँ।', 'छोटी गलतफ़हमी बढ़ सकती है। उसी दिन बात करके सुलझा लें।', 'इस महीने पहले सुनें। साथी की बात पूरी होने दें, फिर जवाब दें।', 'गहरी भावनाएँ सामने आएँगी। मन में रखी एक चिंता साथी से बाँटें।', 'कोई यात्रा या परिवार का फ़ंक्शन आपको करीब लाएगा। साथ जाएँ।', 'काम में ज़्यादा समय जाएगा। हफ़्ते की एक शाम एक-दूसरे के लिए रखें।', 'अच्छी संगत का महीना। उन दोस्तों को बुलाएँ जो दोनों को पसंद हैं।', 'थोड़ा शांत महीना। आराम करें और एक-दूसरे को थोड़ा समय दें।']
         },
+        sketch: {
+          resultHeading: function(name) { return name + ', मिलिए अपने सोलमेट से'; },
+          errEmailSend: 'ईमेल नहीं जा सका। आपका स्केच यहाँ सुरक्षित है, कृपया डाउनलोड कर लें।',
+          privacy: '<p><b>अगर आप अपना स्केच बनवाएँ।</b> जब तक आप स्केच बनाने को न कहें, आपकी फोटो आपके फोन या लैपटॉप में ही रहती है। फिर हमारा AI पार्टनर उससे आपका स्केच बनाता है। हम आपकी फोटो सेव नहीं करते। पार्टनर उसे रख सकता है और अपने AI को बेहतर बनाने में इस्तेमाल कर सकता है। हम तैयार स्केच और आप दोनों वाली तस्वीर आपके नाम, WhatsApp नंबर और पेमेंट ID के साथ अपने रिकॉर्ड में रखते हैं। ईमेल सिर्फ आपके कहने पर भेजते हैं। कृपया सिर्फ अपनी फोटो दें, और तभी जब आपकी उम्र 18 वर्ष या उससे अधिक हो। आपकी फोटो Meta को कभी नहीं जाती।</p>',
+          married: { resultHeading: function(name) { return name + ', आपके सोलमेट का चेहरा'; } }
+        },
         payItemCal: '12 महीने का प्यार और शादी का कैलेंडर, और करियर की सलाह',
-        repSec1: 'रूप-रंग और स्वभाव',
+        repSec1: 'आपके साथी का स्वभाव',
         repSec2: 'आप कहाँ और कब मिल सकते हैं',
         repSec3: 'आपके लिए सलाह',
         restartBtn: 'नई क्विज़ भरें',
         close: 'बंद करें',
-        footerNote: 'Reveal Astro की रीडिंग और स्केच केवल मनोरंजन के लिए हैं और पेशेवर सलाह की जगह नहीं ले सकते। केवल 18+।',
+        footerNote: 'Reveal Astro की रीडिंग केवल मनोरंजन के लिए है और पेशेवर सलाह की जगह नहीं ले सकती। केवल 18+।',
         footPrivacy: 'प्राइवेसी पॉलिसी',
         footTerms: 'नियम व शर्तें',
         footRefund: 'रिफंड पॉलिसी',
@@ -1818,15 +1745,15 @@
         selfErrUsed: function(id) { return 'यह स्केच अब दोबारा नहीं बन सकता। कृपया यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
         selfErrEmail: 'ईमेल नहीं भेजा जा सका। कृपया तस्वीर डाउनलोड कर लें।',
         legal: {
-          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का सम्मान करते हैं। आपका नाम, जन्म की जानकारी, WhatsApp नंबर, क्विज़ के जवाब, और ईमेल (अगर आप दें) आपका स्केच और रिपोर्ट बनाने और भेजने के लिए हैं। हम यह भी देखते हैं कि ऑर्डर किस स्टेप पर रुका, ताकि साइट को बेहतर बना सकें। आप किस विज्ञापन, ऐप या वेबसाइट से यहाँ आए, यह हम आपके क्विज़ के जवाबों के साथ रखते हैं। आपका ब्राउज़र इसे 7 दिन तक याद रखता है। हम आपकी जानकारी किसी को नहीं बेचते।</p><p><b>Facebook पर हमारे विज्ञापन।</b> कौन से विज्ञापन से कोई साइट पर आया या ऑर्डर हुआ, यह देखने के लिए हम Meta Pixel का उपयोग करते हैं। यह कुकीज़ का उपयोग करता है। Meta को पेज का पता, आपका IP एड्रेस, आपका डिवाइस और ब्राउज़र, यह कि आपने क्विज़ पूरा किया, पेमेंट शुरू किया या पेमेंट किया, और कीमत मिलती है। Meta इसे आपके Facebook या Instagram अकाउंट से जोड़ सकता है और विज्ञापन दिखाने में इस्तेमाल कर सकता है। हम Meta को आपका नाम, नंबर, जन्म की जानकारी, जवाब या फोटो नहीं भेजते। आप इसे अपने Facebook या Instagram की सेटिंग में विज्ञापन पसंद (Ad preferences) से बदल सकते हैं।</p><p><b>अगर आप अपने सवाल पूछें।</b> जवाब लिखने के लिए हमारे AI पार्टनर को आपका सवाल, आपकी कुंडली, आपकी उम्र और क्विज़ के कुछ जवाब मिलते हैं। आपका नाम, नंबर या ईमेल नहीं जाता। पार्टनर इन्हें कुछ समय तक रख सकता है। हम आपके सवाल अपने रिकॉर्ड में नहीं रखते, वे आपके फोन या लैपटॉप में ही रहते हैं। कृपया किसी और की निजी जानकारी न लिखें।</p><p><b>अगर आप अपना स्केच बनवाएँ।</b> जब तक आप स्केच बनाने को न कहें, आपकी फोटो आपके फोन या लैपटॉप में ही रहती है। फिर हमारा AI पार्टनर उससे आपका स्केच बनाता है। हम आपकी फोटो सेव नहीं करते। पार्टनर उसे रख सकता है और अपने AI को बेहतर बनाने में इस्तेमाल कर सकता है। हम तैयार स्केच और आप दोनों वाली तस्वीर आपके नाम, WhatsApp नंबर और पेमेंट ID के साथ अपने रिकॉर्ड में रखते हैं। ईमेल सिर्फ आपके कहने पर भेजते हैं। कृपया सिर्फ अपनी फोटो दें, और तभी जब आपकी उम्र 18 वर्ष या उससे अधिक हो।</p>' },
-          terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए। यहाँ दिखाए गए सभी पोर्ट्रेट और लव रिपोर्ट डिजिटल कला हैं और केवल मनोरंजन के लिए हैं।</p><p>शहरों की सूची: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>' },
-          refund: { title: 'रिफंड पॉलिसी', body: '<p>डिजिटल डाउनलोड अनलॉक होने के बाद सामान्यतः रिफंड योग्य नहीं होते। यदि पेमेंट कटने के बाद तकनीकी समस्या से स्केच न खुले, तो 7 कार्यदिवसों में पूरा रिफंड कर दिया जाएगा।</p>' },
+          privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का सम्मान करते हैं। आपका नाम, जन्म की जानकारी, WhatsApp नंबर, क्विज़ के जवाब, और ईमेल (अगर आप दें) आपकी रिपोर्ट बनाने और भेजने के लिए हैं। हम यह भी देखते हैं कि ऑर्डर किस स्टेप पर रुका, ताकि साइट को बेहतर बना सकें। आप किस विज्ञापन, ऐप या वेबसाइट से यहाँ आए, यह हम आपके क्विज़ के जवाबों के साथ रखते हैं। आपका ब्राउज़र इसे 7 दिन तक याद रखता है। हम आपकी जानकारी किसी को नहीं बेचते।</p><p><b>Facebook पर हमारे विज्ञापन।</b> कौन से विज्ञापन से कोई साइट पर आया या ऑर्डर हुआ, यह देखने के लिए हम Meta Pixel का उपयोग करते हैं। यह कुकीज़ का उपयोग करता है। Meta को पेज का पता, आपका IP एड्रेस, आपका डिवाइस और ब्राउज़र, यह कि आपने क्विज़ पूरा किया, पेमेंट शुरू किया या पेमेंट किया, और कीमत मिलती है। Meta इसे आपके Facebook या Instagram अकाउंट से जोड़ सकता है और विज्ञापन दिखाने में इस्तेमाल कर सकता है। हम Meta को आपका नाम, नंबर, जन्म की जानकारी या जवाब नहीं भेजते। आप इसे अपने Facebook या Instagram की सेटिंग में विज्ञापन पसंद (Ad preferences) से बदल सकते हैं।</p><p><b>अगर आप अपने सवाल पूछें।</b> जवाब लिखने के लिए हमारे AI पार्टनर को आपका सवाल, आपकी कुंडली, आपकी उम्र और क्विज़ के कुछ जवाब मिलते हैं। आपका नाम, नंबर या ईमेल नहीं जाता। पार्टनर इन्हें कुछ समय तक रख सकता है। हम आपके सवाल अपने रिकॉर्ड में नहीं रखते, वे आपके फोन या लैपटॉप में ही रहते हैं। कृपया किसी और की निजी जानकारी न लिखें।</p>' },
+          terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए। यहाँ की सभी रीडिंग और रिपोर्ट केवल मनोरंजन के लिए हैं। ये पेशेवर सलाह नहीं हैं और किसी घटना, मैच या नतीजे की गारंटी नहीं देतीं।</p><p>शहरों की सूची: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>' },
+          refund: { title: 'रिफंड पॉलिसी', body: '<p>डिजिटल डाउनलोड अनलॉक होने के बाद सामान्यतः रिफंड योग्य नहीं होते। यदि पेमेंट कटने के बाद तकनीकी समस्या से रिपोर्ट न खुले, तो 7 कार्यदिवसों में पूरा रिफंड कर दिया जाएगा।</p>' },
           contact: { title: 'संपर्क करें', body: '<p>किसी भी सहायता या ऑर्डर से जुड़े सवाल के लिए संपर्क करें:<br/><br/><strong>फोन / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>ईमेल:</strong> <a href="mailto:support@thereveal.store">support@thereveal.store</a><br/><strong>वेबसाइट:</strong> thereveal.store • भारत</p>' }
         }
       }
     };
 
-    // Four levels: the name and the birth details first, because people come for the Kundali and the calendar. The sketch questions come late, the number last.
+    // Three levels: the name and the birth details first, because people come for the Kundali and the calendar. The number comes last.
     // when: asked only if it says so. Everything else is asked of everyone, because Vishisht wants every answer collected.
     var questions = [
       { level: 1, id: 'userName', type: 'text', title: { en: 'What is your name?', hi: 'आपका नाम क्या है?' }, subtitle: { en: 'It goes on your report.', hi: 'यह आपकी रिपोर्ट पर लिखा जाएगा।' }, placeholder: { en: 'Your name', hi: 'अपना नाम लिखें' } },
@@ -1848,11 +1775,7 @@
       { level: 2, id: 'firstDate', type: 'choice', married: { title: { en: 'Your ideal day out together?', hi: 'साथ बिताने के लिए आपका पसंदीदा दिन कैसा हो?' } }, title: { en: 'Your dream first date?', hi: 'आपकी ड्रीम फर्स्ट डेट कैसी होगी?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Chai & Rain', label: { en: 'Hot Chai & Walk in the Rain', hi: 'बारिश में गरमा-गरम चाय और वॉक' } }, { value: 'Rooftop Dinner', label: { en: 'Peaceful Rooftop Candlelight Dinner', hi: 'शांत रूफटॉप डिनर' } }, { value: 'Hill Road Trip', label: { en: 'Scenic Road Trip to the Hills', hi: 'पहाड़ों की ओर लॉन्ग रोड ट्रिप' } }, { value: 'Cozy Cafe', label: { en: 'Quiet Bookstore & Cozy Cafe', hi: 'किताबों और कॉफ़ी वाला शांत कैफ़े' } }] },
       { level: 2, id: 'goal', type: 'choice', married: { title: { en: 'What matters most in your marriage now?', hi: 'अभी आपकी शादी में सबसे ज़रूरी क्या है?' }, labels: { 'Marriage-Minded': { en: 'Trust and a steady home', hi: 'भरोसा और सुकून भरा घर' }, 'Soul Connection': { en: 'Feeling closer to each other', hi: 'एक-दूसरे के और करीब आना' }, 'Destiny Driven': { en: 'Taking life as it comes, together', hi: 'जो भी आए, साथ मिलकर जीना' } } }, title: { en: 'What are you looking for?', hi: 'आप क्या ढूंढ रहे हैं?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Marriage-Minded', label: { en: 'Serious Long-Term / Marriage', hi: 'गंभीर रिश्ता और शादी' } }, { value: 'Soul Connection', label: { en: 'Deep Emotional & Soul Connection', hi: 'गहरा इमोशनल और आत्मिक जुड़ाव' } }, { value: 'Destiny Driven', label: { en: 'Whatever Destiny Has Written', hi: 'जो किस्मत ने लिखा हो' } }] },
       { level: 2, id: 'wantToKnow', type: 'choice', married: { labels: { When: { en: 'Will our bond grow deeper?', hi: 'क्या हमारा रिश्ता और गहरा होगा?' }, Where: { en: 'How should we spend time together?', hi: 'हम साथ में समय कैसे बिताएँ?' }, Recognise: { en: 'What does my partner need most?', hi: 'मेरे साथी को सबसे ज़्यादा क्या चाहिए?' }, Last: { en: 'Will it stay strong?', hi: 'क्या यह रिश्ता मज़बूत रहेगा?' } } }, title: { en: 'What do you want to know most?', hi: 'आप सबसे ज़्यादा क्या जानना चाहते हैं?' }, subtitle: { en: 'Your report answers this first.', hi: 'आपकी रिपोर्ट सबसे पहले इसी का जवाब देगी।' }, options: [{ value: 'When', label: { en: 'When will we meet?', hi: 'हम कब मिलेंगे?' } }, { value: 'Where', label: { en: 'Where will we meet?', hi: 'हम कहाँ मिलेंगे?' } }, { value: 'Recognise', label: { en: 'How will I recognise them?', hi: 'मैं उन्हें कैसे पहचानूं?' } }, { value: 'Last', label: { en: 'Will it last?', hi: 'क्या यह रिश्ता टिकेगा?' } }, { value: 'JobWhen', label: { en: 'Which months are good for new work?', hi: 'नए काम के लिए कौन से महीने अच्छे हैं?' } }, { value: 'JobField', label: { en: 'What kind of work suits me?', hi: 'मेरे लिए कैसा काम ठीक है?' } }, { value: 'JobStrength', label: { en: 'What is my strength at work?', hi: 'काम में मेरी ताकत क्या है?' } }] },
-      { level: 3, id: 'lookingFor', type: 'choice', title: { en: 'Who would you like to see?', hi: 'आप किसे देखना चाहते हैं?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'Male', label: { en: 'Male Soulmate', hi: 'मेल सोलमेट' } }, { value: 'Female', label: { en: 'Female Soulmate', hi: 'फीमेल सोलमेट' } }] },
-      { level: 3, id: 'ageVibe', type: 'choice', title: { en: 'How old are they?', hi: 'उनकी उम्र क्या होनी चाहिए?' }, subtitle: { en: '', hi: '' }, options: [{ value: '18-24', label: { en: '18 – 24 Years (Young & Energetic)', hi: '18 – 24 साल (युवा और ऊर्जावान)' } }, { value: '25-30', label: { en: '25 – 30 Years (Mature & Driven)', hi: '25 – 30 साल (समझदार और करियर-फोकस्ड)' } }, { value: '31-36', label: { en: '31 – 36 Years (Calm & Settled)', hi: '31 – 36 साल (शांत और सेटल्ड)' } }, { value: '36+', label: { en: '36+ Years (Wise & Graceful)', hi: '36+ साल (अनुभवी और शालीन)' } }] },
-      { level: 3, id: 'auraVibe', type: 'choice', title: { en: 'What draws you to someone?', hi: 'आपको किसी में क्या आकर्षित करता है?' }, subtitle: { en: 'Go with your first instinct.', hi: 'जो पहले मन में आए, वही चुनें।' }, options: [{ value: 'Warm & Kind', label: { en: 'Warm Smile & Kind Eyes', hi: 'प्यारी मुस्कान और नरम आंखें' } }, { value: 'Sharp & Mysterious', label: { en: 'Sharp & Mysterious Look', hi: 'आकर्षक और रहस्यमयी लुक' } }, { value: 'Traditional & Graceful', label: { en: 'Graceful & Traditional Indian Vibe', hi: 'शालीन और पारंपरिक भारतीय अंदाज' } }, { value: 'Modern & Creative', label: { en: 'Modern, Creative & Expressive', hi: 'मॉडर्न, क्रिएटिव और एक्सप्रेसिव' } }] },
-      { level: 3, id: 'hairStyle', type: 'choice', title: { en: 'What is their hair like?', hi: 'उनके बाल कैसे हों?' }, subtitle: { en: '', hi: '' }, options: [{ value: 'wavy', label: { en: 'Soft Wavy / Natural Flow', hi: 'हल्के वेवी और नेचुरल बाल' } }, { value: 'classic', label: { en: 'Neat & Classic Styled', hi: 'सलीकेदार और क्लासिक स्टाइल' } }, { value: 'curly', label: { en: 'Soft Curly / Artistic', hi: 'घुंघराले और आर्टिस्टिक बाल' } }, { value: 'simple', label: { en: 'Simple & Effortless', hi: 'सिंपल और सहज लुक' } }] },
-      { level: 4, id: 'whatsappNumber', type: 'phone', title: { en: 'Your WhatsApp number?', hi: 'आपका WhatsApp नंबर?' }, subtitle: { en: 'Last step. We use it to deliver your sketch and help with your order.', hi: 'आखिरी कदम। स्केच पहुँचाने और ऑर्डर में मदद के लिए।' } }
+      { level: 3, id: 'whatsappNumber', type: 'phone', title: { en: 'Your WhatsApp number?', hi: 'आपका WhatsApp नंबर?' }, subtitle: { en: 'Last step. We use it to deliver your report and help with your order.', hi: 'आखिरी कदम। रिपोर्ट पहुँचाने और ऑर्डर में मदद के लिए।' } }
     ];
 
     // Which of the questions above this person is asked, and which answers of "What do you want to know most?" they can pick
@@ -1910,7 +1833,10 @@
     var SAMPLE_YEAR = ['good', 'slow', 'slow', 'steady', 'steady', 'good', 'steady', 'steady', 'steady', 'best', 'good', 'slow'];
     function renderSample() {
       var t = i18n[currentLang];
-      showSign();
+      document.getElementById('hero-kundali').innerHTML = kundaliSvg(SAMPLE_KUNDALI);
+      // The same made-up person: the Moon in Kark, and the best month of SAMPLE_YEAR
+      setText('chip-sign', (rashiLabel('Kark').match(/\((.*)\)/) || [0, rashiLabel('Kark')])[1]);
+      setText('chip-month', (currentLang === 'hi' ? MONTHS_HI : MONTHS_LONG)[SAMPLE_YEAR.indexOf('best')]);
       document.getElementById('sample-kundali').innerHTML = kundaliSvg(SAMPLE_KUNDALI);
       document.getElementById('sample-year').innerHTML = SAMPLE_YEAR.map(function(level, m) { return '<li class="' + level + '">' + (currentLang === 'hi' ? MONTHS_HI : MONTHS_EN)[m] + '<span>' + t.calLevels[level] + '</span></li>'; }).join('');
     }
@@ -1961,11 +1887,6 @@
       if (currentScreen === 'preview-screen') document.getElementById('sticky-cta-btn').textContent = text || t.stickyPayBtn(price);
     }
 
-    // A ready-made blurred picture. The customer's own sketch is only drawn after payment.
-    function renderBlurred() {
-      document.getElementById('preview-portrait').innerHTML = '<img src="/img/blur-' + (answers.lookingFor === 'Male' ? 'male' : 'female') + '.webp" alt="">';
-    }
-
     // The top of the payment page: each part of the report with a line about this customer, but not the answers themselves
     function renderOffer() {
       var t = texts(), k = getKundali(), cal = getCalendar(), many = function(level) { return cal.filter(function(c) { return c.level === level; }).length; };
@@ -1998,8 +1919,7 @@
         [t.offer2, getKundali() ? kundaliSvg(getKundali()) : '', document.getElementById('offer-kundali-text').textContent],
         [t.offer3, '<div class="tiles">' + f.months.map(function(m, i) { return '<span class="' + (i ? '' : 'free') + '" style="--i:' + i + '">' + m.short + '<i>' + (i ? '?' : m.tag) + '</i></span>'; }).join('') + '</div>', f.best ? t.lookCal : t.lookCalAll],
         [t.offer4, '<div class="big">' + f.work + '</div>', t.lookCareer(f.work)],
-        [t.offerDasha, '<div class="orbits">' + orbits.map(function(o) { return '<div style="inset:' + o[0] + 'px;animation-duration:' + o[1] + 's;--c:' + o[2] + '"></div>'; }).join('') + '<b>?</b></div>', t.lookDasha],
-        [t.offer1, '<div class="shot">' + document.getElementById('preview-portrait').innerHTML + '</div>', t.lookSketch]
+        [t.offerDasha, '<div class="orbits">' + orbits.map(function(o) { return '<div style="inset:' + o[0] + 'px;animation-duration:' + o[1] + 's;--c:' + o[2] + '"></div>'; }).join('') + '<b>?</b></div>', t.lookDasha]
       ].filter(function(p) { return p[1] && (p[0] !== t.offerDasha || dashaReading()); });
       if (answers.focus === 'Career') pages.splice(1, 0, pages.splice(2, 1)[0]);
       function go(n) {
@@ -2043,7 +1963,7 @@
       if (window.location.search && window.history && window.history.replaceState) window.history.replaceState({}, document.title, window.location.pathname);
       showScreen('landing-screen');
     }
-    // The logo must not throw away a sketch that was just paid for
+    // The logo must not throw away a report that was just paid for
     function headerHome() { if (currentScreen === 'self-screen') { if (!selfBusy) showScreen('result-screen'); } else if (currentScreen !== 'result-screen') goHome(); }
     function startQuiz() {
       var quiz = savedQuiz();
@@ -2070,14 +1990,13 @@
     }
 
     function answeredCount() { return asked().filter(function(q) { return answers[q.id]; }).length; }
-    // The Kundali fills in with the birth details, the outline with the four sketch questions
-    function quizPicture(level, animate) {
-      if (level === 3) return portrait(answers, questions.filter(function(q) { return q.level === 3 && answers[q.id]; }).length * 4 || 1, animate, 4);
+    // The Kundali fills in with the birth details
+    function quizPicture() {
       if (answers.birthPlace && getKundali()) return kundaliSvg(getKundali());
       var lines = ['M0 0H300V300H0Z', 'M0 0L300 300M300 0L0 300', 'M150 0L300 150L150 300L0 150Z'].slice(0, 1 + (answers.dob ? 1 : 0) + (answers.birthTime ? 1 : 0));
       return '<svg class="kundali" viewBox="-2 -2 304 304"><path class="k-line" d="' + lines.join('') + '"/></svg>';
     }
-    function renderBoard(animate) {
+    function renderBoard() {
       var t = i18n[currentLang], level = questions[currentStep].level, done = answeredCount(), names = t.levelNames;
       document.getElementById('level-label').textContent = t.levelLabel(level, names.length);
       document.getElementById('level-name').textContent = names[level - 1];
@@ -2086,7 +2005,7 @@
         var qs = asked().filter(function(q) { return q.level === i + 1; }), got = qs.filter(function(q) { return answers[q.id]; }).length;
         return '<i style="flex: ' + qs.length + '; --v: ' + Math.round(got / qs.length * 100) + '%"></i>';
       }).join('');
-      document.getElementById('quiz-portrait').innerHTML = quizPicture(level, animate);
+      document.getElementById('quiz-portrait').innerHTML = quizPicture();
     }
     // Shown between levels
     function renderLevelUp(level) {
@@ -2099,7 +2018,7 @@
       document.querySelector('.q-head').classList.add('hidden');
       var box = document.getElementById('options-container');
       box.className = 'level-up';
-      box.innerHTML = '<div class="sheet-mini' + (level === 3 ? '' : ' chart') + '" aria-hidden="true">' + quizPicture(level, true) + '</div>' +
+      box.innerHTML = '<div class="sheet-mini chart" aria-hidden="true">' + quizPicture() + '</div>' +
         (level === 1 ? '<h2>' + t.levelDoneText[0] + '</h2><p>' + chartList().map(function(x) { return x[0].replace(/ \(.*/, '') + ': ' + x[1].replace(/ \(.*/, ''); }).join(', ') + '</p>' + peekYear()
           : '<h2>' + t.levelDone(level) + '</h2><p>' + t.levelDoneText[level - 1] + '</p>') +
         '<button type="button" class="btn" onclick="leaveLevelUp()">' + t.levelNext[level - 1] + '</button>';
@@ -2120,8 +2039,8 @@
 
     function isMarried() { return answers.status === 'Married'; }
     function optionLabel(q, opt) { return (isMarried() && q.married && q.married.labels && q.married.labels[opt.value] || opt.label)[currentLang]; }
-    // The page's texts, with the ones for married people laid over them
-    function texts() { var t = i18n[currentLang]; return isMarried() ? Object.assign({}, t, t.married) : t; }
+    // The page's texts, with the ones for married people and for reports with a sketch laid over them
+    function texts() { var t = i18n[currentLang], m = isMarried(), s = hasSketch() ? t.sketch : {}; return Object.assign({}, t, m ? t.married : null, s, m ? s.married : null); }
     function fillTexts() { var t = texts(); document.querySelectorAll('[data-t]').forEach(function(el) { el.textContent = t[el.getAttribute('data-t')]; }); renderHero(); }
     // The whole of January, by the visitor's own clock
     function newYear() { var now = new Date(); return now.getMonth() === 0 ? now.getFullYear() : 0; }
@@ -2141,7 +2060,7 @@
       if (q && q.answers && !q.before) {
         q.before = questions.filter(function(x) { return x.level > 1 && x.id !== 'wantToKnow' && q.answers[x.id]; }).map(function(x) { return x.id; });
         if (!q.done) delete q.answers.wantToKnow;
-        if (!q.done) q.step = questions.findIndex(function(x, i) { return !q.answers[x.id] || i === questions.length - 1; });
+        q.step = q.done ? questions.length - 1 : questions.findIndex(function(x, i) { return !q.answers[x.id] || i === questions.length - 1; });
         return q.before.length && Date.now() - q.at < 7 * 86400000 ? q : null;
       }
       return q && q.answers && q.step > 0 && q.step < questions.length && Date.now() - q.at < 7 * 86400000 ? q : null;
@@ -2156,7 +2075,7 @@
       var q = questions[currentStep], t = i18n[currentLang];
       document.getElementById('quiz-board').classList.remove('hidden');
       document.querySelector('.q-head').classList.remove('hidden');
-      renderBoard(animate);
+      renderBoard();
       if (q.level === 1) loadCities();
       restartAnimation(document.getElementById('question-body'));
       document.getElementById('question-counter').textContent = (asked().indexOf(q) + 1) + ' / ' + asked().length;
@@ -2222,17 +2141,11 @@
         wireInput('phone-input', submitPhoneQuestion);
         if (emailReady) wireEmail();
       } else {
-        var withPictures = q.id === 'lookingFor';
-        if (q.grid || withPictures) container.className = 'opts two';
+        if (q.grid) container.className = 'opts two';
         choices(q).forEach(function(opt) {
           var btn = document.createElement('button'); btn.type = 'button';
-          btn.className = withPictures ? 'opt pic' : 'opt';
+          btn.className = 'opt';
           btn.setAttribute('aria-pressed', String(answers[q.id] === opt.value));
-          if (withPictures) {
-            var img = document.createElement('img');
-            img.src = opt.value === 'Male' ? '/img/sketch-3.webp' : '/img/sketch-2.webp'; img.alt = '';
-            btn.appendChild(img);
-          }
           btn.appendChild(document.createTextNode(optionLabel(q, opt)));
           if (opt.note) { var small = document.createElement('small'); small.textContent = opt.note[currentLang]; btn.appendChild(small); }
           btn.onclick = function() { btn.setAttribute('aria-pressed', 'true'); answer(q.id, opt.value); };
@@ -2592,7 +2505,7 @@
       document.getElementById('report-kundali-seventh').textContent = words.seventh;
       document.getElementById('report-kundali-how').textContent = words.how + ' ' + t.kundaliKey;
     }
-    // ---- The reading by the older texts, used when answers.rules is 2. Reports sold before it have no rules and keep reading the way they did. ----
+    // ---- The reading by the older texts, used when answers.rules is 2 or 4. Reports sold before it have no rules and keep reading the way they did. ----
     // Where the rules come from:
     // Transits counted from the Moon: Brihat Samhita, chapter on Gochara. Rulers of the 7th and 10th house in each house: Brihat Parashara Hora Shastra, chapter 24.
     // Work from the Navamsa of the 10th ruler: Phaladeepika, chapter 5. Matching signs: the Bhakoot and Graha Maitri parts of Ashtakoot.
@@ -2708,7 +2621,10 @@
     // Friends and enemies of each planet, as Graha Maitri counts them. The rest are neutral.
     var FRIENDS = { 1: [2, 9, 3], 2: [1, 5], 9: [1, 2, 3], 5: [1, 6], 3: [1, 2, 9], 6: [5, 8], 8: [5, 6] };
     var ENEMIES = { 1: [6, 8], 2: [], 9: [5], 5: [2], 3: [5, 6], 6: [1, 2], 8: [1, 2, 9] };
-    function byOldTexts() { return answers.rules === 2; }
+    function byOldTexts() { return answers.rules === 2 || answers.rules === 4; }
+    // Every order of this site from before January 2027 bought a sketch too, and its customers can still open it. fixChart() marks the newer ones, which bought only the Kundali and the report.
+    // The sketch site's orders carry a 3. Same rule in kundaliOnly() of api/_lib/report.js
+    function hasSketch() { return answers.rules !== 4; }
     function reading() { return READING[currentLang]; }
     // Graha Maitri: 5 points when the rulers of both signs are friends, down to 0
     function friendPoints(a, b) {
@@ -2955,7 +2871,7 @@
       try {
         var full = getFullChart(), key = RASHI_KEYS[k.signs[2]], cal = getCalendar(), from = now[0] * 12 + now[1] - 1, months = [], lines = [];
         var id = function(c) { return c.year + '-' + pad2(c.month + 1); }, sign = function(s) { return rashiLabel(RASHI_KEYS[s]); };
-        lines.push('Status: ' + status + '. Age: ' + calculateAge(answers.dob) + '. Partner: ' + (answers.lookingFor === 'Male' ? 'a man' : 'a woman') + '. Matters most in love: ' + (answers.loveLanguage || '-') + '.');
+        lines.push('Status: ' + status + '. Age: ' + calculateAge(answers.dob) + (answers.lookingFor ? '. Partner: ' + (answers.lookingFor === 'Male' ? 'a man' : 'a woman') : '') + '. Matters most in love: ' + (answers.loveLanguage || '-') + '.');
         lines.push(chartList().slice(0, 3).concat(fullChartList()).map(function(r) { return r[0] + ': ' + r[1]; }).join('. ') + '.');
         lines.push(k.fromMoon ? 'Birth time or place not known, so houses are counted from the Moon sign.' : 'Houses are counted from the Lagna.');
         t.houses.forEach(function(h, i) {
@@ -3032,47 +2948,6 @@
     }
     function rowsHtml(rows) { return rows.map(function(r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join(''); }
 
-    // ---- The outline that fills in with every answer. The face stays blank until the real sketch. ----
-    var HAIR = {
-      Female: {
-        wavy: 'M90 30C52 28 36 60 41 92C44 112 32 122 36 142C39 158 28 166 33 184',
-        classic: 'M90 30C54 28 41 60 43 92C44 114 45 128 56 140',
-        curly: 'M90 28C74 20 60 28 56 40C42 42 36 56 42 68C30 76 32 92 40 98C28 106 30 122 39 128C28 138 32 154 42 158C34 168 40 180 50 180',
-        simple: 'M90 30C52 28 38 62 40 100C41 130 38 156 34 180'
-      },
-      Male: {
-        wavy: 'M46 86C34 66 42 48 52 44C52 30 70 22 82 28C92 18 112 22 118 32C134 34 146 54 134 86M46 86C50 70 56 62 66 60C74 66 86 56 94 62C104 54 116 64 124 60C130 68 132 76 134 86',
-        classic: 'M46 86C40 52 58 28 92 27C126 26 142 52 134 86M46 86C52 74 54 66 56 58C80 66 108 60 122 48C126 60 130 72 134 86',
-        curly: 'M46 86C34 78 34 64 44 60C38 48 48 38 58 40C58 28 72 22 82 28C92 18 108 22 112 30C126 28 136 40 132 50C146 56 146 76 134 86M46 86C48 72 58 70 62 62C70 68 78 58 86 64C94 56 102 66 110 60C118 66 124 62 128 70C132 74 132 78 134 86',
-        simple: 'M48 82C44 50 62 30 90 30C118 30 136 50 132 82M48 82C54 62 70 54 90 54C110 54 126 62 132 82'
-      }
-    };
-    function portrait(a, done, animate, fresh) { // fresh: how many of the last layers draw themselves
-      var f = a.lookingFor === 'Female', hair = HAIR[f ? 'Female' : 'Male'][a.hairStyle] || HAIR[f ? 'Female' : 'Male'].simple;
-      var mirror = function(d) { return [['', d], [' transform="translate(180) scale(-1 1)"', d]]; };
-      var one = function(d) { return [['', d]]; };
-      var layers = [
-        ['guide', one('M90 40m-50 52a50 50 0 1 0 100 0a50 50 0 1 0-100 0')],
-        ['', one(f ? 'M52 84C50 118 66 152 90 158C114 152 130 118 128 84' : 'M48 84C48 112 52 132 64 146C74 156 82 160 90 160C98 160 106 156 116 146C128 132 132 112 132 84')],
-        ['guide', one('M90 34V160M42 98C70 106 110 106 138 98')],
-        ['', f ? mirror(hair) : one(hair)],
-        ['', mirror(f ? 'M76 154C76 172 68 180 50 186' : 'M70 152C70 172 64 180 46 186')],
-        ['', mirror(f ? 'M50 186C34 191 24 200 18 214' : 'M46 186C28 192 16 200 8 216')],
-        ['guide', one('M56 124C76 132 104 132 124 124')],
-        ['fine', f ? mirror('M90 34C78 52 60 64 52 88') : one('M66 44C76 38 90 36 102 38')],
-        ['fine', f ? mirror('M84 34C62 44 47 68 47 100') : one('M60 54C72 44 92 42 112 46')],
-        ['fine', mirror(f ? 'M72 186C78 198 84 206 90 212' : 'M70 182C74 194 82 204 90 210')],
-        ['fine', mirror('M47 94C42 92 41 104 46 112')],
-        ['fine', f ? mirror('M78 38C60 52 52 70 50 92') : one('M74 32C86 28 100 28 112 34')],
-        ['fine', one('M56 116L68 146M60 112L76 151M64 110L82 154')],
-        ['fine', mirror('M30 208L46 192M38 210L54 193M46 212L60 195')],
-        ['fine', one('M78 164L96 172M78 170L94 177M78 176L90 181')],
-        ['fine', one('M124 116L114 144M120 112L108 148')]
-      ];
-      return '<svg class="portrait" viewBox="0 0 180 240">' + layers.slice(0, done).map(function(l, i) {
-        return '<g class="' + l[0] + (animate && i >= done - (fresh || 1) ? ' draw' : '') + '">' + l[1].map(function(p) { return '<path pathLength="1" d="' + p[1] + '"' + p[0] + '/>'; }).join('') + '</g>';
-      }).join('') + '</svg>';
-    }
 
     function submitTextQuestion() {
       var inp = document.getElementById('text-input'), errEl = document.getElementById('input-error'), val = inp ? inp.value.trim() : '';
@@ -3254,7 +3129,7 @@
     // The report must read the same on every page, after a reload and in the email, so what it depends on is fixed when the quiz ends
     function fixChart() {
       answers.calFrom = calendarStart();
-      answers.rules = 2;
+      answers.rules = 4; // the rules of 2, without a sketch: see hasSketch()
       if (!answers.birthPos) {
         var city = answers.birthZone ? null : findCity(answers.birthPlace);
         answers.birthPos = city && !city.zone ? [city.lat, city.lon] : false;
@@ -3365,7 +3240,7 @@
             amount: data.amount,
             currency: 'INR',
             name: 'Reveal Astro',
-            description: 'HD Soulmate Sketch + Vedic Report',
+            description: 'Kundali + 12-month love and career report',
             image: window.location.origin + '/img/astro-square.png',
             order_id: data.orderId,
             prefill: {
@@ -3407,13 +3282,17 @@
         });
     }
 
-    // state: 'loading', 'ready' or 'pending' (paid, but the sketch has not arrived yet)
+    // state: 'loading', 'ready' or 'pending' (paid, but the sketch has not arrived yet). Without a sketch the report is there from the start, and 'ready' means that the payment is recorded.
+    var resultState = '';
     function setSketchState(state) {
+      var sketch = hasSketch();
+      resultState = state;
+      show('sketch-sheet', sketch);
       document.getElementById('sketch-loader').classList.toggle('hidden', state !== 'loading');
       document.getElementById('result-image').classList.toggle('hidden', state !== 'ready');
       document.getElementById('sketch-pending').classList.toggle('hidden', state !== 'pending');
-      document.getElementById('download-btn').classList.toggle('hidden', state !== 'ready');
-      document.getElementById('download-hint').classList.toggle('hidden', state !== 'ready');
+      document.getElementById('download-btn').classList.toggle('hidden', !sketch || state !== 'ready');
+      document.getElementById('download-hint').classList.toggle('hidden', !sketch || state !== 'ready');
       var statusMsg = document.getElementById('status-msg');
       statusMsg.classList.toggle('hidden', state !== 'pending');
       if (state === 'pending') statusMsg.textContent = i18n[currentLang].sketchHelp(paidResponse.razorpay_payment_id || '');
@@ -3439,7 +3318,7 @@
 
     function retrySketch() {
       setSketchState('loading');
-      var paid = paidResponse, failed = function() { if (paidResponse === paid) setSketchState('pending'); };
+      var paid = paidResponse, failed = function() { if (paidResponse === paid) setSketchState(hasSketch() ? 'pending' : 'ready'); };
       // A payment found again has no signature; generate-sketch.js checks it with Razorpay either way
       if (!paid.razorpay_signature) {
         fetchRealSketch(paid.razorpay_payment_id).catch(failed);
@@ -3612,7 +3491,6 @@
       document.getElementById('teaser-rashi').textContent = profile.shortMatchRashi;
       document.getElementById('preview-chart').innerHTML = rowsHtml(chartList());
       document.getElementById('report-chart').innerHTML = rowsHtml(chartList().concat(fullChartList()));
-      renderBlurred();
       renderOffer();
       document.getElementById('report-question').textContent = profile.question;
       document.getElementById('report-answer').textContent = profile.answer;
@@ -3629,34 +3507,11 @@
       document.getElementById('peek-question').textContent = profile.question;
       document.getElementById('report-meeting').textContent = profile.meeting;
       document.getElementById('report-advice').textContent = profile.advice;
-      // All ten samples, men (3 and 7) mixed in near the start; the gender they picked comes first
-      fillGallery('preview-gallery', answers.lookingFor === 'Male' ? [3, 6, 7, 2, 1, 5, 4, 10, 8, 9] : [6, 3, 2, 7, 1, 5, 4, 10, 8, 9]);
     }
 
-    function fillGallery(id, numbers) {
-      document.getElementById(id).innerHTML = numbers.map(function(n) {
-        return '<img src="/img/sketch-' + n + '.webp" width="480" height="617" loading="lazy" alt="Sample sketch" />';
-      }).join('');
-    }
-
-    // The cards on the wheel: a sign, which lights up on the ring, and a month. Made-up examples that change with the portrait.
-    var signStep = 0, HERO_SIGNS = [[3, 9], [10, 1], [4, 6], [11, 3], [5, 10]];
-    function showSign() {
-      var now = HERO_SIGNS[signStep % HERO_SIGNS.length], name = rashiLabel(RASHI_KEYS[now[0]]);
-      document.getElementById('chip-sign').textContent = (name.match(/\((.*)\)/) || [0, name])[1];
-      document.getElementById('chip-month').textContent = (currentLang === 'hi' ? MONTHS_HI : MONTHS_LONG)[now[1]];
-    }
-    var signTurn = 90;
-    function nextSign() {
-      var from = HERO_SIGNS[signStep % HERO_SIGNS.length][0], to = HERO_SIGNS[++signStep % HERO_SIGNS.length][0], cards = document.querySelectorAll('.chip b');
-      signTurn += (to - from + 12) % 12 * 30;
-      document.getElementById('sign-light').style.transform = 'rotate(' + signTurn + 'deg)';
-      cards.forEach(function(b) { b.style.opacity = 0; });
-      setTimeout(function() { showSign(); cards.forEach(function(b) { b.style.opacity = 1; }); }, 500);
-    }
     // Nothing moves while it is off the screen
     function watchMotion() {
-      document.getElementById('sign-light').style.transform = 'rotate(' + signTurn + 'deg)';
+      document.getElementById('sign-light').style.transform = 'rotate(90deg)'; // on Kark
       if (!window.IntersectionObserver) return;
       var wheel = document.querySelector('.wheel'), chart = document.getElementById('sample-kundali');
       new IntersectionObserver(function(e) { wheel.classList.toggle('still', !e[e.length - 1].isIntersecting); }).observe(wheel);
@@ -3664,21 +3519,6 @@
       var seen = new IntersectionObserver(function(e) { if (e[e.length - 1].isIntersecting) { chart.className = 'go'; seen.disconnect(); } }, { threshold: 0.35 });
       seen.observe(chart);
     }
-    // Cross-fades the portrait in the middle of the wheel
-    function startFaces() {
-      var box = document.getElementById('face'), order = [3, 2, 7, 8], i = 0;
-      setInterval(function() {
-        if (currentScreen !== 'landing-screen' || document.hidden || document.querySelector('.wheel').classList.contains('still')) return;
-        nextSign();
-        var img = new Image(); img.alt = '';
-        img.onload = function() {
-          box.appendChild(img); img.getBoundingClientRect(); img.className = 'on';
-          setTimeout(function() { while (box.children.length > 1) box.removeChild(box.firstChild); }, 1000);
-        };
-        img.src = '/img/sketch-' + order[i++ % order.length] + '.webp';
-      }, 3500);
-    }
-
     function fetchRealSketch(paymentId) {
       // A phone that slept can leave a request that never answers. The server itself needs at most about 80 seconds.
       var stop = new AbortController();
@@ -3686,18 +3526,18 @@
       return fetch('/api/generate-sketch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: stop.signal, body: JSON.stringify({ paymentId: paymentId }) })
         .then(function(response) { return response.json().then(function(data) { return { ok: response.ok, data: data }; }); })
         .then(function(res) {
-          if (!res.ok || !res.data.imageDataUrl) throw new Error((res.data && res.data.error) ? res.data.error : 'Generation failed');
+          if (!res.ok || (!res.data.imageDataUrl && !res.data.reportOnly)) throw new Error((res.data && res.data.error) ? res.data.error : 'Generation failed');
           clearTimeout(timer);
           var paid = readSaved('reveal_paid');
           if (paid && paid.paymentId === paymentId) {
-            paid.image = res.data.imageDataUrl; paid.imageKey = res.data.imageKey;
+            if (res.data.reportOnly) paid.done = true; else { paid.image = res.data.imageDataUrl; paid.imageKey = res.data.imageKey; }
             if (res.data.emailTo) { paid.emailTo = res.data.emailTo; paid.emailAuto = true; }
             savePaid(paid);
           }
           // A second quiz may have been paid while this sketch was on its way
           if (!paidResponse || paidResponse.razorpay_payment_id !== paymentId) return;
           emailState = { to: (paid && paid.emailTo) || res.data.emailTo || '', auto: paid ? paid.emailAuto : true, imageKey: res.data.imageKey };
-          showSketch(res.data.imageDataUrl);
+          if (res.data.reportOnly) setSketchState('ready'); else showSketch(res.data.imageDataUrl);
         });
     }
     function showSketch(url) {
@@ -3706,12 +3546,11 @@
       setSketchState('ready');
     }
 
-    // ---- "Get it by email too" under the sketch ----
+    // ---- "Get it by email too" on the result page ----
     var emailState = {}; // to: where it was sent, auto: it was sent by itself, open: the box is open again, sending, error
     function showEmailBox() {
-      var t = i18n[currentLang], s = emailState, form = !s.to || !!s.open;
-      var sketchShown = !document.getElementById('result-image').classList.contains('hidden');
-      document.getElementById('email-box').classList.toggle('hidden', !emailReady || !sketchShown);
+      var t = texts(), s = emailState, form = !s.to || !!s.open;
+      document.getElementById('email-box').classList.toggle('hidden', !emailReady || resultState !== 'ready');
       document.getElementById('email-sent').classList.toggle('hidden', form);
       document.getElementById('email-other').classList.toggle('hidden', form);
       document.getElementById('email-form').classList.toggle('hidden', !form);
@@ -3764,7 +3603,7 @@
     var selfMail = {};     // sending, to, error
     var selfLost = null;   // what the browser had no room for
 
-    var selfReady = null;  // on sale? Asked once, when there is a soulmate sketch to go with it
+    var selfReady = null;  // on sale? Asked once, when the report is open
 
     // reveal_self: { forPayment, orders: [{ id, key }], paymentId, questions: 3 if they came with it, draft: the question being asked, replies: [{ q, short, why, months, tip }], sketch, redrawn, framed: the frame is in our records (1 first, 2 redrawn) }. It belongs to one soulmate sketch.
     function readSelf() {
@@ -3787,13 +3626,13 @@
       if (!paidResponse) return;
       var t = i18n[currentLang], self = getSelf();
       // Is the ₹49 offer on sale?
-      if (generatedImageUrl && selfReady === null) {
+      if (resultState === 'ready' && selfReady === null) {
         selfReady = false;
         fetch('/api/self-sketch').then(function(r) { return r.json(); }).then(function(d) { selfReady = d.ready === true; renderSelf(); }).catch(function() {});
       }
       renderAsk();
       // The own sketch comes with that payment. Older payments bought only the sketch.
-      show('self-offer', !!generatedImageUrl && !!self.paymentId);
+      show('self-offer', hasSketch() && !!generatedImageUrl && !!self.paymentId);
       setText('self-offer-title', self.sketch ? t.selfReadyTitle : self.questions ? t.selfFreeTitle : t.selfPaidTitle);
       setText('self-offer-text', self.sketch ? t.selfReadyText : self.questions ? t.selfFreeText : t.selfPaidText);
       setText('self-offer-btn', self.sketch ? t.selfReadyBtn : self.questions ? t.selfFreeBtn : t.selfPaidBtn);
@@ -3983,7 +3822,7 @@
             amount: data.amount,
             currency: 'INR',
             name: 'Reveal Astro',
-            description: '3 answers from your Kundali + your own sketch',
+            description: '3 answers from your Kundali' + (hasSketch() ? ' + your own sketch' : ''),
             image: window.location.origin + '/img/astro-square.png',
             order_id: data.orderId,
             // The webhook leaves these payments alone
@@ -4085,8 +3924,8 @@
     var askChecking = false; // paid on Razorpay's own page, not confirmed yet
     function renderAsk() {
       var t = i18n[currentLang], self = getSelf(), paid = !!self.paymentId, replies = self.replies || [], left = 3 - replies.length, k = getKundali();
-      var on = !!k && !!generatedImageUrl && (paid ? !!self.questions : !!selfReady), dasha = byOldTexts() && fullChartList().filter(function(r) { return r[0] === t.lblDasha; })[0];
-      show('ask-box', on); show('ask-jump', on);
+      var on = !!k && resultState === 'ready' && (paid ? !!self.questions : !!selfReady), dasha = byOldTexts() && fullChartList().filter(function(r) { return r[0] === t.lblDasha; })[0];
+      show('ask-box', on); show('ask-jump', on); show('ask-get3', hasSketch());
       if (!on) return;
       setText('ask-jump', paid ? t.askJumpPaid : t.askJump(selfPrice));
       document.getElementById('ask-chart').innerHTML = kundaliSvg(k);
@@ -4302,11 +4141,11 @@
         .then(renderSelf);
     }
 
-    // ---- A paid customer gets the sketch even if the page closed or reloaded. Only this browser holds the keys. ----
+    // ---- A paid customer gets the report, and the sketch if they bought one, even if the page closed or reloaded. Only this browser holds the keys. ----
     var openPopup = null;
     var watchTimer = null;
     function readSaved(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
-    // reveal_paid: { paymentId, answers, image, imageKey, emailTo, emailAuto, left }. No image if the browser has no room for it; left: went on to a new quiz.
+    // reveal_paid: { paymentId, answers, image, imageKey, done, emailTo, emailAuto, left }. done: a report without a sketch, already recorded. No image if the browser has no room for it; left: went on to a new quiz.
     function savePaid(paid) {
       try { localStorage.setItem('reveal_paid', JSON.stringify(paid)); } catch (e) {
         if (paid.image) savePaid({ paymentId: paid.paymentId, answers: paid.answers, emailTo: paid.emailTo, emailAuto: paid.emailAuto, left: paid.left });
@@ -4449,16 +4288,16 @@
       startEmailBox({ to: paid.emailTo, auto: paid.emailAuto, imageKey: paid.imageKey });
       prepareReportAndPreview();
       showScreen('result-screen');
-      if (paid.image) showSketch(paid.image); else retrySketch();
+      if (paid.image) showSketch(paid.image); else if (paid.done) setSketchState('ready'); else retrySketch();
       findSelfPayment();
     }
-    // The old sketch stays behind the "Open my sketch" button on the home page
+    // The old report stays behind the "Open my report" button on the home page
     function newQuiz() {
       var paid = readSaved('reveal_paid');
       if (paid) { paid.left = true; savePaid(paid); }
       freshQuiz();
     }
-    // A refresh or a new visit opens the paid sketch, until the customer asks for a new quiz
+    // A refresh or a new visit opens the paid report, until the customer asks for a new quiz
     function restorePaid() {
       var paid = readSaved('reveal_paid');
       if (paid && !paid.left) openPaid(); else findPayment();
@@ -4470,7 +4309,7 @@
       link.download = 'Reveal-Sketch-' + (safeName || 'Destiny') + '.jpg'; link.href = generatedImageUrl;
       document.body.appendChild(link); link.click(); document.body.removeChild(link);
     }
-    function openLegal(key) { var item = i18n[currentLang].legal[key]; document.getElementById('legal-title').textContent = item.title; document.getElementById('legal-body').innerHTML = item.body; document.getElementById('legal-modal').classList.remove('hidden'); }
+    function openLegal(key) { var t = i18n[currentLang], item = t.legal[key], photo = key === 'privacy' && paidResponse && hasSketch(); document.getElementById('legal-title').textContent = item.title; document.getElementById('legal-body').innerHTML = item.body + (photo ? t.sketch.privacy : ''); document.getElementById('legal-modal').classList.remove('hidden'); }
     function closeLegal() { document.getElementById('legal-modal').classList.add('hidden'); }
 
     window.addEventListener('DOMContentLoaded', function() {
@@ -4480,8 +4319,6 @@
       var linkLang = /[?&]lang=(hi|en)\b/.exec(window.location.search);
       if (linkLang) currentLang = linkLang[1];
       applyLanguage();
-      document.getElementById('demo-outline').innerHTML = portrait({ lookingFor: 'Female', hairStyle: 'wavy' }, questions.length, false);
-      startFaces();
       watchMotion();
       showMySketchButton();
       document.addEventListener('input', function(e) { if (e.target.type === 'email') suggestEmail(e.target); });

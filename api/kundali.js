@@ -20,6 +20,12 @@ function draw(k, lang) {
   }).render().asPng();
 }
 
+// The same picture for one customer's answers, as base64. '' without a birth date.
+function pictureFor(answers, lang) {
+  var k = report.pageFor(answers, lang).getKundali();
+  return k ? Buffer.from(draw(k, lang)).toString('base64') : '';
+}
+
 module.exports = function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(405).end();
   var k = report.readKundaliCode(req.query.k);
@@ -36,3 +42,4 @@ module.exports = function handler(req, res) {
     return res.status(500).end();
   }
 };
+module.exports.pictureFor = pictureFor;

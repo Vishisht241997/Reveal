@@ -4,10 +4,11 @@ var mailer = require('./_lib/email.js');
 var matches = require('./_lib/sign.js').matches;
 var self = require('./_lib/self.js');
 var reminder = require('./_lib/reminder.js');
+var kundaliOnly = require('./_lib/report.js').kundaliOnly;
 
 // ?job=reminders and ?job=stop: the reminder emails, see _lib/reminder.js. They live here because Vercel's plan allows 12 functions, and all are used.
 // GET: can the site send emails? The page shows its email boxes only then.
-// POST: emails a paid sketch to the address typed on the result page, or with pair: true the frame with both sketches.
+// POST: emails a paid report, with its sketch if it has one, to the address typed on the result page, or with pair: true the frame with both sketches.
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.query && req.query.job === 'reminders') return reminder.run(req, res);
@@ -42,10 +43,14 @@ module.exports = async function handler(req, res) {
     var paid = await lib.loadPaidOrder(paymentId);
     if (paid.error) return res.status(paid.status).json({ ok: false });
 
-    // The page sends back the sketch it shows. The key proves that it is the one we made for this payment.
-    var base64 = String(body.image || '').replace(/^data:image\/jpeg;base64,/, '');
-    var hash = crypto.createHash('sha256').update(base64).digest('hex');
-    if (!base64 || !matches('image|' + paymentId + '|' + hash, body.imageKey)) base64 = await lib.generateSketch(paid.answers);
+    // A report without a sketch has no picture to check
+    var base64 = '';
+    if (!kundaliOnly(paid.answers)) {
+      // The page sends back the sketch it shows. The key proves that it is the one we made for this payment.
+      base64 = String(body.image || '').replace(/^data:image\/jpeg;base64,/, '');
+      var hash = crypto.createHash('sha256').update(base64).digest('hex');
+      if (!base64 || !matches('image|' + paymentId + '|' + hash, body.imageKey)) base64 = await lib.generateSketch(paid.answers);
+    }
 
     var sent = await mailer.sendSketchEmail({ to: to, answers: paid.answers, lang: body.lang, paymentId: paymentId, base64: base64 });
     if (sent && !paid.isReturn) await lib.markLeadPaid(Object.assign({}, paid.answers, { email: to }), paymentId, 8000);
