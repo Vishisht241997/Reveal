@@ -27,6 +27,9 @@ function readExtra(extra) {
   var m = String(extra || '').match(/^Time: (.*?) \| Place: (.*) \| Manglik: (.*?) \| Status: (.*?) \| Wants to know: (.*)$/);
   var out = {};
   if (m) ['birthTime', 'birthPlace', 'manglik', 'status', 'wantToKnow'].forEach(function(k, i) { if (m[i + 1] !== '-') out[k] = m[i + 1]; });
+  // Since January 2027 the last one also says what they came for and how work is going: "JobWhen, Career, Looking"
+  var last = (out.wantToKnow || '').split(', ');
+  if (last.length > 1) { out.wantToKnow = last[0]; out.focus = last[1]; if (last[2]) out.work = last[2]; }
   return out;
 }
 
