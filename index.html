@@ -865,6 +865,7 @@
       <p data-t="footerNote"></p>
       <p data-t="footerCopy"></p>
       <p id="foot-owner" class="hidden"></p>
+      <p data-t="madeIn"></p>
     </div>
   </footer>
 
@@ -959,8 +960,8 @@
       9: { planetEn: 'Mangal (Mars)', planetHi: 'मंगल', traitEn: 'passionate, courageous, and deeply devoted', traitHi: 'साहसी, ऊर्जावान और सच्चे दिल से समर्पित' }
     };
 
-    // The name and address in the Razorpay account. While the name is empty, the footer and the Contact page leave this line out.
-    var OWNER = { name: '', address: '' };
+    // The name on the Razorpay account. While it is empty, the footer and the Contact page leave this line out.
+    var OWNER = { name: '' };
     var i18n = {
       en: {
         heroTitle: 'See the face of your soulmate',
@@ -1155,7 +1156,7 @@
         footTerms: 'Terms',
         footRefund: 'Refund Policy',
         footContact: 'Contact Us',
-        operatedBy: 'Operated by ',
+        operatedBy: 'Operated by ', madeIn: 'Crafted with love in India',
         footerCopy: '© 2026 Reveal Sketch (sketch.thereveal.store). All rights reserved.',
         sketchPending: 'Your payment is safe. The sketch is taking longer than usual.',
         sketchRetryBtn: 'Try again',
@@ -1430,7 +1431,7 @@
         footTerms: 'नियम व शर्तें',
         footRefund: 'रिफंड पॉलिसी',
         footContact: 'संपर्क करें',
-        operatedBy: 'संचालक: ',
+        operatedBy: 'संचालक: ', madeIn: 'भारत में प्यार से बनाया गया',
         footerCopy: '© 2026 Reveal Sketch (sketch.thereveal.store). सर्वाधिकार सुरक्षित।',
         sketchPending: 'आपका पेमेंट सुरक्षित है। स्केच बनने में थोड़ा ज़्यादा समय लग रहा है।',
         sketchRetryBtn: 'दोबारा कोशिश करें',
@@ -4047,7 +4048,7 @@
       link.download = 'Reveal-Sketch-' + (safeName || 'Destiny') + '.jpg'; link.href = generatedImageUrl;
       document.body.appendChild(link); link.click(); document.body.removeChild(link);
     }
-    function openLegal(key) { var item = i18n[currentLang].legal[key]; document.getElementById('legal-title').textContent = item.title; document.getElementById('legal-body').innerHTML = item.body; if (key === 'contact' && OWNER.name) { var who = document.createElement('p'); who.textContent = i18n[currentLang].operatedBy + OWNER.name + (OWNER.address ? ', ' + OWNER.address : ''); document.getElementById('legal-body').appendChild(who); } document.getElementById('legal-modal').classList.remove('hidden'); }
+    function openLegal(key) { var item = i18n[currentLang].legal[key]; document.getElementById('legal-title').textContent = item.title; document.getElementById('legal-body').innerHTML = item.body; if (key === 'contact' && OWNER.name) { var who = document.createElement('p'); who.textContent = i18n[currentLang].operatedBy + OWNER.name; document.getElementById('legal-body').appendChild(who); } document.getElementById('legal-modal').classList.remove('hidden'); }
     function closeLegal() { document.getElementById('legal-modal').classList.add('hidden'); }
 
     window.addEventListener('DOMContentLoaded', function() {
