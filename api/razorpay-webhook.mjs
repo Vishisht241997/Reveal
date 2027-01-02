@@ -89,6 +89,9 @@ async function processWebhookPayment(paymentId, rawNotes, payment) {
 }
 
 export async function POST(request) {
+  // Both sites share one Razorpay account, which tells every webhook about every payment. Only the main site acts on them.
+  if (/sketch/i.test(request.headers.get('host') || '')) return Response.json({ ok: true, ignored: true });
+
   var webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
   if (!webhookSecret) {
     return Response.json({ error: 'RAZORPAY_WEBHOOK_SECRET missing' }, { status: 500 });
