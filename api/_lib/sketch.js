@@ -210,9 +210,11 @@ function saveSketchRow(answers, paymentId, base64, ms) {
   }, ms);
 }
 
-// Old sheet: marks the customer's existing row as paid.
+// Old sheet: marks the customer's existing row as paid. Both sites share it, so a customer of the sketch site without a row
+// yet gets one that says where it came from. The 3 is the mark of report.js's sketchOnly().
 function markLeadPaid(answers, paymentId, ms) {
   return postToSheet('Leads', process.env.GOOGLE_SHEET_WEBHOOK_URL, {
+    source: /\|3$/.test(answers.chart || '') ? 'Sketch site' : undefined,
     status: 'Paid • Sketch Unlocked',
     userName: answers.userName || '',
     dob: answers.dob || '',
