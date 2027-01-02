@@ -62,7 +62,7 @@ function composeReminder(notes, lang, price, payUrl, stopUrl, second) {
   return {
     subject: title,
     html: '<div style="max-width:520px;margin:0 auto;padding:20px;font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#16181d">' +
-      '<p style="margin:0 0 18px;font-size:18px;font-weight:700">Reveal <span style="color:#1450c4">Astro</span></p>' +
+      '<p style="margin:0 0 18px;font-size:18px;font-weight:700">Reveal <span style="color:#1450c4">Kundali</span></p>' +
       '<h1 style="margin:0 0 10px;font-size:25px;line-height:1.3">' + esc(title) + '</h1><p style="margin:0 0 20px">' + esc(w.intro) + '</p>' +
       '<a href="' + esc(payUrl) + '" style="display:block;padding:16px 20px;border-radius:28px;background:#1450c4;color:#ffffff;font-size:17px;font-weight:700;text-align:center;text-decoration:none">' + esc(w.button(price)) + '</a>' +
       '<p style="margin:10px 0 24px;text-align:center;' + small + '">' + esc(w.under) + '</p>' +
@@ -217,7 +217,7 @@ async function stop(req, res) {
     } catch (e) { console.error('Stop reminders:', e.message); text = t.failed; }
   }
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  return res.status(200).send('<!DOCTYPE html><html lang="' + (t === STOP.hi ? 'hi' : 'en') + '"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Reveal Astro</title>' +
+  return res.status(200).send('<!DOCTYPE html><html lang="' + (t === STOP.hi ? 'hi' : 'en') + '"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Reveal Kundali</title>' +
     '<body style="max-width:420px;margin:0 auto;padding:60px 20px;font-family:Arial,sans-serif;color:#16181d;text-align:center"><h1 style="font-size:24px;line-height:1.35">' + text + '</h1>' +
     (form ? '<form method="post"><button style="width:100%;padding:16px;border:0;border-radius:28px;background:#1450c4;color:#fff;font-size:17px;font-weight:700">' + t.button + '</button></form>' : '') + '</body></html>');
 }
