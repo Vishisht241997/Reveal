@@ -3,7 +3,7 @@
   "rewrites": [
     { "source": "/kundali.png", "destination": "/api/kundali" },
     { "source": "/stop-emails", "destination": "/api/email-sketch?job=stop" },
-    { "source": "/:link(kundali|astro)", "destination": "/index.html" }
+    { "source": "/:link(kundali|astro|about|pricing|contact|delivery|refund|privacy|terms)", "destination": "/index.html" }
   ],
   "functions": {
     "api/*": { "includeFiles": "{index.html,cities-in.txt,fonts/*.ttf}" }
