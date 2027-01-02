@@ -122,39 +122,6 @@ function whoToRemind(orders, now) {
   });
 }
 
-// Until PR 53 an order was only made when the pay button was tapped, so people who left before that are only in the leads sheet.
-var ORDERS_FOR_ALL = Date.parse('2026-12-31T20:15:00+05:30');
-async function leadsWithoutOrder(orders, now) {
-  var from = (now - KEEP_S) * 1000;
-  // An older leads script would write the question into the sheet as a new row
-  if (from > ORDERS_FOR_ALL || !await lib.leadsScriptKnows('unpaid-v1')) return [];
-  var r = await lib.fetchWithTimeout(process.env.GOOGLE_SHEET_WEBHOOK_URL, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, redirect: 'follow', body: JSON.stringify({ unpaidEmails: true, from: from, to: ORDERS_FOR_ALL })
-  }, 40000);
-  var data = await r.json(), known = {};
-  if (!data.ok) throw new Error('leads script: ' + data.error);
-  orders.forEach(function(o) {
-    if (!o.notes || Array.isArray(o.notes)) return;
-    known[cleanEmail(o.notes.email).toLowerCase()] = true;
-    if (o.status === 'paid' && digits(o.notes.whatsappNumber)) known[digits(o.notes.whatsappNumber)] = true;
-  });
-  return data.people.filter(function(p) { return cleanEmail(p.email) && p.userName && /^\d{4}-\d\d-\d\d$/.test(p.dob) && !known[p.email] && !known[digits(p.whatsappNumber)]; });
-}
-
-// Makes the order that the pay button did not, from the row of the leads sheet. The sheet has no language and no position of the birth place.
-async function orderForLead(lead) {
-  var lang = /[\u0900-\u097f]/.test(lead.userName + lead.birthPlace) || /hindi/i.test(lead.source) ? 'hi' : 'en', p = report.pageFor({}, lang), order = null;
-  p.answers = Object.assign({}, lead); delete p.answers.source;
-  var city = lead.birthPlace && p.findCity(lead.birthPlace);
-  if (city) { p.answers.birthPos = [city.lat, city.lon]; p.answers.birthZone = city.zone || ''; } else if (lead.birthPlace) p.answers.birthZone = '?';
-  p.fixChart();
-  var answers = Object.assign({}, p.answersToSend());
-  await createOrder({ method: 'POST', body: { answers: answers } }, { status: function() { return this; }, json: function(d) { order = d; } });
-  if (!order || !order.orderId) throw new Error('no order for a lead');
-  answers.extra = String(answers.extra).slice(0, 250);
-  return { id: order.orderId, amount: order.amount, notes: answers };
-}
-
 // ?job=reminders: the email script calls this every 30 minutes. Anyone may call it, because it only does what is due:
 // the script writes each address down before it sends, and it alone decides who is due the first or the second reminder.
 async function run(req, res) {
@@ -163,17 +130,13 @@ async function run(req, res) {
   var hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
   if ((hour < 9 || hour >= 22) && Date.now() >= FIRST_NIGHT_ENDS) return res.status(200).json({ ok: true, night: true });
   try {
-    var now = Math.floor(Date.now() / 1000), orders = await recentOrders(now), leads = await leadsWithoutOrder(orders, now);
-    var due = whoToRemind(orders, now).concat(leads.map(function(p) { return { lead: p, notes: p }; }));
+    var now = Math.floor(Date.now() / 1000), due = whoToRemind(await recentOrders(now), now);
     if (!due.length) return res.status(200).json({ ok: true });
     var to = function(o) { return cleanEmail(o.notes.email).toLowerCase(); };
     // second: those of them who had the first one a day ago. The script from before the second reminder never lists any.
     var check = await askScript({ reminderCheck: due.map(to) }), open = check.open, second = check.second || [];
     due = due.filter(function(o) { return open.indexOf(to(o)) !== -1; }).slice(0, MAX_EACH_RUN * 2);
     // A payment can be there before its order says so
-    var more = open.length > due.length;
-    due = due.slice(0, MAX_EACH_RUN).concat(due.slice(MAX_EACH_RUN).filter(function(o) { return !o.lead; }));
-    due = (await Promise.all(due.map(function(o) { return o.lead ? orderForLead(o.lead).catch(function(e) { console.error('Reminder:', e.message); return null; }) : o; }))).filter(Boolean);
     var free = await Promise.all(due.map(async function(o) {
       var r = await lib.razorpayGet('orders/' + o.id + '/payments');
       return r.ok && !r.data.items.some(lib.isPaid);
@@ -186,7 +149,7 @@ async function run(req, res) {
       } catch (e) { console.error('Reminder for ' + o.id + ' not written:', e.message); return null; }
     }).filter(Boolean).slice(0, MAX_EACH_RUN);
     var sent = mails.length ? (await askScript({ reminders: mails })).sent : 0;
-    return res.status(200).json({ ok: true, ready: true, sent: sent, more: more });
+    return res.status(200).json({ ok: true, ready: true, sent: sent, more: open.length > due.length });
   } catch (err) {
     console.error('Reminders:', err.message);
     // The script's log shows this answer, so it says which side to look at
@@ -215,7 +178,7 @@ async function audit(req, res) {
   try {
     var now = Math.floor(Date.now() / 1000), all = await recentOrders(now), quiz = all.filter(function(o) { return o.notes && o.notes.userName && !o.notes.kind; });
     var mail = function(o) { return cleanEmail(o.notes.email).toLowerCase(); }, unique = function(list) { return list.filter(function(x, i) { return x && list.indexOf(x) === i; }); };
-    var leads = await leadsWithoutOrder(all, now), due = whoToRemind(all, now).map(mail).concat(leads.map(function(p) { return p.email; })), check = due.length ? await askScript({ reminderCheck: due }) : { open: [] };
+    var due = whoToRemind(all, now).map(mail), check = due.length ? await askScript({ reminderCheck: due }) : { open: [] };
     var days = {};
     quiz.forEach(function(o) {
       var d = new Date((o.created_at + 19800) * 1000).toISOString().slice(0, 10), x = days[d] = days[d] || { orders: 0, paid: 0, withEmail: 0 };
@@ -226,7 +189,7 @@ async function audit(req, res) {
     return res.status(200).json({
       ok: true, days: days, people: unique(quiz.map(function(o) { return digits(o.notes.whatsappNumber); })).length, badEmail: quiz.filter(function(o) { return o.notes.email && !mail(o); }).length,
       emails: emails.length, emailsPaid: paidMails.length, emailsWithinHour: active.filter(function(e) { return paidMails.indexOf(e) === -1; }).length,
-      leadsScript: await lib.leadsScriptKnows('unpaid-v1'), leads: leads.length, due: due.length, notYetReminded: check.open.length
+      due: due.length, notYetReminded: check.open.length
     });
   } catch (err) {
     return res.status(502).json({ ok: false, problem: err.message });
