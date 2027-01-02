@@ -1,12 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/kundali.png", "destination": "/api/kundali" },
-    { "source": "/stop-emails", "destination": "/api/email-sketch?job=stop" },
+    { "source": "/api/:path*", "destination": "https://www.thereveal.store/api/:path*" },
+    { "source": "/stop-emails", "destination": "https://www.thereveal.store/stop-emails" },
     { "source": "/:link(kundali|astro|about|pricing|contact|delivery|refund|privacy|terms)", "destination": "/index.html" }
   ],
-  "ignoreCommand": "case \"$VERCEL_PROJECT_PRODUCTION_URL\" in ''|*sketch*) exit 1;; *) exit 0;; esac",
-  "functions": {
-    "api/*": { "includeFiles": "{index.html,cities-in.txt,fonts/*.ttf}" }
-  }
+  "ignoreCommand": "case \"$VERCEL_PROJECT_PRODUCTION_URL\" in ''|*sketch*) exit 1;; *) exit 0;; esac"
 }
