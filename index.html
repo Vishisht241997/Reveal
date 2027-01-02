@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Reveal Astro: See the Face of Your Soulmate</title>
-  <meta name="description" content="Reveal Astro draws a pencil sketch of your soulmate from your answers, in Hindi or English. 18+, for entertainment." />
+  <title>Reveal Sketch: See the Face of Your Soulmate</title>
+  <meta name="description" content="Reveal Sketch draws a pencil sketch of your soulmate from your answers, in Hindi or English. 18+, for entertainment." />
   <link rel="canonical" href="https://sketch.thereveal.store/" />
   <!-- Proves to Google Search Console who owns the site. Keep it, or the site loses its verification -->
   <meta name="google-site-verification" content="wgHZdREXR2eXerNNMEnc04mFFuJFD6cyGXfMxOyOtHY" />
@@ -16,8 +16,8 @@
       {
         "@type": "WebSite",
         "@id": "https://sketch.thereveal.store/#website",
-        "name": "Reveal Astro",
-        "alternateName": ["RevealAstro", "रिवील एस्ट्रो", "sketch.thereveal.store"],
+        "name": "Reveal Sketch",
+        "alternateName": ["RevealSketch", "रिवील स्केच", "sketch.thereveal.store"],
         "url": "https://sketch.thereveal.store/",
         "inLanguage": ["en", "hi"],
         "publisher": { "@id": "https://sketch.thereveal.store/#organization" }
@@ -25,16 +25,16 @@
       {
         "@type": "Organization",
         "@id": "https://sketch.thereveal.store/#organization",
-        "name": "Reveal Astro",
+        "name": "Reveal Sketch",
         "url": "https://sketch.thereveal.store/",
-        "logo": "https://sketch.thereveal.store/img/astro-square.png"
+        "logo": "https://sketch.thereveal.store/img/sketch-logo-square.png"
       }
     ]
   }
   </script>
   <!-- Link preview on WhatsApp, Instagram, Facebook. These apps keep old pictures, so give a changed picture a new file name -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Reveal Astro" />
+  <meta property="og:site_name" content="Reveal Sketch" />
   <meta property="og:url" content="https://sketch.thereveal.store/" />
   <meta property="og:title" content="See the face of your soulmate" />
   <meta property="og:description" content="Answer a few quick questions and get a pencil sketch of your soulmate. For fun, 18+." />
@@ -502,7 +502,7 @@
 <body>
 
   <header class="wrap top">
-    <button type="button" class="brand" onclick="headerHome()">Reveal <b>Astro</b></button>
+    <button type="button" class="brand" onclick="headerHome()">Reveal <b>Sketch</b></button>
     <div class="lang" role="group" aria-label="Language">
       <button id="lang-btn-en" type="button" onclick="setLanguage('en')">EN</button>
       <button id="lang-btn-hi" type="button" onclick="setLanguage('hi')" lang="hi">हिंदी</button>
@@ -512,9 +512,9 @@
   <!-- The page's texts are filled in by the script below, so this is all that a search engine without scripts can read -->
   <noscript>
     <div class="wrap">
-      <h2>Reveal Astro</h2>
-      <p>Reveal Astro draws a pencil sketch of your soulmate from your answers. For entertainment, 18+ only. Please turn on JavaScript to use this site.</p>
-      <p lang="hi">Reveal Astro आपके जवाबों से आपके सोलमेट का पेंसिल स्केच बनाता है। मनोरंजन के लिए, केवल 18+।</p>
+      <h2>Reveal Sketch</h2>
+      <p>Reveal Sketch draws a pencil sketch of your soulmate from your answers. For entertainment, 18+ only. Please turn on JavaScript to use this site.</p>
+      <p lang="hi">Reveal Sketch आपके जवाबों से आपके सोलमेट का पेंसिल स्केच बनाता है। मनोरंजन के लिए, केवल 18+।</p>
     </div>
   </noscript>
 
@@ -852,7 +852,7 @@
 
   <footer id="site-footer">
     <div class="wrap">
-      <span class="brand">Reveal <b>Astro</b></span>
+      <span class="brand">Reveal <b>Sketch</b></span>
       <div class="foot-links">
         <a href="/about" onclick="openLegal('about'); return false" data-t="footAbout"></a>
         <a href="/pricing" onclick="openLegal('pricing'); return false" data-t="footPricing"></a>
@@ -864,6 +864,7 @@
       </div>
       <p data-t="footerNote"></p>
       <p data-t="footerCopy"></p>
+      <p id="foot-owner" class="hidden"></p>
     </div>
   </footer>
 
@@ -958,6 +959,8 @@
       9: { planetEn: 'Mangal (Mars)', planetHi: 'मंगल', traitEn: 'passionate, courageous, and deeply devoted', traitHi: 'साहसी, ऊर्जावान और सच्चे दिल से समर्पित' }
     };
 
+    // The name and address in the Razorpay account. While the name is empty, the footer and the Contact page leave this line out.
+    var OWNER = { name: '', address: '' };
     var i18n = {
       en: {
         heroTitle: 'See the face of your soulmate',
@@ -1051,7 +1054,7 @@
         vibe2Title: 'Sharp and mysterious', vibe2Tag: 'Strong features, calm look', vibe2Desc: 'Someone who says little at first, and is worth getting to know slowly.',
         vibe3Title: 'Graceful and traditional', vibe3Tag: 'Classic Indian look', vibe3Desc: 'Someone close to family and roots, with a quiet kind of confidence.',
         vibe4Title: 'Modern and creative', vibe4Tag: 'Expressive, full of ideas', vibe4Desc: 'Someone who always has a plan, a playlist or a place to show you.',
-        stepsHeading: 'How Reveal Astro works',
+        stepsHeading: 'How Reveal Sketch works',
         step1Title: 'Build their look', step1Desc: 'Pick the age, vibe and hair. The outline starts to appear as you answer.',
         step2Title: 'Share your heart', step2Desc: 'A few quick taps about love and what you are looking for.',
         step3Title: 'Meet your soulmate', step3Desc: 'Your pencil sketch opens on the same page, and you can download it.',
@@ -1146,13 +1149,14 @@
         repSec3: 'Advice for you',
         restartBtn: 'Take a new quiz',
         close: 'Close',
-        footerNote: 'Sketches on Reveal Astro are for entertainment only. 18+ only.',
+        footerNote: 'Sketches on Reveal Sketch are for entertainment only. 18+ only.',
         footPrivacy: 'Privacy Policy',
         footAbout: 'About Us', footPricing: 'Pricing', footDelivery: 'Delivery Policy',
         footTerms: 'Terms',
         footRefund: 'Refund Policy',
         footContact: 'Contact Us',
-        footerCopy: '© 2026 Reveal Astro (sketch.thereveal.store). All rights reserved.',
+        operatedBy: 'Operated by ',
+        footerCopy: '© 2026 Reveal Sketch (sketch.thereveal.store). All rights reserved.',
         sketchPending: 'Your payment is safe. The sketch is taking longer than usual.',
         sketchRetryBtn: 'Try again',
         sketchHelp: function(id) { return 'If it still does not appear, WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
@@ -1226,11 +1230,11 @@
         selfErrUsed: function(id) { return 'This sketch cannot be drawn again. Please WhatsApp us on +91 92191 61117 with this payment ID: ' + id; },
         selfErrEmail: 'The email could not be sent. Please download the picture.',
         legal: {
-          about: { title: 'About Us', body: '<p>Reveal Astro makes pencil-style sketches. You answer 11 quick questions, and we draw a portrait of your soulmate from the age, look and hair you choose.</p><p>Each sketch is digital art made with AI for entertainment. It is not a photo of a real person and not a prediction. For adults of 18 and above.</p>' },
+          about: { title: 'About Us', body: '<p>Reveal Sketch makes pencil-style sketches. You answer 11 quick questions, and we draw a portrait of your soulmate from the age, look and hair you choose.</p><p>Each sketch is digital art made with AI for entertainment. It is not a photo of a real person and not a prediction. For adults of 18 and above.</p>' },
           pricing: { title: 'Pricing', body: '<p><strong>Your soulmate sketch: ₹21</strong></p><p>One pencil-style portrait as a digital image that you can download. You pay once. There is no subscription and no other charge.</p><p>Payment is in Indian rupees through Razorpay.</p>' },
           delivery: { title: 'Delivery Policy', body: '<p>The sketch is a digital image. Nothing is shipped to your address.</p><p>It opens on the same page after the payment, usually within a minute. If you gave your email, we send it there too.</p><p>If it has not opened after an hour, message us on WhatsApp <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a> with your payment ID. We will send the sketch or refund you in full.</p>' },
           privacy: { title: 'Privacy Policy', body: '<p>We respect your privacy. We use your name, birth date, WhatsApp number and quiz answers, and your email if you give one, to make and send your sketch. We also see at which step an order stopped, so that we can improve the site. We note which ad, app or website brought you here and save it with your quiz answers. Your browser remembers it for 7 days. We do not sell your personal information.</p><p><b>Our ads on Facebook.</b> We use the Meta Pixel to see which ad brought a visit or an order. It uses cookies. Meta gets the page address, your IP address, your type of device and browser, that you finished the quiz, started a payment or paid, and the price. Meta may link this to your Facebook or Instagram account and use it to show ads. We do not send Meta your name, number, birth details or answers. You can control this in your Facebook or Instagram settings under ad preferences.</p><p><strong>How your sketch is drawn.</strong> Our AI partner gets who you want to see and the age, look and hair you chose. It does not get your name, number, email or date of birth. We save the finished sketch in our records with your name, WhatsApp number and payment ID.</p><p><strong>Payments.</strong> Razorpay handles the payment. We never see your card or UPI details.</p><p>To see, correct or delete your details, write to us from the Contact Us page.</p>' },
-          terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal Astro.</p><p>You buy one digital pencil-style sketch, drawn by AI from your answers. It is digital art for entertainment only. It does not show a real person, and it does not promise a match or predict the future.</p><p>The price is shown before you pay. You pay once, through Razorpay.</p><p>The sketch is for your personal use. Please give your own details and a correct number, so that we can help with your order.</p><p>Refunds follow our Refund & Cancellation Policy.</p>' },
+          terms: { title: 'Terms & Conditions', body: '<p>You must be 18 years or older to use Reveal Sketch.</p><p>You buy one digital pencil-style sketch, drawn by AI from your answers. It is digital art for entertainment only. It does not show a real person, and it does not promise a match or predict the future.</p><p>The price is shown before you pay. You pay once, through Razorpay.</p><p>The sketch is for your personal use. Please give your own details and a correct number, so that we can help with your order.</p><p>Refunds follow our Refund & Cancellation Policy.</p>' },
           refund: { title: 'Refund & Cancellation Policy', body: '<p><strong>If you do not get your sketch:</strong> you get a full refund, within 7 working days.</p><p><strong>Once the sketch has opened:</strong> it is a digital download made for you, so it is generally not refundable.</p><p><strong>Cancellation:</strong> you can leave at any time before you pay. After the payment the sketch is drawn at once, so the order cannot be cancelled.</p><p>For a refund, message us on WhatsApp <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a> or write to <a href="mailto:therevealsketch@gmail.com">therevealsketch@gmail.com</a> with your payment ID.</p>' },
           contact: { title: 'Contact Us', body: '<p>For help with an order or any question:<br/><br/><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>Email:</strong> <a href="mailto:therevealsketch@gmail.com">therevealsketch@gmail.com</a><br/><strong>Website:</strong> sketch.thereveal.store • India</p>' }
         }
@@ -1327,7 +1331,7 @@
         vibe2Title: 'आकर्षक और रहस्यमयी', vibe2Tag: 'तीखे नैन-नक्श, शांत अंदाज़', vibe2Desc: 'जो शुरू में कम बोले, और जिसे धीरे-धीरे जानने में मज़ा आए।',
         vibe3Title: 'शालीन और पारंपरिक', vibe3Tag: 'क्लासिक भारतीय लुक', vibe3Desc: 'जो परिवार और जड़ों से जुड़ा हो, और जिसमें शांत आत्मविश्वास हो।',
         vibe4Title: 'मॉडर्न और क्रिएटिव', vibe4Tag: 'खुलकर जीने वाला, नए आइडिया', vibe4Desc: 'जिसके पास हमेशा कोई प्लान, कोई गाना या कोई नई जगह हो।',
-        stepsHeading: 'Reveal Astro कैसे काम करता है',
+        stepsHeading: 'Reveal Sketch कैसे काम करता है',
         step1Title: 'उनका लुक बनाएं', step1Desc: 'उम्र, अंदाज़ और बाल चुनें। जवाब देते ही आउटलाइन बनने लगती है।',
         step2Title: 'दिल की बात बताएं', step2Desc: 'प्यार और आपकी पसंद के बारे में कुछ आसान टैप।',
         step3Title: 'अपने सोलमेट से मिलें', step3Desc: 'आपका पेंसिल स्केच उसी पेज पर खुलेगा, और आप उसे डाउनलोड कर सकते हैं।',
@@ -1420,13 +1424,14 @@
         repSec3: 'आपके लिए सलाह',
         restartBtn: 'नई क्विज़ भरें',
         close: 'बंद करें',
-        footerNote: 'Reveal Astro के स्केच केवल मनोरंजन के लिए हैं। केवल 18+।',
+        footerNote: 'Reveal Sketch के स्केच केवल मनोरंजन के लिए हैं। केवल 18+।',
         footPrivacy: 'प्राइवेसी पॉलिसी',
         footAbout: 'हमारे बारे में', footPricing: 'कीमत', footDelivery: 'डिलीवरी पॉलिसी',
         footTerms: 'नियम व शर्तें',
         footRefund: 'रिफंड पॉलिसी',
         footContact: 'संपर्क करें',
-        footerCopy: '© 2026 Reveal Astro (sketch.thereveal.store). सर्वाधिकार सुरक्षित।',
+        operatedBy: 'संचालक: ',
+        footerCopy: '© 2026 Reveal Sketch (sketch.thereveal.store). सर्वाधिकार सुरक्षित।',
         sketchPending: 'आपका पेमेंट सुरक्षित है। स्केच बनने में थोड़ा ज़्यादा समय लग रहा है।',
         sketchRetryBtn: 'दोबारा कोशिश करें',
         sketchHelp: function(id) { return 'अगर स्केच फिर भी न आए, तो यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
@@ -1500,11 +1505,11 @@
         selfErrUsed: function(id) { return 'यह स्केच अब दोबारा नहीं बन सकता। कृपया यह पेमेंट ID हमें WhatsApp +91 92191 61117 पर भेजें: ' + id; },
         selfErrEmail: 'ईमेल नहीं भेजा जा सका। कृपया तस्वीर डाउनलोड कर लें।',
         legal: {
-          about: { title: 'हमारे बारे में', body: '<p>Reveal Astro पेंसिल स्टाइल स्केच बनाता है। आप 11 आसान सवालों के जवाब देते हैं, और हम आपकी चुनी हुई उम्र, लुक और बालों से आपके सोलमेट का पोर्ट्रेट बनाते हैं।</p><p>हर स्केच मनोरंजन के लिए AI से बनी डिजिटल कला है। यह किसी असली व्यक्ति की फोटो या भविष्यवाणी नहीं है। केवल 18 साल या उससे बड़े लोगों के लिए।</p>' },
+          about: { title: 'हमारे बारे में', body: '<p>Reveal Sketch पेंसिल स्टाइल स्केच बनाता है। आप 11 आसान सवालों के जवाब देते हैं, और हम आपकी चुनी हुई उम्र, लुक और बालों से आपके सोलमेट का पोर्ट्रेट बनाते हैं।</p><p>हर स्केच मनोरंजन के लिए AI से बनी डिजिटल कला है। यह किसी असली व्यक्ति की फोटो या भविष्यवाणी नहीं है। केवल 18 साल या उससे बड़े लोगों के लिए।</p>' },
           pricing: { title: 'कीमत', body: '<p><strong>आपके सोलमेट का स्केच: ₹21</strong></p><p>एक पेंसिल स्टाइल पोर्ट्रेट, डिजिटल तस्वीर के रूप में, जिसे आप डाउनलोड कर सकते हैं। पेमेंट सिर्फ एक बार है। कोई सब्सक्रिप्शन या और चार्ज नहीं है।</p><p>पेमेंट भारतीय रुपये में Razorpay से होता है।</p>' },
           delivery: { title: 'डिलीवरी पॉलिसी', body: '<p>स्केच एक डिजिटल तस्वीर है। आपके पते पर कुछ नहीं भेजा जाता।</p><p>पेमेंट के बाद स्केच उसी पेज पर खुलता है, आम तौर पर एक मिनट के अंदर। आपने ईमेल दिया है, तो वहाँ भी भेजते हैं।</p><p>एक घंटे बाद भी न खुले, तो अपनी पेमेंट ID के साथ WhatsApp <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a> पर मैसेज करें। हम स्केच भेजेंगे या पूरा पैसा वापस करेंगे।</p>' },
           privacy: { title: 'प्राइवेसी पॉलिसी', body: '<p>हम आपकी प्राइवेसी का सम्मान करते हैं। आपका नाम, जन्म की तारीख, WhatsApp नंबर, क्विज़ के जवाब, और ईमेल (अगर आप दें) आपका स्केच बनाने और भेजने के लिए हैं। हम यह भी देखते हैं कि ऑर्डर किस स्टेप पर रुका, ताकि साइट को बेहतर बना सकें। आप किस विज्ञापन, ऐप या वेबसाइट से यहाँ आए, यह हम आपके क्विज़ के जवाबों के साथ रखते हैं। आपका ब्राउज़र इसे 7 दिन तक याद रखता है। हम आपकी जानकारी किसी को नहीं बेचते।</p><p><b>Facebook पर हमारे विज्ञापन।</b> कौन से विज्ञापन से कोई साइट पर आया या ऑर्डर हुआ, यह देखने के लिए हम Meta Pixel का उपयोग करते हैं। यह कुकीज़ का उपयोग करता है। Meta को पेज का पता, आपका IP एड्रेस, आपका डिवाइस और ब्राउज़र, यह कि आपने क्विज़ पूरा किया, पेमेंट शुरू किया या पेमेंट किया, और कीमत मिलती है। Meta इसे आपके Facebook या Instagram अकाउंट से जोड़ सकता है और विज्ञापन दिखाने में इस्तेमाल कर सकता है। हम Meta को आपका नाम, नंबर, जन्म की जानकारी, या जवाब नहीं भेजते। आप इसे अपने Facebook या Instagram की सेटिंग में विज्ञापन पसंद (Ad preferences) से बदल सकते हैं।</p><p><strong>आपका स्केच कैसे बनता है।</strong> हमारे AI पार्टनर को सिर्फ यह जाता है कि आप किसे देखना चाहते हैं, और आपकी चुनी हुई उम्र, लुक और बाल। आपका नाम, नंबर, ईमेल या जन्म की तारीख नहीं जाती। हम तैयार स्केच आपके नाम, WhatsApp नंबर और पेमेंट ID के साथ अपने रिकॉर्ड में रखते हैं।</p><p><strong>पेमेंट।</strong> पेमेंट Razorpay संभालता है। आपके कार्ड या UPI की जानकारी हमें नहीं दिखती।</p><p>अपनी जानकारी देखने, ठीक कराने या हटवाने के लिए हमें लिखें। नंबर और ईमेल "संपर्क करें" पेज पर हैं।</p>' },
-          terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal Astro का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए।</p><p>आप एक डिजिटल पेंसिल स्टाइल स्केच खरीदते हैं, जिसे AI आपके जवाबों से बनाता है। यह केवल मनोरंजन के लिए डिजिटल कला है। यह किसी असली व्यक्ति को नहीं दिखाता, और रिश्ता मिलने का वादा या भविष्यवाणी नहीं है।</p><p>कीमत पेमेंट से पहले दिखाई जाती है। पेमेंट सिर्फ एक बार, Razorpay से होता है।</p><p>स्केच आपके निजी उपयोग के लिए है। कृपया अपनी ही जानकारी और सही नंबर दें, ताकि हम ऑर्डर में मदद कर सकें।</p><p>रिफंड हमारी रिफंड और कैंसिलेशन पॉलिसी के अनुसार होता है।</p>' },
+          terms: { title: 'नियम एवं शर्तें', body: '<p>Reveal Sketch का उपयोग करने के लिए आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए।</p><p>आप एक डिजिटल पेंसिल स्टाइल स्केच खरीदते हैं, जिसे AI आपके जवाबों से बनाता है। यह केवल मनोरंजन के लिए डिजिटल कला है। यह किसी असली व्यक्ति को नहीं दिखाता, और रिश्ता मिलने का वादा या भविष्यवाणी नहीं है।</p><p>कीमत पेमेंट से पहले दिखाई जाती है। पेमेंट सिर्फ एक बार, Razorpay से होता है।</p><p>स्केच आपके निजी उपयोग के लिए है। कृपया अपनी ही जानकारी और सही नंबर दें, ताकि हम ऑर्डर में मदद कर सकें।</p><p>रिफंड हमारी रिफंड और कैंसिलेशन पॉलिसी के अनुसार होता है।</p>' },
           refund: { title: 'रिफंड और कैंसिलेशन पॉलिसी', body: '<p><strong>स्केच न मिले तो:</strong> 7 कार्यदिवसों में पूरा पैसा वापस।</p><p><strong>स्केच खुलने के बाद:</strong> यह आपके लिए बना डिजिटल डाउनलोड है, इसलिए सामान्यतः रिफंड नहीं होता।</p><p><strong>कैंसिलेशन:</strong> पेमेंट से पहले आप कभी भी छोड़ सकते हैं। पेमेंट होते ही स्केच बनने लगता है, इसलिए उसके बाद ऑर्डर कैंसिल नहीं हो सकता।</p><p>रिफंड के लिए अपनी पेमेंट ID के साथ WhatsApp <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a> पर मैसेज करें या <a href="mailto:therevealsketch@gmail.com">therevealsketch@gmail.com</a> पर लिखें।</p>' },
           contact: { title: 'संपर्क करें', body: '<p>ऑर्डर में मदद या किसी भी सवाल के लिए:<br/><br/><strong>फोन / WhatsApp:</strong> <a href="https://wa.me/919219161117" target="_blank" rel="noopener noreferrer">+91 9219161117</a><br/><strong>ईमेल:</strong> <a href="mailto:therevealsketch@gmail.com">therevealsketch@gmail.com</a><br/><strong>वेबसाइट:</strong> sketch.thereveal.store • भारत</p>' }
         }
@@ -1591,6 +1596,9 @@
       document.getElementById('lang-btn-hi').setAttribute('aria-pressed', String(currentLang === 'hi'));
       fillTexts();
       renderList('landing-faq', t.faqs);
+      var owner = document.getElementById('foot-owner');
+      owner.classList.toggle('hidden', !OWNER.name);
+      if (OWNER.name) owner.textContent = t.operatedBy + OWNER.name;
       renderList('preview-faq', t.payFaqs);
       if (currentScreen === 'quiz-screen') renderQuestion();
       showEmailBox();
@@ -2963,9 +2971,9 @@
             key: data.keyId,
             amount: data.amount,
             currency: 'INR',
-            name: 'Reveal Astro',
+            name: 'Reveal Sketch',
             description: 'HD Soulmate Sketch',
-            image: window.location.origin + '/img/astro-square.png',
+            image: window.location.origin + '/img/sketch-logo-square.png',
             order_id: data.orderId,
             prefill: {
               name: ordered.userName || '',
@@ -3551,9 +3559,9 @@
             key: data.keyId,
             amount: data.amount,
             currency: 'INR',
-            name: 'Reveal Astro',
+            name: 'Reveal Sketch',
             description: '3 answers from your Kundali + your own sketch',
-            image: window.location.origin + '/img/astro-square.png',
+            image: window.location.origin + '/img/sketch-logo-square.png',
             order_id: data.orderId,
             // The webhook leaves these payments alone
             notes: { kind: 'self' },
@@ -4039,7 +4047,7 @@
       link.download = 'Reveal-Sketch-' + (safeName || 'Destiny') + '.jpg'; link.href = generatedImageUrl;
       document.body.appendChild(link); link.click(); document.body.removeChild(link);
     }
-    function openLegal(key) { var item = i18n[currentLang].legal[key]; document.getElementById('legal-title').textContent = item.title; document.getElementById('legal-body').innerHTML = item.body; document.getElementById('legal-modal').classList.remove('hidden'); }
+    function openLegal(key) { var item = i18n[currentLang].legal[key]; document.getElementById('legal-title').textContent = item.title; document.getElementById('legal-body').innerHTML = item.body; if (key === 'contact' && OWNER.name) { var who = document.createElement('p'); who.textContent = i18n[currentLang].operatedBy + OWNER.name + (OWNER.address ? ', ' + OWNER.address : ''); document.getElementById('legal-body').appendChild(who); } document.getElementById('legal-modal').classList.remove('hidden'); }
     function closeLegal() { document.getElementById('legal-modal').classList.add('hidden'); }
 
     window.addEventListener('DOMContentLoaded', function() {
